@@ -544,6 +544,47 @@ def run_browser_qa() -> None:
                 assert page.locator('.hs-book-card[data-hs-card="01000"]').count() == 0
                 page.select_option("#db-filter-sort", "code_asc")
 
+                # Dual-source art switcher: default auto (local-first) -> remote Cloudflare R2 -> reset -> simulated local miss fallback
+                assert page.locator(".header-actions #art-source-btn").is_visible()
+                assert page.locator("#art-source-btn-label").inner_text().strip() == "图源：自动 (本地优先)"
+                page.click("#art-source-btn")
+                page.wait_for_selector("#art-source-modal:not([hidden])")
+                page.check('input[name="art-source-mode"][value="remote"]')
+                page.click("#art-source-save-btn")
+                assert page.locator("#art-source-modal").is_hidden()
+                assert page.locator("#art-source-btn-label").inner_text().strip() == "图源：在线图床"
+                remote_srcs = page.evaluate("""() => Array.from(document.querySelectorAll('.hs-book-card-img')).map(i => i.getAttribute('src') || '')""")
+                assert len(remote_srcs) == 8 and all(s.startswith("https://") and ".r2.dev/assets/cards/" in s for s in remote_srcs), remote_srcs
+                page.wait_for_function("""() => Array.from(document.querySelectorAll('.hs-book-card-img')).every(i => i.complete && i.naturalWidth > 0)""", timeout=30000)
+
+                page.click("#art-source-btn")
+                page.wait_for_selector("#art-source-modal:not([hidden])")
+                page.click("#art-source-reset-btn")
+                page.click("#art-source-save-btn")
+                assert page.locator("#art-source-btn-label").inner_text().strip() == "图源：自动 (本地优先)"
+                local_srcs = page.evaluate("""() => Array.from(document.querySelectorAll('.hs-book-card-img')).map(i => i.getAttribute('src') || '')""")
+                assert len(local_srcs) == 8 and all(s.startswith("../assets/cards/") for s in local_srcs), local_srcs
+                page.wait_for_function("""() => Array.from(document.querySelectorAll('.hs-book-card-img')).every(i => i.complete && i.naturalWidth > 0)""", timeout=15000)
+
+                fallback_res = page.evaluate("""() => new Promise((resolve) => {
+                  const img = document.createElement('img');
+                  img.dataset.artRel = 'assets/cards/01016.webp';
+                  img.onload = () => {
+                    const out = { src: img.src, tried: img.dataset.artTriedRemote || '', w: img.naturalWidth };
+                    img.remove();
+                    resolve(out);
+                  };
+                  document.body.appendChild(img);
+                  img.dispatchEvent(new Event('error', { bubbles: false }));
+                  img.onerror = () => {
+                    const out = { src: img.src, tried: img.dataset.artTriedRemote || '', w: 0 };
+                    img.remove();
+                    resolve(out);
+                  };
+                })""")
+                assert fallback_res["tried"] == "1" and ".r2.dev/assets/cards/01016.webp" in fallback_res["src"] and fallback_res["w"] > 0, fallback_res
+                page.evaluate("() => window.ArkhamArt.resetPrefs()")
+
                 # Verify #db-hero-search preserves its DOM node while typing
                 page.click("#db-new-btn")
                 page.wait_for_selector("#db-hero-search")
@@ -654,8 +695,9 @@ def run_browser_qa() -> None:
 
                 # Reset specials & weakness button restores signature/weakness without dropping main cards
                 page.click('.hs-deck-tile[data-hs-tile="01006"] .hs-tile-body')
-                assert page.locator('.hs-deck-tile[data-hs-tile="01006"]').count() == 0
+                page.wait_for_selector('.hs-deck-tile[data-hs-tile="01006"]', state="detached")
                 page.click("#db-reset-specials-btn")
+                page.wait_for_selector('.hs-deck-tile[data-hs-tile="01006"]')
                 assert page.locator('.hs-deck-tile[data-hs-tile="01006"]').count() == 1
                 assert page.locator('.hs-deck-tile[data-hs-tile="01007"]').count() == 1
                 assert page.locator('.hs-deck-tile[data-hs-tile="01000"]').count() == 1

@@ -131,6 +131,13 @@ python -X utf8 tools/serve.py
 - **右侧关键词速查抽屉**：卡牌文本中的关键词会渲染为可点击胶囊标签；点击任意词条即可在右侧滑出对应规则详情、简繁历代译名与第二季补充说明，并可一键筛出所有携带该关键词的卡牌。
 - **全局剧透开关**：默认隐藏全部遭遇与剧本卡牌，点击顶部状态栏可随时切换显示或隐藏。
 - **双语切换详情弹窗**：每张卡牌详情弹窗支持中文、English 原文与双语对照模式，以及禁限表文本/XP 对比。
+- **本地 / Cloudflare R2 图床双版本**：
+  - 默认采用**「自动（本地优先）」**：如果将本地卡图包（如从百度网盘下载的 `assets/`）解压到仓库根目录 `assets/` 下，网页优先零延迟离线读取本地图包；若未下载本地图包（例如直接克隆轻量 GitHub 仓库），卡片图片缺失时自动无缝回退至 Cloudflare R2 图床加载。
+  - 点击网页右上角 **「图源」** 按钮可随时切换 **`自动 (本地优先)` / `仅在线图床` / `仅本地`**，并可填写自定义图床 Base URL（默认配置也可直接在 [web/art_config.js](web/art_config.js) 修改）。
+  - 维护者同步全部官方卡图至 R2 的命令（需在环境变量 `Cloudflare_API` 中提供 Token，支持断点续传与并发校对）：
+    ```bash
+    python -X utf8 tools/upload_art_r2.py
+    ```
 
 ---
 
@@ -170,11 +177,13 @@ ArkhamLibrary/
 │   ├── index.html
 │   ├── styles.css
 │   ├── app.js
+│   ├── art_config.js            # 本地图包 / R2 图床双图源解析器与默认地址配置
 │   └── data-bundle.js
 ├── sources/                     # 源数据探测与解析缓存
 └── tools/
     ├── markdown_markup.py       # HTML 清洗、图标徽章规范化与双语关键词标记引擎
     ├── build_card_art.py        # 官方卡图导出与索引器（artstore 硬链接 + .pck 解包）
+    ├── upload_art_r2.py         # Cloudflare R2 卡图增量同步与公网地址验证脚本
     ├── build_library.py         # 主构建脚本（生成 assets/、data/*、SQLite 与 docs/**）
     ├── build_web_bundle.py      # 打包 web/data-bundle.js
     ├── arkham_cli.py            # 离线命令行查询工具

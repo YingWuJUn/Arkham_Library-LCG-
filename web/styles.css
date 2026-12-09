@@ -162,6 +162,56 @@ body {
   color: var(--ink-muted);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.art-source-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 162, 83, 0.35);
+  background: rgba(22, 31, 38, 0.88);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+.art-source-toggle:hover {
+  border-color: var(--gold-border-strong);
+  color: var(--ink-parchment);
+}
+.art-source-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px rgba(200, 162, 83, 0.25);
+}
+.art-source-toggle.is-remote {
+  border-color: rgba(88, 174, 244, 0.55);
+  color: #dbeeff;
+}
+.art-source-toggle.is-remote .art-source-dot {
+  background: #58aef4;
+  box-shadow: 0 0 8px rgba(88, 174, 244, 0.7);
+}
+.art-source-toggle.is-local {
+  border-color: rgba(74, 198, 138, 0.55);
+  color: #d9f9e8;
+}
+.art-source-toggle.is-local .art-source-dot {
+  background: #4ac68a;
+  box-shadow: 0 0 8px rgba(74, 198, 138, 0.65);
+}
+
 /* Spoiler Toggle */
 .spoiler-toggle {
   display: inline-flex;
@@ -4888,6 +4938,62 @@ img.is-art-broken {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.art-source-dialog {
+  max-width: 600px;
+  width: 94vw;
+}
+.art-source-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.art-mode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.art-mode-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(200, 162, 83, 0.24);
+  background: rgba(14, 20, 26, 0.65);
+  cursor: pointer;
+}
+.art-mode-option:hover {
+  border-color: var(--gold-border-strong);
+}
+.art-mode-option input[type="radio"] {
+  margin-top: 3px;
+  accent-color: var(--gold);
+}
+.art-mode-option p {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+}
+.art-base-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.art-base-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-border);
+  background: var(--bg-inset);
+  color: var(--ink-parchment);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+.art-source-hint {
+  min-height: 18px;
+  font-size: 0.78rem;
+  word-break: break-all;
 }
 
 @media (max-width: 1120px) {

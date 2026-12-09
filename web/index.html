@@ -29,6 +29,10 @@
 
       <div class="header-actions">
         <div id="strength-toggle-slot" data-strength-default="off" hidden></div>
+        <button type="button" id="art-source-btn" class="art-source-toggle" title="切换卡图来源：本地图包优先 / 在线 R2 图床 / 仅本地离线">
+          <span class="art-source-dot"></span>
+          <span id="art-source-btn-label">图源：自动 (本地优先)</span>
+        </button>
         <button type="button" id="spoiler-toggle-btn" class="spoiler-toggle" aria-pressed="false" title="切换是否显示剧本与遭遇卡牌（默认仅显示玩家卡牌）">
           <span class="spoiler-dot"></span>
           <span class="spoiler-label" id="spoiler-toggle-label">遭遇剧透已隐藏 · 仅玩家卡牌</span>
@@ -427,6 +431,53 @@
     </div>
   </div>
 
+  <!-- Art Source Modal (Local Pack / Cloudflare R2 Image Host) -->
+  <div id="art-source-modal" class="modal-overlay" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-art-modal></div>
+    <div class="modal-dialog art-source-dialog" role="dialog" aria-modal="true" aria-labelledby="art-source-modal-title">
+      <div class="modal-topbar">
+        <strong id="art-source-modal-title">卡图图源设置 · 本地图包 / Cloudflare R2 图床</strong>
+        <button type="button" id="art-source-close-btn" class="close-x" aria-label="关闭弹窗" data-close-art-modal>×</button>
+      </div>
+      <div class="modal-body art-source-body">
+        <p class="muted-meta">可按网络与本地环境切换卡图来源。将网盘下载的卡图包解压到根目录 <code>assets/</code> 即可零延迟离线读取；未放本地图包时可由在线图床加载。</p>
+        <div class="art-mode-list" role="radiogroup" aria-label="卡图来源模式">
+          <label class="art-mode-option">
+            <input type="radio" name="art-source-mode" value="auto" checked>
+            <div>
+              <strong>自动：本地优先，缺失自动回退图床（推荐）</strong>
+              <p class="muted-meta">优先读取本地 <code>assets/</code> 图包；检测到缺失时自动改用在线图床加载。</p>
+            </div>
+          </label>
+          <label class="art-mode-option">
+            <input type="radio" name="art-source-mode" value="remote">
+            <div>
+              <strong>仅在线图床（无需下载本地图包）</strong>
+              <p class="muted-meta">直接从下方配置的图床地址加载全部卡图，适合克隆轻量仓库或在线预览。</p>
+            </div>
+          </label>
+          <label class="art-mode-option">
+            <input type="radio" name="art-source-mode" value="local">
+            <div>
+              <strong>仅本地图包（纯离线，不发网络请求）</strong>
+              <p class="muted-meta">只读取本地 <code>assets/cards/</code>、<code>assets/portraits/</code> 与 <code>assets/portraits-wide/</code>。</p>
+            </div>
+          </label>
+        </div>
+        <label class="filter-field art-base-field">
+          <span>图床 Base URL（留空使用内置 Cloudflare R2 地址，日后绑自定义域名可直接填在这里）</span>
+          <input type="url" id="art-remote-base-input" class="art-base-input" placeholder="https://pub-511485efd8b44d58ab9f9ba06ebfa38a.r2.dev" autocomplete="off">
+        </label>
+        <div class="art-source-hint muted-meta" id="art-source-modal-status"></div>
+        <div class="deck-import-footer">
+          <button type="button" id="art-source-reset-btn" class="btn btn-sm">恢复默认</button>
+          <button type="button" class="btn btn-ghost" data-close-art-modal>取消</button>
+          <button type="button" id="art-source-save-btn" class="btn btn-gold">保存并生效</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Card Detail Modal -->
   <div id="card-modal" class="modal-overlay" hidden aria-hidden="true">
     <div class="modal-backdrop" data-close-modal></div>
@@ -483,6 +534,7 @@
   </footer>
 
   <script src="./data-bundle.js"></script>
+  <script src="./art_config.js"></script>
   <script src="./filters.js"></script>
   <script src="./deck_rules.js"></script>
   <script src="./deck_store.js"></script>

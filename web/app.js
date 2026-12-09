@@ -253,14 +253,22 @@
 
   function assetUrl(relPath) {
     if (!relPath) return "";
+    if (window.ArkhamArt) return window.ArkhamArt.resolveUrl(relPath);
     return `../${String(relPath).replace(/^\/+/, "")}`;
+  }
+
+  function artRelAttr(relPath) {
+    if (!relPath || !window.ArkhamArt) return "";
+    const norm = window.ArkhamArt.normalizeRelPath(relPath);
+    if (!window.ArkhamArt.isRemoteArtPath(norm)) return "";
+    return ` data-art-rel="${escapeAttr(norm)}"`;
   }
 
   function renderCardArtImg(relPath, altText, imgClass = "", extraAttrs = "") {
     if (!relPath) {
       return `<div class="art-fallback-box ${escapeAttr(imgClass)}"><span>暂无卡图</span></div>`;
     }
-    return `<img class="${escapeAttr(imgClass)}" src="${escapeAttr(assetUrl(relPath))}" alt="${escapeAttr(altText || "")}" loading="lazy" decoding="async"${extraAttrs ? " " + extraAttrs : ""}>`;
+    return `<img class="${escapeAttr(imgClass)}" src="${escapeAttr(assetUrl(relPath))}"${artRelAttr(relPath)} alt="${escapeAttr(altText || "")}" loading="lazy" decoding="async"${extraAttrs ? " " + extraAttrs : ""}>`;
   }
 
   function openLightbox(relPath, altText) {
@@ -270,6 +278,13 @@
     const cap = document.getElementById("lightbox-caption");
     if (!lb || !img) return;
     img.classList.remove("is-art-broken");
+    const norm = window.ArkhamArt ? window.ArkhamArt.normalizeRelPath(relPath) : String(relPath).replace(/^\/+/, "");
+    if (window.ArkhamArt && window.ArkhamArt.isRemoteArtPath(norm)) {
+      img.dataset.artRel = norm;
+    } else {
+      delete img.dataset.artRel;
+    }
+    delete img.dataset.artTriedRemote;
     img.src = assetUrl(relPath);
     img.alt = altText || "";
     if (cap) cap.textContent = altText || "";
@@ -2196,11 +2211,11 @@
       artStageHtml = `
         <div class="modal-art-pair">
           <figure class="modal-art-figure">
-            <img class="modal-art-img" src="${escapeAttr(assetUrl(card.img))}" alt="${escapeAttr(cardTitle + " 正面")}" data-lightbox-src="${escapeAttr(card.img)}" data-lightbox-alt="${escapeAttr(cardTitle + " (#" + card.code + ") · 正面")}">
+            <img class="modal-art-img" src="${escapeAttr(assetUrl(card.img))}"${artRelAttr(card.img)} alt="${escapeAttr(cardTitle + " 正面")}" data-lightbox-src="${escapeAttr(card.img)}" data-lightbox-alt="${escapeAttr(cardTitle + " (#" + card.code + ") · 正面")}">
             <figcaption>正面 Front</figcaption>
           </figure>
           <figure class="modal-art-figure">
-            <img class="modal-art-img" src="${escapeAttr(assetUrl(card.img_b))}" alt="${escapeAttr(cardTitle + " 背面")}" data-lightbox-src="${escapeAttr(card.img_b)}" data-lightbox-alt="${escapeAttr(cardTitle + " (#" + card.code + ") · 背面")}">
+            <img class="modal-art-img" src="${escapeAttr(assetUrl(card.img_b))}"${artRelAttr(card.img_b)} alt="${escapeAttr(cardTitle + " 背面")}" data-lightbox-src="${escapeAttr(card.img_b)}" data-lightbox-alt="${escapeAttr(cardTitle + " (#" + card.code + ") · 背面")}">
             <figcaption>${escapeHtml(card.back_name ? `背面 · ${card.back_name}` : "背面 Back")}</figcaption>
           </figure>
         </div>
@@ -2209,7 +2224,7 @@
       const showImg = activeSide === "back" && hasBackArt ? card.img_b : card.img;
       const sideLabel = activeSide === "back" && hasBackArt ? "背面" : "正面";
       artStageHtml = showImg
-        ? `<img class="modal-art-img" src="${escapeAttr(assetUrl(showImg))}" alt="${escapeAttr(cardTitle + " " + sideLabel)}" data-lightbox-src="${escapeAttr(showImg)}" data-lightbox-alt="${escapeAttr(cardTitle + " (#" + card.code + ") · " + sideLabel)}">`
+        ? `<img class="modal-art-img" src="${escapeAttr(assetUrl(showImg))}"${artRelAttr(showImg)} alt="${escapeAttr(cardTitle + " " + sideLabel)}" data-lightbox-src="${escapeAttr(showImg)}" data-lightbox-alt="${escapeAttr(cardTitle + " (#" + card.code + ") · " + sideLabel)}">`
         : `<div class="art-fallback-box modal-art-fallback"><span>暂无卡图</span></div>`;
     }
 
@@ -2845,12 +2860,27 @@
       switchTab("keywords");
     });
 
-    // Graceful image load error fallback
+    // Graceful image load tracking & dual-source fallback
+    document.addEventListener(
+      "load",
+      (e) => {
+        const img = e.target;
+        if (img && img.tagName === "IMG" && window.ArkhamArt) {
+          window.ArkhamArt.handleImgLoad(img);
+        }
+      },
+      true
+    );
+
     document.addEventListener(
       "error",
       (e) => {
         const img = e.target;
         if (img && img.tagName === "IMG") {
+          if (window.ArkhamArt && window.ArkhamArt.handleImgError(img)) {
+            e.stopPropagation();
+            return;
+          }
           img.classList.add("is-art-broken");
           const wrap = img.closest(
             ".ah-card-thumb-wrap, .gallery-card-frame, .table-thumb-wrap, .inv-art-banner, .taboo-thumb-wrap, .modal-art-stage"
@@ -2860,6 +2890,55 @@
       },
       true
     );
+
+    const artSourceBtn = document.getElementById("art-source-btn");
+    if (artSourceBtn) {
+      artSourceBtn.addEventListener("click", openArtSourceModal);
+    }
+    const artSourceModal = document.getElementById("art-source-modal");
+    if (artSourceModal) {
+      artSourceModal.addEventListener("click", (e) => {
+        if (e.target.closest("[data-close-art-modal]")) {
+          closeArtSourceModal();
+          return;
+        }
+        if (e.target.id === "art-source-reset-btn") {
+          if (window.ArkhamArt) window.ArkhamArt.resetPrefs();
+          artSourceModal.querySelectorAll('input[name="art-source-mode"]').forEach((inp) => {
+            inp.checked = inp.value === "auto";
+          });
+          const baseInp = document.getElementById("art-remote-base-input");
+          if (baseInp) baseInp.value = "";
+          const status = document.getElementById("art-source-modal-status");
+          if (status) {
+            const eff = window.ArkhamArt ? window.ArkhamArt.getEffectiveRemoteBase() : "";
+            status.textContent = eff ? `已恢复默认配置（默认图床：${eff}）` : "已恢复默认配置";
+          }
+          updateArtSourceUI();
+          refreshVisibleArtImages();
+          return;
+        }
+        if (e.target.id === "art-source-save-btn") {
+          const checked = artSourceModal.querySelector('input[name="art-source-mode"]:checked');
+          const baseInp = document.getElementById("art-remote-base-input");
+          const status = document.getElementById("art-source-modal-status");
+          const rawBase = baseInp ? baseInp.value.trim() : "";
+          if (rawBase && !/^https?:\/\/\S+$/i.test(rawBase)) {
+            if (status) status.textContent = "图床地址须以 http:// 或 https:// 开头";
+            return;
+          }
+          if (window.ArkhamArt) {
+            window.ArkhamArt.setPrefs({
+              mode: checked ? checked.value : "auto",
+              remoteBase: rawBase
+            });
+          }
+          updateArtSourceUI();
+          refreshVisibleArtImages();
+          closeArtSourceModal();
+        }
+      });
+    }
 
     // Global delegated clicks (keyword pills, rule links, cards, modals, drawers)
     document.addEventListener("click", (e) => {
@@ -2881,7 +2960,16 @@
         const gCard = flipBtn.closest(".gallery-card");
         const imgEl = gCard?.querySelector("img.gallery-img");
         if (imgEl) {
-          imgEl.src = assetUrl(nowFlipped ? card.img_b : card.img);
+          const nextPath = nowFlipped ? card.img_b : card.img;
+          if (window.ArkhamArt && nextPath) {
+            imgEl.dataset.artRel = window.ArkhamArt.normalizeRelPath(nextPath);
+          } else {
+            delete imgEl.dataset.artRel;
+          }
+          delete imgEl.dataset.artTriedRemote;
+          imgEl.classList.remove("is-art-broken");
+          imgEl.closest(".gallery-card-frame")?.classList.remove("has-art-error");
+          imgEl.src = assetUrl(nextPath);
           imgEl.alt = `${card.name || card.real_name || card.code}${nowFlipped ? " (背面)" : ""}`;
         }
         flipBtn.classList.toggle("is-back", nowFlipped);
@@ -3007,9 +3095,12 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         const lb = document.getElementById("art-lightbox");
+        const asm = document.getElementById("art-source-modal");
         const dim = document.getElementById("deck-import-modal");
         if (lb && !lb.hidden) {
           closeLightbox();
+        } else if (asm && !asm.hidden) {
+          closeArtSourceModal();
         } else if (dim && !dim.hidden) {
           if (document.activeElement && dim.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
             document.activeElement.blur();
@@ -3063,11 +3154,73 @@
     if (state.activeTab === "cards") renderCardsView();
   }
 
+  function updateArtSourceUI() {
+    const btn = document.getElementById("art-source-btn");
+    const label = document.getElementById("art-source-btn-label");
+    if (!btn || !label) return;
+    const mode = window.ArkhamArt ? window.ArkhamArt.getPrefs().mode : "auto";
+    btn.classList.toggle("is-remote", mode === "remote");
+    btn.classList.toggle("is-local", mode === "local");
+    label.textContent = `图源：${window.ArkhamArt ? window.ArkhamArt.getModeLabel(mode) : "自动 (本地优先)"}`;
+  }
+
+  function refreshVisibleArtImages() {
+    document.querySelectorAll("img[data-art-rel]").forEach((img) => {
+      const rel = img.dataset.artRel;
+      if (!rel) return;
+      delete img.dataset.artTriedRemote;
+      img.classList.remove("is-art-broken");
+      const wrap = img.closest(
+        ".ah-card-thumb-wrap, .gallery-card-frame, .table-thumb-wrap, .inv-art-banner, .taboo-thumb-wrap, .modal-art-stage"
+      );
+      if (wrap) wrap.classList.remove("has-art-error");
+      img.src = assetUrl(rel);
+    });
+    if (state.activeTab === "cards") renderCardsView();
+    else if (state.activeTab === "investigators") renderInvestigatorsView();
+    else if (state.activeTab === "taboo") renderTabooView();
+    else if (state.activeTab === "decks" && window.ArkhamDeckBuilder) window.ArkhamDeckBuilder.render();
+    if (!document.getElementById("card-modal")?.hidden && state.modalCode) renderCardModal();
+  }
+
+  function openArtSourceModal() {
+    const modal = document.getElementById("art-source-modal");
+    if (!modal) return;
+    const prefs = window.ArkhamArt ? window.ArkhamArt.getPrefs() : { mode: "auto", remoteBase: "" };
+    const defBase = window.ArkhamArt ? window.ArkhamArt.getDefaultRemoteBase() : "";
+    modal.querySelectorAll('input[name="art-source-mode"]').forEach((inp) => {
+      inp.checked = inp.value === prefs.mode;
+    });
+    const baseInput = document.getElementById("art-remote-base-input");
+    if (baseInput) {
+      baseInput.value = prefs.remoteBase || "";
+      baseInput.placeholder = defBase || "https://pub-....r2.dev";
+    }
+    const status = document.getElementById("art-source-modal-status");
+    if (status) {
+      const eff = window.ArkhamArt ? window.ArkhamArt.getEffectiveRemoteBase() : "";
+      status.textContent = eff ? `当前生效图床地址：${eff}` : "尚未设置图床地址";
+    }
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeArtSourceModal() {
+    const modal = document.getElementById("art-source-modal");
+    if (!modal || modal.hidden) return;
+    if (document.activeElement && modal.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+    modal.hidden = true;
+    modal.setAttribute("aria-hidden", "true");
+  }
+
   function registerHostBridge() {
     window.ArkhamLibraryHost = {
       store,
       escapeHtml,
       escapeAttr,
+      assetUrl,
       renderRichMarkdown,
       renderCardArtImg,
       getFactionClass,
@@ -3105,6 +3258,7 @@
 
     buildDataIndex();
     populateFilterControls();
+    updateArtSourceUI();
     updateSpoilerUI();
     registerHostBridge();
     bindEvents();

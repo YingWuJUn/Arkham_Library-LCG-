@@ -503,7 +503,7 @@
                   return `
                     <button type="button" class="hs-hero-tile ${h.getFactionClass(inv)}${isSel ? " is-selected" : ""}" data-hero-pick="${escAttr(inv.code)}">
                       <div class="hs-hero-avatar">
-                        ${artPath ? `<img src="../${escAttr(artPath)}" alt="${escAttr(inv.name || inv.code)}" loading="lazy">` : `<span>${esc(inv.code)}</span>`}
+                        ${artPath ? `<img src="${escAttr(h.assetUrl(artPath))}" data-art-rel="${escAttr(artPath)}" alt="${escAttr(inv.name || inv.code)}" loading="lazy">` : `<span>${esc(inv.code)}</span>`}
                       </div>
                       <div class="hs-hero-tile-info">
                         <span class="hs-hero-name">${esc(inv.name || inv.real_name)}</span>
@@ -524,7 +524,7 @@
         ${
           selected && frontCard
             ? `<div class="hs-hp-preview ${h.getFactionClass(frontCard)}">
-                ${(frontCard.img_p || frontCard.img) ? `<img class="hs-hp-preview-img" src="../${escAttr(frontCard.img_p || frontCard.img)}" alt="" data-open-card="${escAttr(frontCard.code)}">` : ""}
+                ${(frontCard.img_p || frontCard.img) ? `<img class="hs-hp-preview-img" src="${escAttr(h.assetUrl(frontCard.img_p || frontCard.img))}" data-art-rel="${escAttr(frontCard.img_p || frontCard.img)}" alt="" data-open-card="${escAttr(frontCard.code)}">` : ""}
                 <div class="hs-hp-preview-text">
                   <strong>${esc(frontCard.name || frontCard.real_name)} ${frontCard.subname ? `<small>· ${esc(frontCard.subname)}</small>` : ""}</strong>
                   <span>意${frontCard.skill_willpower ?? "-"} 智${frontCard.skill_intellect ?? "-"} 战${frontCard.skill_combat ?? "-"} 敏${frontCard.skill_agility ?? "-"} · 血${frontCard.health ?? "-"}/脑${frontCard.sanity ?? "-"} · ${esc(reqText)}</span>
@@ -1585,7 +1585,7 @@
               : (d.revision_label ? `<span class="hs-rev-chip">${esc(d.revision_label)}</span>` : "");
             return `
               <div class="hs-deck-banner ${frontInv ? h.getFactionClass(frontInv) : ""}" data-open-deck="${escAttr(d.id)}" role="button" tabindex="0">
-                ${artPath ? `<img class="hs-banner-art" src="../${escAttr(artPath)}" alt="" loading="lazy">` : ""}
+                ${artPath ? `<img class="hs-banner-art" src="${escAttr(h.assetUrl(artPath))}" data-art-rel="${escAttr(artPath)}" alt="" loading="lazy">` : ""}
                 <div class="hs-banner-scrim"></div>
                 <div class="hs-banner-content">
                   <div class="hs-banner-title">${esc(displayTitle)}</div>
@@ -1686,7 +1686,7 @@
     const hasWarn = validation.warnings.some((w) => Array.isArray(w.codes) && w.codes.includes(card.code));
     const costLabel = card.cost === -2 ? "X" : (typeof card.cost === "number" ? String(card.cost) : "—");
     const qtyLabel = qty === 1 && (card.is_unique || maxLimit === 1) ? "★" : String(qty);
-    const artSrc = card.img ? `../${String(card.img).replace(/^\/+/, "")}` : "";
+    const artSrc = card.img ? h.assetUrl(card.img) : "";
 
     return `
       <div class="hs-deck-tile ${h.getFactionClass(card)}${hasErr ? " is-error" : hasWarn ? " is-warn" : ""}" data-hs-tile="${escAttr(card.code)}">
@@ -1698,7 +1698,7 @@
           data-card-code="${escAttr(card.code)}"
           title="左键减少 1 张 · 右键查看卡牌详情"
         >
-          ${artSrc ? `<img class="hs-tile-art" src="${escAttr(artSrc)}" alt="" loading="lazy">` : ""}
+          ${artSrc ? `<img class="hs-tile-art" src="${escAttr(artSrc)}" data-art-rel="${escAttr(card.img)}" alt="" loading="lazy">` : ""}
           <span class="hs-tile-scrim"></span>
           <span class="hs-tile-label">
             <span class="hs-tile-name">${card.is_unique ? "✦ " : ""}${esc(card.name || card.real_name || card.code)}</span>
@@ -1996,7 +1996,7 @@
     return `
       <aside class="hs-tray hs-tray-edit">
         <div class="hs-hero-banner ${frontInv ? h.getFactionClass(frontInv) : ""}" id="db-hero-banner">
-          ${invArtPath ? `<img class="hs-hero-banner-art" src="../${escAttr(invArtPath)}" alt="">` : ""}
+          ${invArtPath ? `<img class="hs-hero-banner-art" src="${escAttr(h.assetUrl(invArtPath))}" data-art-rel="${escAttr(invArtPath)}" alt="">` : ""}
           <div class="hs-hero-banner-scrim"></div>
           <div class="hs-hero-banner-inner">
             <input type="text" id="db-deck-name" class="hs-deck-title-input" value="${escAttr(deck.name)}" aria-label="牌组名称">
