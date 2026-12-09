@@ -1,0 +1,198 @@
+# 阿卡姆图书馆 · Arkham Horror LCG 官方中文图鉴与规则百科
+
+**ArkhamLibrary** 是一套完全离线、零第三方依赖的《诡秘镇魂曲 / 魔镇奇谈：卡牌版》（*Arkham Horror: The Card Game*）官方资料库，整合了中文（含简繁/第二季）官方卡牌、调查员档案、关键词百科、ArkhamDB 规则参考（含 FAQ v2.5 与第二季补充）以及全部 10 版官方禁限表。
+
+> **收录边界声明**：本库**仅收录官方正式卡牌与官方规则资料**，**不包含**任何自制/同人（Homebrew）内容，**不包含**预设玩家牌组（Decklists）。**遭遇与剧本卡牌在 CLI、Web 界面及 Markdown 百科中默认开启剧透保护**。
+
+---
+
+## 一、核心数据概览
+
+| 项目 | 数量 | 说明 |
+| --- | ---: | --- |
+| 官方基础卡牌总计 | 6,047 | 来自 `cards-zh-cn.json`（`taboo_set_id` 为空） |
+| 玩家卡牌 (Player) | 1,983 | 归档于 `data/cards/player/<cycle>.jsonl` |
+| 遭遇与剧本卡牌 (Encounter) | 4,064 | 归档于 `data/cards/encounter/<cycle>.jsonl` |
+| 调查员卡牌 | 111 | 含 **79** 位核心调查员 + 平行 / 异画 / 重印 / 剧本形态 |
+| 官方中文卡图 | 6,047 正面 / 2,344 背面引用 | 100% 覆盖全部基础卡牌，含 **107** 头像与 **87** 张横幅立绘 |
+| 官方关键词与标识 | 61 | 核心 / 构筑 / 循环扩展 / 第二季 / 行动标识 / 触发标识 |
+| Rules Reference 条目 | 285 | 完整覆盖 ArkhamDB 导论、A–Z 词汇表与附录 I–IV |
+| 官方禁限表记录 | 559 | 覆盖 `v1.5` 至 `v2.5` 全部 10 个版本 |
+| 归档维度 | 19 循环 / 114 扩充包 / 387 遭遇组 | 涵盖第一季全部周期及第二季已发布卡池 |
+
+---
+
+## 二、图书馆导航 (Documentation & Web)
+
+### Markdown 百科索引 (`docs/`)
+
+- [🔑 关键词与标识百科 (`docs/keywords/README.md`)](docs/keywords/README.md) — 61 个官方关键词、行动标识与触发标识的权威中文规则、历代译名对照、第二季差异与关联卡牌列表（遭遇卡默认 `<details>` 折叠）
+- [📖 规则参考手册 (`docs/rules/README.md`)](docs/rules/README.md) — ArkhamDB Rules Reference 285 条中文完整译本与交叉引用（[词汇表 A–Z 总目](docs/rules/glossary-index.md)）
+- [🕵️ 调查员档案库 (`docs/investigators/README.md`)](docs/investigators/README.md) — 111 张官方调查员面板、背面构筑规则、专属卡与专属弱点、禁限表历史
+- [🃏 玩家卡牌图鉴 (`docs/cards/player/README.md`)](docs/cards/player/README.md) — 按循环与扩充包归档的全部 1,983 张官方玩家卡牌
+- [⚠️ 遭遇与剧本卡牌图鉴 (`docs/cards/encounter/README.md`)](docs/cards/encounter/README.md) — **剧透警告**：按循环与遭遇组归档的全部 4,064 张遭遇、地点、敌人、场景与密谋卡
+- [⚖️ 官方禁限表档案 (`docs/taboo/README.md`)](docs/taboo/README.md) — `v1.5` 至 `v2.5` 共 10 版禁限表变更详情与文本勘误对照
+
+### 离线单页 Web 图鉴 (`web/`)
+
+- [🌐 打开离线 Web 图鉴 (`web/index.html`)](web/index.html) — 深色哥特洛夫克拉夫特风格单页应用，支持**直接双击以 `file://` 打开**或通过本地 HTTP 服务访问。
+
+---
+
+## 三、Markdown 关键词标注规范 (`[**词条**](...)`)
+
+为确保阅读任意卡牌或规则页时能够一键跳转查阅对应机制，`build_library.py` 与 `markdown_markup.py` 在渲染所有 Markdown 页面时遵循统一标注规范：
+
+1. **关键词与标识加粗超链接**：卡牌文本中的真实关键词、声明式行动标识（如粗体 `<b>攻击</b>`）及触发结构标识（如 `<b>强制</b>`、`<b>显现</b>`）均渲染为 `[**词条**](...)` 相对路径链接：
+   - 关键词示例：[**猎手**](docs/keywords/hunter.md)、[**快速**](docs/keywords/fast.md)、[**使用**](docs/keywords/uses.md)、[**封印**](docs/keywords/seal.md)
+   - 行动标识示例：[**攻击**](docs/keywords/fight.md)、[**躲避**](docs/keywords/evade.md)、[**调查**](docs/keywords/investigate.md)
+   - 触发标识示例：[**强制**](docs/keywords/forced.md)、[**显现**](docs/keywords/revelation.md)
+2. **语义消歧与零误标**：
+   - 仅标注真正的关键词语句、带点号/括号的关键词或粗体行动/触发标识；叙事性描述（例如“该敌人攻击你”）**不会**误标为行动标识。
+   - **“隐匿 / 隐藏 / 掩藏”严格消歧**：《卡尔克萨之路》与《幻梦追凶》中的 *Hidden* 归入 [**隐藏 / 隐私**](docs/keywords/hidden.md)；《幻梦追凶》`06xxx` 地点上的 *Veiled*（旧指南亦称“隐匿”）归入 [**掩藏**](docs/keywords/veiled.md)；《猩红钥匙》`09xxx` 敌人上的 *Concealed X*（“隐匿 X”）归入 [**隐匿 X**](docs/keywords/concealed.md)，互不混同。
+3. **统一图标徽章与特性格式**：
+   - 特性标记 `[[...]]` 转换为斜体 `*特性*`。
+   - 卡牌与规则图标统一规范为中文内联代码徽章，例如 `` `[行动]` ``、`` `[反应]` ``、`` `[免费]` ``、`` `[意志]` ``、`` `[智力]` ``、`` `[战力]` ``、`` `[敏捷]` ``、`` `[狂野]` ``、`` `[旧印]` ``、`` `[自动失败]` ``、`` `[每位调查员]` `` 等，并已修正上游源文本中的拼写错字。
+
+---
+
+## 四、命令行工具使用指南 (`tools/arkham_cli.py`)
+
+`tools/arkham_cli.py` 完全使用 Python 标准库（`sqlite3`、`json`、`argparse`），直接查询本地 `data/arkham_library.sqlite` 与 `data/manifest.json`，不依赖网络或外部包。所有子命令均支持 `--format table|md|json`。
+
+### 常用查询示例
+
+```bash
+# 查看库统计概览（支持 json / md / table）
+python -X utf8 tools/arkham_cli.py stats
+python -X utf8 tools/arkham_cli.py stats --format json
+
+# 查询单张卡牌详情（含 Markdown 关键词标注文本、英文原文与禁限表差异）
+python -X utf8 tools/arkham_cli.py card 01016
+python -X utf8 tools/arkham_cli.py card 01020 --taboo 1.5
+python -X utf8 tools/arkham_cli.py card 09077 --taboo 2.5
+python -X utf8 tools/arkham_cli.py card 12181 --format md
+
+# 多条件检索卡牌（默认隐藏遭遇/剧本卡；精确编号或加 --spoilers 可显示遭遇卡）
+python -X utf8 tools/arkham_cli.py cards --faction seeker --xp 0-2 --trait 书籍
+python -X utf8 tools/arkham_cli.py cards --keyword hunter
+python -X utf8 tools/arkham_cli.py cards --keyword hunter --spoilers --limit 30
+python -X utf8 tools/arkham_cli.py cards "保护" --keyword seal --format json
+
+# 浏览调查员与查看完整档案（含四维、构筑选项/需求、专属卡与专属弱点）
+python -X utf8 tools/arkham_cli.py investigators --main-only
+python -X utf8 tools/arkham_cli.py investigator 01001
+python -X utf8 tools/arkham_cli.py investigator 黛西·沃克
+
+# 查阅关键词规则与关联卡牌（遭遇卡默认隐藏，加 --spoilers 展开）
+python -X utf8 tools/arkham_cli.py keywords --category season2
+python -X utf8 tools/arkham_cli.py keyword 封印
+python -X utf8 tools/arkham_cli.py keyword 隐匿 --spoilers
+
+# 检索与阅读 ArkhamDB Rules Reference 中文条目
+python -X utf8 tools/arkham_cli.py rules 技能检定
+python -X utf8 tools/arkham_cli.py rule 借机攻击
+
+# 浏览遭遇组列表与遭遇卡详情（详情默认剧透保护，需 --spoilers）
+python -X utf8 tools/arkham_cli.py encounters --cycle core
+python -X utf8 tools/arkham_cli.py encounter torch --spoilers
+
+# 查看官方禁限表版本与条目
+python -X utf8 tools/arkham_cli.py taboo
+python -X utf8 tools/arkham_cli.py taboo 2.5 --format json
+```
+
+---
+
+## 五、离线 Web 图鉴使用指南 (`web/` 与 `tools/serve.py`)
+
+### 方式一：直接离线打开（无需启动服务）
+
+直接双击打开 `web/index.html`（通过 `file://` 协议加载打包好的 `web/data-bundle.js` 离线数据包）。
+
+### 方式二：启动本地轻量 HTTP 服务
+
+```bash
+python -X utf8 tools/serve.py
+```
+
+默认监听 `http://127.0.0.1:8765` 并自动在浏览器打开 `/web/index.html`（访问 `/` 也会自动重定向至 `/web/index.html`，同时提供 `/data/` 与 `/docs/` 静态目录）。可用参数：
+
+- `--port <端口>`：指定监听端口（默认 `8765`）
+- `--host <地址>`：指定绑定地址（默认 `127.0.0.1`）
+- `--no-open`：仅启动服务，不自动弹出浏览器
+
+### Web 界面功能亮点
+
+- **五大导航页签**：**卡牌图鉴**（支持**网格**缩略图、**图鉴墙**纯卡图翻面浏览、**列表**三种视图）、**调查员库**（支持 `79` 位核心调查员与 `111` 张全部形态切换，并附调查员立绘横幅）、**关键词百科**、**规则参考**（左侧目录 + A–Z 字母跳转 + 附录 I–IV + 全文检索 + 条目内链跳转）、**禁限表**（支持 `v1.5`–`v2.5` 切换与卡图预览）。
+- **卡图正反翻面与高清放大**：卡牌详情弹窗采用左图右文双栏布局，支持双面卡一键切换**正面 / 背面 / 并排对比**（快捷键 `F`），点击卡图可弹出高清大图预览。
+- **右侧关键词速查抽屉**：卡牌文本中的关键词会渲染为可点击胶囊标签；点击任意词条即可在右侧滑出对应规则详情、简繁历代译名与第二季补充说明，并可一键筛出所有携带该关键词的卡牌。
+- **全局剧透开关**：默认隐藏全部遭遇与剧本卡牌，点击顶部状态栏可随时切换显示或隐藏。
+- **双语切换详情弹窗**：每张卡牌详情弹窗支持中文、English 原文与双语对照模式，以及禁限表文本/XP 对比。
+
+---
+
+## 六、目录结构
+
+```text
+ArkhamLibrary/
+├── README.md                    # 本总览与使用手册
+├── assets/                      # 官方高清卡图与调查员立绘（零同人素材）
+│   ├── cards/                   # 6,047 张官方卡牌正面 + 双面背面 WebP
+│   ├── portraits/               # 107 位调查员正反头像立绘
+│   └── portraits-wide/          # 87 张调查员横幅立绘 PNG
+├── data/
+│   ├── manifest.json            # 构建版本、计数与分区清单
+│   ├── card_images.json         # 卡牌代码与正反卡图/立绘尺寸索引
+│   ├── arkham_library.sqlite    # SQLite 数据库（含 FTS5 全文检索表）
+│   ├── cycles.json              # 19 个官方循环元数据
+│   ├── packs.json               # 114 个官方扩充包元数据
+│   ├── encounter_sets.json      # 387 个官方遭遇组元数据
+│   ├── campaigns.json           # 官方战役与独立冒险目录
+│   ├── keywords_spec.json       # 61 个关键词与标识的权威定义及检测规则
+│   ├── keywords.json            # 富化后的关键词数据与关联卡牌代码列表
+│   ├── rules_parts/             # 分卷整理的 285 条规则参考中文源数据
+│   ├── rules_reference.json     # 合并后的完整 285 条规则参考 JSON
+│   ├── taboo.json               # 全部 10 版禁限表（559 条记录）
+│   └── cards/
+│       ├── player/*.jsonl       # 1,983 张玩家卡（按循环分文件）
+│       └── encounter/*.jsonl    # 4,064 张遭遇卡（按循环分文件）
+├── docs/                        # 完整 Markdown 百科页面
+│   ├── keywords/
+│   ├── rules/
+│   ├── investigators/
+│   ├── cards/player/
+│   ├── cards/encounter/
+│   └── taboo/
+├── web/                         # 零依赖离线 Web 单页应用
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── data-bundle.js
+├── sources/                     # 源数据探测与解析缓存
+└── tools/
+    ├── markdown_markup.py       # HTML 清洗、图标徽章规范化与双语关键词标记引擎
+    ├── build_card_art.py        # 官方卡图导出与索引器（artstore 硬链接 + .pck 解包）
+    ├── build_library.py         # 主构建脚本（生成 assets/、data/*、SQLite 与 docs/**）
+    ├── build_web_bundle.py      # 打包 web/data-bundle.js
+    ├── arkham_cli.py            # 离线命令行查询工具
+    ├── serve.py                 # 本地静态 HTTP 服务
+    └── verify_library.py        # 8 项硬门槛自动化验收测试脚本
+```
+
+---
+
+## 七、重新构建与全量验收
+
+修改 `data/keywords_spec.json` 或 `data/rules_parts/*.json` 后，按以下顺序重新生成数据、Web 离线包并运行全量检查（源目录 `E:\AI\ArkhamOnline\ArkhamUI-New-win64` 始终保持只读不修改）：
+
+```bash
+# 1. 重建 assets/ 卡图（可选 --skip-art 复用已有卡图，--copy-art 改用独立拷贝）、data/、SQLite 与 docs/
+python -X utf8 tools/build_library.py
+
+# 2. 重新打包离线 Web 数据包 (web/data-bundle.js)
+python -X utf8 tools/build_web_bundle.py
+
+# 3. 运行 8 项独立自动化验收门禁（完整性、死链、HTML 清洗、关键词审计、规则、CLI、Web、卡图）
+python -X utf8 tools/verify_library.py
+```

@@ -1,0 +1,3100 @@
+{
+  "encounter_sets": [
+    {
+      "code": "torch",
+      "pack_code": "core",
+      "name": "聚集于此",
+      "real_name": "The Gathering",
+      "cycle_code": "core",
+      "card_count": 16
+    },
+    {
+      "code": "arkham",
+      "pack_code": "core",
+      "name": "午夜假面",
+      "real_name": "The Midnight Masks",
+      "cycle_code": "core",
+      "card_count": 18
+    },
+    {
+      "code": "cultists",
+      "pack_code": "core",
+      "name": "乌默尔多斯的异教徒",
+      "real_name": "Cult of Umôrdhoth",
+      "cycle_code": "core",
+      "card_count": 5
+    },
+    {
+      "code": "tentacles",
+      "pack_code": "core",
+      "name": "地底噬魔",
+      "real_name": "The Devourer Below",
+      "cycle_code": "core",
+      "card_count": 17
+    },
+    {
+      "code": "rats",
+      "pack_code": "core",
+      "name": "老鼠",
+      "real_name": "Rats",
+      "cycle_code": "core",
+      "card_count": 1
+    },
+    {
+      "code": "ghouls",
+      "pack_code": "core",
+      "name": "食尸鬼",
+      "real_name": "Ghouls",
+      "cycle_code": "core",
+      "card_count": 3
+    },
+    {
+      "code": "striking_fear",
+      "pack_code": "core",
+      "name": "恐惧打击",
+      "real_name": "Striking Fear",
+      "cycle_code": "core",
+      "card_count": 3
+    },
+    {
+      "code": "ancient_evils",
+      "pack_code": "core",
+      "name": "远古恶魔",
+      "real_name": "Ancient Evils",
+      "cycle_code": "core",
+      "card_count": 1
+    },
+    {
+      "code": "chilling_cold",
+      "pack_code": "core",
+      "name": "寒冷刺骨",
+      "real_name": "Chilling Cold",
+      "cycle_code": "core",
+      "card_count": 2
+    },
+    {
+      "code": "pentagram",
+      "pack_code": "core",
+      "name": "黑暗异教徒",
+      "real_name": "Dark Cult",
+      "cycle_code": "core",
+      "card_count": 3
+    },
+    {
+      "code": "nightgaunts",
+      "pack_code": "core",
+      "name": "夜魇",
+      "real_name": "Nightgaunts",
+      "cycle_code": "core",
+      "card_count": 2
+    },
+    {
+      "code": "locked_doors",
+      "pack_code": "core",
+      "name": "上锁的门",
+      "real_name": "Locked Doors",
+      "cycle_code": "core",
+      "card_count": 1
+    },
+    {
+      "code": "agents_of_hastur",
+      "pack_code": "core",
+      "name": "哈斯塔的使徒",
+      "real_name": "Agents of Hastur",
+      "cycle_code": "core",
+      "card_count": 2
+    },
+    {
+      "code": "agents_of_yog",
+      "pack_code": "core",
+      "name": "犹格索·托斯的使徒",
+      "real_name": "Agents of Yog-Sothoth",
+      "cycle_code": "core",
+      "card_count": 2
+    },
+    {
+      "code": "agents_of_shub",
+      "pack_code": "core",
+      "name": "莎布·尼古拉丝的使徒",
+      "real_name": "Agents of Shub-Niggurath",
+      "cycle_code": "core",
+      "card_count": 2
+    },
+    {
+      "code": "agents_of_cthulhu",
+      "pack_code": "core",
+      "name": "克苏鲁的使徒",
+      "real_name": "Agents of Cthulhu",
+      "cycle_code": "core",
+      "card_count": 2
+    },
+    {
+      "code": "bayou",
+      "pack_code": "cotr",
+      "name": "河口",
+      "real_name": "The Bayou",
+      "cycle_code": "side_stories",
+      "card_count": 27
+    },
+    {
+      "code": "obsidian_canyons",
+      "pack_code": "tdcc",
+      "real_name": "Obsidian Canyons",
+      "name": "Obsidian Canyons",
+      "cycle_code": "tdc",
+      "card_count": 38
+    },
+    {
+      "code": "rougarou",
+      "pack_code": "cotr",
+      "name": "狼人诅咒",
+      "real_name": "Curse of the Rougarou",
+      "cycle_code": "side_stories",
+      "card_count": 9
+    },
+    {
+      "code": "venice",
+      "pack_code": "coh",
+      "name": "恐怖狂欢节",
+      "real_name": "Carnevale of Horrors",
+      "cycle_code": "side_stories",
+      "card_count": 40
+    },
+    {
+      "code": "armitages_fate",
+      "pack_code": "dwl",
+      "name": "阿米蒂奇的命运",
+      "real_name": "Armitage's Fate",
+      "cycle_code": "dwl",
+      "card_count": 1
+    },
+    {
+      "code": "bishops_thralls",
+      "pack_code": "dwl",
+      "name": "毕晓普之徒",
+      "real_name": "Bishop's Thralls",
+      "cycle_code": "dwl",
+      "card_count": 3
+    },
+    {
+      "code": "beast_thralls",
+      "pack_code": "dwl",
+      "name": "兽之奴仆",
+      "real_name": "Beast Thralls",
+      "cycle_code": "dwl",
+      "card_count": 3
+    },
+    {
+      "code": "naomis_crew",
+      "pack_code": "dwl",
+      "name": "内奥米的打手",
+      "real_name": "Naomi's Crew",
+      "cycle_code": "dwl",
+      "card_count": 3
+    },
+    {
+      "code": "extracurricular_activity",
+      "pack_code": "dwl",
+      "name": "课外活动",
+      "real_name": "Extracurricular Activity",
+      "cycle_code": "dwl",
+      "card_count": 21
+    },
+    {
+      "code": "the_house_always_wins",
+      "pack_code": "dwl",
+      "name": "百赌百胜",
+      "real_name": "The House Always Wins",
+      "cycle_code": "dwl",
+      "card_count": 21
+    },
+    {
+      "code": "sorcery",
+      "pack_code": "dwl",
+      "name": "巫术",
+      "real_name": "Sorcery",
+      "cycle_code": "dwl",
+      "card_count": 2
+    },
+    {
+      "code": "dunwich",
+      "pack_code": "dwl",
+      "name": "敦威治",
+      "real_name": "Dunwich",
+      "cycle_code": "dwl",
+      "card_count": 2
+    },
+    {
+      "code": "whippoorwills",
+      "pack_code": "dwl",
+      "name": "夜鹰",
+      "real_name": "Whippoorwills",
+      "cycle_code": "dwl",
+      "card_count": 2
+    },
+    {
+      "code": "bad_luck",
+      "pack_code": "dwl",
+      "name": "坏运",
+      "real_name": "Bad Luck",
+      "cycle_code": "dwl",
+      "card_count": 2
+    },
+    {
+      "code": "the_beyond",
+      "pack_code": "dwl",
+      "name": "异世界",
+      "real_name": "The Beyond",
+      "cycle_code": "dwl",
+      "card_count": 3
+    },
+    {
+      "code": "hideous_abominations",
+      "pack_code": "dwl",
+      "name": "丑陋异形",
+      "real_name": "Hideous Abominations",
+      "cycle_code": "dwl",
+      "card_count": 2
+    },
+    {
+      "code": "the_miskatonic_museum",
+      "pack_code": "tmm",
+      "name": "博物馆之夜",
+      "real_name": "The Miskatonic Museum",
+      "cycle_code": "dwl",
+      "card_count": 29
+    },
+    {
+      "code": "essex_county_express",
+      "pack_code": "tece",
+      "name": "疯狂列车",
+      "real_name": "The Essex County Express",
+      "cycle_code": "dwl",
+      "card_count": 25
+    },
+    {
+      "code": "one_last_job",
+      "pack_code": "tdcc",
+      "real_name": "One Last Job",
+      "name": "One Last Job",
+      "cycle_code": "tdc",
+      "card_count": 18
+    },
+    {
+      "code": "blood_on_the_altar",
+      "pack_code": "bota",
+      "name": "血色祭坛",
+      "real_name": "Blood on the Altar",
+      "cycle_code": "dwl",
+      "card_count": 30
+    },
+    {
+      "code": "undimensioned_and_unseen",
+      "pack_code": "uau",
+      "name": "无人知晓",
+      "real_name": "Undimensioned and Unseen",
+      "cycle_code": "dwl",
+      "card_count": 24
+    },
+    {
+      "code": "where_doom_awaits",
+      "pack_code": "wda",
+      "name": "毁灭之地",
+      "real_name": "Where Doom Awaits",
+      "cycle_code": "dwl",
+      "card_count": 25
+    },
+    {
+      "code": "lost_in_time_and_space",
+      "pack_code": "litas",
+      "name": "迷失时空",
+      "real_name": "Lost in Time and Space",
+      "cycle_code": "dwl",
+      "card_count": 23
+    },
+    {
+      "code": "curtain_call",
+      "pack_code": "ptc",
+      "name": "谢幕",
+      "real_name": "Curtain Call",
+      "cycle_code": "ptc",
+      "card_count": 20
+    },
+    {
+      "code": "the_last_king",
+      "pack_code": "ptc",
+      "name": "最后的王者",
+      "real_name": "The Last King",
+      "cycle_code": "ptc",
+      "card_count": 33
+    },
+    {
+      "code": "delusions",
+      "pack_code": "ptc",
+      "name": "妄想",
+      "real_name": "Delusions",
+      "cycle_code": "ptc",
+      "card_count": 5
+    },
+    {
+      "code": "byakhee",
+      "pack_code": "ptc",
+      "name": "拜亚基",
+      "real_name": "Byakhee",
+      "cycle_code": "ptc",
+      "card_count": 2
+    },
+    {
+      "code": "inhabitants_of_carcosa",
+      "pack_code": "ptc",
+      "name": "卡尔克萨居民",
+      "real_name": "Inhabitants of Carcosa",
+      "cycle_code": "ptc",
+      "card_count": 2
+    },
+    {
+      "code": "evil_portents",
+      "pack_code": "ptc",
+      "name": "邪兆",
+      "real_name": "Evil Portents",
+      "cycle_code": "ptc",
+      "card_count": 3
+    },
+    {
+      "code": "hauntings",
+      "pack_code": "ptc",
+      "name": "如影随形",
+      "real_name": "Hauntings",
+      "cycle_code": "ptc",
+      "card_count": 2
+    },
+    {
+      "code": "hasturs_gift",
+      "pack_code": "ptc",
+      "name": "哈斯塔的馈赠",
+      "real_name": "Hastur's Gift",
+      "cycle_code": "ptc",
+      "card_count": 3
+    },
+    {
+      "code": "cult_of_the_yellow_sign",
+      "pack_code": "ptc",
+      "name": "黄色印记信徒",
+      "real_name": "Cult of the Yellow Sign",
+      "cycle_code": "ptc",
+      "card_count": 3
+    },
+    {
+      "code": "decay",
+      "pack_code": "ptc",
+      "name": "衰败与污秽",
+      "real_name": "Decay & Filth",
+      "cycle_code": "ptc",
+      "card_count": 3
+    },
+    {
+      "code": "stranger",
+      "pack_code": "ptc",
+      "name": "陌生人",
+      "real_name": "The Stranger",
+      "cycle_code": "ptc",
+      "card_count": 2
+    },
+    {
+      "code": "echoes_of_the_past",
+      "pack_code": "eotp",
+      "name": "往事回声",
+      "real_name": "Echoes of the Past",
+      "cycle_code": "ptc",
+      "card_count": 27
+    },
+    {
+      "code": "pilgrims",
+      "pack_code": "tdcc",
+      "real_name": "Pilgrims",
+      "name": "Pilgrims",
+      "cycle_code": "tdc",
+      "card_count": 2
+    },
+    {
+      "code": "the_unspeakable_oath",
+      "pack_code": "tuo",
+      "name": "邪秽誓约",
+      "real_name": "The Unspeakable Oath",
+      "cycle_code": "ptc",
+      "card_count": 31
+    },
+    {
+      "code": "a_phantom_of_truth",
+      "pack_code": "apot",
+      "name": "真相幻影",
+      "real_name": "A Phantom of Truth",
+      "cycle_code": "ptc",
+      "card_count": 29
+    },
+    {
+      "code": "the_pallid_mask",
+      "pack_code": "tpm",
+      "name": "苍白面具",
+      "real_name": "The Pallid Mask",
+      "cycle_code": "ptc",
+      "card_count": 24
+    },
+    {
+      "code": "black_stars_rise",
+      "pack_code": "bsr",
+      "name": "黑星升起",
+      "real_name": "Black Stars Rise",
+      "cycle_code": "ptc",
+      "card_count": 24
+    },
+    {
+      "code": "flood",
+      "pack_code": "bsr",
+      "name": "地底洪流",
+      "real_name": "The Flood Below",
+      "cycle_code": "ptc",
+      "card_count": 4
+    },
+    {
+      "code": "vortex",
+      "pack_code": "bsr",
+      "name": "空中漩涡",
+      "real_name": "The Vortex Above",
+      "cycle_code": "ptc",
+      "card_count": 4
+    },
+    {
+      "code": "dim_carcosa",
+      "pack_code": "dca",
+      "name": "卡城幽影",
+      "real_name": "Dim Carcosa",
+      "cycle_code": "ptc",
+      "card_count": 47
+    },
+    {
+      "code": "agents_of_yig",
+      "pack_code": "tfa",
+      "name": "伊格的使徒",
+      "real_name": "Agents of Yig",
+      "cycle_code": "tfa",
+      "card_count": 3
+    },
+    {
+      "code": "rlyeh",
+      "pack_code": "tdcc",
+      "real_name": "R'lyeh",
+      "name": "R'lyeh",
+      "cycle_code": "tdc",
+      "card_count": 2
+    },
+    {
+      "code": "traps",
+      "pack_code": "tfa",
+      "name": "致死陷阱",
+      "real_name": "Deadly Traps",
+      "cycle_code": "tfa",
+      "card_count": 2
+    },
+    {
+      "code": "expedition",
+      "pack_code": "tfa",
+      "name": "探险",
+      "real_name": "Expedition",
+      "cycle_code": "tfa",
+      "card_count": 2
+    },
+    {
+      "code": "ruins",
+      "pack_code": "tfa",
+      "name": "失落遗迹",
+      "real_name": "Forgotten Ruins",
+      "cycle_code": "tfa",
+      "card_count": 3
+    },
+    {
+      "code": "guardians_of_time",
+      "pack_code": "tfa",
+      "name": "时间守卫者",
+      "real_name": "Guardians of Time",
+      "cycle_code": "tfa",
+      "card_count": 2
+    },
+    {
+      "code": "pnakotic_brotherhood",
+      "pack_code": "tfa",
+      "name": "纳克特兄弟会",
+      "real_name": "Pnakotic Brotherhood",
+      "cycle_code": "tfa",
+      "card_count": 3
+    },
+    {
+      "code": "poison",
+      "pack_code": "tfa",
+      "name": "毒药",
+      "real_name": "Poison",
+      "cycle_code": "tfa",
+      "card_count": 2
+    },
+    {
+      "code": "rainforest",
+      "pack_code": "tfa",
+      "name": "雨林",
+      "real_name": "Rainforest",
+      "cycle_code": "tfa",
+      "card_count": 9
+    },
+    {
+      "code": "serpents",
+      "pack_code": "tfa",
+      "name": "蛇族",
+      "real_name": "Serpents",
+      "cycle_code": "tfa",
+      "card_count": 3
+    },
+    {
+      "code": "flux",
+      "pack_code": "tfa",
+      "name": "时间涌动",
+      "real_name": "Temporal Flux",
+      "cycle_code": "tfa",
+      "card_count": 2
+    },
+    {
+      "code": "eztli",
+      "pack_code": "tfa",
+      "name": "埃茲特里的覆灭",
+      "real_name": "The Doom of Eztli",
+      "cycle_code": "tfa",
+      "card_count": 15
+    },
+    {
+      "code": "wilds",
+      "pack_code": "tfa",
+      "name": "荒莽密林",
+      "real_name": "The Untamed Wilds",
+      "cycle_code": "tfa",
+      "card_count": 11
+    },
+    {
+      "code": "venom",
+      "pack_code": "tfa",
+      "name": "伊格的毒液",
+      "real_name": "Yig's Venom",
+      "cycle_code": "tfa",
+      "card_count": 3
+    },
+    {
+      "code": "threads_of_fate",
+      "pack_code": "tof",
+      "name": "命运之线",
+      "real_name": "Threads of Fate",
+      "cycle_code": "tfa",
+      "card_count": 46
+    },
+    {
+      "code": "the_boundary_beyond",
+      "pack_code": "tbb",
+      "name": "界限彼端",
+      "real_name": "The Boundary Beyond",
+      "cycle_code": "tfa",
+      "card_count": 31
+    },
+    {
+      "code": "heart_of_the_elders",
+      "pack_code": "hote",
+      "name": "久远腹地",
+      "real_name": "Heart of the Elders",
+      "cycle_code": "tfa",
+      "card_count": 5
+    },
+    {
+      "code": "pillars_of_judgment",
+      "pack_code": "hote",
+      "name": "审判之柱",
+      "real_name": "Pillars of Judgment",
+      "cycle_code": "tfa",
+      "card_count": 10
+    },
+    {
+      "code": "knyan",
+      "pack_code": "hote",
+      "name": "昆扬",
+      "real_name": "K'n-yan",
+      "cycle_code": "tfa",
+      "card_count": 11
+    },
+    {
+      "code": "sepulchre_of_the_sleeper",
+      "pack_code": "tdcc",
+      "real_name": "Sepulchre of the Sleeper",
+      "name": "Sepulchre of the Sleeper",
+      "cycle_code": "tdc",
+      "card_count": 10
+    },
+    {
+      "code": "the_city_of_archives",
+      "pack_code": "tcoa",
+      "name": "天机之城",
+      "real_name": "The City of Archives",
+      "cycle_code": "tfa",
+      "card_count": 28
+    },
+    {
+      "code": "the_depths_of_yoth",
+      "pack_code": "tdoy",
+      "name": "幽嘶深渊",
+      "real_name": "The Depths of Yoth",
+      "cycle_code": "tfa",
+      "card_count": 27
+    },
+    {
+      "code": "shattered_aeons",
+      "pack_code": "sha",
+      "name": "破碎永世",
+      "real_name": "Shattered Aeons",
+      "cycle_code": "tfa",
+      "card_count": 32
+    },
+    {
+      "code": "turn_back_time",
+      "pack_code": "sha",
+      "name": "时间倒流",
+      "real_name": "Turn Back Time",
+      "cycle_code": "tfa",
+      "card_count": 4
+    },
+    {
+      "code": "agents_of_azathoth",
+      "pack_code": "tcu",
+      "name": "阿撒托斯的使徒",
+      "real_name": "Agents of Azathoth",
+      "cycle_code": "tcu",
+      "card_count": 2
+    },
+    {
+      "code": "anettes_coven",
+      "pack_code": "tcu",
+      "name": "安妮特的女巫集会",
+      "real_name": "Anette's Coven",
+      "cycle_code": "tcu",
+      "card_count": 2
+    },
+    {
+      "code": "at_deaths_doorstep",
+      "pack_code": "tcu",
+      "name": "死亡门前",
+      "real_name": "At Death's Doorstep",
+      "cycle_code": "tcu",
+      "card_count": 22
+    },
+    {
+      "code": "city_of_sins",
+      "pack_code": "tcu",
+      "name": "罪恶之城",
+      "real_name": "City of Sins",
+      "cycle_code": "tcu",
+      "card_count": 2
+    },
+    {
+      "code": "disappearance_at_the_twilight_estate",
+      "pack_code": "tcu",
+      "name": "暮色庄园失踪事件",
+      "real_name": "Disappearance at the Twilight Estate",
+      "cycle_code": "tcu",
+      "card_count": 7
+    },
+    {
+      "code": "inexorable_fate",
+      "pack_code": "tcu",
+      "name": "在劫难逃",
+      "real_name": "Inexorable Fate",
+      "cycle_code": "tcu",
+      "card_count": 2
+    },
+    {
+      "code": "realm_of_death",
+      "pack_code": "tcu",
+      "name": "冥界",
+      "real_name": "Realm of Death",
+      "cycle_code": "tcu",
+      "card_count": 2
+    },
+    {
+      "code": "silver_twilight_lodge",
+      "pack_code": "tcu",
+      "name": "银暮祕社",
+      "real_name": "Silver Twilight Lodge",
+      "cycle_code": "tcu",
+      "card_count": 3
+    },
+    {
+      "code": "spectral_predators",
+      "pack_code": "tcu",
+      "name": "幽灵捕食者",
+      "real_name": "Spectral Predators",
+      "cycle_code": "tcu",
+      "card_count": 3
+    },
+    {
+      "code": "the_watcher",
+      "pack_code": "tcu",
+      "name": "看守人",
+      "real_name": "The Watcher",
+      "cycle_code": "tcu",
+      "card_count": 2
+    },
+    {
+      "code": "the_witching_hour",
+      "pack_code": "tcu",
+      "name": "巫异時刻",
+      "real_name": "The Witching Hour",
+      "cycle_code": "tcu",
+      "card_count": 16
+    },
+    {
+      "code": "star_spawn",
+      "pack_code": "tdcc",
+      "real_name": "Star Spawn",
+      "name": "Star Spawn",
+      "cycle_code": "tdc",
+      "card_count": 4
+    },
+    {
+      "code": "trapped_spirits",
+      "pack_code": "tcu",
+      "name": "被困的灵魂",
+      "real_name": "Trapped Spirits",
+      "cycle_code": "tcu",
+      "card_count": 2
+    },
+    {
+      "code": "witchcraft",
+      "pack_code": "tcu",
+      "name": "巫法",
+      "real_name": "Witchcraft",
+      "cycle_code": "tcu",
+      "card_count": 3
+    },
+    {
+      "code": "the_secret_name",
+      "pack_code": "tsn",
+      "name": "隐秘之名",
+      "real_name": "The Secret Name",
+      "cycle_code": "tcu",
+      "card_count": 31
+    },
+    {
+      "code": "the_wages_of_sin",
+      "pack_code": "wos",
+      "name": "罪恶报应",
+      "real_name": "The Wages of Sin",
+      "cycle_code": "tcu",
+      "card_count": 47
+    },
+    {
+      "code": "for_the_greater_good",
+      "pack_code": "fgg",
+      "name": "崇高利益",
+      "real_name": "For the Greater Good",
+      "cycle_code": "tcu",
+      "card_count": 33
+    },
+    {
+      "code": "union_and_disillusion",
+      "pack_code": "uad",
+      "name": "聚合幻灭",
+      "real_name": "Union and Disillusion",
+      "cycle_code": "tcu",
+      "card_count": 39
+    },
+    {
+      "code": "in_the_clutches_of_chaos",
+      "pack_code": "icc",
+      "name": "混沌魔掌",
+      "real_name": "In the Clutches of Chaos",
+      "cycle_code": "tcu",
+      "card_count": 17
+    },
+    {
+      "code": "music_of_the_damned",
+      "pack_code": "icc",
+      "name": "受诅咒的歌声",
+      "real_name": "Music of the Damned",
+      "cycle_code": "tcu",
+      "card_count": 7
+    },
+    {
+      "code": "secrets_of_the_universe",
+      "pack_code": "icc",
+      "name": "宇宙之秘",
+      "real_name": "Secrets of the Universe",
+      "cycle_code": "tcu",
+      "card_count": 7
+    },
+    {
+      "code": "before_the_black_throne",
+      "pack_code": "bbt",
+      "name": "黑色王座",
+      "real_name": "Before the Black Throne",
+      "cycle_code": "tcu",
+      "card_count": 22
+    },
+    {
+      "code": "agents_of_atlach_nacha",
+      "pack_code": "tde",
+      "name": "阿特拉克·纳克亚的使徒",
+      "real_name": "Agents of Atlach-Nacha",
+      "cycle_code": "tde",
+      "card_count": 2
+    },
+    {
+      "code": "agents_of_nyarlathotep",
+      "pack_code": "tde",
+      "name": "奈亚拉托提普的使徒",
+      "real_name": "Agents of Nyarlathotep",
+      "cycle_code": "tde",
+      "card_count": 4
+    },
+    {
+      "code": "corsairs",
+      "pack_code": "tde",
+      "name": "海盜",
+      "real_name": "Corsairs",
+      "cycle_code": "tde",
+      "card_count": 2
+    },
+    {
+      "code": "creatures_of_the_underworld",
+      "pack_code": "tde",
+      "name": "地底生物",
+      "real_name": "Creatures of the Underworld",
+      "cycle_code": "tde",
+      "card_count": 2
+    },
+    {
+      "code": "dreamers_curse",
+      "pack_code": "tde",
+      "name": "入梦者的诅咒",
+      "real_name": "Dreamer's Curse",
+      "cycle_code": "tde",
+      "card_count": 3
+    },
+    {
+      "code": "stowaways",
+      "pack_code": "tdcc",
+      "real_name": "Stowaways",
+      "name": "Stowaways",
+      "cycle_code": "tdc",
+      "card_count": 2
+    },
+    {
+      "code": "dreamlands",
+      "pack_code": "tde",
+      "name": "幻梦境",
+      "real_name": "Dreamlands",
+      "cycle_code": "tde",
+      "card_count": 2
+    },
+    {
+      "code": "merging_realities",
+      "pack_code": "tde",
+      "name": "现实融合",
+      "real_name": "Merging Realities",
+      "cycle_code": "tde",
+      "card_count": 3
+    },
+    {
+      "code": "spiders",
+      "pack_code": "tde",
+      "name": "蜘蛛",
+      "real_name": "Spiders",
+      "cycle_code": "tde",
+      "card_count": 3
+    },
+    {
+      "code": "whispers_of_hypnos",
+      "pack_code": "tde",
+      "name": "修普诺斯的低语",
+      "real_name": "Whispers of Hypnos",
+      "cycle_code": "tde",
+      "card_count": 1
+    },
+    {
+      "code": "zoogs",
+      "pack_code": "tde",
+      "name": "祖格鼠",
+      "real_name": "Zoogs",
+      "cycle_code": "tde",
+      "card_count": 4
+    },
+    {
+      "code": "in_the_labyrinths_of_lunacy",
+      "pack_code": "lol",
+      "name": "疯狂迷宫",
+      "real_name": "The Labyrinths of Lunacy",
+      "cycle_code": "side_stories",
+      "card_count": 32
+    },
+    {
+      "code": "epic_multiplayer",
+      "pack_code": "lol",
+      "name": "多组史诗模式",
+      "real_name": "Epic Multiplayer",
+      "cycle_code": "side_stories",
+      "card_count": 24
+    },
+    {
+      "code": "single_group",
+      "pack_code": "lol",
+      "name": "单组团队模式",
+      "real_name": "Single Group",
+      "cycle_code": "side_stories",
+      "card_count": 11
+    },
+    {
+      "code": "tasks",
+      "pack_code": "tdcc",
+      "real_name": "Tasks",
+      "name": "Tasks",
+      "cycle_code": "tdc",
+      "card_count": 16
+    },
+    {
+      "code": "abyssal_gifts",
+      "pack_code": "guardians",
+      "name": "深渊赠礼",
+      "real_name": "Abyssal Gifts",
+      "cycle_code": "side_stories",
+      "card_count": 2
+    },
+    {
+      "code": "abyssal_tribute",
+      "pack_code": "guardians",
+      "name": "深渊祭品",
+      "real_name": "Abyssal Tribute",
+      "cycle_code": "side_stories",
+      "card_count": 2
+    },
+    {
+      "code": "brotherhood_of_the_beast",
+      "pack_code": "guardians",
+      "name": "恶兽兄弟会",
+      "real_name": "Brotherhood of the Beast",
+      "cycle_code": "side_stories",
+      "card_count": 12
+    },
+    {
+      "code": "sands_of_egypt",
+      "pack_code": "guardians",
+      "name": "埃及之沙",
+      "real_name": "Sands of Egypt",
+      "cycle_code": "side_stories",
+      "card_count": 18
+    },
+    {
+      "code": "the_eternal_slumber",
+      "pack_code": "guardians",
+      "name": "永恒沉睡",
+      "real_name": "The Eternal Slumber",
+      "cycle_code": "side_stories",
+      "card_count": 15
+    },
+    {
+      "code": "the_nights_usurper",
+      "pack_code": "guardians",
+      "name": "夜之乱臣",
+      "real_name": "The Night's Usurper",
+      "cycle_code": "side_stories",
+      "card_count": 21
+    },
+    {
+      "code": "return_to_the_gathering",
+      "pack_code": "rtnotz",
+      "name": "重返聚集于此",
+      "real_name": "Return to the Gathering",
+      "cycle_code": "return",
+      "card_count": 14
+    },
+    {
+      "code": "undersea_creatures",
+      "pack_code": "tdcc",
+      "real_name": "Undersea Creatures",
+      "name": "Undersea Creatures",
+      "cycle_code": "tdc",
+      "card_count": 3
+    },
+    {
+      "code": "return_to_the_midnight_masks",
+      "pack_code": "rtnotz",
+      "name": "重返午夜假面",
+      "real_name": "Return to the Midnight Masks",
+      "cycle_code": "return",
+      "card_count": 8
+    },
+    {
+      "code": "return_to_the_devourer_below",
+      "pack_code": "rtnotz",
+      "name": "重返地底噬魔",
+      "real_name": "Return to the Devourer Below",
+      "cycle_code": "return",
+      "card_count": 7
+    },
+    {
+      "code": "ghouls_of_umôrdhoth",
+      "pack_code": "rtnotz",
+      "name": "乌默尔多斯的食尸鬼",
+      "real_name": "Ghouls of Umôrdhoth",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "the_devourers_cult",
+      "pack_code": "rtnotz",
+      "name": "噬魔教徒",
+      "real_name": "The Devourers Cult",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "return_cult",
+      "pack_code": "rtnotz",
+      "name": "乌默尔多斯教团",
+      "real_name": "Return Cult of Umôrdhoth",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "return_to_extracurricular_activities",
+      "pack_code": "rtdwl",
+      "name": "重返课外活动",
+      "real_name": "Return to Extracurricular Activity",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "the_western_wall",
+      "pack_code": "tdcc",
+      "real_name": "The Western Wall",
+      "name": "The Western Wall",
+      "cycle_code": "tdc",
+      "card_count": 21
+    },
+    {
+      "code": "film_fatale",
+      "pack_code": "film_fatale",
+      "real_name": "Film Fatale",
+      "name": "Film Fatale",
+      "cycle_code": "side_stories",
+      "card_count": 25
+    },
+    {
+      "code": "return_to_the_house_always_wins",
+      "pack_code": "rtdwl",
+      "name": "重返百赌百胜",
+      "real_name": "Return to The House Always Wins",
+      "cycle_code": "return",
+      "card_count": 5
+    },
+    {
+      "code": "return_to_the_miskatonic_museum",
+      "pack_code": "rtdwl",
+      "name": "重返博物馆之夜",
+      "real_name": "Return to The Miskatonic Museum",
+      "cycle_code": "return",
+      "card_count": 5
+    },
+    {
+      "code": "return_to_the_essex_county_express",
+      "pack_code": "rtdwl",
+      "name": "重返疯狂列車",
+      "real_name": "Return to The Essex County Express",
+      "cycle_code": "return",
+      "card_count": 8
+    },
+    {
+      "code": "return_to_blood_on_the_altar",
+      "pack_code": "rtdwl",
+      "name": "重返血色祭坛",
+      "real_name": "Return to Blood on the Altar",
+      "cycle_code": "return",
+      "card_count": 9
+    },
+    {
+      "code": "return_to_undimensioned_and_unseen",
+      "pack_code": "rtdwl",
+      "name": "重返无人知晓",
+      "real_name": "Return to Undimensioned and Unseen",
+      "cycle_code": "return",
+      "card_count": 6
+    },
+    {
+      "code": "forgotten_island",
+      "pack_code": "film_fatale",
+      "real_name": "Forgotten Island",
+      "name": "Forgotten Island",
+      "cycle_code": "side_stories",
+      "card_count": 12
+    },
+    {
+      "code": "abominable_contessa",
+      "pack_code": "film_fatale",
+      "real_name": "Abominable Contessa",
+      "name": "Abominable Contessa",
+      "cycle_code": "side_stories",
+      "card_count": 13
+    },
+    {
+      "code": "return_to_where_doom_awaits",
+      "pack_code": "rtdwl",
+      "name": "重返毁灭之地",
+      "real_name": "Return to Where Doom Awaits",
+      "cycle_code": "return",
+      "card_count": 6
+    },
+    {
+      "code": "return_to_lost_in_time_and_space",
+      "pack_code": "rtdwl",
+      "name": "重返迷失时空",
+      "real_name": "Return to Lost in Time and Space",
+      "cycle_code": "return",
+      "card_count": 8
+    },
+    {
+      "code": "resurgent_evils",
+      "pack_code": "rtdwl",
+      "name": "苏生恶魔",
+      "real_name": "Resurgent Evils",
+      "cycle_code": "return",
+      "card_count": 1
+    },
+    {
+      "code": "erratic_fear",
+      "pack_code": "rtdwl",
+      "name": "无定恐惧",
+      "real_name": "Erratic Fear",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "creeping_cold",
+      "pack_code": "rtdwl",
+      "name": "寒冷骇人",
+      "real_name": "Creeping Cold",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "secret_doors",
+      "pack_code": "rtdwl",
+      "name": "秘密的门",
+      "real_name": "Secret Doors",
+      "cycle_code": "return",
+      "card_count": 1
+    },
+    {
+      "code": "yog_sothoths_emissaries",
+      "pack_code": "rtdwl",
+      "name": "犹格·索托斯的特使",
+      "real_name": "Yog-Sothoth's Emissaries",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "beyond_the_threshold",
+      "pack_code": "rtdwl",
+      "name": "界限彼端",
+      "real_name": "Beyond the Threshold",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "return_to_curtain_call",
+      "pack_code": "rtptc",
+      "name": "重返谢幕",
+      "real_name": "Return to Curtain Call",
+      "cycle_code": "return",
+      "card_count": 7
+    },
+    {
+      "code": "return_to_the_last_king",
+      "pack_code": "rtptc",
+      "name": "重返最后的王者",
+      "real_name": "Return to The Last King",
+      "cycle_code": "return",
+      "card_count": 9
+    },
+    {
+      "code": "return_to_echoes_of_the_past",
+      "pack_code": "rtptc",
+      "name": "重返往事回声",
+      "real_name": "Return to Echoes of the Past",
+      "cycle_code": "return",
+      "card_count": 6
+    },
+    {
+      "code": "return_to_the_unspeakable_oath",
+      "pack_code": "rtptc",
+      "name": "重返邪秽誓約",
+      "real_name": "Return to The Unspeakable Oath",
+      "cycle_code": "return",
+      "card_count": 6
+    },
+    {
+      "code": "return_to_a_phantom_of_truth",
+      "pack_code": "rtptc",
+      "name": "重返真相幻影",
+      "real_name": "Return to A Phantom of Truth",
+      "cycle_code": "return",
+      "card_count": 8
+    },
+    {
+      "code": "cosmic_journey",
+      "pack_code": "film_fatale",
+      "real_name": "Cosmic Journey",
+      "name": "Cosmic Journey",
+      "cycle_code": "side_stories",
+      "card_count": 14
+    },
+    {
+      "code": "enthralling_encore",
+      "pack_code": "enc",
+      "real_name": "Enthralling Encore",
+      "name": "Enthralling Encore",
+      "cycle_code": "parallel",
+      "card_count": 4
+    },
+    {
+      "code": "return_to_the_pallid_mask",
+      "pack_code": "rtptc",
+      "name": "重返苍白面具",
+      "real_name": "Return to The Pallid Mask",
+      "cycle_code": "return",
+      "card_count": 6
+    },
+    {
+      "code": "return_to_black_stars_rise",
+      "pack_code": "rtptc",
+      "name": "重返黑星升起",
+      "real_name": "Return to Black Stars Rise",
+      "cycle_code": "return",
+      "card_count": 5
+    },
+    {
+      "code": "return_to_dim_carcosa",
+      "pack_code": "rtptc",
+      "name": "重返卡城幽影",
+      "real_name": "Return to Dim Carcosa",
+      "cycle_code": "return",
+      "card_count": 10
+    },
+    {
+      "code": "delusory_evils",
+      "pack_code": "rtptc",
+      "name": "迷乱恶魔",
+      "real_name": "Delusory Evils",
+      "cycle_code": "return",
+      "card_count": 1
+    },
+    {
+      "code": "neurotic_fear",
+      "pack_code": "rtptc",
+      "name": "恐惧失常",
+      "real_name": "Neurotic Fear",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "hasturs_envoys",
+      "pack_code": "rtptc",
+      "name": "哈斯塔的特使",
+      "real_name": "Hastur's Envoys",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "decaying_reality",
+      "pack_code": "rtptc",
+      "name": "衰败现实",
+      "real_name": "Decaying Reality",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "arcane_lock",
+      "pack_code": "core_2026",
+      "real_name": "Arcane Lock",
+      "name": "Arcane Lock",
+      "cycle_code": "core_ch2",
+      "card_count": 1
+    },
+    {
+      "code": "maddening_delusions",
+      "pack_code": "rtptc",
+      "name": "发狂妄想",
+      "real_name": "Maddening Delusions",
+      "cycle_code": "return",
+      "card_count": 5
+    },
+    {
+      "code": "beyond_the_gates_of_sleep",
+      "pack_code": "tde",
+      "name": "梦境门外",
+      "real_name": "Beyond the Gates of Sleep",
+      "cycle_code": "tde",
+      "card_count": 26
+    },
+    {
+      "code": "waking_nightmare",
+      "pack_code": "tde",
+      "name": "清醒噩梦",
+      "real_name": "Waking Nightmare",
+      "cycle_code": "tde",
+      "card_count": 21
+    },
+    {
+      "code": "a_thousand_shapes_of_horror",
+      "pack_code": "tsh",
+      "name": "万千骇形",
+      "real_name": "A Thousand Shapes of Horror",
+      "cycle_code": "tde",
+      "card_count": 28
+    },
+    {
+      "code": "the_search_for_kadath",
+      "pack_code": "sfk",
+      "name": "寻觅卡达斯",
+      "real_name": "The Search for Kadath",
+      "cycle_code": "tde",
+      "card_count": 53
+    },
+    {
+      "code": "dark_side_of_the_moon",
+      "pack_code": "dsm",
+      "name": "月之暗面",
+      "real_name": "Dark Side of the Moon",
+      "cycle_code": "tde",
+      "card_count": 29
+    },
+    {
+      "code": "point_of_no_return",
+      "pack_code": "pnr",
+      "name": "无归之地",
+      "real_name": "Point of No Return",
+      "cycle_code": "tde",
+      "card_count": 37
+    },
+    {
+      "code": "arkham_ch2",
+      "pack_code": "core_2026",
+      "real_name": "Arkham",
+      "name": "Arkham",
+      "cycle_code": "core_ch2",
+      "card_count": 12
+    },
+    {
+      "code": "where_the_gods_dwell",
+      "pack_code": "wgd",
+      "name": "神居之所",
+      "real_name": "Where the Gods Dwell",
+      "cycle_code": "tde",
+      "card_count": 37
+    },
+    {
+      "code": "weaver_of_the_cosmos",
+      "pack_code": "woc",
+      "name": "编织宇宙",
+      "real_name": "Weaver of the Cosmos",
+      "cycle_code": "tde",
+      "card_count": 22
+    },
+    {
+      "code": "terror_of_the_vale",
+      "pack_code": "pnr",
+      "name": "恐怖谷",
+      "real_name": "Terror of the Vale",
+      "cycle_code": "tde",
+      "card_count": 2
+    },
+    {
+      "code": "descent_into_the_pitch",
+      "pack_code": "pnr",
+      "name": "深入漆黑之海",
+      "real_name": "Descent into the Pitch",
+      "cycle_code": "tde",
+      "card_count": 2
+    },
+    {
+      "code": "murder_at_the_excelsior_hotel",
+      "pack_code": "hotel",
+      "name": "艾肖希尔酒店谋杀案",
+      "real_name": "Murder at the Excelsior Hotel",
+      "cycle_code": "side_stories",
+      "card_count": 37
+    },
+    {
+      "code": "alien_interference",
+      "pack_code": "hotel",
+      "name": "异星干扰",
+      "real_name": "Alien Interference",
+      "cycle_code": "side_stories",
+      "card_count": 3
+    },
+    {
+      "code": "dark_rituals",
+      "pack_code": "hotel",
+      "name": "黑暗仪式",
+      "real_name": "Dark Rituals",
+      "cycle_code": "side_stories",
+      "card_count": 3
+    },
+    {
+      "code": "arkham_sewers",
+      "pack_code": "core_2026",
+      "real_name": "Sewers",
+      "name": "Sewers",
+      "cycle_code": "core_ch2",
+      "card_count": 6
+    },
+    {
+      "code": "excelsior_management",
+      "pack_code": "hotel",
+      "name": "艾肖希尔管理部門",
+      "real_name": "Excelsior Management",
+      "cycle_code": "side_stories",
+      "card_count": 3
+    },
+    {
+      "code": "sins_of_the_past",
+      "pack_code": "hotel",
+      "name": "往日罪孽",
+      "real_name": "Sins of the Past",
+      "cycle_code": "side_stories",
+      "card_count": 3
+    },
+    {
+      "code": "vile_experiments",
+      "pack_code": "hotel",
+      "name": "邪恶实验",
+      "real_name": "Vile Experiments",
+      "cycle_code": "side_stories",
+      "card_count": 3
+    },
+    {
+      "code": "blob",
+      "pack_code": "blob",
+      "name": "吞噬万物",
+      "real_name": "The Blob That Ate Everything",
+      "cycle_code": "side_stories",
+      "card_count": 31
+    },
+    {
+      "code": "blob_epic_multiplayer",
+      "pack_code": "blob",
+      "name": "多组史诗模式",
+      "real_name": "Epic Multiplayer",
+      "cycle_code": "side_stories",
+      "card_count": 3
+    },
+    {
+      "code": "blob_single_group",
+      "pack_code": "blob",
+      "name": "单组团队模式",
+      "real_name": "Single Group",
+      "cycle_code": "side_stories",
+      "card_count": 3
+    },
+    {
+      "code": "migo_incursion",
+      "pack_code": "blob",
+      "name": "米戈入侵",
+      "real_name": "Mi-Go Incursion",
+      "cycle_code": "side_stories",
+      "card_count": 16
+    },
+    {
+      "code": "read_or_die",
+      "pack_code": "rod",
+      "name": "不读则亡",
+      "real_name": "Read or Die",
+      "cycle_code": "parallel",
+      "card_count": 4
+    },
+    {
+      "code": "all_or_nothing",
+      "pack_code": "aon",
+      "name": "孤注一掷",
+      "real_name": "All or Nothing",
+      "cycle_code": "parallel",
+      "card_count": 6
+    },
+    {
+      "code": "bad_blood",
+      "pack_code": "bad",
+      "name": "血海深仇",
+      "real_name": "Bad Blood",
+      "cycle_code": "parallel",
+      "card_count": 5
+    },
+    {
+      "code": "by_the_book",
+      "pack_code": "btb",
+      "name": "循规蹈矩",
+      "real_name": "By the Book",
+      "cycle_code": "parallel",
+      "card_count": 6
+    },
+    {
+      "code": "red_tide_rising",
+      "pack_code": "rtr",
+      "name": "赤潮升起",
+      "real_name": "Red Tide Rising",
+      "cycle_code": "parallel",
+      "card_count": 6
+    },
+    {
+      "code": "return_to_the_untamed_wilds",
+      "pack_code": "rttfa",
+      "name": "重返荒莽密林",
+      "real_name": "Return to the Untamed Wilds",
+      "cycle_code": "return",
+      "card_count": 1
+    },
+    {
+      "code": "return_to_the_doom_of_eztli",
+      "pack_code": "rttfa",
+      "name": "重返埃茲特里的覆灭",
+      "real_name": "Return to the Doom of Eztli",
+      "cycle_code": "return",
+      "card_count": 11
+    },
+    {
+      "code": "return_to_threads_of_fate",
+      "pack_code": "rttfa",
+      "name": "重返命运之线",
+      "real_name": "Return to Threads of Fate",
+      "cycle_code": "return",
+      "card_count": 14
+    },
+    {
+      "code": "ashen_pilgrims",
+      "pack_code": "core_2026",
+      "real_name": "Ashen Pilgrims",
+      "name": "Ashen Pilgrims",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "return_to_the_boundary_beyond",
+      "pack_code": "rttfa",
+      "name": "重返界限彼端",
+      "real_name": "Return to the Boundary Beyond",
+      "cycle_code": "return",
+      "card_count": 7
+    },
+    {
+      "code": "return_to_pillars_of_judgment",
+      "pack_code": "rttfa",
+      "name": "重返审判之柱",
+      "real_name": "Return to Pillars of Judgment",
+      "cycle_code": "return",
+      "card_count": 4
+    },
+    {
+      "code": "return_to_knyan",
+      "pack_code": "rttfa",
+      "name": "重返昆扬",
+      "real_name": "Return to K'n-yan",
+      "cycle_code": "return",
+      "card_count": 5
+    },
+    {
+      "code": "return_to_the_city_of_archives",
+      "pack_code": "rttfa",
+      "name": "重返天机之城 ",
+      "real_name": "Return to the City of Archives",
+      "cycle_code": "return",
+      "card_count": 6
+    },
+    {
+      "code": "return_to_the_depths_of_yoth",
+      "pack_code": "rttfa",
+      "name": "重返幽嘶深渊",
+      "real_name": "Return to the Depths of Yoth",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "return_to_shattered_aeons",
+      "pack_code": "rttfa",
+      "name": "重返破碎永世",
+      "real_name": "Return to Shattered Aeons",
+      "cycle_code": "return",
+      "card_count": 5
+    },
+    {
+      "code": "bad_weather",
+      "pack_code": "core_2026",
+      "real_name": "Bad Weather",
+      "name": "Bad Weather",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "bystanders",
+      "pack_code": "core_2026",
+      "real_name": "Bystanders",
+      "name": "Bystanders",
+      "cycle_code": "core_ch2",
+      "card_count": 1
+    },
+    {
+      "code": "return_to_turn_back_time",
+      "pack_code": "rttfa",
+      "name": "重返时间倒流",
+      "real_name": "Return to Turn Back Time",
+      "cycle_code": "return",
+      "card_count": 1
+    },
+    {
+      "code": "return_to_the_rainforest",
+      "pack_code": "rttfa",
+      "name": "重返雨林",
+      "real_name": "Return to the Rainforest",
+      "cycle_code": "return",
+      "card_count": 4
+    },
+    {
+      "code": "cult_of_pnakotus",
+      "pack_code": "rttfa",
+      "name": "纳克特教团",
+      "real_name": "Cult of Pnakotus",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "doomed_expedition",
+      "pack_code": "rttfa",
+      "name": "无望探险",
+      "real_name": "Doomed Expedition",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "temporal_hunters",
+      "pack_code": "rttfa",
+      "name": "时间猎手",
+      "real_name": "Temporal Hunters",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "venomous_hate",
+      "pack_code": "rttfa",
+      "name": "剧毒仇恨",
+      "real_name": "Venomous Hate",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "the_pit_of_despair",
+      "pack_code": "tic",
+      "name": "绝望深坑",
+      "real_name": "The Pit of Despair",
+      "cycle_code": "tic",
+      "card_count": 15
+    },
+    {
+      "code": "cosmic_evils",
+      "pack_code": "core_2026",
+      "real_name": "Cosmic Evils",
+      "name": "Cosmic Evils",
+      "cycle_code": "core_ch2",
+      "card_count": 1
+    },
+    {
+      "code": "creatures_of_the_deep",
+      "pack_code": "tic",
+      "name": "深海生物",
+      "real_name": "Creatures of the Deep",
+      "cycle_code": "tic",
+      "card_count": 3
+    },
+    {
+      "code": "flooded_caverns",
+      "pack_code": "tic",
+      "name": "淹没的洞窟",
+      "real_name": "Flooded Caverns",
+      "cycle_code": "tic",
+      "card_count": 3
+    },
+    {
+      "code": "rising_tide",
+      "pack_code": "tic",
+      "name": "潮起",
+      "real_name": "Rising Tide",
+      "cycle_code": "tic",
+      "card_count": 3
+    },
+    {
+      "code": "shattered_memories",
+      "pack_code": "tic",
+      "name": "破碎记忆",
+      "real_name": "Shattered Memories",
+      "cycle_code": "tic",
+      "card_count": 3
+    },
+    {
+      "code": "agents_of_dagon",
+      "pack_code": "tic",
+      "name": "达贡的使徒",
+      "real_name": "Agents of Dagon",
+      "cycle_code": "tic",
+      "card_count": 2
+    },
+    {
+      "code": "agents_of_hydra",
+      "pack_code": "tic",
+      "name": "海德拉的使徒",
+      "real_name": "Agents of Hydra",
+      "cycle_code": "tic",
+      "card_count": 2
+    },
+    {
+      "code": "the_locals",
+      "pack_code": "tic",
+      "name": "当地人",
+      "real_name": "The Locals",
+      "cycle_code": "tic",
+      "card_count": 3
+    },
+    {
+      "code": "fog_over_innsmouth",
+      "pack_code": "tic",
+      "name": "印斯茅斯之雾",
+      "real_name": "Fog over Innsmouth",
+      "cycle_code": "tic",
+      "card_count": 2
+    },
+    {
+      "code": "the_vanishing_of_elina_harper",
+      "pack_code": "tic",
+      "name": "艾莲娜·哈珀失踪案",
+      "real_name": "The Vanishing of Elina Harper",
+      "cycle_code": "tic",
+      "card_count": 29
+    },
+    {
+      "code": "syzygy",
+      "pack_code": "tic",
+      "name": "朔望",
+      "real_name": "Syzygy",
+      "cycle_code": "tic",
+      "card_count": 2
+    },
+    {
+      "code": "malfunction",
+      "pack_code": "tic",
+      "name": "机械故障",
+      "real_name": "Malfunction",
+      "cycle_code": "tic",
+      "card_count": 1
+    },
+    {
+      "code": "in_too_deep",
+      "pack_code": "itd",
+      "name": "深陷危局",
+      "real_name": "In Too Deep",
+      "cycle_code": "tic",
+      "card_count": 29
+    },
+    {
+      "code": "devil_reef",
+      "pack_code": "def",
+      "name": "魔鬼礁石",
+      "real_name": "Devil Reef",
+      "cycle_code": "tic",
+      "card_count": 32
+    },
+    {
+      "code": "horror_in_high_gear",
+      "pack_code": "hhg",
+      "name": "全速恐惧",
+      "real_name": "Horror in High Gear",
+      "cycle_code": "tic",
+      "card_count": 33
+    },
+    {
+      "code": "a_light_in_the_fog",
+      "pack_code": "lif",
+      "name": "雾中之光",
+      "real_name": "A Light in the Fog",
+      "cycle_code": "tic",
+      "card_count": 31
+    },
+    {
+      "code": "the_lair_of_dagon",
+      "pack_code": "lod",
+      "name": "达贡巢穴",
+      "real_name": "The Lair of Dagon",
+      "cycle_code": "tic",
+      "card_count": 29
+    },
+    {
+      "code": "into_the_maelstrom",
+      "pack_code": "itm",
+      "name": "暗潮之下",
+      "real_name": "Into the Maelstrom",
+      "cycle_code": "tic",
+      "card_count": 30
+    },
+    {
+      "code": "war_of_the_outer_gods",
+      "pack_code": "wog",
+      "name": "外神之战",
+      "real_name": "War of the Outer Gods",
+      "cycle_code": "side_stories",
+      "card_count": 41
+    },
+    {
+      "code": "death_of_stars",
+      "pack_code": "wog",
+      "name": "星辰消逝",
+      "real_name": "Death of Stars",
+      "cycle_code": "side_stories",
+      "card_count": 6
+    },
+    {
+      "code": "children_of_paradise",
+      "pack_code": "wog",
+      "name": "乐园之子",
+      "real_name": "Children of Paradise",
+      "cycle_code": "side_stories",
+      "card_count": 6
+    },
+    {
+      "code": "swarm_of_assimilation",
+      "pack_code": "wog",
+      "name": "同化虫群",
+      "real_name": "Swarm of Assimilation",
+      "cycle_code": "side_stories",
+      "card_count": 5
+    },
+    {
+      "code": "machinations_through_time",
+      "pack_code": "mtt",
+      "name": "时间骗局",
+      "real_name": "Machinations Through Time",
+      "cycle_code": "side_stories",
+      "card_count": 63
+    },
+    {
+      "code": "machinations_through_time_epic_multiplayer",
+      "pack_code": "mtt",
+      "name": "多组史诗模式",
+      "real_name": "Epic Multiplayer",
+      "cycle_code": "side_stories",
+      "card_count": 3
+    },
+    {
+      "code": "cultists_ch2",
+      "pack_code": "core_2026",
+      "real_name": "Cultists",
+      "name": "Cultists",
+      "cycle_code": "core_ch2",
+      "card_count": 3
+    },
+    {
+      "code": "machinations_through_time_single_group",
+      "pack_code": "mtt",
+      "name": "单组团队模式",
+      "real_name": "Single Group",
+      "cycle_code": "side_stories",
+      "card_count": 3
+    },
+    {
+      "code": "return_to_disappearance_at_the_twilight_estate",
+      "pack_code": "rttcu",
+      "name": "重返暮色庄园失踪事件",
+      "real_name": "Return to Disappearance at the Twilight Estate",
+      "cycle_code": "return",
+      "card_count": 1
+    },
+    {
+      "code": "return_to_the_witching_hour",
+      "pack_code": "rttcu",
+      "name": "重返巫异时刻",
+      "real_name": "Return to The Witching Hour",
+      "cycle_code": "return",
+      "card_count": 7
+    },
+    {
+      "code": "return_to_at_deaths_doorstep",
+      "pack_code": "rttcu",
+      "name": "重返死亡门前",
+      "real_name": "Return to At Death's Doorstep",
+      "cycle_code": "return",
+      "card_count": 5
+    },
+    {
+      "code": "return_to_the_secret_name",
+      "pack_code": "rttcu",
+      "name": "重返隐秘之名",
+      "real_name": "Return to The Secret Name",
+      "cycle_code": "return",
+      "card_count": 5
+    },
+    {
+      "code": "return_to_the_wages_of_sin",
+      "pack_code": "rttcu",
+      "name": "重返罪恶报应",
+      "real_name": "Return to The Wages of Sin",
+      "cycle_code": "return",
+      "card_count": 11
+    },
+    {
+      "code": "return_to_for_the_greater_good",
+      "pack_code": "rttcu",
+      "name": "重返崇高利益",
+      "real_name": "Return to For the Greater Good",
+      "cycle_code": "return",
+      "card_count": 4
+    },
+    {
+      "code": "return_to_union_and_disillusion",
+      "pack_code": "rttcu",
+      "name": "重返聚合幻灭",
+      "real_name": "Return to Union and Disillusion",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "return_to_in_the_clutches_of_chaos",
+      "pack_code": "rttcu",
+      "name": "重返混沌魔掌",
+      "real_name": "Return to In the Clutches of Chaos",
+      "cycle_code": "return",
+      "card_count": 7
+    },
+    {
+      "code": "return_to_before_the_black_throne",
+      "pack_code": "rttcu",
+      "name": "重返黑色王座",
+      "real_name": "Return to Before the Black Throne",
+      "cycle_code": "return",
+      "card_count": 6
+    },
+    {
+      "code": "hexcraft",
+      "pack_code": "rttcu",
+      "name": "妖法",
+      "real_name": "Hexcraft",
+      "cycle_code": "return",
+      "card_count": 3
+    },
+    {
+      "code": "bloodthirsty_spirits",
+      "pack_code": "rttcu",
+      "name": "嗜血的灵魂",
+      "real_name": "Bloodthirsty Spirits",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "dead_ends",
+      "pack_code": "core_2026",
+      "real_name": "Dead Ends",
+      "name": "Dead Ends",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "eldritch_lore",
+      "pack_code": "core_2026",
+      "real_name": "Eldritch Lore",
+      "name": "Eldritch Lore",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "unspeakable_fate",
+      "pack_code": "rttcu",
+      "name": "穷途末路",
+      "real_name": "Unspeakable Fate",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "unstable_realm",
+      "pack_code": "rttcu",
+      "name": "惘界",
+      "real_name": "Unstable Realm",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "city_of_the_damned",
+      "pack_code": "rttcu",
+      "name": "诅咒之城",
+      "real_name": "City of the Damned",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "chilling_mists",
+      "pack_code": "rttcu",
+      "name": "冷冽迷雾",
+      "real_name": "Chilling Mists",
+      "cycle_code": "return",
+      "card_count": 2
+    },
+    {
+      "code": "impending_evils",
+      "pack_code": "rttcu",
+      "name": "迫近恶魔",
+      "real_name": "Impending Evils",
+      "cycle_code": "return",
+      "card_count": 1
+    },
+    {
+      "code": "ice_and_death",
+      "pack_code": "eoec",
+      "name": "亡命冰原",
+      "real_name": "Ice and Death",
+      "cycle_code": "eoe",
+      "card_count": 17
+    },
+    {
+      "code": "the_crash",
+      "pack_code": "eoec",
+      "name": "飞机失事",
+      "real_name": "The Crash",
+      "cycle_code": "eoe",
+      "card_count": 5
+    },
+    {
+      "code": "creatures_in_the_ice",
+      "pack_code": "eoec",
+      "name": "冰中生物",
+      "real_name": "Creatures in the Ice",
+      "cycle_code": "eoe",
+      "card_count": 3
+    },
+    {
+      "code": "fire_ch2",
+      "pack_code": "core_2026",
+      "real_name": "Fire!",
+      "name": "Fire!",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "deadly_weather",
+      "pack_code": "eoec",
+      "name": "致命天气",
+      "real_name": "Deadly Weather",
+      "cycle_code": "eoe",
+      "card_count": 3
+    },
+    {
+      "code": "hazards_of_antarctica",
+      "pack_code": "eoec",
+      "name": "南极险境",
+      "real_name": "Hazards of Antarctica",
+      "cycle_code": "eoe",
+      "card_count": 2
+    },
+    {
+      "code": "silence_and_mystery",
+      "pack_code": "eoec",
+      "name": "沉默与神秘",
+      "real_name": "Silence and Mystery",
+      "cycle_code": "eoe",
+      "card_count": 2
+    },
+    {
+      "code": "to_the_forbidden_peaks",
+      "pack_code": "eoec",
+      "name": "失落之峰",
+      "real_name": "To the Forbidden Peaks",
+      "cycle_code": "eoe",
+      "card_count": 25
+    },
+    {
+      "code": "the_great_seal",
+      "pack_code": "eoec",
+      "name": "巨大封印",
+      "real_name": "The Great Seal",
+      "cycle_code": "eoe",
+      "card_count": 12
+    },
+    {
+      "code": "city_of_the_elder_things",
+      "pack_code": "eoec",
+      "name": "古老者之城",
+      "real_name": "City of the Elder Things",
+      "cycle_code": "eoe",
+      "card_count": 27
+    },
+    {
+      "code": "seeping_nightmares",
+      "pack_code": "eoec",
+      "name": "渗出梦魇",
+      "real_name": "Seeping Nightmares",
+      "cycle_code": "eoe",
+      "card_count": 5
+    },
+    {
+      "code": "flying_terrors",
+      "pack_code": "core_2026",
+      "real_name": "Flying Terrors",
+      "name": "Flying Terrors",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "nameless_horrors",
+      "pack_code": "eoec",
+      "name": "无名恐怖",
+      "real_name": "Nameless Horrors",
+      "cycle_code": "eoe",
+      "card_count": 3
+    },
+    {
+      "code": "memorials_of_the_lost",
+      "pack_code": "eoec",
+      "name": "纪念逝者",
+      "real_name": "Memorials of the Lost",
+      "cycle_code": "eoe",
+      "card_count": 9
+    },
+    {
+      "code": "fatal_mirage",
+      "pack_code": "eoec",
+      "name": "致命幻景",
+      "real_name": "Fatal Mirage",
+      "cycle_code": "eoe",
+      "card_count": 75
+    },
+    {
+      "code": "elder_things",
+      "pack_code": "eoec",
+      "name": "古老者",
+      "real_name": "Elder Things",
+      "cycle_code": "eoe",
+      "card_count": 3
+    },
+    {
+      "code": "the_heart_of_madness",
+      "pack_code": "eoec",
+      "name": "疯狂之心",
+      "real_name": "The Heart of Madness",
+      "cycle_code": "eoe",
+      "card_count": 11
+    },
+    {
+      "code": "stirring_in_the_deep",
+      "pack_code": "eoec",
+      "name": "深处激荡",
+      "real_name": "Stirring in the Deep",
+      "cycle_code": "eoe",
+      "card_count": 16
+    },
+    {
+      "code": "shoggoths",
+      "pack_code": "eoec",
+      "name": "修格斯",
+      "real_name": "Shoggoths",
+      "cycle_code": "eoe",
+      "card_count": 2
+    },
+    {
+      "code": "penguins",
+      "pack_code": "eoec",
+      "name": "企鹅",
+      "real_name": "Penguins",
+      "cycle_code": "eoe",
+      "card_count": 2
+    },
+    {
+      "code": "gangs_of_arkham",
+      "pack_code": "core_2026",
+      "real_name": "Gangs of Arkham",
+      "name": "Gangs of Arkham",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "miasma",
+      "pack_code": "eoec",
+      "name": "危险瘴气",
+      "real_name": "Miasma",
+      "cycle_code": "eoe",
+      "card_count": 2
+    },
+    {
+      "code": "lost_in_the_night",
+      "pack_code": "eoec",
+      "name": "夜半失踪",
+      "real_name": "Lost in the Night",
+      "cycle_code": "eoe",
+      "card_count": 21
+    },
+    {
+      "code": "left_behind",
+      "pack_code": "eoec",
+      "name": "惨遭抛弃",
+      "real_name": "Left Behind",
+      "cycle_code": "eoe",
+      "card_count": 3
+    },
+    {
+      "code": "expedition_team",
+      "pack_code": "eoec",
+      "name": "探险队",
+      "real_name": "Expedition Team",
+      "cycle_code": "eoe",
+      "card_count": 9
+    },
+    {
+      "code": "agents_of_the_unknown",
+      "pack_code": "eoec",
+      "name": "未知使徒",
+      "real_name": "Agents of the Unknown",
+      "cycle_code": "eoe",
+      "card_count": 2
+    },
+    {
+      "code": "tekelili",
+      "pack_code": "eoec",
+      "name": "忒咳哩-哩",
+      "real_name": "Tekeli-Li",
+      "cycle_code": "eoe",
+      "card_count": 7
+    },
+    {
+      "code": "riddles_and_rain",
+      "pack_code": "tskc",
+      "name": "谜雨",
+      "real_name": "Riddles and Rain",
+      "cycle_code": "tsk",
+      "card_count": 20
+    },
+    {
+      "code": "mysteries_abound",
+      "pack_code": "tskc",
+      "name": "处处神秘",
+      "real_name": "Mysteries Abound",
+      "cycle_code": "tsk",
+      "card_count": 2
+    },
+    {
+      "code": "hallucinations",
+      "pack_code": "core_2026",
+      "real_name": "Hallucinations",
+      "name": "Hallucinations",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "shades_of_suffering",
+      "pack_code": "tskc",
+      "name": "苦痛之影",
+      "real_name": "Shades of Suffering",
+      "cycle_code": "tsk",
+      "card_count": 32
+    },
+    {
+      "code": "agents_of_the_outside",
+      "pack_code": "tskc",
+      "name": "域外使者",
+      "real_name": "Agents of the Outside",
+      "cycle_code": "tsk",
+      "card_count": 2
+    },
+    {
+      "code": "beyond_the_beyond",
+      "pack_code": "tskc",
+      "name": "彼界彼端",
+      "real_name": "Beyond the Beyond",
+      "cycle_code": "tsk",
+      "card_count": 9
+    },
+    {
+      "code": "congress_of_the_keys",
+      "pack_code": "tskc",
+      "name": "钥匙议会",
+      "real_name": "Congress of the Keys",
+      "cycle_code": "tsk",
+      "card_count": 22
+    },
+    {
+      "code": "dancing_mad",
+      "pack_code": "tskc",
+      "name": "疯星乱舞",
+      "real_name": "Dancing Mad",
+      "cycle_code": "tsk",
+      "card_count": 20
+    },
+    {
+      "code": "dead_heat",
+      "pack_code": "tskc",
+      "name": "致命酷热",
+      "real_name": "Dead Heat",
+      "cycle_code": "tsk",
+      "card_count": 28
+    },
+    {
+      "code": "dogs_of_war",
+      "pack_code": "tskc",
+      "name": "战争疮痍",
+      "real_name": "Dogs of War",
+      "cycle_code": "tsk",
+      "card_count": 29
+    },
+    {
+      "code": "outsiders",
+      "pack_code": "tskc",
+      "name": "域外来客",
+      "real_name": "Outsiders",
+      "cycle_code": "tsk",
+      "card_count": 3
+    },
+    {
+      "code": "mad_science",
+      "pack_code": "core_2026",
+      "real_name": "Mad Science",
+      "name": "Mad Science",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "scarlet_sorcery",
+      "pack_code": "tskc",
+      "name": "猩红巫术",
+      "real_name": "Scarlet Sorcery",
+      "cycle_code": "tsk",
+      "card_count": 2
+    },
+    {
+      "code": "spatial_anomaly",
+      "pack_code": "tskc",
+      "name": "空间异常",
+      "real_name": "Spatial Anomaly",
+      "cycle_code": "tsk",
+      "card_count": 3
+    },
+    {
+      "code": "strange_happenings",
+      "pack_code": "tskc",
+      "name": "奇异现象",
+      "real_name": "Strange Happenings",
+      "cycle_code": "tsk",
+      "card_count": 2
+    },
+    {
+      "code": "secret_war",
+      "pack_code": "tskc",
+      "name": "秘密战争",
+      "real_name": "Secret War",
+      "cycle_code": "tsk",
+      "card_count": 3
+    },
+    {
+      "code": "shadow_of_a_doubt",
+      "pack_code": "tskc",
+      "name": "重重疑云",
+      "real_name": "Shadow of a Doubt",
+      "cycle_code": "tsk",
+      "card_count": 2
+    },
+    {
+      "code": "without_a_trace",
+      "pack_code": "tskc",
+      "name": "不留痕迹",
+      "real_name": "Without a Trace",
+      "cycle_code": "tsk",
+      "card_count": 13
+    },
+    {
+      "code": "agents_of_yuggoth",
+      "pack_code": "tskc",
+      "name": "犹格斯使徒",
+      "real_name": "Agents of Yuggoth",
+      "cycle_code": "tsk",
+      "card_count": 2
+    },
+    {
+      "code": "cleanup_crew",
+      "pack_code": "tskc",
+      "name": "扫荡团伙",
+      "real_name": "Cleanup Crew",
+      "cycle_code": "tsk",
+      "card_count": 5
+    },
+    {
+      "code": "crimson_conspiracy",
+      "pack_code": "tskc",
+      "name": "猩红阴谋",
+      "real_name": "Crimson Conspiracy",
+      "cycle_code": "tsk",
+      "card_count": 4
+    },
+    {
+      "code": "dark_veiling",
+      "pack_code": "tskc",
+      "name": "黑暗笼罩",
+      "real_name": "Dark Veiling",
+      "cycle_code": "tsk",
+      "card_count": 2
+    },
+    {
+      "code": "dealings_in_the_dark",
+      "pack_code": "tskc",
+      "name": "暗中交易",
+      "real_name": "Dealings in the Dark",
+      "cycle_code": "tsk",
+      "card_count": 29
+    },
+    {
+      "code": "globetrotting",
+      "pack_code": "tskc",
+      "name": "环球漫游",
+      "real_name": "Globetrotting",
+      "cycle_code": "tsk",
+      "card_count": 12
+    },
+    {
+      "code": "on_thin_ice",
+      "pack_code": "tskc",
+      "name": "如履薄冰",
+      "real_name": "On Thin Ice",
+      "cycle_code": "tsk",
+      "card_count": 29
+    },
+    {
+      "code": "red_coterie",
+      "pack_code": "tskc",
+      "name": "红色同志会",
+      "real_name": "Red Coterie",
+      "cycle_code": "tsk",
+      "card_count": 10
+    },
+    {
+      "code": "sanguine_shadows",
+      "pack_code": "tskc",
+      "name": "血色阴影",
+      "real_name": "Sanguine Shadows",
+      "cycle_code": "tsk",
+      "card_count": 23
+    },
+    {
+      "code": "spreading_corruption",
+      "pack_code": "tskc",
+      "name": "腐败扩散",
+      "real_name": "Spreading Corruption",
+      "cycle_code": "tsk",
+      "card_count": 3
+    },
+    {
+      "code": "fortune_and_folly",
+      "pack_code": "fof",
+      "name": "时运时愚",
+      "real_name": "Fortune and Folly",
+      "cycle_code": "side_stories",
+      "card_count": 72
+    },
+    {
+      "code": "fortunes_chosen",
+      "pack_code": "fof",
+      "name": "时运之选",
+      "real_name": "Fortune's Chosen",
+      "cycle_code": "side_stories",
+      "card_count": 4
+    },
+    {
+      "code": "plan_in_shambles",
+      "pack_code": "fof",
+      "name": "蹒跚图谋",
+      "real_name": "Plan in Shambles",
+      "cycle_code": "side_stories",
+      "card_count": 13
+    },
+    {
+      "code": "blob_that_ate_everything_else",
+      "pack_code": "blbe",
+      "name": "重返吞噬万物",
+      "real_name": "The Blob That Ate Everything Else",
+      "cycle_code": "side_stories",
+      "card_count": 13
+    },
+    {
+      "code": "migo_incursion_2",
+      "pack_code": "blbe",
+      "name": "米戈入侵2",
+      "real_name": "Mi-Go Incursion II",
+      "cycle_code": "side_stories",
+      "card_count": 11
+    },
+    {
+      "code": "laid_to_rest",
+      "pack_code": "ltr",
+      "name": "安息长眠",
+      "real_name": "Laid to Rest",
+      "cycle_code": "parallel",
+      "card_count": 6
+    },
+    {
+      "code": "miskatonic_university",
+      "pack_code": "core_2026",
+      "real_name": "Miskatonic University",
+      "name": "Miskatonic University",
+      "cycle_code": "core_ch2",
+      "card_count": 5
+    },
+    {
+      "code": "people_of_arkham",
+      "pack_code": "core_2026",
+      "real_name": "People of Arkham",
+      "name": "People of Arkham",
+      "cycle_code": "core_ch2",
+      "card_count": 6
+    },
+    {
+      "code": "queen_of_ash",
+      "pack_code": "core_2026",
+      "real_name": "Queen of Ash",
+      "name": "Queen of Ash",
+      "cycle_code": "core_ch2",
+      "card_count": 15
+    },
+    {
+      "code": "reeking_decay",
+      "pack_code": "core_2026",
+      "real_name": "Reeking Decay",
+      "name": "Reeking Decay",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "smoke_and_mirrors",
+      "pack_code": "core_2026",
+      "real_name": "Smoke and Mirrors",
+      "name": "Smoke and Mirrors",
+      "cycle_code": "core_ch2",
+      "card_count": 6
+    },
+    {
+      "code": "relics_of_the_past",
+      "pack_code": "rop",
+      "name": "往昔遗物",
+      "real_name": "Relics of the Past",
+      "cycle_code": "parallel",
+      "card_count": 14
+    },
+    {
+      "code": "spreading_flames",
+      "pack_code": "core_2026",
+      "real_name": "Spreading Flames",
+      "name": "Spreading Flames",
+      "cycle_code": "core_ch2",
+      "card_count": 11
+    },
+    {
+      "code": "torment",
+      "pack_code": "core_2026",
+      "real_name": "Torment",
+      "name": "Torment",
+      "cycle_code": "core_ch2",
+      "card_count": 3
+    },
+    {
+      "code": "whippoorwills_ch2",
+      "pack_code": "core_2026",
+      "real_name": "Whippoorwills",
+      "name": "Whippoorwills",
+      "cycle_code": "core_ch2",
+      "card_count": 2
+    },
+    {
+      "code": "river_of_blood",
+      "pack_code": "cob",
+      "real_name": "River of Blood",
+      "name": "River of Blood",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 30
+    },
+    {
+      "code": "new_horizons",
+      "pack_code": "cob",
+      "real_name": "New Horizons",
+      "name": "New Horizons",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 37
+    },
+    {
+      "code": "blood_money",
+      "pack_code": "cob",
+      "real_name": "Blood Money",
+      "name": "Blood Money",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 27
+    },
+    {
+      "code": "afflicted",
+      "pack_code": "cob",
+      "real_name": "Afflicted",
+      "name": "Afflicted",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 3
+    },
+    {
+      "code": "agents_of_zburamoarte",
+      "pack_code": "cob",
+      "real_name": "Agents of Zburamoarte",
+      "name": "Agents of Zburamoarte",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 2
+    },
+    {
+      "code": "blood_blight",
+      "pack_code": "cob",
+      "real_name": "Blood Blight",
+      "name": "Blood Blight",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 2
+    },
+    {
+      "code": "blood_moon",
+      "pack_code": "cob",
+      "real_name": "Blood Moon",
+      "name": "Blood Moon",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 1
+    },
+    {
+      "code": "the_first_day",
+      "pack_code": "fhvc",
+      "name": "第一天",
+      "real_name": "The First Day",
+      "cycle_code": "fhv",
+      "card_count": 2
+    },
+    {
+      "code": "bloodthirst",
+      "pack_code": "cob",
+      "real_name": "Bloodthirst",
+      "name": "Bloodthirst",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 1
+    },
+    {
+      "code": "children_of_blood",
+      "pack_code": "cob",
+      "real_name": "Children of Blood",
+      "name": "Children of Blood",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 2
+    },
+    {
+      "code": "friends_in_low_places",
+      "pack_code": "cob",
+      "real_name": "Friends in Low Places",
+      "name": "Friends in Low Places",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 1
+    },
+    {
+      "code": "hunted",
+      "pack_code": "cob",
+      "real_name": "Hunted",
+      "name": "Hunted",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 2
+    },
+    {
+      "code": "infected",
+      "pack_code": "cob",
+      "real_name": "Infected",
+      "name": "Infected",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 1
+    },
+    {
+      "code": "misinformation",
+      "pack_code": "cob",
+      "real_name": "Misinformation",
+      "name": "Misinformation",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 1
+    },
+    {
+      "code": "mongrels",
+      "pack_code": "cob",
+      "real_name": "Mongrels",
+      "name": "Mongrels",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 1
+    },
+    {
+      "code": "preyed_upon",
+      "pack_code": "cob",
+      "real_name": "Preyed Upon",
+      "name": "Preyed Upon",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 2
+    },
+    {
+      "code": "sanguine_secrets",
+      "pack_code": "cob",
+      "real_name": "Sanguine Secrets",
+      "name": "Sanguine Secrets",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 3
+    },
+    {
+      "code": "the_second_day",
+      "pack_code": "fhvc",
+      "name": "第二天",
+      "real_name": "The Second Day",
+      "cycle_code": "fhv",
+      "card_count": 2
+    },
+    {
+      "code": "the_final_day",
+      "pack_code": "fhvc",
+      "name": "最后一天",
+      "real_name": "The Final Day",
+      "cycle_code": "fhv",
+      "card_count": 2
+    },
+    {
+      "code": "agents_of_the_colour",
+      "pack_code": "fhvc",
+      "name": "色彩的使徒",
+      "real_name": "Agents of the Colour",
+      "cycle_code": "fhv",
+      "card_count": 2
+    },
+    {
+      "code": "fate_of_the_vale",
+      "pack_code": "fhvc",
+      "name": "山谷的命运",
+      "real_name": "Fate of the Vale",
+      "cycle_code": "fhv",
+      "card_count": 30
+    },
+    {
+      "code": "heirlooms",
+      "pack_code": "fhvc",
+      "name": "传家宝",
+      "real_name": "Heirlooms",
+      "cycle_code": "fhv",
+      "card_count": 3
+    },
+    {
+      "code": "horrors_in_the_rock",
+      "pack_code": "fhvc",
+      "name": "岩间恐怖",
+      "real_name": "Horrors in the Rock",
+      "cycle_code": "fhv",
+      "card_count": 8
+    },
+    {
+      "code": "myconids",
+      "pack_code": "fhvc",
+      "name": "霉菌",
+      "real_name": "Myconids",
+      "cycle_code": "fhv",
+      "card_count": 3
+    },
+    {
+      "code": "residents",
+      "pack_code": "fhvc",
+      "name": "居民",
+      "real_name": "Residents",
+      "cycle_code": "fhv",
+      "card_count": 20
+    },
+    {
+      "code": "stalked",
+      "pack_code": "cob",
+      "real_name": "Stalked",
+      "name": "Stalked",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 2
+    },
+    {
+      "code": "vermin",
+      "pack_code": "cob",
+      "real_name": "Vermin",
+      "name": "Vermin",
+      "cycle_code": "small_campaign_expansions",
+      "card_count": 1
+    },
+    {
+      "code": "the_longest_night",
+      "pack_code": "fhvc",
+      "name": "最长一夜",
+      "real_name": "The Longest Night",
+      "cycle_code": "fhv",
+      "card_count": 31
+    },
+    {
+      "code": "the_silent_heath",
+      "pack_code": "fhvc",
+      "name": "寂静荒野",
+      "real_name": "The Silent Heath",
+      "cycle_code": "fhv",
+      "card_count": 20
+    },
+    {
+      "code": "the_twisted_hollow",
+      "pack_code": "fhvc",
+      "name": "扭曲空洞",
+      "real_name": "The Twisted Hollow",
+      "cycle_code": "fhv",
+      "card_count": 24
+    },
+    {
+      "code": "transfiguration",
+      "pack_code": "fhvc",
+      "name": "变形",
+      "real_name": "Transfiguration",
+      "cycle_code": "fhv",
+      "card_count": 2
+    },
+    {
+      "code": "day_of_rest",
+      "pack_code": "fhvc",
+      "name": "休息日",
+      "real_name": "Day of Rest",
+      "cycle_code": "fhv",
+      "card_count": 2
+    },
+    {
+      "code": "day_of_rain",
+      "pack_code": "fhvc",
+      "name": "阴雨日",
+      "real_name": "Day of Rain",
+      "cycle_code": "fhv",
+      "card_count": 3
+    },
+    {
+      "code": "day_of_the_feast",
+      "pack_code": "fhvc",
+      "name": "宴会日",
+      "real_name": "Day of the Feast",
+      "cycle_code": "fhv",
+      "card_count": 9
+    },
+    {
+      "code": "blight",
+      "pack_code": "fhvc",
+      "name": "枯疫",
+      "real_name": "Blight",
+      "cycle_code": "fhv",
+      "card_count": 2
+    },
+    {
+      "code": "fire",
+      "pack_code": "fhvc",
+      "name": "着火了！",
+      "real_name": "Fire!",
+      "cycle_code": "fhv",
+      "card_count": 1
+    },
+    {
+      "code": "hemlock_house",
+      "pack_code": "fhvc",
+      "name": "汉洛克庄园",
+      "real_name": "Hemlock House",
+      "cycle_code": "fhv",
+      "card_count": 39
+    },
+    {
+      "code": "mutations",
+      "pack_code": "fhvc",
+      "name": "突变",
+      "real_name": "Mutations",
+      "cycle_code": "fhv",
+      "card_count": 2
+    },
+    {
+      "code": "refractions",
+      "pack_code": "fhvc",
+      "name": "折射",
+      "real_name": "Refractions",
+      "cycle_code": "fhv",
+      "card_count": 2
+    },
+    {
+      "code": "the_forest",
+      "pack_code": "fhvc",
+      "name": "森林",
+      "real_name": "The Forest",
+      "cycle_code": "fhv",
+      "card_count": 6
+    },
+    {
+      "code": "the_lost_sister",
+      "pack_code": "fhvc",
+      "name": "消失的姐妹",
+      "real_name": "The Lost Sister",
+      "cycle_code": "fhv",
+      "card_count": 21
+    },
+    {
+      "code": "the_thing_in_the_depths",
+      "pack_code": "fhvc",
+      "name": "深沼之物",
+      "real_name": "The Thing in the Depths",
+      "cycle_code": "fhv",
+      "card_count": 24
+    },
+    {
+      "code": "the_vale",
+      "pack_code": "fhvc",
+      "name": "山谷",
+      "real_name": "The Vale",
+      "cycle_code": "fhv",
+      "card_count": 17
+    },
+    {
+      "code": "written_in_rock",
+      "pack_code": "fhvc",
+      "name": "銘刻於石",
+      "real_name": "Written in Rock",
+      "cycle_code": "fhv",
+      "card_count": 24
+    },
+    {
+      "code": "the_midwinter_gala",
+      "pack_code": "tmg",
+      "name": "仲冬舞会",
+      "real_name": "The Midwinter Gala",
+      "cycle_code": "side_stories",
+      "card_count": 74
+    },
+    {
+      "code": "alien_machinery",
+      "pack_code": "tdcc",
+      "real_name": "Alien Machinery",
+      "name": "Alien Machinery",
+      "cycle_code": "tdc",
+      "card_count": 2
+    },
+    {
+      "code": "the_apiary",
+      "pack_code": "tdcc",
+      "real_name": "The Apiary",
+      "name": "The Apiary",
+      "cycle_code": "tdc",
+      "card_count": 35
+    },
+    {
+      "code": "cosmic_legacy",
+      "pack_code": "tdcc",
+      "real_name": "Cosmic Legacy",
+      "name": "Cosmic Legacy",
+      "cycle_code": "tdc",
+      "card_count": 2
+    },
+    {
+      "code": "court_of_the_ancients",
+      "pack_code": "tdcc",
+      "real_name": "Court of the Ancients",
+      "name": "Court of the Ancients",
+      "cycle_code": "tdc",
+      "card_count": 28
+    },
+    {
+      "code": "deep_ones",
+      "pack_code": "tdcc",
+      "real_name": "Deep Ones",
+      "name": "Deep Ones",
+      "cycle_code": "tdc",
+      "card_count": 3
+    },
+    {
+      "code": "domination",
+      "pack_code": "tdcc",
+      "real_name": "Domination",
+      "name": "Domination",
+      "cycle_code": "tdc",
+      "card_count": 3
+    },
+    {
+      "code": "the_doom_of_arkham_part_1",
+      "pack_code": "tdcc",
+      "real_name": "The Doom of Arkham Part I",
+      "name": "The Doom of Arkham Part I",
+      "cycle_code": "tdc",
+      "card_count": 7
+    },
+    {
+      "code": "the_doom_of_arkham_part_2",
+      "pack_code": "tdcc",
+      "real_name": "The Doom of Arkham Part II",
+      "name": "The Doom of Arkham Part II",
+      "cycle_code": "tdc",
+      "card_count": 36
+    },
+    {
+      "code": "dreams",
+      "pack_code": "tdcc",
+      "real_name": "Dreams",
+      "name": "Dreams",
+      "cycle_code": "tdc",
+      "card_count": 2
+    },
+    {
+      "code": "the_drowned_quarter",
+      "pack_code": "tdcc",
+      "real_name": "The Drowned Quarter",
+      "name": "The Drowned Quarter",
+      "cycle_code": "tdc",
+      "card_count": 21
+    },
+    {
+      "code": "elder_mist",
+      "pack_code": "tdcc",
+      "real_name": "Elder Mist",
+      "name": "Elder Mist",
+      "cycle_code": "tdc",
+      "card_count": 2
+    },
+    {
+      "code": "tdc_expedition",
+      "pack_code": "tdcc",
+      "real_name": "Expedition",
+      "name": "Expedition",
+      "cycle_code": "tdc",
+      "card_count": 6
+    },
+    {
+      "code": "tdc_flood",
+      "pack_code": "tdcc",
+      "real_name": "Flood",
+      "name": "Flood",
+      "cycle_code": "tdc",
+      "card_count": 3
+    },
+    {
+      "code": "the_grand_vault",
+      "pack_code": "tdcc",
+      "real_name": "The Grand Vault",
+      "name": "The Grand Vault",
+      "cycle_code": "tdc",
+      "card_count": 27
+    },
+    {
+      "code": "the_inescapable",
+      "pack_code": "tdcc",
+      "real_name": "The Inescapable",
+      "name": "The Inescapable",
+      "cycle_code": "tdc",
+      "card_count": 2
+    }
+  ]
+}

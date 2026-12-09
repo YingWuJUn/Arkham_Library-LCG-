@@ -1,0 +1,175 @@
+{
+  "cycles": [
+    {
+      "code": "core",
+      "position": 1,
+      "name": "基础游戏",
+      "real_name": "Core",
+      "player_count": 220,
+      "encounter_count": 80,
+      "total_count": 300
+    },
+    {
+      "code": "dwl",
+      "position": 2,
+      "name": "敦威治遗产",
+      "real_name": "The Dunwich Legacy",
+      "player_count": 112,
+      "encounter_count": 221,
+      "total_count": 333
+    },
+    {
+      "code": "ptc",
+      "position": 3,
+      "name": "卡尔克萨之路",
+      "real_name": "The Path to Carcosa",
+      "player_count": 115,
+      "encounter_count": 268,
+      "total_count": 383
+    },
+    {
+      "code": "tfa",
+      "position": 4,
+      "name": "失落的时代",
+      "real_name": "The Forgotten Age",
+      "player_count": 107,
+      "encounter_count": 254,
+      "total_count": 361
+    },
+    {
+      "code": "tcu",
+      "position": 5,
+      "name": "万象无终",
+      "real_name": "The Circle Undone",
+      "player_count": 106,
+      "encounter_count": 271,
+      "total_count": 377
+    },
+    {
+      "code": "tde",
+      "position": 6,
+      "name": "食梦者",
+      "real_name": "The Dream-Eaters",
+      "player_count": 105,
+      "encounter_count": 283,
+      "total_count": 388
+    },
+    {
+      "code": "tic",
+      "position": 7,
+      "name": "印斯茅斯暗潮",
+      "real_name": "The Innsmouth Conspiracy",
+      "player_count": 109,
+      "encounter_count": 252,
+      "total_count": 361
+    },
+    {
+      "code": "eoe",
+      "position": 8,
+      "name": "地球边缘",
+      "real_name": "Edge of the Earth",
+      "player_count": 137,
+      "encounter_count": 266,
+      "total_count": 403
+    },
+    {
+      "code": "tsk",
+      "position": 9,
+      "name": "猩红钥匙",
+      "real_name": "The Scarlet Keys",
+      "player_count": 128,
+      "encounter_count": 311,
+      "total_count": 439
+    },
+    {
+      "code": "fhv",
+      "position": 10,
+      "name": "毒堇谷盛宴",
+      "real_name": "The Feast of Hemlock Vale",
+      "player_count": 140,
+      "encounter_count": 301,
+      "total_count": 441
+    },
+    {
+      "code": "tdc",
+      "position": 11,
+      "name": "淹灭之城",
+      "real_name": "The Drowned City",
+      "player_count": 130,
+      "encounter_count": 295,
+      "total_count": 425
+    },
+    {
+      "code": "core_ch2",
+      "position": 12,
+      "real_name": "Core (2026)",
+      "name": "Core (2026)",
+      "player_count": 104,
+      "encounter_count": 92,
+      "total_count": 196
+    },
+    {
+      "code": "small_campaign_expansions",
+      "position": 13,
+      "real_name": "Small Campaign Expansions",
+      "name": "Small Campaign Expansions",
+      "player_count": 0,
+      "encounter_count": 119,
+      "total_count": 119
+    },
+    {
+      "code": "return",
+      "position": 50,
+      "name": "重返",
+      "real_name": "Return to...",
+      "player_count": 64,
+      "encounter_count": 304,
+      "total_count": 368
+    },
+    {
+      "code": "investigator",
+      "position": 60,
+      "name": "调查员起始牌组",
+      "real_name": "Investigator Starter Decks",
+      "player_count": 160,
+      "encounter_count": 0,
+      "total_count": 160
+    },
+    {
+      "code": "investigator_decks_ch2",
+      "position": 61,
+      "real_name": "Investigator Decks",
+      "name": "Investigator Decks",
+      "player_count": 163,
+      "encounter_count": 0,
+      "total_count": 163
+    },
+    {
+      "code": "side_stories",
+      "position": 70,
+      "name": "冒险档案",
+      "real_name": "Side Stories",
+      "player_count": 7,
+      "encounter_count": 696,
+      "total_count": 703
+    },
+    {
+      "code": "promotional",
+      "position": 80,
+      "name": "推广",
+      "real_name": "Promotional",
+      "player_count": 24,
+      "encounter_count": 0,
+      "total_count": 24
+    },
+    {
+      "code": "parallel",
+      "position": 90,
+      "name": "平行调查员",
+      "real_name": "Parallel",
+      "player_count": 52,
+      "encounter_count": 51,
+      "total_count": 103
+    }
+  ]
+}

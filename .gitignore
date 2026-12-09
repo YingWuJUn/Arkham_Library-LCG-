@@ -1,0 +1,16 @@
+# Official card artwork (760MB+, distributed separately via local art pack / image host)
+assets/cards/
+assets/portraits/
+assets/portraits-wide/
+
+# Personal saved decks & runtime backups
+data/user_decks.json
+data/*.bak
+data/*.tmp
+
+# Python / OS / Editor artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db

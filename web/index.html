@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阿卡姆图书馆 · Arkham Horror LCG 官方卡牌图鉴与规则百科</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Sticky Top Header & Navigation -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.75"/>
+            <polygon points="20,4 23.6,15.2 35,15.2 25.8,21.8 29.2,33 20,26 10.8,33 14.2,21.8 5,15.2 16.4,15.2" stroke="currentColor" stroke-width="1.3" fill="rgba(200,162,83,0.12)"/>
+            <line x1="20" y1="8" x2="20" y2="32" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="12" y1="20" x2="28" y2="20" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>阿卡姆图书馆 <span class="brand-en">Arkham Library</span></h1>
+          <p class="brand-sub" id="header-stats">诡秘镇魂曲 · 官方卡牌图鉴、调查员档案与规则百科</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="strength-toggle-slot" data-strength-default="off" hidden></div>
+        <button type="button" id="spoiler-toggle-btn" class="spoiler-toggle" aria-pressed="false" title="切换是否显示剧本与遭遇卡牌（默认仅显示玩家卡牌）">
+          <span class="spoiler-dot"></span>
+          <span class="spoiler-label" id="spoiler-toggle-label">遭遇剧透已隐藏 · 仅玩家卡牌</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" role="tablist" aria-label="主导航">
+      <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-tab="decks">
+        <span class="tab-zh">卡组工坊</span>
+        <span class="tab-en">Deck Builder</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="cards">
+        <span class="tab-zh">卡牌图鉴</span>
+        <span class="tab-en">Cards</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="investigators">
+        <span class="tab-zh">调查员库</span>
+        <span class="tab-en">Investigators</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="keywords">
+        <span class="tab-zh">关键词百科</span>
+        <span class="tab-en">Keywords</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="rules">
+        <span class="tab-zh">规则参考</span>
+        <span class="tab-en">Rules</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="taboo">
+        <span class="tab-zh">禁限表</span>
+        <span class="tab-en">Taboo</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-shell">
+    <!-- Fallback banner if data-bundle.js is missing -->
+    <section id="missing-bundle-banner" class="alert-banner" hidden>
+      <h2>未检测到离线数据包 (<code>web/data-bundle.js</code>)</h2>
+      <p>请在项目根目录运行以下命令生成 Web 离线数据包后刷新页面：</p>
+      <pre><code>python -X utf8 tools/build_web_bundle.py</code></pre>
+    </section>
+
+    <!-- VIEW 1: 卡组工坊 (Deck Builder) -->
+    <section id="view-decks" class="tab-view is-active" role="tabpanel">
+      <div id="deck-builder-root" class="deck-builder-root"></div>
+    </section>
+
+    <!-- VIEW 2: 卡牌图鉴 (Cards) -->
+    <section id="view-cards" class="tab-view" role="tabpanel" hidden>
+      <div class="panel filter-panel">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="card-search" placeholder="搜索卡牌编号 (如 01016)、中英文名、特性、关键词或规则文本..." autocomplete="off">
+            <button type="button" id="card-search-clear" class="icon-clear-btn" title="清除搜索" hidden>×</button>
+          </div>
+          <button type="button" id="reset-filters-btn" class="btn btn-ghost">重置筛选</button>
+        </div>
+
+        <div class="faction-pills" id="card-faction-pills" role="group" aria-label="职阶筛选">
+          <button type="button" class="faction-pill is-active" data-faction="">全部职阶</button>
+          <button type="button" class="faction-pill faction-guardian" data-faction="guardian">守护者</button>
+          <button type="button" class="faction-pill faction-seeker" data-faction="seeker">探求者</button>
+          <button type="button" class="faction-pill faction-rogue" data-faction="rogue">流浪者</button>
+          <button type="button" class="faction-pill faction-mystic" data-faction="mystic">潜修者</button>
+          <button type="button" class="faction-pill faction-survivor" data-faction="survivor">求生者</button>
+          <button type="button" class="faction-pill faction-neutral" data-faction="neutral">中立</button>
+          <button type="button" class="faction-pill faction-dual" data-faction="__dual__">多职阶</button>
+          <button type="button" class="faction-pill faction-mythos" data-faction="mythos">神话遭遇</button>
+        </div>
+
+        <div class="filters-grid">
+          <label class="filter-field">
+            <span>循环 Cycle</span>
+            <select id="filter-cycle">
+              <option value="">全部循环</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>扩充包 Pack</span>
+            <select id="filter-pack">
+              <option value="">全部扩充包</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>类型 Type</span>
+            <select id="filter-type">
+              <option value="">全部类型</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>经验 XP</span>
+            <select id="filter-xp">
+              <option value="">全部等级</option>
+              <option value="0">0 XP (基础)</option>
+              <option value="1">1 XP</option>
+              <option value="2">2 XP</option>
+              <option value="3">3 XP</option>
+              <option value="4">4 XP</option>
+              <option value="5">5 XP</option>
+              <option value="1-5">1-5 XP (升级卡)</option>
+              <option value="none">无经验值标记</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>关键词 / 标识</span>
+            <select id="filter-keyword">
+              <option value="">全部关键词</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>槽位 Slot</span>
+            <select id="filter-slot">
+              <option value="">全部槽位</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>费用 Cost</span>
+            <select id="filter-cost">
+              <option value="">全部费用</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>禁限表版本</span>
+            <select id="filter-taboo">
+              <option value="off">关闭 (原版规则)</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>排序方式</span>
+            <select id="filter-sort">
+              <option value="code_asc">编号升序 (Code)</option>
+              <option value="name_zh">中文名称</option>
+              <option value="xp_asc">经验等级 (低→高)</option>
+              <option value="xp_desc">经验等级 (高→低)</option>
+              <option value="cost_asc">费用 (低→高)</option>
+              <option value="cost_desc">费用 (高→低)</option>
+              <option value="icons_desc">投入总点数 (高→低)</option>
+              <option value="icon_willpower_desc">意志点数 (高→低)</option>
+              <option value="icon_intellect_desc">智力点数 (高→低)</option>
+              <option value="icon_combat_desc">战力点数 (高→低)</option>
+              <option value="icon_agility_desc">敏捷点数 (高→低)</option>
+              <option value="icon_wild_desc">狂野点数 (高→低)</option>
+              <option value="usage_desc">卡组使用率 (高→低)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="advanced-filters-box" id="cards-advanced-filters">
+          <div class="adv-filter-row">
+            <span class="adv-label">特性筛选 Traits</span>
+            <div class="trait-input-group">
+              <input type="search" id="cards-trait-input" list="cards-trait-datalist" placeholder="输入或选择特性（如 武器、法术、书籍）..." autocomplete="off">
+              <datalist id="cards-trait-datalist"></datalist>
+              <button type="button" id="cards-trait-add-btn" class="btn btn-sm">+ 添加</button>
+              <button type="button" id="cards-trait-mode-btn" class="btn btn-sm" data-mode="AND" title="切换多特性组合逻辑">逻辑: AND (全满足)</button>
+            </div>
+            <div id="cards-trait-pills" class="trait-pills-wrap"></div>
+          </div>
+          <div class="adv-filter-row">
+            <span class="adv-label">投入点数 Skill Icons</span>
+            <div class="icon-filters-wrap">
+              <label class="icon-filter-chip">
+                <span class="ic-tag ic-will"><img class="ah-skill-ico" src="../assets/icons/skill_willpower.svg" alt="">意志</span>
+                <select id="cards-icon-willpower" data-icon-key="willpower">
+                  <option value="0">不限</option>
+                  <option value="1">≥ 1</option>
+                  <option value="2">≥ 2</option>
+                  <option value="3">≥ 3</option>
+                  <option value="4">≥ 4</option>
+                </select>
+              </label>
+              <label class="icon-filter-chip">
+                <span class="ic-tag ic-int"><img class="ah-skill-ico" src="../assets/icons/skill_intellect.svg" alt="">智力</span>
+                <select id="cards-icon-intellect" data-icon-key="intellect">
+                  <option value="0">不限</option>
+                  <option value="1">≥ 1</option>
+                  <option value="2">≥ 2</option>
+                  <option value="3">≥ 3</option>
+                  <option value="4">≥ 4</option>
+                </select>
+              </label>
+              <label class="icon-filter-chip">
+                <span class="ic-tag ic-com"><img class="ah-skill-ico" src="../assets/icons/skill_combat.svg" alt="">战力</span>
+                <select id="cards-icon-combat" data-icon-key="combat">
+                  <option value="0">不限</option>
+                  <option value="1">≥ 1</option>
+                  <option value="2">≥ 2</option>
+                  <option value="3">≥ 3</option>
+                  <option value="4">≥ 4</option>
+                </select>
+              </label>
+              <label class="icon-filter-chip">
+                <span class="ic-tag ic-agi"><img class="ah-skill-ico" src="../assets/icons/skill_agility.svg" alt="">敏捷</span>
+                <select id="cards-icon-agility" data-icon-key="agility">
+                  <option value="0">不限</option>
+                  <option value="1">≥ 1</option>
+                  <option value="2">≥ 2</option>
+                  <option value="3">≥ 3</option>
+                  <option value="4">≥ 4</option>
+                </select>
+              </label>
+              <label class="icon-filter-chip">
+                <span class="ic-tag ic-wild"><img class="ah-skill-ico" src="../assets/icons/skill_wild.svg" alt="">狂野</span>
+                <select id="cards-icon-wild" data-icon-key="wild">
+                  <option value="0">不限</option>
+                  <option value="1">≥ 1</option>
+                  <option value="2">≥ 2</option>
+                  <option value="3">≥ 3</option>
+                  <option value="4">≥ 4</option>
+                </select>
+              </label>
+              <label class="icon-filter-chip">
+                <span class="ic-tag ic-total">∑ 总点数</span>
+                <select id="cards-icon-total" data-icon-key="total">
+                  <option value="0">不限</option>
+                  <option value="1">≥ 1</option>
+                  <option value="2">≥ 2</option>
+                  <option value="3">≥ 3</option>
+                  <option value="4">≥ 4</option>
+                  <option value="5">≥ 5</option>
+                </select>
+              </label>
+              <label class="wild-check-label" title="开启后，狂野图标 (?) 可替补任意基础属性图标的最低点数要求">
+                <input type="checkbox" id="cards-wild-counts-skill">
+                <span>狂野计入单项属性</span>
+              </label>
+              <label class="wild-check-label" title="勾选后隐藏重返狂热之夜、重返敦威治等重返扩展中的卡牌">
+                <input type="checkbox" id="cards-hide-return">
+                <span>隐藏重返卡牌</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-toolbar">
+        <div class="results-meta">
+          <span id="cards-result-summary">正在加载卡牌...</span>
+          <span id="cards-spoiler-notice" class="spoiler-badge-inline" hidden></span>
+        </div>
+        <div class="toolbar-right">
+          <div class="view-switch" role="group" aria-label="视图切换">
+            <button type="button" class="btn btn-sm is-active" id="view-mode-grid" data-mode="grid">网格</button>
+            <button type="button" class="btn btn-sm" id="view-mode-gallery" data-mode="gallery">图鉴墙</button>
+            <button type="button" class="btn btn-sm" id="view-mode-table" data-mode="table">列表</button>
+          </div>
+          <div class="pagination-bar" id="pagination-top"></div>
+        </div>
+      </div>
+
+      <div id="cards-container" class="cards-container"></div>
+      <div class="pagination-footer">
+        <div class="pagination-bar" id="pagination-bottom"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 调查员库 (Investigators) -->
+    <section id="view-investigators" class="tab-view" role="tabpanel" hidden>
+      <div class="panel inv-controls">
+        <div class="inv-top-row">
+          <div class="segmented-control" role="group" aria-label="调查员范围">
+            <button type="button" class="seg-btn is-active" id="inv-scope-core" data-scope="core">核心调查员 (79)</button>
+            <button type="button" class="seg-btn" id="inv-scope-all" data-scope="all">全部调查员卡 (111 · 含平行/异画/剧情)</button>
+          </div>
+          <div class="search-input-wrap inv-search-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="inv-search" placeholder="搜索调查员姓名、副标题、特性或牌库构筑规则..." autocomplete="off">
+          </div>
+        </div>
+        <div class="inv-filter-row">
+          <div class="faction-pills" id="inv-faction-pills">
+            <button type="button" class="faction-pill is-active" data-faction="">全部职阶</button>
+            <button type="button" class="faction-pill faction-guardian" data-faction="guardian">守护者</button>
+            <button type="button" class="faction-pill faction-seeker" data-faction="seeker">探求者</button>
+            <button type="button" class="faction-pill faction-rogue" data-faction="rogue">流浪者</button>
+            <button type="button" class="faction-pill faction-mystic" data-faction="mystic">潜修者</button>
+            <button type="button" class="faction-pill faction-survivor" data-faction="survivor">求生者</button>
+            <button type="button" class="faction-pill faction-neutral" data-faction="neutral">中立</button>
+          </div>
+          <span class="muted-meta" id="inv-count"></span>
+        </div>
+      </div>
+
+      <div id="investigators-container" class="investigators-container"></div>
+    </section>
+
+    <!-- VIEW 3: 关键词百科 (Keywords) -->
+    <section id="view-keywords" class="tab-view" role="tabpanel" hidden>
+      <div class="panel kw-controls">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="kw-search" placeholder="搜索关键词中文名、英文名、历代译名或规则说明..." autocomplete="off">
+          </div>
+          <span class="muted-meta" id="kw-count"></span>
+        </div>
+        <div class="category-pills" id="kw-category-pills" role="group" aria-label="关键词分类">
+          <button type="button" class="cat-pill is-active" data-cat="">全部类别</button>
+        </div>
+      </div>
+
+      <div id="keywords-container" class="keywords-grid"></div>
+    </section>
+
+    <!-- VIEW 4: 规则参考 (Rules Reference) -->
+    <section id="view-rules" class="tab-view" role="tabpanel" hidden>
+      <div class="panel rules-topbar">
+        <div class="rules-search-row">
+          <button type="button" id="rule-history-back" class="btn btn-ghost btn-sm" disabled>← 返回上一条</button>
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="rules-search" placeholder="全文搜索 285 条官方规则与附录（中英文标题、正文、FAQ / 第二季补充）..." autocomplete="off">
+            <button type="button" id="rules-search-clear" class="icon-clear-btn" title="清除搜索" hidden>×</button>
+          </div>
+          <span class="muted-meta" id="rules-count"></span>
+        </div>
+        <div class="alpha-jump-bar" id="rules-alpha-bar" aria-label="规则字母索引"></div>
+      </div>
+
+      <div class="rules-layout">
+        <aside class="panel rules-sidebar" aria-label="规则目录">
+          <div class="rules-toc-header">
+            <span>规则参考目录</span>
+            <button type="button" id="rules-toc-toggle" class="btn btn-ghost btn-xs">折叠</button>
+          </div>
+          <nav id="rules-toc" class="rules-toc"></nav>
+        </aside>
+        <article class="panel rules-content" id="rules-content"></article>
+      </div>
+    </section>
+
+    <!-- VIEW 5: 禁限表 (Taboo List) -->
+    <section id="view-taboo" class="tab-view" role="tabpanel" hidden>
+      <div class="panel taboo-controls">
+        <div class="taboo-version-row">
+          <span class="control-label">禁限表版本</span>
+          <div class="taboo-version-pills" id="taboo-version-bar"></div>
+        </div>
+        <div class="taboo-filter-row">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="taboo-search" placeholder="搜索当前禁限表中的卡牌名称、编号或勘误内容..." autocomplete="off">
+          </div>
+          <select id="taboo-kind-filter" aria-label="禁限类型筛选">
+            <option value="">全部变动类型</option>
+            <option value="mutated">变异 (规则文本勘误)</option>
+            <option value="chained">加费 (+XP 链锁)</option>
+            <option value="unchained">减费 (-XP 解锁)</option>
+            <option value="forbidden">禁止 (Forbidden)</option>
+          </select>
+          <select id="taboo-faction-filter" aria-label="禁限表职阶筛选">
+            <option value="">全部职阶</option>
+            <option value="guardian">守护者</option>
+            <option value="seeker">探求者</option>
+            <option value="rogue">流浪者</option>
+            <option value="mystic">潜修者</option>
+            <option value="survivor">求生者</option>
+            <option value="neutral">中立</option>
+          </select>
+          <span class="muted-meta" id="taboo-summary"></span>
+        </div>
+      </div>
+
+      <div id="taboo-container" class="taboo-list"></div>
+    </section>
+  </main>
+
+  <!-- Deck Import / Export Modal -->
+  <div id="deck-import-modal" class="modal-overlay" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-deck-modal></div>
+    <div class="modal-dialog deck-import-dialog" role="dialog" aria-modal="true" aria-labelledby="deck-import-title">
+      <div class="modal-topbar">
+        <strong id="deck-import-title">导入 / 导出牌组 JSON</strong>
+        <button type="button" id="deck-import-close-btn" class="close-x" aria-label="关闭弹窗" data-close-deck-modal>×</button>
+      </div>
+      <div class="modal-body deck-import-body">
+        <p class="muted-meta" id="deck-import-desc">粘贴游戏客户端导出的单副牌组 JSON、多副备份 JSON，或选择本地 .json 文件导入（支持多选）。</p>
+        <div class="deck-import-actions-top">
+          <label id="deck-import-file-label" class="btn btn-sm">
+            <span>选择 .json 文件…</span>
+            <input type="file" id="deck-import-file-input" accept=".json,application/json" multiple hidden>
+          </label>
+          <select id="deck-export-deck-select" class="input-select deck-export-select" hidden aria-label="选择要导出的牌组"></select>
+        </div>
+        <textarea id="deck-import-textarea" class="deck-json-textarea" rows="12" placeholder='{"name":"罗兰·班克斯","investigator_code":"01001","slots":{"01016":2,...}}'></textarea>
+        <div id="deck-import-status" class="muted-meta"></div>
+        <div class="deck-import-footer">
+          <button type="button" class="btn btn-ghost" data-close-deck-modal>关闭</button>
+          <button type="button" id="deck-import-download-btn" class="btn btn-sm" hidden>下载 .json</button>
+          <button type="button" id="deck-import-copy-btn" class="btn btn-gold" hidden>复制 JSON</button>
+          <button type="button" id="deck-import-confirm-btn" class="btn btn-gold">确认导入</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Detail Modal -->
+  <div id="card-modal" class="modal-overlay" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
+      <div class="modal-topbar">
+        <div class="modal-nav-group">
+          <button type="button" id="modal-prev-btn" class="btn btn-ghost btn-xs" title="上一张卡牌">← 上一张</button>
+          <button type="button" id="modal-next-btn" class="btn btn-ghost btn-xs" title="下一张卡牌">下一张 →</button>
+        </div>
+        <div class="modal-lang-group" role="group" aria-label="卡牌语言切换">
+          <button type="button" class="btn btn-xs is-active" data-modal-lang="zh">中文</button>
+          <button type="button" class="btn btn-xs" data-modal-lang="en">English</button>
+          <button type="button" class="btn btn-xs" data-modal-lang="bi">双语对照</button>
+        </div>
+        <button type="button" id="modal-close-btn" class="close-x" aria-label="关闭弹窗" data-close-modal>×</button>
+      </div>
+      <div id="card-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Right-Side Keyword Quick-Reference Drawer -->
+  <div id="kw-drawer" class="drawer-overlay" hidden aria-hidden="true">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer-panel" role="complementary" aria-labelledby="drawer-kw-title">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-cat" id="drawer-kw-cat"></span>
+          <h2 id="drawer-kw-title"></h2>
+          <p class="drawer-en" id="drawer-kw-en"></p>
+        </div>
+        <button type="button" class="close-x" id="drawer-close-btn" aria-label="关闭抽屉" data-close-drawer>×</button>
+      </div>
+      <div class="drawer-body" id="drawer-kw-body"></div>
+      <div class="drawer-footer">
+        <button type="button" id="drawer-filter-cards" class="btn btn-gold">在图鉴中筛选此关键词卡牌</button>
+        <button type="button" id="drawer-open-encyclopedia" class="btn btn-ghost">在关键词百科中打开</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Full-Resolution Card Art Lightbox -->
+  <div id="art-lightbox" class="lightbox-overlay" hidden aria-hidden="true">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame" role="dialog" aria-modal="true" aria-label="高清卡图预览">
+      <button type="button" id="lightbox-close-btn" class="close-x lightbox-close" aria-label="关闭大图" data-close-lightbox>×</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <footer class="site-footer">
+    <p>阿卡姆图书馆 (Arkham Library) · 离线零依赖单页图鉴 · 仅收录官方卡牌、关键词、Rules Reference &amp; FAQ / 第二季更新说明</p>
+  </footer>
+
+  <script src="./data-bundle.js"></script>
+  <script src="./filters.js"></script>
+  <script src="./deck_rules.js"></script>
+  <script src="./deck_store.js"></script>
+  <script src="./deck_builder.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5475 @@
+{
+  "counts": {
+    "official_base_cards": 6047,
+    "taboo_rows": 559,
+    "season2_cards": 478,
+    "packs": 114,
+    "cycles": 19,
+    "encounter_sets": 387
+  },
+  "boolean_flags": {
+    "double_sided": 1958,
+    "victory": 768,
+    "is_unique": 766,
+    "hidden": 350,
+    "permanent": 99,
+    "exile": 16,
+    "starts_in_play": 4,
+    "customization_options": 16,
+    "exceptional": 28,
+    "vengeance": 20,
+    "myriad": 25,
+    "starts_in_hand": 1
+  },
+  "icons": {
+    "action": 3495,
+    "reaction": 1449,
+    "willpower": 1391,
+    "per_investigator": 1140,
+    "agility": 1059,
+    "combat": 968,
+    "intellect": 955,
+    "fast": 755,
+    "skull": 710,
+    "tablet": 693,
+    "cultist": 689,
+    "elder_thing": 669,
+    "free": 610,
+    "elder_sign": 342,
+    "curse": 247,
+    "auto_fail": 210,
+    "bless": 199,
+    "Elite": 190,
+    "Cultist": 143,
+    "Ally": 142,
+    "wild": 134,
+    "seeker": 121,
+    "mystic": 121,
+    "survivor": 117,
+    "rogue": 104,
+    "guardian": 103,
+    "Spell": 87,
+    "Item": 77,
+    "codex": 72,
+    "frost": 70,
+    "blood": 65,
+    "Monster": 63,
+    "Tome": 45,
+    "Firearm": 44,
+    "Guest": 36,
+    "Criminal": 35,
+    "Casino": 34,
+    "night": 34,
+    "Spectral": 31,
+    "Relic": 29,
+    "Humanoid": 28,
+    "Geist": 27,
+    "Tool": 26,
+    "Scientist": 26,
+    "day": 26,
+    "Unstable": 24,
+    "Suspect": 24,
+    "Witch": 24,
+    "Bystander": 22,
+    "Weapon": 21,
+    "Ancient": 21,
+    "Glyph": 21,
+    "Stable": 20,
+    "Hex": 20,
+    "Ritual": 20,
+    "tdc_rune_x": 20,
+    "Insect": 20,
+    "Lair": 19,
+    "Dark": 19,
+    "Civilian": 19,
+    "Coterie": 18,
+    "Cave": 18,
+    "Extradimensional": 18,
+    "Abomination": 18,
+    "Ghoul": 17,
+    "Traits": 17,
+    "Insight": 17,
+    "Serpent": 17,
+    "Bayou": 17,
+    "tdc_rune_s": 16,
+    "tdc_rune_e": 16,
+    "tdc_rune_o": 14,
+    "Oozified": 14,
+    "Possessed": 14,
+    "seal_a": 14,
+    "seal_c": 14,
+    "seal_b": 14,
+    "seal_d": 14,
+    "seal_e": 14,
+    "Shattered": 13,
+    "Ooze": 13,
+    "Present": 13,
+    "Charm": 12,
+    "Sanctum": 12,
+    "tdc_rune_q": 12,
+    "tdc_rune_u": 12,
+    "tdc_rune_d": 12,
+    "Resident": 12,
+    "Illicit": 11,
+    "Tactic": 11,
+    "Cursed": 11,
+    "Blessed": 11,
+    "Creature": 11,
+    "Omen": 11,
+    "Manifold": 11,
+    "Mask": 11,
+    "Hideout": 11,
+    "Abandoned": 10,
+    "Outsider": 10,
+    "Spider": 10,
+    "tdc_rune_w": 10,
+    "tdc_rune_k": 10,
+    "tdc_rune_t": 10,
+    "tdc_rune_m": 10,
+    "tdc_rune_b": 10,
+    "tdc_rune_p": 10,
+    "Summit": 10,
+    "tdc_rune_f": 10,
+    "Future": 10,
+    "Composure": 10,
+    "Resolute": 10,
+    "Melee": 9,
+    "Trait": 9,
+    "Cthulhu": 9,
+    "Expedition": 9,
+    "Innocent": 9,
+    "Past": 9,
+    "Bog": 9,
+    "Wilderness": 8,
+    "tdc_rune_z": 8,
+    "tdc_rune_y": 8,
+    "tdc_rune_c": 8,
+    "tdc_rune_l": 8,
+    "tdc_rune_n": 8,
+    "Miskatonic": 8,
+    "Brotherhood": 8,
+    "Mutated": 8,
+    "Byakhee": 8,
+    "Dormant": 8,
+    "Hazard": 7,
+    "Trick": 7,
+    "Ranged": 7,
+    "Port": 7,
+    "Stowaway": 7,
+    "Passageway": 7,
+    "Enraged": 7,
+    "Power": 7,
+    "Terror": 7,
+    "Fortune": 7,
+    "Science": 7,
+    "Trap": 7,
+    "Lead": 7,
+    "Eidolon": 7,
+    "Altered": 7,
+    "Conspirator": 6,
+    "Dilemma": 6,
+    "Otherworld": 6,
+    "Spirit": 6,
+    "Staff": 6,
+    "Arkham": 6,
+    "tdc_rune_r": 6,
+    "tdc_rune_j": 6,
+    "Artifact": 6,
+    "Sorcerer": 6,
+    "Game": 6,
+    "Distortion": 6,
+    "Unbroken": 6,
+    "Risen": 5,
+    "Vehicle": 5,
+    "Covenant": 5,
+    "Madness": 5,
+    "Supply": 5,
+    "Basement": 5,
+    "Vault": 5,
+    "Upgrade": 5,
+    "Hunter": 5,
+    "Curse": 5,
+    "Occult": 5,
+    "Portal": 5,
+    "per_invesetigator": 5,
+    "Sunken": 5,
+    "Central": 4,
+    "Ocean": 4,
+    "Obstacle": 4,
+    "Innate": 4,
+    "Gug": 4,
+    "Zoog": 4,
+    "tdc_rune_v": 4,
+    "tdc_rune_g": 4,
+    "Ruined": 4,
+    "Gambit": 4,
+    "Scholar": 4,
+    "Performer": 4,
+    "Socialite": 4,
+    "Police": 4,
+    "Void": 4,
+    "Footwear": 4,
+    "Dinosaur": 4,
+    "Jungle": 4,
+    "Cairo": 4,
+    "Private": 4,
+    "Rail": 4,
+    "Armor": 3,
+    "Road": 3,
+    "Coastal": 3,
+    "Yithian": 3,
+    "Ruins": 3,
+    "Vale": 3,
+    "Depths": 3,
+    "Research": 3,
+    "Seafloor": 3,
+    "Improvised": 3,
+    "Clairvoyant": 3,
+    "Dreamer": 3,
+    "Assistant": 3,
+    "Drifter": 3,
+    "Saturnite": 3,
+    "Prop": 3,
+    "Set": 3,
+    "Nightgaunt": 3,
+    "intellent": 3,
+    "Talent": 3,
+    "Unlit": 3,
+    "Clothing": 2,
+    "Practiced": 2,
+    "Surface": 2,
+    "City": 2,
+    "Woods": 2,
+    "Steps": 2,
+    "Graveyard": 2,
+    "tdc_rune_i": 2,
+    "tdc_rune_h": 2,
+    "tdc_rune_a": 2,
+    "Artist": 2,
+    "Wayfarer": 2,
+    "Civic": 2,
+    "Chosen": 2,
+    "Entrepreneur": 2,
+    "Believer": 2,
+    "Detective": 2,
+    "Warden": 2,
+    "Veteran": 2,
+    "Reporter": 2,
+    "Pact": 2,
+    "Tarot": 2,
+    "Cosmos": 2,
+    "Castle": 2,
+    "Restricted": 2,
+    "Evidence": 2,
+    "Desert": 2,
+    "Prison": 2,
+    "Rival": 2,
+    "Field": 2,
+    "Colour": 2,
+    "Flora": 2,
+    "Rot": 2,
+    "Shoggoth": 2,
+    "Broken": 2,
+    "Favor": 2,
+    "Havana": 1,
+    "Haunted": 1,
+    "Tower": 1,
+    "Midtown": 1,
+    "Innsmouth": 1,
+    "Injury": 1,
+    "Campsite": 1,
+    "weapon": 1,
+    "relic": 1,
+    "Ghast": 1,
+    "Rooftop": 1,
+    "aciton": 1,
+    "Medic": 1,
+    "Agency": 1,
+    "knowledge": 1,
+    "Public": 1,
+    "Hall": 1,
+    "Plot": 1,
+    "Providence": 1,
+    "atuo_fail": 1,
+    "basement": 1,
+    "per_inverstigator": 1,
+    "rouge": 1,
+    "reation": 1,
+    "Leads": 1,
+    "Forest": 1,
+    "name": 1,
+    "Blight": 1,
+    "Objective": 1
+  },
+  "bold_en_top80": [
+    [
+      "Forced",
+      1861
+    ],
+    [
+      "Revelation",
+      889
+    ],
+    [
+      "Objective",
+      420
+    ],
+    [
+      "Parley.",
+      231
+    ],
+    [
+      "Fight.",
+      208
+    ],
+    [
+      "Spawn",
+      186
+    ],
+    [
+      "(→R1)",
+      168
+    ],
+    [
+      "Prey",
+      116
+    ],
+    [
+      "Investigate.",
+      110
+    ],
+    [
+      "Deckbuilding Requirements",
+      103
+    ],
+    [
+      "(→R2)",
+      102
+    ],
+    [
+      "Resign.",
+      98
+    ],
+    [
+      "Deckbuilding Options",
+      98
+    ],
+    [
+      "Deck Size",
+      92
+    ],
+    [
+      "Evade.",
+      67
+    ],
+    [
+      "(→R3)",
+      53
+    ],
+    [
+      "Fight",
+      53
+    ],
+    [
+      "Haunted",
+      48
+    ],
+    [
+      "(Continued on reverse side.)",
+      37
+    ],
+    [
+      "Explore.",
+      28
+    ],
+    [
+      "(→R4)",
+      25
+    ],
+    [
+      "Investigate",
+      24
+    ],
+    [
+      "Shift",
+      22
+    ],
+    [
+      "Otherwise:",
+      18
+    ],
+    [
+      "Move.",
+      18
+    ],
+    [
+      "Conviction",
+      18
+    ],
+    [
+      "Doubt",
+      18
+    ],
+    [
+      "Setup",
+      14
+    ],
+    [
+      "Victory X",
+      13
+    ],
+    [
+      "Evade",
+      13
+    ],
+    [
+      "circle",
+      13
+    ],
+    [
+      "(Night [night])",
+      13
+    ],
+    [
+      "Move",
+      12
+    ],
+    [
+      "killed",
+      12
+    ],
+    [
+      "Cosmos",
+      12
+    ],
+    [
+      "If this agenda advanced by reaching its doom threshold:",
+      11
+    ],
+    [
+      "Blob 3.",
+      10
+    ],
+    [
+      "If this agenda advanced because you completed its objective:",
+      10
+    ],
+    [
+      "(→R5)",
+      9
+    ],
+    [
+      "parley",
+      9
+    ],
+    [
+      "insane",
+      9
+    ],
+    [
+      "victory X",
+      9
+    ],
+    [
+      "Circle.",
+      9
+    ],
+    [
+      "Replicate",
+      9
+    ],
+    [
+      "(Day [day])",
+      9
+    ],
+    [
+      "Do not read until this ghost is \"banished.\"",
+      8
+    ],
+    [
+      "Timed",
+      7
+    ],
+    [
+      "Act 2 Setup.",
+      7
+    ],
+    [
+      "Deck size",
+      6
+    ],
+    [
+      "Act 2 Setup",
+      5
+    ],
+    [
+      "(→R6)",
+      5
+    ],
+    [
+      "Secondary Class Choice",
+      5
+    ],
+    [
+      "Deck Size:",
+      5
+    ],
+    [
+      "Deckbuilding Options:",
+      5
+    ],
+    [
+      "Act 3 Setup",
+      5
+    ],
+    [
+      "End of game scoring:",
+      5
+    ],
+    [
+      "Setup:",
+      5
+    ],
+    [
+      "Vengeance 1",
+      4
+    ],
+    [
+      "Oriab Setup",
+      4
+    ],
+    [
+      "Mnar Setup",
+      4
+    ],
+    [
+      "Forbidden Lands Setup",
+      4
+    ],
+    [
+      "Timeless Realm Setup",
+      4
+    ],
+    [
+      "Additional Requirements",
+      4
+    ],
+    [
+      "Deckbuilding Restrictions",
+      4
+    ],
+    [
+      "Starting Play Area",
+      4
+    ],
+    [
+      "Opening Hand",
+      4
+    ],
+    [
+      "Blob X",
+      4
+    ],
+    [
+      "Parley",
+      4
+    ],
+    [
+      "Act 3 Setup.",
+      4
+    ],
+    [
+      "([codex] Ω)",
+      4
+    ],
+    [
+      "In either case:",
+      3
+    ],
+    [
+      "Additional Setup",
+      3
+    ],
+    [
+      "Bonus Experience",
+      3
+    ],
+    [
+      "Engage.",
+      3
+    ],
+    [
+      "Victory 2.",
+      3
+    ],
+    [
+      "If it is act 4, read the following:",
+      3
+    ],
+    [
+      "Victory 0",
+      3
+    ],
+    [
+      "Past",
+      3
+    ],
+    [
+      "([codex] Ф)",
+      3
+    ],
+    [
+      "([codex] Σ)",
+      3
+    ]
+  ],
+  "bold_zh_top80": [
+    [
+      "强制",
+      1649
+    ],
+    [
+      "显现",
+      779
+    ],
+    [
+      "目标",
+      371
+    ],
+    [
+      "攻击",
+      226
+    ],
+    [
+      "谈判",
+      210
+    ],
+    [
+      "生成",
+      182
+    ],
+    [
+      "強制",
+      174
+    ],
+    [
+      "(→结局1)",
+      136
+    ],
+    [
+      "调查",
+      117
+    ],
+    [
+      "猎物",
+      112
+    ],
+    [
+      "牌库构建选项：",
+      101
+    ],
+    [
+      "顯現",
+      96
+    ],
+    [
+      "牌库构建需求",
+      94
+    ],
+    [
+      "撤退",
+      93
+    ],
+    [
+      "牌库卡牌张数：",
+      81
+    ],
+    [
+      "躲避",
+      73
+    ],
+    [
+      "(→结局2)",
+      70
+    ],
+    [
+      "闹鬼",
+      48
+    ],
+    [
+      "(→结局3)",
+      46
+    ],
+    [
+      "目標",
+      46
+    ],
+    [
+      "(继续阅读背面。)",
+      37
+    ],
+    [
+      "探索",
+      30
+    ],
+    [
+      "移动",
+      24
+    ],
+    [
+      "攻击。",
+      24
+    ],
+    [
+      "胜利X",
+      23
+    ],
+    [
+      "阵法",
+      22
+    ],
+    [
+      "談判",
+      21
+    ],
+    [
+      "变换",
+      20
+    ],
+    [
+      "(→结局4)",
+      19
+    ],
+    [
+      "(→結局1)",
+      19
+    ],
+    [
+      "(→結局2)",
+      19
+    ],
+    [
+      "否则：",
+      18
+    ],
+    [
+      "确信",
+      18
+    ],
+    [
+      "疑惑",
+      18
+    ],
+    [
+      "简单/普通",
+      15
+    ],
+    [
+      "困难/专家",
+      15
+    ],
+    [
+      "(黑夜[night])",
+      13
+    ],
+    [
+      "场景2冒险设置",
+      12
+    ],
+    [
+      "阵亡",
+      12
+    ],
+    [
+      "发疯",
+      12
+    ],
+    [
+      "宇宙",
+      12
+    ],
+    [
+      "牌库卡片张数：",
+      12
+    ],
+    [
+      "调查。",
+      11
+    ],
+    [
+      "如果本密謀因為達到毀滅目標值而推進：",
+      10
+    ],
+    [
+      "如果本密謀因為目標完成而推進：",
+      10
+    ],
+    [
+      "结局2",
+      10
+    ],
+    [
+      "复制",
+      9
+    ],
+    [
+      "软泥3。",
+      9
+    ],
+    [
+      "攻擊",
+      9
+    ],
+    [
+      "谈判。",
+      9
+    ],
+    [
+      "场景3设置",
+      9
+    ],
+    [
+      "冒險設置",
+      9
+    ],
+    [
+      "(白日[day])",
+      9
+    ],
+    [
+      "(→结局5)",
+      8
+    ],
+    [
+      "牌组卡牌张数：",
+      8
+    ],
+    [
+      "牌组构建需求",
+      8
+    ],
+    [
+      "本幽灵被“驱除”之前，请勿阅读下文。",
+      8
+    ],
+    [
+      "结局1",
+      8
+    ],
+    [
+      "躲避。",
+      7
+    ],
+    [
+      "限时",
+      7
+    ],
+    [
+      "选择次级职阶：",
+      5
+    ],
+    [
+      "附加需求：",
+      5
+    ],
+    [
+      "冒险设置",
+      5
+    ],
+    [
+      "獵物",
+      5
+    ],
+    [
+      "（结局1）",
+      5
+    ],
+    [
+      "(→結局3)",
+      5
+    ],
+    [
+      "游戏结束计分：",
+      5
+    ],
+    [
+      "冒险设置：",
+      5
+    ],
+    [
+      "(→结局6)",
+      4
+    ],
+    [
+      "复仇1",
+      4
+    ],
+    [
+      "奥瑞巴岛冒险设置",
+      4
+    ],
+    [
+      "米纳尔冒险设置",
+      4
+    ],
+    [
+      "禁闭之地冒险设置",
+      4
+    ],
+    [
+      "永恒王国冒险设置",
+      4
+    ],
+    [
+      "牌库构建限制：",
+      4
+    ],
+    [
+      "起始游戏区域",
+      4
+    ],
+    [
+      "起始手牌",
+      4
+    ],
+    [
+      "如果是第一次推進本場景，閱讀以下文本：",
+      4
+    ],
+    [
+      "不論這是第幾次推進本場景，閱讀以下文本：",
+      4
+    ],
+    [
+      "如果你在B组：",
+      4
+    ]
+  ],
+  "single_word_kw_en_top120": [
+    [
+      "Hunter",
+      140
+    ],
+    [
+      "Peril",
+      66
+    ],
+    [
+      "Uses (3 charges)",
+      40
+    ],
+    [
+      "Retaliate",
+      38
+    ],
+    [
+      "Aloof",
+      32
+    ],
+    [
+      "Permanent",
+      29
+    ],
+    [
+      "Uses (4 charges)",
+      27
+    ],
+    [
+      "Surge",
+      25
+    ],
+    [
+      "Fast",
+      24
+    ],
+    [
+      "Veiled",
+      22
+    ],
+    [
+      "Massive",
+      19
+    ],
+    [
+      "Uses (3 supplies)",
+      19
+    ],
+    [
+      "Uses (3 secrets)",
+      18
+    ],
+    [
+      "Uses (4 secrets)",
+      15
+    ],
+    [
+      "Uses (3 ammo)",
+      14
+    ],
+    [
+      "Concealed 1",
+      13
+    ],
+    [
+      "Exceptional",
+      13
+    ],
+    [
+      "Uses (4 ammo)",
+      12
+    ],
+    [
+      "Alert",
+      11
+    ],
+    [
+      "Road 1",
+      11
+    ],
+    [
+      "Check Campaign Log",
+      10
+    ],
+    [
+      "Myriad",
+      10
+    ],
+    [
+      "Uses (4 supplies)",
+      8
+    ],
+    [
+      "Uses (5 ammo)",
+      8
+    ],
+    [
+      "Uses (2 ammo)",
+      8
+    ],
+    [
+      "Cannot be discarded",
+      8
+    ],
+    [
+      "Advanced",
+      8
+    ],
+    [
+      "Researched",
+      7
+    ],
+    [
+      "Draw 3 cards",
+      5
+    ],
+    [
+      "Concealed 2",
+      4
+    ],
+    [
+      "Uses (5 charges)",
+      4
+    ],
+    [
+      "Multiplayer only",
+      4
+    ],
+    [
+      "Advance the act",
+      3
+    ],
+    [
+      "Uses (6 supplies)",
+      3
+    ],
+    [
+      "Campaign Mode only",
+      3
+    ],
+    [
+      "Flip this agenda",
+      3
+    ],
+    [
+      "Uses (9 charges)",
+      3
+    ],
+    [
+      "Elusive",
+      3
+    ],
+    [
+      "Warring",
+      3
+    ],
+    [
+      "Gain 10 resources",
+      3
+    ],
+    [
+      "Uses (6 ammo)",
+      3
+    ],
+    [
+      "Cancel that attack",
+      3
+    ],
+    [
+      "Patrol (The Farmhouse)",
+      3
+    ],
+    [
+      "Uses (6 charges)",
+      3
+    ],
+    [
+      "Gain 3 resources",
+      3
+    ],
+    [
+      "Customizable",
+      2
+    ],
+    [
+      "Vehicle",
+      2
+    ],
+    [
+      "Road 2",
+      2
+    ],
+    [
+      "Road 3",
+      2
+    ],
+    [
+      "Uses (0 charges)",
+      2
+    ],
+    [
+      "Swarming 2",
+      2
+    ],
+    [
+      "Swarming 1",
+      2
+    ],
+    [
+      "Uses (2 secrets)",
+      2
+    ],
+    [
+      "Uses (2 charges)",
+      2
+    ],
+    [
+      "Uses (2 supplies)",
+      2
+    ],
+    [
+      "Uses (5 secrets)",
+      2
+    ],
+    [
+      "Draw 2 cards",
+      2
+    ],
+    [
+      "Bonded (Hank Samson)",
+      2
+    ],
+    [
+      "Concealed 5",
+      1
+    ],
+    [
+      "Concealed 4",
+      1
+    ],
+    [
+      "Uses (3 tickets)",
+      1
+    ],
+    [
+      "Uses (0 secrets)",
+      1
+    ],
+    [
+      "Investigators cannot parley",
+      1
+    ],
+    [
+      "Uses (8 ammo)",
+      1
+    ],
+    [
+      "Bonded (Dream Diary)",
+      1
+    ],
+    [
+      "Bonded (Gate Box)",
+      1
+    ],
+    [
+      "Bonded (Stargazing)",
+      1
+    ],
+    [
+      "Uses (9 resources)",
+      1
+    ],
+    [
+      "Bonded (Empty Vessel)",
+      1
+    ],
+    [
+      "Bonded (Summoned Hound)",
+      1
+    ],
+    [
+      "Bonded (Nightmare Bauble)",
+      1
+    ],
+    [
+      "Uses (3 chances)",
+      1
+    ],
+    [
+      "Uses (0 resources)",
+      1
+    ],
+    [
+      "Uses (0 evidence)",
+      1
+    ],
+    [
+      "Uses (12 ammo)",
+      1
+    ],
+    [
+      "Bonded (Hallowed Mirror)",
+      1
+    ],
+    [
+      "Bonded (Occult Lexicon)",
+      1
+    ],
+    [
+      "Uses (0 shards)",
+      1
+    ],
+    [
+      "Uses (3 portents)",
+      1
+    ],
+    [
+      "Uses (4 truths)",
+      1
+    ],
+    [
+      "Investigators cannot resign",
+      1
+    ],
+    [
+      "Replacement",
+      1
+    ],
+    [
+      "Uses (3 renown)",
+      1
+    ],
+    [
+      "Gain 2 resources",
+      1
+    ],
+    [
+      "Uses (1 arrow)",
+      1
+    ],
+    [
+      "Uses (4 brilliance)",
+      1
+    ],
+    [
+      "Flip this card",
+      1
+    ],
+    [
+      "Each investigator resigns",
+      1
+    ],
+    [
+      "Bonded (Ravenous Myconid)",
+      1
+    ],
+    [
+      "Uses (6 offerings)",
+      1
+    ],
+    [
+      "Uses (3 durability)",
+      1
+    ],
+    [
+      "Uses (1 charge)",
+      1
+    ]
+  ],
+  "zh_kw_translations": {
+    "Hunter.": {
+      "猎手。": 65,
+      "獵手。": 8,
+      "猎物。": 1,
+      "如果场上没有宴会宾客，将本卡牌放回冒险参考卡牌下方，然后随机选择一张新的令人作呕的现实卡牌结算。否则，阅读下列内容：": 1,
+      "猎手": 1
+    },
+    "Peril.": {
+      "险境。": 54,
+      "禍害。": 9,
+      "险境": 2
+    },
+    "Max 1 committed per skill test.": {
+      "每次技能检定最多投入1张。": 46,
+      "每次检定最多投入1张。": 1
+    },
+    "Fast. Play only during your turn.": {
+      "快速。只能在你回合期间打出。": 32,
+      "快速。只能在你的回合期间打出。": 8,
+      "快速。只可在你的回合期间打出。": 2,
+      "快速。只能在你的回合打出。": 1
+    },
+    "Uses (3 charges).": {
+      "使用(3充能)。": 39
+    },
+    "Hunter. Retaliate.": {
+      "猎手。反击。": 25,
+      "獵手。反擊。": 3,
+      "猎手。反击": 1
+    },
+    "Permanent.": {
+      "永久。": 28
+    },
+    "Peril. Hidden.": {
+      "险境。隐私。": 26
+    },
+    "Retaliate.": {
+      "反击。": 20,
+      "反擊。": 4,
+      "反击": 1
+    },
+    "Uses (4 charges).": {
+      "使用(4充能)。": 25
+    },
+    "Surge.": {
+      "涌动。": 23,
+      "湧動。": 1
+    },
+    "Fast.": {
+      "快速。": 24
+    },
+    "Veiled.": {
+      "掩藏。": 22
+    },
+    "Uses (3 supplies).": {
+      "使用(3补给)。": 19
+    },
+    "Massive.": {
+      "庞大。": 17,
+      "巨型。": 1
+    },
+    "Uses (3 secrets).": {
+      "使用(3秘密)。": 18
+    },
+    "Aloof. Hunter.": {
+      "冷漠。猎手。": 17
+    },
+    "Uses (4 secrets).": {
+      "使用(4秘密)。": 15
+    },
+    "Aloof.": {
+      "冷漠。": 14
+    },
+    "Limit 1 per investigator.": {
+      "每位调查员仅限1张。": 14
+    },
+    "Uses (3 ammo).": {
+      "使用(3子弹)。": 13,
+      "使用(3子彈)。": 1
+    },
+    "Exceptional.": {
+      "卓越。": 13
+    },
+    "Road 1.": {
+      "道路1。": 11
+    },
+    "Hunter. Massive.": {
+      "猎手。庞大。": 7,
+      "猎手。 庞大。": 2,
+      "獵手。龐大。": 1
+    },
+    "Uses (4 ammo).": {
+      "使用(4子弹)。": 10
+    },
+    "Myriad.": {
+      "多重。": 10
+    },
+    "Alert.": {
+      "警戒。": 9
+    },
+    "Uses (4 supplies).": {
+      "使用(4补给)。": 7,
+      "使用(4補給)。": 1
+    },
+    "Play only as your first action.": {
+      "只能作为你的第一个行动打出。": 6,
+      "只可作为你的第一个行动打出。": 2
+    },
+    "Uses (5 ammo).": {
+      "使用(5子弹)。": 8
+    },
+    "Limit 1 per deck.": {
+      "每套牌库仅限1张。": 5,
+      "每套牌库仅限一张。": 3
+    },
+    "Uses (2 ammo).": {
+      "使用(2子弹)。": 8
+    },
+    "Cannot be discarded.": {
+      "不能被丟棄。": 8
+    },
+    "Advanced.": {
+      "进阶。": 8
+    },
+    "Lily Chen deck only. Permanent.": {
+      "陈丽丽牌库专用。永久。": 8
+    },
+    "Permanent. Exceptional.": {
+      "永久。卓越。": 7
+    },
+    "Researched.": {
+      "研究完成。": 4,
+      "研究完成。<i>(FAQ v2.0)</i>": 3
+    },
+    "Permanent. Limit 1 per deck.": {
+      "永久。每套牌库仅限1张。": 7
+    },
+    "Alert. Hunter.": {
+      "警戒。猎手。": 6
+    },
+    "Hunter. Massive. Retaliate.": {
+      "猎手。庞大。反击。": 6
+    },
+    "Aloof. Retaliate.": {
+      "冷漠。反击。": 5,
+      "冷漠。反擊。": 1
+    },
+    "Alert. Retaliate.": {
+      "警戒。反击。": 5,
+      "警戒。反擊。": 1
+    },
+    "Massive. Retaliate.": {
+      "庞大。反击。": 3,
+      "龐大。反擊。": 2,
+      "庞大。": 1
+    },
+    "Elusive. Hunter.": {
+      "逃逸。猎手。": 6
+    },
+    "Partner. Uses (3 secrets).": {
+      "伙伴。使用(3秘密)。": 6
+    },
+    "Aloof. Patrol (clockwise).": {
+      "冷漠。巡邏(順時針)。": 5
+    },
+    "Attach to your location.": {
+      "附属到你所在地点。": 5
+    },
+    "Roland Banks deck only. Permanent.": {
+      "罗兰·班克斯牌库专用。永久。": 5
+    },
+    "Lola Hayes deck only. Replacement.": {
+      "萝拉·海耶斯牌库专用。替换。": 5
+    },
+    "Bonded (Rod of Carnamagos).": {
+      "绑定(卡纳玛戈斯之杖)。": 5
+    },
+    "Alert. Hunter. Retaliate.": {
+      "警戒。猎手。反击。": 4
+    },
+    "Concealed 2.": {
+      "隐匿2。": 4
+    },
+    "Concealed 1.": {
+      "隐匿1。": 4
+    },
+    "Uses (5 charges).": {
+      "使用(5充能)。": 3,
+      "使用(4充能)。": 1
+    },
+    "Myriad. Fast.": {
+      "多重。快速。": 3,
+      "多重。 快速。": 1
+    },
+    "Multiplayer only.": {
+      "多人游戏专用。": 4
+    },
+    "Aloof. Patrol (counterclockwise).": {
+      "冷漠。巡邏(逆時針)。": 4
+    },
+    "You have 1 additional arcane slot.": {
+      "你拥有额外1个法术槽位。": 3,
+      "你拥有1个额外的法术槽位。": 1
+    },
+    "Fast. Play after you defeat an enemy.": {
+      "快速。在你击败一个敌人后打出。": 4
+    },
+    "Partner. Uses (3 supplies).": {
+      "伙伴。使用(3补给)。": 4
+    },
+    "Alert. Hunter. Massive. Retaliate.": {
+      "警戒。猎手。庞大。反击。": 2,
+      "警戒。猎手。巨型。反击。": 1
+    },
+    "Uses (6 supplies).": {
+      "使用(6补给)。": 3
+    },
+    "Campaign Mode only.": {
+      "剧本模式专用。": 3
+    },
+    "Peril. Hidden. Hunter.": {
+      "险境。隐私。猎手。": 3
+    },
+    "Bonded (Miss Doyle). Fast.": {
+      "绑定(道尔女士)。快速。": 3
+    },
+    "Uses (9 charges).": {
+      "使用(9充能)。": 3
+    },
+    "Marie Lambeau deck only.": {
+      "玛丽·朗博牌库专用。": 3
+    },
+    "Surge. Peril.": {
+      "涌动。险境。": 3
+    },
+    "Elusive.": {
+      "逃逸。": 3
+    },
+    "Aloof. Warring.": {
+      "冷漠。交兵。": 3
+    },
+    "Warring.": {
+      "交兵。": 3
+    },
+    "Gain 10 resources.": {
+      "获得10资源。": 3
+    },
+    "Fast. Play after a phase begins.": {
+      "快速。在一个阶段开始后打出。": 3
+    },
+    "Uses (6 ammo).": {
+      "使用(6子弹)。": 3
+    },
+    "Researched. Uses (3 charges).": {
+      "研究完成。<i>(FAQ v2.0)</i>使用(3充能)。": 3
+    },
+    "Campaign Mode only. Peril. Hidden.": {
+      "剧本模式专用。险境。隐私。": 3
+    },
+    "Each copy of Ancient Evils gains surge.": {
+      "每张远古恶魔获得涌动。": 3
+    },
+    "Each investigator cannot discover clues.": {
+      "每位调查员均不能发现线索。": 3
+    },
+    "Exceptional. Uses (0 charges).": {
+      "卓越。使用(0充能)。": 3
+    },
+    "Researched. Uses (4 secrets).": {
+      "研究完成。使用(4秘密)。": 3
+    },
+    "Researched. Limit 1 per deck.": {
+      "研究完成。每套牌库仅限1张。": 3
+    },
+    "Uses (6 charges).": {
+      "使用(6充能)。": 3
+    },
+    "Gain 3 resources.": {
+      "获得3资源。": 3
+    },
+    "Peril. Surge.": {
+      "险境。涌动。": 2
+    },
+    "Amina Zidane deck only.": {
+      "阿米娜·齐达内牌库专用。": 2
+    },
+    "Customizable.": {
+      "定制。": 2
+    },
+    "Customizable. Limit 1 per investigator.": {
+      "定制。每位调查员仅限1张。": 2
+    },
+    "Vehicle.": {
+      "载具。": 2
+    },
+    "Max 1 committed per test.": {
+      "每次技能检定最多投入1张。": 2
+    },
+    "Road 2.": {
+      "道路2。": 2
+    },
+    "Road 3.": {
+      "道路3。": 2
+    },
+    "Fast. Uses (4 ammo).": {
+      "快速。使用(4子弹)。": 2
+    },
+    "Trish Scarborough deck only.": {
+      "特里希·斯卡波罗牌库专用。": 2
+    },
+    "Dexter Drake deck only.": {
+      "戴克斯特·德雷克牌库专用。": 2
+    },
+    "Silas Marsh deck only.": {
+      "塞拉斯·马什牌库专用。": 2
+    },
+    "Uses (0 charges).": {
+      "使用(0充能)。": 2
+    },
+    "Swarming 2.": {
+      "蜂拥2。": 2
+    },
+    "Swarming 1.": {
+      "蜂拥1。": 2
+    },
+    "Your maximum hand size is reduced by 3.": {
+      "你的手牌上限减少3张。": 2
+    },
+    "Tommy Muldoon deck only. Uses (2 ammo).": {
+      "托米·马尔登牌库专用。使用(2子弹)。": 2
+    }
+  },
+  "ch2_short_lines": [
+    [
+      "Max 1 committed per skill test.",
+      14
+    ],
+    [
+      "Uses (4 charges).",
+      6
+    ],
+    [
+      "Fast. Play only during your turn.",
+      6
+    ],
+    [
+      "Uses (3 charges).",
+      5
+    ],
+    [
+      "Limit 1 per investigator.",
+      4
+    ],
+    [
+      "Uses (4 secrets).",
+      4
+    ],
+    [
+      "Uses (4 ammo).",
+      4
+    ],
+    [
+      "Permanent.",
+      4
+    ],
+    [
+      "Hunter.",
+      4
+    ],
+    [
+      "Hunter. Prey (most sealed [blood] tokens).",
+      4
+    ],
+    [
+      "André Patel deck only.",
+      3
+    ],
+    [
+      "Researched. Uses (4 secrets).",
+      3
+    ],
+    [
+      "You get +1 [willpower].",
+      3
+    ],
+    [
+      "Hunter. Retaliate.",
+      3
+    ],
+    [
+      "Attach to a [[Firearm]] asset you control.",
+      3
+    ],
+    [
+      "Peril.",
+      3
+    ],
+    [
+      "Elusive. Hunter.",
+      3
+    ],
+    [
+      "<b>Spawn</b> - Any empty location.",
+      3
+    ],
+    [
+      "Exceptional.",
+      2
+    ],
+    [
+      "Fast.",
+      2
+    ],
+    [
+      "You get +1 [intellect] while investigating.",
+      2
+    ],
+    [
+      "Permanent. Limit 1 per deck.",
+      2
+    ],
+    [
+      "You get +1 [agility].",
+      2
+    ],
+    [
+      "Uses (3 supplies).",
+      2
+    ],
+    [
+      "Uses (3 ammo).",
+      2
+    ],
+    [
+      "You get +1 [combat].",
+      2
+    ],
+    [
+      "Discover 1 clue at your location.",
+      2
+    ],
+    [
+      "You get +1 [intellect].",
+      2
+    ],
+    [
+      "Aloof.",
+      2
+    ],
+    [
+      "[skull] -X. X is the current act number.",
+      2
+    ],
+    [
+      "Aloof. Doomed.",
+      2
+    ],
+    [
+      "Alert. Massive. Predator. Retaliate.",
+      2
+    ],
+    [
+      "Hunter. Predator. Retaliate.",
+      2
+    ],
+    [
+      "Permanent. Reward.",
+      2
+    ],
+    [
+      "[elder_sign] effect: +2. Gain 1 resource.",
+      1
+    ],
+    [
+      "Uses (3 renown).",
+      1
+    ],
+    [
+      "While you have...",
+      1
+    ],
+    [
+      "Exceptional. Uses (0 charges).",
+      1
+    ],
+    [
+      "- ...2 charges, you may move up to 3 times.",
+      1
+    ],
+    [
+      "Carolyn Fern deck only.",
+      1
+    ],
+    [
+      "Uses (3 secrets).",
+      1
+    ],
+    [
+      "Draw 3 cards.",
+      1
+    ],
+    [
+      "Marie Lambeau deck only.",
+      1
+    ],
+    [
+      "You cannot heal damage.",
+      1
+    ],
+    [
+      "[action][action]: Discard Hemophobia.",
+      1
+    ],
+    [
+      "You have 1 additional arcane slot.",
+      1
+    ],
+    [
+      "Fast. Play when the investigation phase ends.",
+      1
+    ],
+    [
+      "Uses (5 charges).",
+      1
+    ],
+    [
+      "Miguel de la Cruz deck only.",
+      1
+    ],
+    [
+      "Uses (2 ammo).",
+      1
+    ],
+    [
+      "Uses (1 arrow).",
+      1
+    ],
+    [
+      "[action]: Replenish 1 arrow on Longbow.",
+      1
+    ],
+    [
+      "Tommy Muldoon deck only. Uses (2 ammo).",
+      1
+    ],
+    [
+      "[action][action]: Discard Overconfident.",
+      1
+    ],
+    [
+      "<b>Move.</b> After this move, heal 2 damage.",
+      1
+    ],
+    [
+      "Fast. Play when your turn begins.",
+      1
+    ],
+    [
+      "<b>Move.</b> After this move, heal 3 damage.",
+      1
+    ],
+    [
+      "Uses (6 ammo).",
+      1
+    ],
+    [
+      "Daniela Reyes deck only.",
+      1
+    ],
+    [
+      "Joe Diamond deck only.",
+      1
+    ]
+  ],
+  "ch2_bolds": [
+    [
+      "Forced",
+      92
+    ],
+    [
+      "Revelation",
+      61
+    ],
+    [
+      "强制",
+      49
+    ],
+    [
+      "显现",
+      44
+    ],
+    [
+      "Fight",
+      42
+    ],
+    [
+      "攻击",
+      41
+    ],
+    [
+      "Investigate",
+      23
+    ],
+    [
+      "调查",
+      21
+    ],
+    [
+      "Objective",
+      20
+    ],
+    [
+      "Parley.",
+      19
+    ],
+    [
+      "Evade",
+      12
+    ],
+    [
+      "躲避",
+      12
+    ],
+    [
+      "目标",
+      8
+    ],
+    [
+      "谈判。",
+      7
+    ],
+    [
+      "Resign.",
+      7
+    ],
+    [
+      "谈判",
+      5
+    ],
+    [
+      "Spawn",
+      5
+    ],
+    [
+      "简单/普通",
+      3
+    ],
+    [
+      "(→R1)",
+      3
+    ],
+    [
+      "victory 0",
+      3
+    ],
+    [
+      "Parley",
+      2
+    ],
+    [
+      "Move.",
+      2
+    ],
+    [
+      "移动。",
+      2
+    ],
+    [
+      "撤退",
+      2
+    ],
+    [
+      "撤退。",
+      2
+    ],
+    [
+      "([codex] Ф)",
+      2
+    ],
+    [
+      "(→R2)",
+      2
+    ],
+    [
+      "调查([intellect])。",
+      1
+    ],
+    [
+      "生成",
+      1
+    ],
+    [
+      "Engage.",
+      1
+    ],
+    [
+      "交战",
+      1
+    ],
+    [
+      "（结局1）",
+      1
+    ],
+    [
+      "killed (→R3)",
+      1
+    ],
+    [
+      "阵亡(结局3)",
+      1
+    ],
+    [
+      "（结局2）",
+      1
+    ],
+    [
+      "Fight.",
+      1
+    ],
+    [
+      "([codex] A)",
+      1
+    ],
+    [
+      "victory X",
+      1
+    ],
+    [
+      "([codex] B)",
+      1
+    ]
+  ],
+  "kw_samples": {
+    "Aloof": {
+      "count": 113,
+      "samples": [
+        {
+          "code": "09657",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "同志会煽动者",
+          "real_name": "Coterie Provocateur",
+          "en": "Aloof. Patrol (nearest location with a Key Locus).\n<b>Spawn</b> - Nearest location with a Key Locus.\nWhile Coterie Provocateur is ready, investigators at its location cannot attack anything with a title other than Coterie Provocateur.",
+          "zh": "冷漠。巡逻(有钥匙节点的最近地点)。\n<b>生成</b> - 有钥匙节点的最近地点。\n同志会煽动者处于重整状态时，其地点的调查员不能攻击名称非同志会煽动者的任何游戏元素。"
+        },
+        {
+          "code": "09720",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "同志会代表",
+          "real_name": "Coterie Envoy",
+          "en": "Aloof. Patrol (nearest location with a concealed mini-card and no Coterie Envoy)\nWhile Coterie Envoy is ready, concealed mini-cards at its location cannot be exposed via player card effects.\n[reaction] After you defeat Coterie Envoy: Look a",
+          "zh": "冷漠。巡逻(有隐匿迷你卡牌，而无同志会代表的最近地点)。\n同志会代表处于重整状态时，其所在地点的隐匿迷你卡牌不能通过玩家卡牌效果揭露。<i>(FAQ v2.3)</i>\n[reaction]你击败同志会代表后：查看场上任意一张隐匿迷你卡牌的已揭示面。"
+        },
+        {
+          "code": "09734",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "异界仿体",
+          "real_name": "Otherworldly Mimic",
+          "en": "Aloof. Hunter.\n<b>Forced</b> - If Otherworldly Mimic is ready, when an investigator at its location plays, commits, or triggers an ability on a copy of a set-aside hollow: It attacks that investigator.",
+          "zh": "冷漠。猎手。\n<b>强制</b> - 如果异界仿体处于重整状态，其所在地点的调查员在将放在一边的空洞的同名卡牌打出、投入，或触发其能力时：它攻击该调查员。"
+        },
+        {
+          "code": "09737",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "常态颠扑者",
+          "real_name": "Paradigm Effacer",
+          "en": "Aloof. Hunter.\n<b>Forced</b> - After you end your turn at Paradigm Effacer's location: Look at the top card of your deck. If it is not a weakness, set it aside, out of play, as a hollow. Then, if you own 3 or more set-aside hollows, Paradig",
+          "zh": "冷漠。猎手。\n<b>强制</b> - 你在常态颠扑者的地点结束回合后：查看你牌库顶的卡牌。如果不是弱点，将其放在一边，位于场外，作为一个空洞。然后，如果有至少3张放在一边的空洞归你所有，常态颠扑者攻击你。"
+        },
+        {
+          "code": "09753",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "红衣女郎",
+          "real_name": "La Chica Roja",
+          "en": "Aloof.\n<b>Spawn</b> - Location farthest from you.\n<b>Forced</b> - At the end of the enemy phase, if La Chica Roja is unengaged: Move 1 resource from each investigator to her. She shifts each of her attached keys.\n[reaction] After La Chica R",
+          "zh": "冷漠。\n<b>生成</b> - 离你最远的地点。\n<b>强制</b> - 当敌军阶段结束时，如果红衣女郎未交战：将每位调查员的1资源移动到她身上。她变换身上附属的每个钥匙。\n[reaction]红衣女郎被击败后：你将其资源在调查员中自由分配。"
+        },
+        {
+          "code": "09761",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "艾里奇·佐尼·奥佩勒曲亚",
+          "real_name": "Aliki Zoni Uperetria",
+          "en": "Aloof.\n<b>Forced</b> - At the end of the enemy phase: Each investigator looks at the top card of their deck. Set each non-weakness card looked at in this way aside, out of play, as a hollow. If there is already a copy of that card set aside",
+          "zh": "冷漠。\n<b>强制</b> - 当敌军阶段结束时：每位调查员查看自己牌库顶的卡牌。将以此方式查看的每张非弱点卡牌放在一边，位于场外，作为空洞。如果该卡牌已有同名卡牌放在一边，作为空洞，艾里奇·佐尼·奥佩勒曲亚变换身上附属的每个钥匙。"
+        }
+      ]
+    },
+    "Alert": {
+      "count": 67,
+      "samples": [
+        {
+          "code": "09538",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "拉辛·法瑞",
+          "real_name": "Razin Farhi",
+          "en": "Alert. Hunter. Retaliate.\n<b>Forced</b> - After any key is shifted: If Razin Farhi is exhausted, ready him. Otherwise, he makes an immediate attack against the engaged investigator.",
+          "zh": "警戒。猎手。反击。\n<b>强制</b> - 在任意钥匙变换后：如果拉辛·法瑞已橫置，将其重整。否则，他立即对已交战的调查员进行一次攻击。"
+        },
+        {
+          "code": "09586a",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "邪恶野心家(A)",
+          "real_name": "Sinister Aspirant (A)",
+          "en": "Alert.\n<b>Forced</b> - At the end of the enemy phase, if Sinister Aspirant is ready: Place 1 doom on it.",
+          "zh": "警戒。\n<b>强制</b> - 当敌军阶段结束时，如果邪恶野心家处于重整状态：在上面放置1个毁灭标记。"
+        },
+        {
+          "code": "09586b",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "邪恶野心家(B)",
+          "real_name": "Sinister Aspirant (B)",
+          "en": "Alert.\n<b>Forced</b> - At the end of the enemy phase, if Sinister Aspirant is ready: Place 1 doom on it.",
+          "zh": "警戒。\n<b>强制</b> - 当敌军阶段结束时，如果邪恶野心家处于重整状态：在上面放置1个毁灭标记。"
+        },
+        {
+          "code": "09586c",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "邪恶野心家(C)",
+          "real_name": "Sinister Aspirant (C)",
+          "en": "Alert.\n<b>Forced</b> - At the end of the enemy phase, if Sinister Aspirant is ready: Place 1 doom on it.",
+          "zh": "警戒。\n<b>强制</b> - 当敌军阶段结束时，如果邪恶野心家处于重整状态：在上面放置1个毁灭标记。"
+        },
+        {
+          "code": "09606a",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "德西德柔·戴佳多·欧瓦瑞兹",
+          "real_name": "Desiderio Delgado Álvarez",
+          "en": "Alert. Concealed 1 [per_investigator]. Hunter. Retaliate.\nDesiderio Delgado Álvarez gets +2 [per_investigator] health.\n<b>Forced</b> - When Desiderio Delgado Álvarez takes damage during act 1 or 2: Instead, automatically evade him.\n[reactio",
+          "zh": "警戒。隐匿1[per_investigator]。猎手。反击。\n德西德柔·戴佳多·欧瓦瑞兹得到+2[per_investigator]生命值。\n<b>强制</b> - 场景1或2期间，在德西德柔·戴佳多·欧瓦瑞兹受到伤害时：改为自动躲避他。\n[reaction]在躲避德西德柔·戴佳多·欧瓦瑞兹且超过难度至少2点后，如果你所在地点有另一张他，则那一张他对这一张他造成2点伤害。"
+        },
+        {
+          "code": "09607a",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "德西德柔·戴佳多·欧瓦瑞兹",
+          "real_name": "Desiderio Delgado Álvarez",
+          "en": "Alert. Concealed 1 [per_investigator]. Hunter. Retaliate.\nDesiderio Delgado Álvarez gets +2 [per_investigator] health.\n<b>Forced</b> - When Desiderio Delgado Álvarez takes damage during act 1 or 2: Instead, automatically evade him.\n[reactio",
+          "zh": "警戒。隐匿1[per_investigator]。猎手。反击。\n德西德柔·戴佳多·欧瓦瑞兹得到+2[per_investigator]生命值。\n<b>强制</b> - 场景1或2期间，在德西德柔·戴佳多·欧瓦瑞兹受到伤害时：改为自动躲避他。\n[reaction]在躲避德西德柔·戴佳多·欧瓦瑞兹且超过难度至少2点后，如果你所在地点有另一张他，则那一张他对这一张他造成2点伤害。"
+        }
+      ]
+    },
+    "Bonded": {
+      "count": 31,
+      "samples": [
+        {
+          "code": "06113",
+          "pack_code": "sfk",
+          "type_code": "skill",
+          "name": "梦的本质",
+          "real_name": "Essence of the Dream",
+          "en": "Bonded (Dream Diary).\nWhen Essence of the Dream would enter your discard pile or be shuffled into your deck, instead set Essence of the Dream aside, out of play (with your bonded cards).",
+          "zh": "绑定(梦境日记)。\n在梦的本质将要进入你的弃牌堆，或被混洗入你的牌库时，不将其放入，改为将其放在一边，位于场外(和你的绑定卡牌一起)。"
+        },
+        {
+          "code": "06015a",
+          "pack_code": "tde",
+          "type_code": "location",
+          "name": "梦境之门",
+          "real_name": "Dream-Gate",
+          "en": "Bonded (Gate Box).\nDream-Gate is connected to each other revealed location, and vice versa. Enemies and investigators other than Luke Robinson cannot enter Dream-Gate.\n<b>Forced</b> - At the end of the investigation phase: Set Dream-Gate as",
+          "zh": "绑定(门之匣)。\n梦境之门与每个其他已揭示地点连接，反之亦然。敌人和除卢克·罗宾逊以外的调查员不能进入梦境之门。\n<b>强制</b> - 当调查阶段结束时：将梦境之门放在一边，位于场外。(如果卢克·罗宾逊在本地点，将他移动到任意一个已揭示的地点。)"
+        },
+        {
+          "code": "06015b",
+          "pack_code": "tde",
+          "type_code": "location",
+          "name": "梦境之门",
+          "real_name": "Dream-Gate",
+          "en": "Bonded (Detached from Reality).\nEnemies and investigators other than Luke Robinson cannot enter Dream-Gate.\n[reaction] After you successfully investigate Dream-Gate: Flip it.\n<b>Forced</b> - At the end of the investigation phase: Set Dream-",
+          "zh": "绑定(脱离现实)。\n敌人和除卢克·罗宾逊以外的调查员不能进入梦境之门。\n[reaction]你成功调查梦境之门后：将其翻面。\n<b>强制</b> - 当调查阶段结束时：将梦境之门放在一边，位于场外。(如果卢克·罗宾逊在本地点，将他移动到任意一个已揭示的地点，并受到2点恐惧。)"
+        },
+        {
+          "code": "06019",
+          "pack_code": "tde",
+          "type_code": "treachery",
+          "name": "嗜血",
+          "real_name": "Bloodlust",
+          "en": "Bonded (The Hungering Blade).\n<b>Revelation</b> - Remove 2 offerings from The Hungering Blade to attach Bloodlust to it. If you cannot, take 1 horror and shuffle Bloodlust back into your deck.\n[fast] While attacking with The Hungering Blade",
+          "zh": "绑定(渴血之刃)。\n<b>显现</b> - 移除渴血之刃的2贡品，以附属嗜血到渴血之刃上。如果你不能这么做，受到1点恐惧并将嗜血混洗回你的牌库。\n[free]用渴血之刃进行攻击时，将嗜血混洗回你的牌库：你在本次攻击中造成+1伤害。(每次攻击最多一次。)"
+        },
+        {
+          "code": "06022",
+          "pack_code": "tde",
+          "type_code": "asset",
+          "name": "皇后的挂坠",
+          "real_name": "Pendant of the Queen",
+          "en": "Bonded (Segment of Onyx). Uses (3 charges). If this card has no charges, set it aside, out of play, and shuffle 3 set-aside copies of Segment of Onyx into your deck.\n[fast] Exhaust Pendant of the Queen and spend 1 charge: Choose a revealed ",
+          "zh": "绑定(一瓣缟玛瑙)。使用(3充能)。如果本卡牌没有充能，将其放在一边，位于场外，将放在一边的3张一瓣缟玛瑙混洗入你的牌库。\n[free]横置皇后的挂坠并花费1充能：选择一个已揭示的地点，并选择以下一项：移动到该地点，发现该地点的1个线索，或自动躲避该地点的一个敌人。"
+        },
+        {
+          "code": "06025",
+          "pack_code": "tde",
+          "type_code": "enemy",
+          "name": "结晶器守卫",
+          "real_name": "Guardian of the Crystallizer",
+          "en": "Bonded (Crystallizer of Dreams). Hunter.\n<b>Prey</b> - Investigator with a Crystallizer of Dreams only.\nGuardian of the Crystallizer enters play exhausted.\n<b>Forced</b> - If there is no Crystallizer of Dreams in play: Set Guardian of the C",
+          "zh": "绑定(梦境结晶器)。猎手。\n<b>猎物</b> - 仅对拥有梦境结晶器的调查员。\n结晶器守卫以横置状态入场。\n<b>强制</b> - 如果场上没有梦境结晶器：将结晶器守卫放在一边，位于场外。"
+        }
+      ]
+    },
+    "Concealed": {
+      "count": 24,
+      "samples": [
+        {
+          "code": "09518",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "戴红手套的男子",
+          "real_name": "The Red-Gloved Man",
+          "en": "Concealed 1 [per_investigator]. Retaliate.",
+          "zh": "隐匿1[per_investigator]。反击。"
+        },
+        {
+          "code": "09557",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "红衣女郎",
+          "real_name": "La Chica Roja",
+          "en": "Concealed 5.\n<b>Forced</b> - When an investigator engaged with La Chica Roja moves: Disengage her from that investigator.",
+          "zh": "隐匿5。\n<b>强制</b> - 与红衣女郎交战的调查员在移动时：她与该调查员解除交战。"
+        },
+        {
+          "code": "09564",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "分裂精魂",
+          "real_name": "Apportioned Ka",
+          "en": "Concealed 4.\n<b>Forced</b> - After Apportioned Ka is exposed: Deal 5 damage to the Sanguine Watcher. Return Apportioned Ka to the shadows and resolve its concealed keyword, distributing those concealed mini-cards as evenly as possible among",
+          "zh": "隐匿4。\n<b>强制</b> - 在分裂精魂被揭露后：对血色监视者造成5点伤害。将分裂精魂返回阴影中，并结算其隐匿关键词，在每个没有标的的非[[中心]]地点中，尽可能平均地分发其隐匿迷你卡牌。"
+        },
+        {
+          "code": "09606a",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "德西德柔·戴佳多·欧瓦瑞兹",
+          "real_name": "Desiderio Delgado Álvarez",
+          "en": "Alert. Concealed 1 [per_investigator]. Hunter. Retaliate.\nDesiderio Delgado Álvarez gets +2 [per_investigator] health.\n<b>Forced</b> - When Desiderio Delgado Álvarez takes damage during act 1 or 2: Instead, automatically evade him.\n[reactio",
+          "zh": "警戒。隐匿1[per_investigator]。猎手。反击。\n德西德柔·戴佳多·欧瓦瑞兹得到+2[per_investigator]生命值。\n<b>强制</b> - 场景1或2期间，在德西德柔·戴佳多·欧瓦瑞兹受到伤害时：改为自动躲避他。\n[reaction]在躲避德西德柔·戴佳多·欧瓦瑞兹且超过难度至少2点后，如果你所在地点有另一张他，则那一张他对这一张他造成2点伤害。"
+        },
+        {
+          "code": "09607a",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "德西德柔·戴佳多·欧瓦瑞兹",
+          "real_name": "Desiderio Delgado Álvarez",
+          "en": "Alert. Concealed 1 [per_investigator]. Hunter. Retaliate.\nDesiderio Delgado Álvarez gets +2 [per_investigator] health.\n<b>Forced</b> - When Desiderio Delgado Álvarez takes damage during act 1 or 2: Instead, automatically evade him.\n[reactio",
+          "zh": "警戒。隐匿1[per_investigator]。猎手。反击。\n德西德柔·戴佳多·欧瓦瑞兹得到+2[per_investigator]生命值。\n<b>强制</b> - 场景1或2期间，在德西德柔·戴佳多·欧瓦瑞兹受到伤害时：改为自动躲避他。\n[reaction]在躲避德西德柔·戴佳多·欧瓦瑞兹且超过难度至少2点后，如果你所在地点有另一张他，则那一张他对这一张他造成2点伤害。"
+        },
+        {
+          "code": "09626",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "虛空奇美拉",
+          "real_name": "Void Chimera",
+          "en": "Concealed 4. Massive.\nYou cannot expose any concealed mini-cards while one of Void Chimera's other forms is in play.\n<b>Forced</b> - After you expose one of Void Chimera's decoys: Find the set-aside version of Void Chimera with the matching",
+          "zh": "隐匿4。庞大。\n虚空奇美拉的其他形态在场时，你不能揭露任何隐匿迷你卡牌。\n<b>强制</b> - 你揭露虚空奇美拉的诱饵后：在放在一边的虚空奇美拉中，找出副标题与其对应的版本，生成在你的地点。"
+        }
+      ]
+    },
+    "Customizable": {
+      "count": 16,
+      "samples": [
+        {
+          "code": "09021",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "猎手的护甲",
+          "real_name": "Hunter's Armor",
+          "en": "Customizable.",
+          "zh": "定制。"
+        },
+        {
+          "code": "09022",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "符文斧",
+          "real_name": "Runic Axe",
+          "en": "Customizable. Uses (4 charges). Replenish 1 of these charges at the start of each round.\n[action]: <b>Fight.</b> You get +1 [combat] for this attack. Before this attack, you may spend any number of charges to imbue the axe with that many di",
+          "zh": "定制。使用(4充能)。当每轮开始时重新补满这些充能中的1点。\n[action]：<b>攻击</b>。你本次攻击得到+1[combat]。这次攻击前，你可以花费任意数量的充能，以此为斧子灌注对应数量的不同铭文——\n- <i>精准</i> - 你本次攻击得到额外+2[combat]。\n- <i>力量</i> - 本次攻击造成+1伤害。"
+        },
+        {
+          "code": "09023",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "定制改良",
+          "real_name": "Custom Modifications",
+          "en": "Customizable.\nAttach to a [[Firearm]] asset you control. Limit 1 per asset.\n[reaction] When you reveal a non-[auto_fail] chaos token attacking with attached asset, exhaust Custom Modifications: Cancel that chaos token, return it to the chao",
+          "zh": "定制。\n附属到你控制的[[枪械]]支援。每个支援仅限1张。\n[reaction]你用附属的支援攻击时，在揭示了一个非[auto_fail]混乱标记时，横置定制改良：取消该混乱标记，将其放回混乱袋，并揭示一个新标记。"
+        },
+        {
+          "code": "09040",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "炼金蒸馏",
+          "real_name": "Alchemical Distillation",
+          "en": "Customizable. Uses (3 supplies).\n[action] Spend 1 supply: Choose an investigator at your location and test [intellect] (1). If you succeed, that investigator performs one of the following options -\n- Draw 2 cards.\n- Gain 2 resources.",
+          "zh": "定制。使用(3补给)。\n[action]花费1补给：选择你所在地点的一位调查员并检定[intellect](1)。如果你检定成功，该调查员执行下列一个选项——\n- 抽取2张卡牌。\n- 获得2资源。"
+        },
+        {
+          "code": "09041",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "实证假设",
+          "real_name": "Empirical Hypothesis",
+          "en": "Customizable. Limit 1 per investigator.\n<b>Forced</b> - At the start of the round: Choose one of the following criteria for this round\n- You fail a test by 2 or more.\n- You succeed at a test by 3 or more.\nWhen the chosen criteria is met, yo",
+          "zh": "定制。每位调查员仅限1张。\n<b>强制</b> - 当一轮开始时：为本轮选择下列一项标准(你检定失败且低于难度至少2点，或你检定成功且超过难度至少3点)。在达成所选标准时，你可以横置实证假设，在上面增加1证据。\n[free]花费1证据：抽取1张卡牌。"
+        },
+        {
+          "code": "09042",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "鸦翎羽毛笔",
+          "real_name": "The Raven Quill",
+          "en": "Customizable. When you purchase The Raven Quill, name a [[Tome]] or [[Spell]] asset and record that name on its upgrade sheet.\nAttach to a named asset you control.\n[reaction] When you resign or the game ends: Either mark a checkbox on The R",
+          "zh": "定制。你在购买鸦翎羽毛笔时，指定一个[[书籍]]或[[法术]]支援，并将其名称记录在本卡牌的升级卡上。\n附属到你控制的已指定支援。\n[reaction]在你撤退或游戏结束时：勾选鸦翎羽毛笔升级卡上的一个方框，或者在下场冒险开始前升级所附属支援的经验值费用降低1点。"
+        }
+      ]
+    },
+    "Doomed": {
+      "count": 7,
+      "samples": [
+        {
+          "code": "04040",
+          "pack_code": "tfa",
+          "type_code": "treachery",
+          "name": "厄运降临",
+          "real_name": "Doomed",
+          "en": "Campaign Mode only.\n<b>Revelation</b> - Take 1 horror. In your Campaign Log, under your investigator's earned story assets/weaknesses, record that \"doom approaches.\" If this was already recorded, remove Doomed from your deck, search the col",
+          "zh": "剧本模式专用。\n<b>显现</b> - 受到1点恐惧。在剧本日志中，你的调查员取得的剧情支援/弱点下方，记录“厄运降临”。如果已经有此条记录，将厄运降临从你的牌库中移除，查找收藏，找出被诅咒的命运并将它放到你的牌库底。"
+        },
+        {
+          "code": "12123",
+          "pack_code": "core_2026",
+          "type_code": "enemy",
+          "name": "旁人",
+          "real_name": "Bystander",
+          "en": "Doomed. <i>(When this enemy is defeated, place 1 doom on the current agenda. This effect can cause the current agenda to advance.)</i>",
+          "zh": "厄运降临。<i>（在本敌人被击败时，在当前密谋上放置1个毁灭标记。本效果能导致当前密谋推进）</i>"
+        },
+        {
+          "code": "13027",
+          "pack_code": "cob",
+          "type_code": "enemy",
+          "name": "滨水平民",
+          "real_name": "Waterfront Civilian",
+          "en": "Aloof. Doomed.\n<b>Spawn</b> - Any empty [[Arkham]] location.\n[action]: <b>Parley.</b> Test [intellect] (2). If you succeed, set this enemy aside, out of play.",
+          "zh": ""
+        },
+        {
+          "code": "13061",
+          "pack_code": "cob",
+          "type_code": "enemy",
+          "name": "贾维尔·里维拉",
+          "real_name": "Javier Rivera",
+          "en": "Doomed. Hunter.\nEach investigation and parley test at this enemy's location gets +2 difficulty.\n[action]: <b>Parley.</b> Test [agility] (4). If this enemy is exhausted, this test automatically succeeds. If you succeed, remember \"the investi",
+          "zh": ""
+        },
+        {
+          "code": "13063",
+          "pack_code": "cob",
+          "type_code": "enemy",
+          "name": "工厂工人",
+          "real_name": "Factory Worker",
+          "en": "Doomed. Patrol (nearest location with no [[Elite]] enemies).\nFactory Worker's location gets +1 shroud.\n[action]: <b>Parley.</b> Test [intellect] (2). If you succeed, discard this enemy.",
+          "zh": ""
+        },
+        {
+          "code": "13083",
+          "pack_code": "cob",
+          "type_code": "enemy",
+          "name": "普利西拉·托马斯",
+          "real_name": "Priscilla Thomas",
+          "en": "Aloof. Doomed. Elusive.\n[action] Spend 1 [per_investigator] clues: <b>Parley.</b> <b>([codex] B)</b>.\n<b>Forced</b> - After Priscilla Thomas is defeated: Remove her from the game.",
+          "zh": ""
+        }
+      ]
+    },
+    "Elusive": {
+      "count": 33,
+      "samples": [
+        {
+          "code": "72033",
+          "pack_code": "film_fatale",
+          "type_code": "enemy",
+          "name": "土星人杂兵",
+          "real_name": "Saturnite Drudge Militia",
+          "en": "Elusive. Retaliate.\n[action]: <b>Parley.</b> Test [willpower] (3) to make loud noises. For each point you succeed by, deal 1 damage to Saturnite Drudge Militia. If you succeed by 2 or more, exhaust it.",
+          "zh": "逃逸。反击。\n[action]：<b>谈判。</b>检定[willpower](3)以发出噪音。你检定成功且每超过难度1点，对土星人杂兵造成1点伤害。如果你检定成功且超过难度至少2点，将其横置。"
+        },
+        {
+          "code": "72045",
+          "pack_code": "film_fatale",
+          "type_code": "enemy",
+          "name": "驰龙",
+          "real_name": "Dromaeosaurus",
+          "en": "Elusive. Hunter.\n<b>Forced</b> - After Dromaeosaurus engages you: You must either choose or discard 1 card from your hand, or Dromaeosaurus attacks you.",
+          "zh": "逃逸。猎手。\n<b>强制</b> - 驰龙与你交战后：你必须选择并弃掉1张手牌，或驰龙攻击你。"
+        },
+        {
+          "code": "72055",
+          "pack_code": "film_fatale",
+          "type_code": "enemy",
+          "name": "女爵",
+          "real_name": "The Contessa",
+          "en": "Elusive. <b>Prey</b> - Most remaining health.\n<b>Forced</b> - After you evade The Contessa: Ready her. She cannot attack you for the rest of the round.\n<b>Forced</b> - When The Contessa moves via her elusive keyword: Move her to the Throne ",
+          "zh": "逃逸。<b>猎物</b> - 剩余生命值最高。\n<b>强制</b> - 你躲避女爵后：将她重整。她在本轮剩余时间里不能攻击你。\n<b>强制</b> - 在女爵通过其逃逸关键词移动时：改为将她移动到鲜血王座。"
+        },
+        {
+          "code": "72055b",
+          "pack_code": "film_fatale",
+          "type_code": "enemy",
+          "name": "伯爵夫人",
+          "real_name": "The Contessa",
+          "en": "Elusive.\nWhile the Accursed Cape is attached to The Contessa, she gets +1 damage and gains hunter and retaliate.",
+          "zh": "逃逸。\n受诅咒斗篷附属到伯爵夫人时，她得到+1伤害值，并获得猎手和反击。"
+        },
+        {
+          "code": "72056",
+          "pack_code": "film_fatale",
+          "type_code": "enemy",
+          "name": "吸血鬼奴仆",
+          "real_name": "Vampire Thrall",
+          "en": "Elusive. Hunter.\n<b>Prey</b> - Least remaining health.\n<b>Forced</b> - After Vampire Thrall attacks: Heal 1 damage from it.",
+          "zh": "逃逸。猎手。\n<b>猎物</b> - 剩余生命值最低。\n<b>强制</b> - 吸血鬼奴仆攻击后：治愈其1点伤害。"
+        },
+        {
+          "code": "72057",
+          "pack_code": "film_fatale",
+          "type_code": "enemy",
+          "name": "狼人",
+          "real_name": "Werewolf",
+          "en": "Elusive. Hunter. Retaliate\n<b>Prey</b> - Most remaining health.\nThis enemy moves twice via its hunter keyword.",
+          "zh": "逃逸。猎手。反击。\n<b>猎物</b> - 剩余生命值最高。\n本敌人通过其猎手关键词移动两次。"
+        }
+      ]
+    },
+    "Exceptional": {
+      "count": 28,
+      "samples": [
+        {
+          "code": "09077",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "地下市场",
+          "real_name": "Underworld Market",
+          "en": "Permanent. Exceptional. You get +10 deck size.\n[reaction] Before drawing your opening hand, choose 10 [[Illicit]] cards from your deck: Shuffle them together and place them next to Underworld Market, as your market deck.\n[reaction] At the s",
+          "zh": "永久。卓越。你得到牌库卡牌张数+10。\n[reaction]你在抽取起始手牌前，选择自己牌库里的10张[[违法]]卡牌：将其混洗，放在地下市场旁，作为你的市场牌库。\n[reaction]当你回合开始时：揭示你市场牌库顶的2张卡牌。你可以花费1资源以抽取其中1张。将其余卡牌以任意顺序放回市场牌库底。"
+        },
+        {
+          "code": "09094",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "食罪者",
+          "real_name": "Sin-Eater",
+          "en": "Permanent. Exceptional.\n[fast] Exhaust Sin-Eater: Move 1 doom from an asset you control to Sin-Eater. Then, either ready that asset or place 1 charge on it.\n[action]: Remove all doom from Sin-Eater.",
+          "zh": "永久。卓越。\n[free]横置食罪者：从你控制的支援上将1个毁灭标记移动到食罪者上。然后，重整该支援，或在上面放置1充能。\n[action]：移除食罪者所有的毁灭标记。"
+        },
+        {
+          "code": "09123",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "灵魂封圣",
+          "real_name": "Soul Sanctification",
+          "en": "Permanent. Exceptional.\nFor every point of damage and/or horror you heal in excess of an investigator's current damage/horror, place 1 resource on Soul Sanctification, as an offering. This still counts as healing.\n[fast] Spend 1 offering: Y",
+          "zh": "永久。卓越。\n你每治愈超过调查员当前的伤害/恐惧1点，在灵魂封圣上放置1资源，作为贡品。这依然算作治愈。\n[free]花费1贡品：你本次检定得到+2技能值。(每次检定仅限两次。)"
+        },
+        {
+          "code": "07303",
+          "pack_code": "itm",
+          "type_code": "asset",
+          "name": "先祖知识",
+          "real_name": "Ancestral Knowledge",
+          "en": "Permanent. Exceptional.\nYour deck must include at least 10 skills. Your deck size is increased by 5.\n[reaction] Before drawing your opening hand: Attach 5 random non-weakness skills from your deck facedown to this card.\n[fast] Exhaust Ances",
+          "zh": "永久。卓越。\n你的牌库必须包括至少10张技能。你的牌库卡牌张数增加5。\n[reaction]你抽取起始手牌前：将你牌库的随机5张非弱点技能正面朝下附属到本卡牌。\n[free]横置先祖知识：抽取1张附属的技能。"
+        },
+        {
+          "code": "07307",
+          "pack_code": "itm",
+          "type_code": "asset",
+          "name": "幸运骰子",
+          "real_name": "Lucky Dice",
+          "en": "Exceptional.\n[reaction] When you reveal a non-[curse], non-[auto_fail] chaos token, add 1 [curse] token to the chaos bag: Ignore the just revealed chaos token and reveal another one to resolve. If that token has a [curse] or [auto_fail] sym",
+          "zh": "卓越。\n[reaction]在你揭示一个非[curse]、非[auto_fail]的混乱标记时，在混乱袋中加入1个[curse]标记：忽略刚刚揭示的标记并揭示另一个混乱标记以结算。如果新揭示的标记有[curse]或[auto_fail]符号，将幸运骰子返回你的手牌(不能忽略/取消)。"
+        },
+        {
+          "code": "07224",
+          "pack_code": "lif",
+          "type_code": "asset",
+          "name": "“幸运”分币",
+          "real_name": "\"Lucky\" Penny",
+          "en": "Exceptional.\n<b>Forced</b> - When you reveal a [bless] or [curse] token during a skill test you are performing: Flip a coin. On a heads, treat that token as a [bless] token. On a tails, treat that token as a [curse] token. If you treat a [b",
+          "zh": "卓越。\n<b>强制</b> - 你在自己指定的技能检定期间揭示[bless]或[curse]标记时：抛一枚硬币。如果是正面，将该标记视为[bless]标记。如果是反面，将该标记视为[curse]标记。如果你因此效果的结果将[bless]标记视为[curse]标记，抽取1张卡牌。"
+        }
+      ]
+    },
+    "Exile": {
+      "count": 15,
+      "samples": [
+        {
+          "code": "09034",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "看门狗",
+          "real_name": "Guard Dog",
+          "en": "[fast] Exhaust Guard Dog: Engage an enemy at your location. That enemy attacks you.\n[reaction] When an enemy attack deals damage and/or horror to Guard Dog: Deal 1 damage to the attacking enemy.\n<b>Card design by the Council-in-Exile at Ark",
+          "zh": "[free]横置看门狗：与你所在地点的一个敌人交战。该敌人攻击你。\n[reaction]在敌人的攻击对看门狗造成伤害和/或恐惧时：对攻击的敌人造成1点伤害。"
+        },
+        {
+          "code": "09110",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "救生索",
+          "real_name": "Lifeline",
+          "en": "Max 1 per turn.\nFast. Play when an investigator's turn would end.\nThat investigator may take X additional actions during their turn. X is the number of skill tests they failed during their turn. Exile Lifeline.",
+          "zh": "每回合最多1张。\n快速。在一位调查员的回合将要结束时打出。\n该调查员可以在自己回合期间进行额外X个行动。X等于其自己回合期间技能检定失败的次数。放逐求生索。"
+        },
+        {
+          "code": "09122",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "手电筒",
+          "real_name": "Flashlight",
+          "en": "Uses (4 supplies).\n[reaction] When you perform a skill test while investigating or attempting to evade, spend 1 supply: This test gets -2 difficulty.\n<b>Card design by the Council-in-Exile at Arkham Nights 2020.</b>",
+          "zh": "使用(4补给)。\n[reaction]在你执行调查或尝试躲避时的技能检定时，花费1补给：本次检定得到难度值-2。"
+        },
+        {
+          "code": "11027",
+          "pack_code": "tdcp",
+          "type_code": "asset",
+          "name": "爱丽丝·洛克斯雷",
+          "real_name": "Alice Luxley",
+          "en": "You get +1 [intellect].\nThe first investigate action you perform each turn does not provoke attacks of opportunity.\n[reaction] After you discover a clue, exhaust Alice Luxley: Deal 1 damage to an enemy at your location.\n<b>Card design inspi",
+          "zh": "你得到+1[intellect]。\n你每回合执行的第一个调查行动不会触发趁乱攻击。\n[reaction]在你发现线索后，横置爱丽丝·洛克斯雷：对你所在地点的一个敌人造成1点伤害。"
+        },
+        {
+          "code": "05196",
+          "pack_code": "fgg",
+          "type_code": "asset",
+          "name": "委员会的保险箱",
+          "real_name": "The Council's Coffer",
+          "en": "Uses (1 [per_investigator] locks). If there are no locks on The Council's Coffer, each investigator searches his or her deck or discard pile for any card and immediately plays it at no cost. Exile The Council's Coffer. (Max once per campaig",
+          "zh": "使用(1[per_investigator]锁头)。如果委员会的保险箱上没有锁头，每位调查员查找自己的牌库或弃牌堆，找出任意一张卡牌并立即将其免费打出。放逐委员会的保险箱。(每个剧本最多一次。)\n[action][action]：检定任意一项技能(5)。如果你检定成功，移除1锁头。你所在地点的任何调查员均可以激活本能力。\n<b>卡牌设计于阿卡姆之夜2017理事会。</b>"
+        },
+        {
+          "code": "05236",
+          "pack_code": "uad",
+          "type_code": "asset",
+          "name": "指路鬼魂",
+          "real_name": "Guiding Spirit",
+          "en": "You get +1 [intellect].\nNon-direct horror must be assigned to Guiding Spirit before it can be assigned to your investigator card.\n<b>Forced</b> - When Guiding Spirit is defeated by horror: Exile it.",
+          "zh": "你得到+1[intellect]。\n非直接恐惧在分配到你的调查员卡牌之前，必须先分配给指路鬼魂。\n<b>强制</b> - 在指路鬼魂因为恐惧而被击败时：将其放逐。"
+        }
+      ]
+    },
+    "Fast": {
+      "count": 294,
+      "samples": [
+        {
+          "code": "09012",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "受难真言",
+          "real_name": "Word of Woe",
+          "en": "Amina Zidane deck only.\nFast. Play only during your turn.\nPlace 1 doom on an asset you control to resolve an [action] ability on it, ignoring all costs <i>(including its [action] cost)</i>. Then, if Word of Weal is in your discard pile, you",
+          "zh": "阿米娜·齐达内牌库专用。\n快速。只能在你回合期间打出。\n在你控制的一个支援上放置1个毁灭标记，以结算该支援的一个[action]能力，忽略所有费用<i>(包括其[action]费用)</i>。然后，如果蒙福真言在你的弃牌堆，你可以将其洗入你的牌库。"
+        },
+        {
+          "code": "09013",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "蒙福真言",
+          "real_name": "Word of Weal",
+          "en": "Amina Zidane deck only.\nFast. Play when you perform a skill test on an asset with 1 or more doom on it.\nAdd your [willpower] to your skill value for this test. Then, if Word of Woe is in your discard pile, you may shuffle it into your deck.",
+          "zh": "阿米娜·齐达内牌库专用。\n快速。在你执行有毁灭标记的支援上的技能检定时打出。\n本次检定将你的[willpower]加入你的技能值。然后，如果受难真言在你的弃牌库，你可以将其洗入你的牌库。"
+        },
+        {
+          "code": "09027",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "深度伤痛",
+          "real_name": "Grievous Wound",
+          "en": "Fast. Play after you successfully attack a non-[[Elite]] enemy using a [[Melee]] asset.\nAttach Grievous Wound to the attacked enemy.\n<b>Forced</b> - At the end of the round: Deal 1 damage to attached enemy.",
+          "zh": "快速。在你使用[[近战]]支援成功攻击非[[精英]]敌人后打出。\n将深度伤痛附属到被攻击敌人。\n<b>强制</b> - 当一轮结束时：对附属的敌人造成1点伤害。"
+        },
+        {
+          "code": "09029",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "还剩一枪",
+          "real_name": "One in the Chamber",
+          "en": "Fast. Play at the end of an attack or effect that spends the last ammo from a [[Firearm]] asset you control.\nAdd 1 ammo to that asset. You get +3 skill value for your next attack with that asset this round.",
+          "zh": "快速。当花费你控制的[[枪械]]支援上最后子弹的攻击或效果结束时打出。\n在该支援上增加1子弹。本轮你下次使用该支援攻击得到+3技能值。"
+        },
+        {
+          "code": "09035",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "手铐",
+          "real_name": "Handcuffs",
+          "en": "Fast.\n[action] If Handcuffs is not attached to an enemy: <b>Evade.</b> Use only on a [[Humanoid]] enemy. This evasion attempt uses [combat] instead of [agility]. If you succeed, remove all doom from the just-evaded enemy and attach Handcuff",
+          "zh": "快速。\n[action]如果手铐没有附属到敌人：<b>躲避</b>。只用于[[类人]]敌人。本次躲避尝试不使用[agility]，改为使用[combat]。如果你检定成功，移除刚刚躲避的敌人所有的毁灭标记，并将手铐附属到该敌人。\n如果附属的敌人非[[精英]]，其不能重整，也不能在其上放置毁灭标记。"
+        },
+        {
+          "code": "09061",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "敏锐直觉",
+          "real_name": "Honed Instinct",
+          "en": "Customizable. Fast. Play this card only after one of the following conditions is met:\n- The agenda or act advances.\n- You succeed at a skill test by 3 or more.\nImmediately take an action as if it were your turn. (Max once per round.)",
+          "zh": "定制。快速。只在达成下列条件之一后打出：\n- 密谋或场景推进。\n- 你技能检定成功且超过难度3点或更多。\n立刻进行一次行动，如同现在是你的回合。(每轮最多一次。)"
+        }
+      ]
+    },
+    "Haunted": {
+      "count": 60,
+      "samples": [
+        {
+          "code": "09665",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "鬼灵之光",
+          "real_name": "Ghost Light",
+          "en": "[[Geist]] enemies cannot leave [[Haunted]] locations.\n<b>Objective</b> - Quell the restless spirits before they are consumed by Tzu San Niang! At the end of the round, if there are no non-weakness [[Geist]] enemies in play, advance.",
+          "zh": "[[灵怪]]敌人不能离开[[闹鬼]]地点。\n<b>目标</b> - 赶在朱三娘吞食魂灵之前，使他们安息！当一轮结束时，如果场上没有非弱点[[灵怪]]敌人，推进。"
+        },
+        {
+          "code": "05335",
+          "pack_code": "bbt",
+          "type_code": "location",
+          "name": "黑色王座",
+          "real_name": "The Black Throne",
+          "en": "The Black Throne gets +X shroud, where X is half of the doom on Azathoth (rounded up).\n<b>Haunted</b> - You must either place 1 doom on Azathoth, or Azathoth attacks you.",
+          "zh": "黑色王座得到隐藏值+ X，其中X为阿撒托斯上毁灭标记数量的一半(向上取整)。\n<b>闹鬼</b> - 你必须在阿撒托斯上放置1个毁灭标记，或阿撒托斯攻击你。"
+        },
+        {
+          "code": "05058",
+          "pack_code": "tcu",
+          "type_code": "location",
+          "name": "女巫作祟之林",
+          "real_name": "Witch-Haunted Woods",
+          "en": "You cannot investigate this location while you have between 3 and 10 resources.\n[fast]: Choose an investigator at a different Witch-Haunted Woods. Move up to 3 of your resources to that investigator's resource pool, or vice versa. (Group li",
+          "zh": "你拥有3到10点资源时不能调查本地点。\n[free]：选择位于另一处女巫作祟之林的一位调查员。将你最多3点资源移动到该调查员的资源池；或者反过来将该调查员的最多3点资源移动到你的资源池。(团队每轮仅限一次。)"
+        },
+        {
+          "code": "05060",
+          "pack_code": "tcu",
+          "type_code": "location",
+          "name": "女巫作祟之林",
+          "real_name": "Witch-Haunted Woods",
+          "en": "You cannot investigate this location while you have between 3 and 5 cards in hand.\n[fast]: You choose and discard 1 card from your hand, then an investigator at a different Witch-Haunted Woods draws 1 card, or vice versa. (Limit once per ro",
+          "zh": "你拥有3到5张手牌时不能调查本地点。\n[free]：你选择并弃掉1张手牌，然后在另一处女巫作祟之林的一位调查员抽取1张卡牌；或者该调查员选择并弃掉1张手牌，然后你抽取一张卡牌。(每轮仅限一次。)"
+        },
+        {
+          "code": "05062",
+          "pack_code": "tcu",
+          "type_code": "location",
+          "name": "女巫作祟之林",
+          "real_name": "Witch-Haunted Woods",
+          "en": "Investigators at other Witch-Haunted Woods locations can commit 1 card to each skill test performed at this location, and vice versa.",
+          "zh": "位于其他女巫作祟之林地点的每位调查员能够对本地点执行的每次技能检定投入1张卡牌；或者反过来，位于本地点的调查员能够对其他女巫作祟之林地点的每次技能检定投入1张卡牌。"
+        },
+        {
+          "code": "05064",
+          "pack_code": "tcu",
+          "type_code": "location",
+          "name": "女巫作祟之林",
+          "real_name": "Witch-Haunted Woods",
+          "en": "[reaction] When an enemy would spawn at a different Witch-Haunted Woods: Spawn it at this location instead. Then, it makes an immediate attack against each investigator at this location.",
+          "zh": "[reaction]在一个敌人将要生成在另一处女巫作祟之林时：改为将其生成在本地点。然后，该敌人立即对本地点的每位调查员进行一次攻击。"
+        }
+      ]
+    },
+    "Hidden": {
+      "count": 63,
+      "samples": [
+        {
+          "code": "07170",
+          "pack_code": "def",
+          "type_code": "location",
+          "name": "隐蔽海湾",
+          "real_name": "Hidden Cove",
+          "en": "<b>Forced</b> - After you reveal Hidden Cove: Put 1 set-aside Tidal Tunnel into play adjacent to Hidden Cove, then put 1 set-aside Unfathomable Depths into play adjacent to that Tidal Tunnel.",
+          "zh": "<b>强制</b> - 你揭示隐蔽海湾后：将1张放在一边的潮水通道放置入场，与隐蔽海湾相邻，然后将1张放在一边的无常深渊放置入场，与该潮水通道相邻。"
+        },
+        {
+          "code": "06017",
+          "pack_code": "tde",
+          "type_code": "enemy",
+          "name": "异次元监视者",
+          "real_name": "Watcher from Another Dimension",
+          "en": "Peril. Hidden. Hunter.\n<b>Revelation</b> - Secretly add this enemy to your hand.\nYou may fight or evade this enemy while it is in your hand (as if it were at your location). If you succeed, discard it from your hand. If you fail, spawn it e",
+          "zh": "险境。隐私。猎手。\n<b>显现</b> - 秘密地将本敌人加入你的手牌。\n本敌人在你手牌中时，你可以攻击或躲避本敌人(如同其位于你的地点)。如果你检定成功，将其从手牌中弃掉。如果你检定失败，将其生成并与你交战。\n<b>强制</b> - 在你牌库的卡牌耗尽时，如果本敌人在你的手牌中：其攻击你<i>(从你的手牌中)</i>。"
+        },
+        {
+          "code": "06087",
+          "pack_code": "tde",
+          "type_code": "treachery",
+          "name": "伊吉若斯之理(混沌)",
+          "real_name": "Law of 'Ygiroth",
+          "en": "Peril. Hidden.\n<b>Revelation</b> - Secretly add this card to your hand.\nYou cannot play cards or trigger abilities on player cards with an odd printed resource cost.\n[action] Discard a player card with an even printed resource cost from you",
+          "zh": "险境。隐私。\n<b>显现</b> - 秘密地将本卡牌加入你的手牌。\n你不能打出印刷资源费用为奇数的卡牌，也不能触发印刷资源费用为奇数的玩家卡牌上的能力。\n[action]弃掉你手牌中的一张印刷资源费用为偶数的玩家卡牌：从你手牌中弃掉本卡牌。"
+        },
+        {
+          "code": "06088",
+          "pack_code": "tde",
+          "type_code": "treachery",
+          "name": "伊吉若斯之理",
+          "real_name": "Law of 'Ygiroth",
+          "en": "Peril. Hidden.\n<b>Revelation</b> - Secretly add this card to your hand.\nYou cannot commit cards to skill tests with an odd number of total skill icons on them.\n[action] Discard a player card with an even number of total skill icons from you",
+          "zh": "险境。隐私。\n<b>显现</b> - 秘密地将本卡牌加入你的手牌。\n你不能对技能检定投入技能图标总数为奇数的卡牌。\n[action]弃掉你手牌中的一张技能图标总数为偶数的玩家卡牌：从你手牌中弃掉本卡牌。"
+        },
+        {
+          "code": "06089",
+          "pack_code": "tde",
+          "type_code": "treachery",
+          "name": "伊吉若斯之理(喧嚣)",
+          "real_name": "Law of 'Ygiroth",
+          "en": "Peril. Hidden.\n<b>Revelation</b> - Secretly add this card to your hand.\nYou cannot play cards or commit cards to skill tests with an odd number of words in their title. <i>(A word is any text separated by spaces.)</i>\n[action] Discard a pla",
+          "zh": "险境。隐私。\n<b>显现</b> - 秘密地将本卡牌加入你的手牌。\n你不能打出右下角编号为奇数的卡牌，也不能将右下角编号为奇数的卡牌投入技能检定。\n[action]弃掉你手牌中的一张右下角编号为偶数的玩家卡牌：从你手牌中弃掉本卡牌。"
+        },
+        {
+          "code": "06306",
+          "pack_code": "wgd",
+          "type_code": "enemy",
+          "name": "奈亚拉托提普",
+          "real_name": "Nyarlathotep",
+          "en": "Peril. Hidden. Hunter.\n<b>Revelation</b> - Secretly add Nyarlathotep to your hand. If you speak of this card while it is in your hand and unrevealed, you are driven <b>insane</b>.",
+          "zh": "险境。隐私。猎手。\n<b>显现</b> - 秘密地将奈亚拉托提普加入你的手牌。这张卡牌在你手牌中且未揭示时，如果你提到它，则你<b>发疯</b>。"
+        }
+      ]
+    },
+    "Hunter": {
+      "count": 339,
+      "samples": [
+        {
+          "code": "09537",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "苋",
+          "real_name": "Amaranth",
+          "en": "Hunter.\n<b>Forced</b> - When damage or horror from Amaranth's attack is assigned to an asset: Defeat that asset and Amaranth shifts each of her attached keys.",
+          "zh": "猎手。\n<b>强制</b> - 在苋攻击的伤害或恐惧分配到支援时：击败该支援，且苋变换她身上附属的每个钥匙。"
+        },
+        {
+          "code": "09537b",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "苋",
+          "real_name": "Amaranth",
+          "en": "Hunter. Retaliate.\n<b>Forced</b> - When Amaranth attacks: She shifts each of her attached keys. If damage and/or horror from this attack is assigned to an asset, defeat that asset.",
+          "zh": "猎手。反击。\n<b>强制</b> - 在苋攻击时：她变换身上附属的每个钥匙。如果该次攻击的伤害和/或恐惧分配到支援，击败该支援。"
+        },
+        {
+          "code": "09538",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "拉辛·法瑞",
+          "real_name": "Razin Farhi",
+          "en": "Alert. Hunter. Retaliate.\n<b>Forced</b> - After any key is shifted: If Razin Farhi is exhausted, ready him. Otherwise, he makes an immediate attack against the engaged investigator.",
+          "zh": "警戒。猎手。反击。\n<b>强制</b> - 在任意钥匙变换后：如果拉辛·法瑞已橫置，将其重整。否则，他立即对已交战的调查员进行一次攻击。"
+        },
+        {
+          "code": "09540",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "古代劫掠者",
+          "real_name": "Ancient Raider",
+          "en": "Hunter. Retaliate.\n<b>Forced</b> - After Ancient Raider attacks you: 1 civilian at your location is slain.",
+          "zh": "猎手。反击。\n<b>强制</b> - 在古代劫掠者攻击你后：你所在地点的1个平民遭到杀害。"
+        },
+        {
+          "code": "09541",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "哈立德",
+          "real_name": "Khalid",
+          "en": "Hunter.\n<b>Forced</b> - After Khalid enters play: Move each other non-[[Elite]] enemy and civilian from its location to a connecting location (distributed as evenly as possible).",
+          "zh": "猎手。\n<b>强制</b> - 在哈立德入场后：将其所在地点的其他每个非[[精英]]敌人和平民移动到一个连接地点<i>(尽可能平均分配)</i>。"
+        },
+        {
+          "code": "09558",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "履约夜魇",
+          "real_name": "Bound Nightgaunt",
+          "en": "Hunter.\nWhile attacking Bound Nightgaunt, double the negative modifier of each revealed chaos token.",
+          "zh": "猎手。\n攻击履约夜魔时，揭示的每个混乱标记的负值修正翻倍。"
+        }
+      ]
+    },
+    "Indomitable": {
+      "count": 1,
+      "samples": [
+        {
+          "code": "60180",
+          "pack_code": "tom",
+          "type_code": "skill",
+          "name": "坚韧不屈",
+          "real_name": "Indomitable",
+          "en": "If an enemy has attacked an investigator at this location this round, Indomitable gains [wild] [wild] [wild].",
+          "zh": "如果本轮本地点有敌人攻击了调查员，[坚韧不屈]获得[wild][wild][wild]。"
+        }
+      ]
+    },
+    "Massive": {
+      "count": 99,
+      "samples": [
+        {
+          "code": "09626",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "虛空奇美拉",
+          "real_name": "Void Chimera",
+          "en": "Concealed 4. Massive.\nYou cannot expose any concealed mini-cards while one of Void Chimera's other forms is in play.\n<b>Forced</b> - After you expose one of Void Chimera's decoys: Find the set-aside version of Void Chimera with the matching",
+          "zh": "隐匿4。庞大。\n虚空奇美拉的其他形态在场时，你不能揭露任何隐匿迷你卡牌。\n<b>强制</b> - 你揭露虚空奇美拉的诱饵后：在放在一边的虚空奇美拉中，找出副标题与其对应的版本，生成在你的地点。"
+        },
+        {
+          "code": "09690",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "拟态克星",
+          "real_name": "Mimetic Nemesis",
+          "en": "Alert. Hunter. Massive. Retaliate.\n<b>Forced</b> - When you would deal damage to this enemy: Instead, choose and discard that many set-aside hollows.\n<b>Forced</b> - At the end of the round: Each investigator at this enemy's location must e",
+          "zh": "警戒。猎手。庞大。反击。\n<b>强制</b> - 在你将要对本敌人造成伤害时，改为选择并弃掉相同数量的放在一边的空洞。\n<b>强制</b> - 当一轮结束时：本敌人所在地点的每位调查员必须选择自己手中一张非弱点卡牌，将其放在一边，作为一个空洞；或本敌人攻击自己。"
+        },
+        {
+          "code": "09691",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "原生质重组者",
+          "real_name": "Protoplasmic Reassembler",
+          "en": "Massive.\n<b>Spawn</b> - Location farthest from all investigators.\n<b>Forced</b> - At the end of the enemy phase, if this enemy is ready: Spawn the top card of the nearest investigator's deck facedown at its location as a Golem enemy. Golems",
+          "zh": "庞大。\n<b>生成</b> - 离所有调查员最远的地点。\n<b>强制</b> - 当敌军阶段结束时，如果本敌人处于重整状态：将最近的调查员牌库顶的卡牌正面朝下生成在本敌人的地点，作为一个魔像敌人。魔像拥有：“[[怪物]]，[[域外]] 猎手。1攻击值、1生命值、1躲避值、1伤害值。如果魔像被击败，将其放在一边，位于场外，作为一个空洞。”"
+        },
+        {
+          "code": "09715",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "拟态克星",
+          "real_name": "Mimetic Nemesis",
+          "en": "Massive. Cannot make attacks of opportunity.\nMimetic Nemesis gets +3 [per_investigator] health.\n<b>Forced</b> - When Mimetic Nemesis would take 1 or more damage from an attack or player card: Choose and reveal a concealed mini-card. If it i",
+          "zh": "庞大。不能进行趁乱攻击。\n拟态克星得到+3[per_investigator]生命值。\n<b>强制</b> - 在拟态克星将要从攻击或玩家卡牌受到伤害时：选择并揭示一张隐匿迷你卡牌。如果是诱饵，取消刚才造成的所有伤害(诱饵依然留在场上，正面朝上)。否则，如常造成伤害，然后将所有已揭示的迷你卡牌翻至正面朝下并混洗。"
+        },
+        {
+          "code": "09739",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "犹格斯星的密使",
+          "real_name": "Emissary from Yuggoth",
+          "en": "Concealed 2. Hunter. Massive.\n<b>Forced</b> - After you discover a clue at a location with 1 or more concealed mini-cards, if Emissary from Yuggoth is in the shadows: It attacks you.",
+          "zh": "隐匿2。猎手。庞大。\n<b>强制</b> - 你在有隐匿迷你卡牌的地点发现线索后，如果犹格斯星的密使在阴影中：其攻击你。"
+        },
+        {
+          "code": "07164b",
+          "pack_code": "def",
+          "type_code": "enemy",
+          "name": "魔鬼礁石的骇物",
+          "real_name": "The Terror of Devil Reef",
+          "en": "<b>Spawn</b> - Fishing Vessel's location.\nHunter. Massive. Retaliate.\nThe Terror of Devil Reef cannot enter [[Cave]] locations.\nThe Terror of Devil Reef gets +3 [per_investigator] health.",
+          "zh": "<b>生成</b> - 渔船所在地点。\n猎手。庞大。反击。\n魔鬼礁石的骇物不能进入[[洞穴]]地点。\n魔鬼礁石的骇物得到+3[per_investigator]生命值。"
+        }
+      ]
+    },
+    "Myriad": {
+      "count": 26,
+      "samples": [
+        {
+          "code": "06199",
+          "pack_code": "dsm",
+          "type_code": "skill",
+          "name": "三条A",
+          "real_name": "Three Aces",
+          "en": "Myriad.\nIf you commit 3 copies of Three Aces to a skill test, that test automatically succeeds <i>(do not reveal chaos tokens from the chaos bag)</i>. Then draw 3 cards and gain 3 resources (max once per test).",
+          "zh": "多重。\n如果你将3张三条A投入到一次技能检定中，该检定自动成功<i>(不要从混乱袋抽取混乱标记)</i>。然后，抽取3张卡牌并获得3资源(本效果每次检定最多1次)。"
+        },
+        {
+          "code": "06241",
+          "pack_code": "pnr",
+          "type_code": "asset",
+          "name": "增强自我",
+          "real_name": "Empower Self",
+          "en": "Myriad. Limit 1 Empower Self <i>(Stamina)</i> per deck.\nUp to 3 Empower Self cards take up a single arcane slot.\nAnytime a card effect requires you to use [willpower] instead of [combat], you may ignore that aspect of the effect.\n[fast] Exh",
+          "zh": "多重。每套牌库仅限1张增强自我<i>(毅力)</i>。\n最多3张增强自我卡牌共占1个法术槽位。\n每当有卡牌效果要求你不使用[combat]，改为使用[willpower]，你可以忽略这类效果。\n[free]横置增强自我：你本次检定得到+2[combat]。"
+        },
+        {
+          "code": "06242",
+          "pack_code": "pnr",
+          "type_code": "asset",
+          "name": "增强自我",
+          "real_name": "Empower Self",
+          "en": "Myriad. Limit 1 Empower Self <i>(Alacrity)</i> per deck.\nUp to 3 Empower Self cards take up a single arcane slot.\nAnytime a card effect requires you to use [willpower] instead of [agility], you may ignore that aspect of the effect.\n[fast] E",
+          "zh": "多重。每套牌库仅限1张增强自我<i>(迅捷)</i>。\n最多3张增强自我卡牌共占1个法术槽位。\n每当有卡牌效果要求你不使用[agility]，改为使用[willpower]，你可以忽略这类效果。\n[free]横置增强自我：你本次检定得到+2[agility]。"
+        },
+        {
+          "code": "06243",
+          "pack_code": "pnr",
+          "type_code": "asset",
+          "name": "增强自我",
+          "real_name": "Empower Self",
+          "en": "Myriad. Limit 1 Empower Self <i>(Acuity)</i> per deck.\nUp to 3 Empower Self cards take up a single arcane slot.\nAnytime a card effect requires you to use [willpower] instead of [intellect], you may ignore that aspect of the effect.\n[fast] E",
+          "zh": "多重。每套牌库仅限1张增强自我<i>(敏锐)</i>。\n最多3张增强自我卡牌共占1个法术槽位。\n每当有卡牌效果要求你不使用[intellect]，改为使用[willpower]，你可以忽略这类效果。\n[free]横置增强自我：你本次检定得到+2[intellect]。"
+        },
+        {
+          "code": "06245",
+          "pack_code": "pnr",
+          "type_code": "event",
+          "name": "希望微光",
+          "real_name": "A Glimmer of Hope",
+          "en": "Myriad.\nA Glimmer of Hope can only be played from your discard pile.\nAdd all copies of A Glimmer of Hope in your discard pile to your hand <i>(including this copy)</i>.",
+          "zh": "多重。\n希望微光只能从你的弃牌堆打出。\n将你弃牌堆中的所有希望微光加入你的手牌<i>(包括本卡牌)</i>。"
+        },
+        {
+          "code": "06020",
+          "pack_code": "tde",
+          "type_code": "asset",
+          "name": "庄严立誓",
+          "real_name": "Solemn Vow",
+          "en": "Myriad. Fast.\nPlay Solemn Vow under the control of another investigator at your location.\n[fast] If the owner of Solemn Vow is at your location, exhaust Solemn Vow: Move 1 damage or horror from a card you control to a card that investigator",
+          "zh": "多重。快速。\n打出庄严立誓，置于你所在地点的另一位调查员控制之下。\n[free]如果庄严立誓的所有者位于你所在地点，横置庄严立誓：将你控制的卡牌上的1点伤害或恐惧移动到该调查员控制的一张卡牌上。"
+        }
+      ]
+    },
+    "Partner": {
+      "count": 18,
+      "samples": [
+        {
+          "code": "08587",
+          "pack_code": "eoec",
+          "type_code": "asset",
+          "name": "威廉·戴尔教授",
+          "real_name": "Professor William Dyer",
+          "en": "Partner. Uses (3 secrets).\n[fast] Spend 1 secret and exhaust Professor William Dyer: Heal 2 horror from an investigator or another [[Ally]] asset at your location.",
+          "zh": "伙伴。使用(3秘密)。\n[free]花费1秘密并横置威廉·戴尔教授：治愈你所在地点的一位调查员或另一个[[盟友]]支援2点恐惧。"
+        },
+        {
+          "code": "08588",
+          "pack_code": "eoec",
+          "type_code": "asset",
+          "name": "丹佛斯",
+          "real_name": "Danforth",
+          "en": "Partner. Uses (5 secrets).\n[reaction] After an investigator at your location resolves a Tekeli-li weakness, exhaust Danforth and spend 1 secret: That investigator draws 3 cards. Discard each Tekeli-li weakness drawn by this effect without r",
+          "zh": "伙伴。使用(5秘密)。\n[reaction]你所在地点的调查员结算忒咳哩-哩弱点后，横置丹佛斯并花费1秘密：该调查员抽取3张卡牌。弃掉由此效果抽取的所有忒咳哩-哩弱点，不要结算其效果。"
+        },
+        {
+          "code": "08589",
+          "pack_code": "eoec",
+          "type_code": "asset",
+          "name": "伊里亚·阿什瓦克",
+          "real_name": "Eliyah Ashevak",
+          "en": "Partner. Uses (3 secrets).\n[fast] During your turn, spend 1 secret and exhaust Eliyah Ashevak: <b>Evade.</b> Attempt to evade with a base [agility] skill of 6. If you succeed, you may move to a connecting location.",
+          "zh": "伙伴。使用(3秘密)。\n[free]在你回合期间，花费1秘密并横置伊里亚·阿什瓦克：<b>躲避</b>。以基础值为6的[agility]尝试躲避。如果你检定成功，你可以移动到一个连接地点。"
+        },
+        {
+          "code": "08590",
+          "pack_code": "eoec",
+          "type_code": "asset",
+          "name": "玛拉·辛哈医生",
+          "real_name": "Dr. Mala Sinha",
+          "en": "Partner. Uses (3 supplies).\n[fast] Spend 1 supply and exhaust Dr. Mala Sinha: Heal 2 damage from an investigator or another [[Ally]] asset at your location.",
+          "zh": "伙伴。使用(3补给)。\n[free]花费1补给并横置玛拉·辛哈医生：治愈你所在地点的一位调查员或另一个[[盟友]]支援2点伤害。"
+        },
+        {
+          "code": "08591",
+          "pack_code": "eoec",
+          "type_code": "asset",
+          "name": "艾弗里·克莱普尔",
+          "real_name": "Avery Claypool",
+          "en": "Partner. Uses (3 supplies).\n[reaction] When an investigator at your location reveals a [frost] token during a skill test, exhaust Avery Claypool: Cancel that token. Then, you must either reveal a new chaos token, or spend 1 supply.",
+          "zh": "伙伴。使用(3补给)。\n[reaction]你所在地点的一位调查员在技能检定期间揭示了一个[frost]标记时，横置艾弗里·克莱普尔：取消该标记。然后，你必须揭示一个新的混乱标记，或者花费1补给。"
+        },
+        {
+          "code": "08592",
+          "pack_code": "eoec",
+          "type_code": "asset",
+          "name": "詹姆斯·“曲奇”·弗雷德里克斯",
+          "real_name": "James \"Cookie\" Fredericks",
+          "en": "Partner. Uses (3 ammo).\n[fast] During your turn, spend 1 ammo and exhaust James \"Cookie\" Fredericks: <b>Fight.</b> Fight with a base [combat] skill of 6. If you succeed and the attacked enemy is non-[[Elite]], it cannot attack for the remai",
+          "zh": "伙伴。使用(3子弹)。\n[free] 在你回合期间，花费1子弹并横置詹姆斯·“曲奇”·弗雷德里克斯：<b>攻击</b>。以基础值为6的[combat]攻击。如果你检定成功，且被攻击敌人非[[精英]]，则直到本轮结束其不能攻击。"
+        }
+      ]
+    },
+    "Patrol": {
+      "count": 56,
+      "samples": [
+        {
+          "code": "09571b",
+          "pack_code": "tskc",
+          "type_code": "story",
+          "name": "解封",
+          "real_name": "The Unsealing",
+          "en": "Each non-weakness enemy gains: \"Hunter. <b>Prey</b> - Investigator with The Twisted Antiprism.\" If The Twisted Antiprism is attached to that enemy, it instead gains \"Patrol (Galata Docks).\"\n<b>Forced</b> - When 1 or more doom would be place",
+          "zh": "每个非弱点敌人获得：“猎手。<b>猎物</b> - 拥有扭曲反棱镜的调查员。”如果扭曲反棱镜附属到该敌人，它改为获得“巡逻(加拉塔码头)。”\n<b>强制</b> - 在毁灭标记将要放置到敌人时：改为该敌人移动并攻击，如同此刻是敌军阶段(不要横置)。\n<b>强制</b> - 在非弱点敌人攻击有扭曲反棱镜的调查员后：将扭曲反棱镜附属到该敌人，[[动荡]]面朝上。然后，该敌人变换它。\n[reaction]你躲避或击败有扭曲反棱镜的敌人后：控制扭曲反棱镜，将其附属到你的调查员。"
+        },
+        {
+          "code": "09627",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "虛空奇美拉",
+          "real_name": "Void Chimera",
+          "en": "Patrol ([[Wilderness]] location with the most investigators). Retaliate.\nVoid Chimera <i>(Fellbeak)</i> gets +1 [per_investigator] health.",
+          "zh": "巡逻(有最多调查员的[[荒地]]地点)。反击。\n虚空奇美拉<i>(凶残巨喙)</i>得到+1[per_investigator]生命值。"
+        },
+        {
+          "code": "09655a",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "深红斗篷的恶兽",
+          "real_name": "The Beast in a Cowl of Crimson",
+          "en": "Patrol (nearest location with a Key Locus). Retaliate.\n<b>Forced</b> - When The Beast in a Cowl of Crimson would be defeated: Instead, heal all damage from it, exhaust it, and move it to Catacombs of Kom el Shoqafa, unengaged.",
+          "zh": "巡逻(有钥匙节点的最近地点)。反击。\n<b>强制</b> - 在深红斗篷的恶兽将要被击败时：改为治愈其全部伤害，将其横置并移动到亚历山大地下陵墓，不与调查员交战。"
+        },
+        {
+          "code": "09657",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "同志会煽动者",
+          "real_name": "Coterie Provocateur",
+          "en": "Aloof. Patrol (nearest location with a Key Locus).\n<b>Spawn</b> - Nearest location with a Key Locus.\nWhile Coterie Provocateur is ready, investigators at its location cannot attack anything with a title other than Coterie Provocateur.",
+          "zh": "冷漠。巡逻(有钥匙节点的最近地点)。\n<b>生成</b> - 有钥匙节点的最近地点。\n同志会煽动者处于重整状态时，其地点的调查员不能攻击名称非同志会煽动者的任何游戏元素。"
+        },
+        {
+          "code": "09720",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "同志会代表",
+          "real_name": "Coterie Envoy",
+          "en": "Aloof. Patrol (nearest location with a concealed mini-card and no Coterie Envoy)\nWhile Coterie Envoy is ready, concealed mini-cards at its location cannot be exposed via player card effects.\n[reaction] After you defeat Coterie Envoy: Look a",
+          "zh": "冷漠。巡逻(有隐匿迷你卡牌，而无同志会代表的最近地点)。\n同志会代表处于重整状态时，其所在地点的隐匿迷你卡牌不能通过玩家卡牌效果揭露。<i>(FAQ v2.3)</i>\n[reaction]你击败同志会代表后：查看场上任意一张隐匿迷你卡牌的已揭示面。"
+        },
+        {
+          "code": "09758",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "德西德柔·戴佳多·欧瓦瑞兹",
+          "real_name": "Desiderio Delgado Álvarez",
+          "en": "Patrol (nearest location with at least one other [[Coterie]] enemy).\n<b>Forced</b> - When another [[Coterie]] enemy at Desiderio Delgado Álvarez's location would take 1 or more damage: Deal that damage to him, instead. Then, he shifts each ",
+          "zh": "巡逻(有其他[[同志会]]敌人的最近地点)。\n<b>强制</b> - 在德西德柔·戴佳多·欧瓦瑞兹所在地点的其他[[同志会]]敌人将要受到伤害时：改为对他造成该伤害。然后，他变换身上附属的每个钥匙。"
+        }
+      ]
+    },
+    "Peril": {
+      "count": 109,
+      "samples": [
+        {
+          "code": "09559",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "猫抓老鼠",
+          "real_name": "Cat and Mouse",
+          "en": "Peril. Surge.\n<b>Revelation</b> - If there is a concealed mini-card at your location, you may expose it. If an enemy's mini-card would be exposed by this effect, instead flip it back over and shuffle it facedown with the concealed mini-card",
+          "zh": "险境。涌动。\n<b>显现</b> - 如果你所在地点有隐匿迷你卡牌，你可以将其揭露。如果此效果揭露了敌人迷你卡牌，改为将其翻回，与你所在地点的隐匿迷你卡牌一同正面朝下混洗。"
+        },
+        {
+          "code": "09589",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "虚空幽光",
+          "real_name": "Light Out of Void",
+          "en": "Peril.\n<b>Revelation</b> - You must either (choose one):\n-  Place 1 doom on the [[Cultist]] enemy in play with the highest evade.\n- Take 1 damage and 1 horror.\nIf the investigators possess more clues than the cult, or if it is act 3, resolv",
+          "zh": "险境。\n<b>显现</b> - 你必须(选择一项)：\n- 在场上躲避值最高的[[异教徒]]敌人上放置1个毁灭标记。\n- 受到1点伤害和1点恐惧。\n如果调查员共同拥有的线索多于教派，或如果是场景3，再一次结算该显现能力。"
+        },
+        {
+          "code": "09678",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "魂灵收割",
+          "real_name": "Spirit Harvest",
+          "en": "Peril.\n<b>Revelation</b> - Either (choose one):\n- Each investigator takes 1 damage and 1 horror.\n- Tzu San Niang shifts The Shade Reaper and then places 2 charges on it.",
+          "zh": "险境。\n<b>显现</b> - 选择一项：\n- 每位调查员受到1点伤害和1点恐惧。\n- 朱三娘变换影穑，然后在上面放置2充能。"
+        },
+        {
+          "code": "09718",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "现实塌缩",
+          "real_name": "Pinch in Reality",
+          "en": "Peril.\n<b>Revelation</b> - You must either (choose one): Spend 1 clue or choose and discard half of the non-weakness cards in your hand (rounded up).",
+          "zh": "险境。\n<b>显现</b> - 你必须(选择一项)：花费1个线索，或选择并弃掉你一半的非弱点手牌(向上取整)。"
+        },
+        {
+          "code": "09725",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "黑暗中的身影",
+          "real_name": "Figures in the Dark",
+          "en": "Peril.\n<b>Revelation</b> - If there are no enemies in the shadows, Figures in the Dark gains surge. Otherwise, you must decide (choose one):\n- Each enemy in the shadows attacks you.\n- Each investigator loses an action.",
+          "zh": "险境。\n<b>显现</b> － 如果阴影中没有敌人，黑暗中的身影获得涌动。否则，你必须决定(选择一项)：\n- 阴影中的每个敌人攻击你。\n- 每位调查员失去一个行动。"
+        },
+        {
+          "code": "09751",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "超维恐怖",
+          "real_name": "Paradimensional Terror",
+          "en": "Peril.\n<b>Revelation</b> - You must decide (choose one):\n- Flip each decoy over. Shuffle all concealed mini-cards in play, then place them facedown at random in the positions they were in.\n- Each investigator takes 1 damage and 1 horror.",
+          "zh": "险境。\n<b>显现</b> - 你必须决定(选择一项)：\n- 将每张诱饵翻面。混洗场上所有隐匿迷你卡牌，然后将这些迷你卡牌正面朝下随机放到先前位置。\n- 每位调查员受到1点伤害和1点恐惧。"
+        }
+      ]
+    },
+    "Permanent": {
+      "count": 98,
+      "samples": [
+        {
+          "code": "09765",
+          "pack_code": "tskc",
+          "type_code": "asset",
+          "name": "快捷旅票",
+          "real_name": "Expedited Ticket",
+          "en": "Permanent.\nWhile embarking to a new destination on the map, you may exile Expedited Ticket and mark 1 <b>time</b> in your Campaign Log to travel anywhere on the map.",
+          "zh": "永久。\n启程前往地图上新的目的地时，你可以放逐快捷旅票并在剧本日志中记1<b>时间</b>，以旅行到地图上任意一处。"
+        },
+        {
+          "code": "09077",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "地下市场",
+          "real_name": "Underworld Market",
+          "en": "Permanent. Exceptional. You get +10 deck size.\n[reaction] Before drawing your opening hand, choose 10 [[Illicit]] cards from your deck: Shuffle them together and place them next to Underworld Market, as your market deck.\n[reaction] At the s",
+          "zh": "永久。卓越。你得到牌库卡牌张数+10。\n[reaction]你在抽取起始手牌前，选择自己牌库里的10张[[违法]]卡牌：将其混洗，放在地下市场旁，作为你的市场牌库。\n[reaction]当你回合开始时：揭示你市场牌库顶的2张卡牌。你可以花费1资源以抽取其中1张。将其余卡牌以任意顺序放回市场牌库底。"
+        },
+        {
+          "code": "09094",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "食罪者",
+          "real_name": "Sin-Eater",
+          "en": "Permanent. Exceptional.\n[fast] Exhaust Sin-Eater: Move 1 doom from an asset you control to Sin-Eater. Then, either ready that asset or place 1 charge on it.\n[action]: Remove all doom from Sin-Eater.",
+          "zh": "永久。卓越。\n[free]横置食罪者：从你控制的支援上将1个毁灭标记移动到食罪者上。然后，重整该支援，或在上面放置1充能。\n[action]：移除食罪者所有的毁灭标记。"
+        },
+        {
+          "code": "09123",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "灵魂封圣",
+          "real_name": "Soul Sanctification",
+          "en": "Permanent. Exceptional.\nFor every point of damage and/or horror you heal in excess of an investigator's current damage/horror, place 1 resource on Soul Sanctification, as an offering. This still counts as healing.\n[fast] Spend 1 offering: Y",
+          "zh": "永久。卓越。\n你每治愈超过调查员当前的伤害/恐惧1点，在灵魂封圣上放置1资源，作为贡品。这依然算作治愈。\n[free]花费1贡品：你本次检定得到+2技能值。(每次检定仅限两次。)"
+        },
+        {
+          "code": "07110",
+          "pack_code": "itd",
+          "type_code": "asset",
+          "name": "庄严圣约",
+          "real_name": "Sacred Covenant",
+          "en": "Permanent. Limit 1 [[Covenant]] per deck.\n[reaction] After an investigator at any location performs the \"reveal chaos token\" step of a skill test, exhaust Sacred Covenant: Return any number of [bless] tokens revealed during this test to the",
+          "zh": "永久。每套牌库仅限1张[[圣约]]。\n[reaction]任意地点的调查员执行技能检定的“揭示混乱标记”步骤(步骤3)后，横置庄严圣约：将本次技能检定期间揭示的任意数量的[bless]标记返回混乱袋，本次检定中忽略其修正值。"
+        },
+        {
+          "code": "07113",
+          "pack_code": "itd",
+          "type_code": "asset",
+          "name": "亵渎圣约",
+          "real_name": "Blasphemous Covenant",
+          "en": "Permanent. Limit 1 [[Covenant]] per deck.\n[reaction] When an investigator at your location reveals a [curse] token during a skill test, exhaust Blasphemous Covenant: Treat that token's modifier as +1 instead of its normal modifier. After th",
+          "zh": "永久。每套牌库仅限1张[[圣约]]。\n[reaction]你所在地点的一位调查员在技能检定期间揭示了一个[curse]标记时，横置亵渎圣约：将该标记的通常修正值改为视作+1。本次检定结束后，将该标记返回混乱袋。"
+        }
+      ]
+    },
+    "Prey": {
+      "count": 127,
+      "samples": [
+        {
+          "code": "09571b",
+          "pack_code": "tskc",
+          "type_code": "story",
+          "name": "解封",
+          "real_name": "The Unsealing",
+          "en": "Each non-weakness enemy gains: \"Hunter. <b>Prey</b> - Investigator with The Twisted Antiprism.\" If The Twisted Antiprism is attached to that enemy, it instead gains \"Patrol (Galata Docks).\"\n<b>Forced</b> - When 1 or more doom would be place",
+          "zh": "每个非弱点敌人获得：“猎手。<b>猎物</b> - 拥有扭曲反棱镜的调查员。”如果扭曲反棱镜附属到该敌人，它改为获得“巡逻(加拉塔码头)。”\n<b>强制</b> - 在毁灭标记将要放置到敌人时：改为该敌人移动并攻击，如同此刻是敌军阶段(不要横置)。\n<b>强制</b> - 在非弱点敌人攻击有扭曲反棱镜的调查员后：将扭曲反棱镜附属到该敌人，[[动荡]]面朝上。然后，该敌人变换它。\n[reaction]你躲避或击败有扭曲反棱镜的敌人后：控制扭曲反棱镜，将其附属到你的调查员。"
+        },
+        {
+          "code": "09010",
+          "pack_code": "tskp",
+          "type_code": "enemy",
+          "name": "特工弗莱彻",
+          "real_name": "Agent Fletcher",
+          "en": "Alert. Hunter.\n<b>Prey</b> - Kymani Jones only.\nWhile Kymani Jones is evading Agent Fletcher, reduce their [intellect] value to 0.",
+          "zh": "警戒。猎手。\n<b>猎物</b> - 仅对基玛尼·琼斯。\n基玛尼·琼斯躲避特工弗莱彻时，将其[intellect]降为0。"
+        },
+        {
+          "code": "07294",
+          "pack_code": "lod",
+          "type_code": "enemy",
+          "name": "瑟瑞尼连海深潜者",
+          "real_name": "Cerenerian Deep One",
+          "en": "<b>Prey</b> - Lowest [willpower].\nHunter.\n<b>Forced</b> - After Cerenerian Deep One engages you: Add 2 [curse] tokens to the chaos bag.",
+          "zh": "<b>猎物</b> - [willpower]最低。\n猎手。\n<b>强制</b> - 瑟瑞尼连海深潜者与你交战后：在混乱袋中加入2个[curse]标记。"
+        },
+        {
+          "code": "07011",
+          "pack_code": "tic",
+          "type_code": "enemy",
+          "name": "影子特工",
+          "real_name": "Shadow Agents",
+          "en": "<b>Prey</b> - Trish Scarborough only.\nHunter.\nWhile Shadow Agents is engaged with you, you cannot discover clues except by investigating.\n<b>Forced</b> - After Shadow Agents is evaded: Discard it.",
+          "zh": "<b>猎物</b> - 仅限特里希·斯卡波罗。\n猎手。\n影子特工与你交战时，除调查外，你不能发现线索。\n<b>强制</b> - 影子特工被躲避后：将其弃掉。"
+        },
+        {
+          "code": "07086",
+          "pack_code": "tic",
+          "type_code": "enemy",
+          "name": "洛依高尔",
+          "real_name": "Lloigor",
+          "en": "<b>Prey</b> - Fewest cards in hand.\nAloof. Hunter.\nWhile an investigator at Lloigor's location has no cards in hand, Lloigor loses aloof.\n<b>Forced</b> - At the end of the enemy phase: Each investigator at Lloigor's location or a connecting",
+          "zh": "<b>猎物</b> - 手牌最少。\n冷漠。猎手。\n洛依高尔所在地点有调查员没有手牌时，洛依高尔失去冷漠。\n<b>强制</b> - 当敌军阶段结束时：洛依高尔所在地点和连接地点的每位调查员随机弃掉1张手牌。"
+        },
+        {
+          "code": "07089",
+          "pack_code": "tic",
+          "type_code": "enemy",
+          "name": "潜伏的深潜者",
+          "real_name": "Lurking Deep One",
+          "en": "<b>Prey</b> - Lowest [agility].\n<b>Forced</b> - After Lurking Deep One engages you: Take 1 damage.",
+          "zh": "<b>猎物</b> - [agility]最低。\n<b>强制</b> - 潜伏的深潜者与你交战后：受到1点伤害。"
+        }
+      ]
+    },
+    "Researched": {
+      "count": 30,
+      "samples": [
+        {
+          "code": "07191",
+          "pack_code": "hhg",
+          "type_code": "asset",
+          "name": "神秘魔法书",
+          "real_name": "Cryptic Grimoire",
+          "en": "Researched.\n[reaction] After you resolve 1 or more [curse] tokens during a skill test: Place that many secrets on Cryptic Grimoire.\n[reaction] When you play an [[Insight]] event during your turn, spend 2 secrets: That event gains fast. Redu",
+          "zh": "研究完成。\n[reaction]你在技能检定期间结算了1个或多个[curse]标记后：将同等数量的秘密放置在神秘魔法书上。\n[reaction]你在自己回合期间打出[[洞察]]事件时，花费2秘密：该事件获得快速。其费用减少1。"
+        },
+        {
+          "code": "07192",
+          "pack_code": "hhg",
+          "type_code": "asset",
+          "name": "神秘魔法书",
+          "real_name": "Cryptic Grimoire",
+          "en": "Researched.\n[reaction] After you resolve 1 or more [curse] tokens during a skill test: Place that many secrets on Cryptic Grimoire.\n[reaction] When you would draw the top card of the encounter deck, spend 5 secrets: Draw a card from your de",
+          "zh": "研究完成。\n[reaction]你在技能检定期间结算了1个或多个[curse]标记后：将同等数量的秘密放置在神秘魔法书上。\n[reaction]在你将要抽取遭遇牌库顶的卡牌时，花费5秘密：改为从你的牌库抽取一张卡牌。"
+        },
+        {
+          "code": "04230",
+          "pack_code": "tcoa",
+          "type_code": "asset",
+          "name": "古代巨石",
+          "real_name": "Ancient Stone",
+          "en": "Researched. Uses (X secrets). X is the number in parentheses next to \"you have identified the stone.\"\n[reaction] When you draw any number of cards, spend that many secrets: Deal that much damage to an enemy at your location.",
+          "zh": "研究完成。使用(X秘密)。X为“你鉴定了古代巨石”旁括号内的数字。\n[reaction]在你抽取任意数量的卡牌时，花费等量的秘密：对你所在地点的一个敌人造成等量的伤害。"
+        },
+        {
+          "code": "04231",
+          "pack_code": "tcoa",
+          "type_code": "asset",
+          "name": "古代巨石",
+          "real_name": "Ancient Stone",
+          "en": "Researched. Uses (X secrets). X is the number in parentheses next to \"you have identified the stone.\"\n[reaction] When you draw any number of cards, spend that many secrets: Heal that much horror from a card at your location.",
+          "zh": "研究完成。使用(X秘密)。X为“你鉴定了古代巨石”旁括号内的数字。\n[reaction]在你抽取任意数量的卡牌时，花费等量的秘密：治愈你所在地点的一张卡牌的等量恐惧。"
+        },
+        {
+          "code": "06236",
+          "pack_code": "pnr",
+          "type_code": "asset",
+          "name": "梦境日记",
+          "real_name": "Dream Diary",
+          "en": "Researched.\nWhile you are at a location with at least 4 shroud, your Essence of the Dream gains [wild][wild].\n[reaction] When your turn begins: Search your bonded cards for Essence of the Dream and add it to your hand.",
+          "zh": "研究完成。<i>(FAQ v2.0)</i>\n你在隐藏值至少为4的地点时，你的梦的本质获得[wild][wild]。\n[reaction]在你回合开始时：查找你的绑定卡牌，找出梦的本质，将其加入你的手牌。"
+        },
+        {
+          "code": "06237",
+          "pack_code": "pnr",
+          "type_code": "asset",
+          "name": "梦境日记",
+          "real_name": "Dream Diary",
+          "en": "Researched.\nWhile you are engaged with an enemy, your Essence of the Dream gains [wild][wild].\n[reaction] When your turn begins: Search your bonded cards for Essence of the Dream and add it to your hand.",
+          "zh": "研究完成。<i>(FAQ v2.0)</i>\n你与敌人交战时，你的梦的本质获得[wild][wild]。\n[reaction]在你回合开始时：查找你的绑定卡牌，找出梦的本质，将其加入你的手牌。"
+        }
+      ]
+    },
+    "Retaliate": {
+      "count": 176,
+      "samples": [
+        {
+          "code": "09518",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "戴红手套的男子",
+          "real_name": "The Red-Gloved Man",
+          "en": "Concealed 1 [per_investigator]. Retaliate.",
+          "zh": "隐匿1[per_investigator]。反击。"
+        },
+        {
+          "code": "09537b",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "苋",
+          "real_name": "Amaranth",
+          "en": "Hunter. Retaliate.\n<b>Forced</b> - When Amaranth attacks: She shifts each of her attached keys. If damage and/or horror from this attack is assigned to an asset, defeat that asset.",
+          "zh": "猎手。反击。\n<b>强制</b> - 在苋攻击时：她变换身上附属的每个钥匙。如果该次攻击的伤害和/或恐惧分配到支援，击败该支援。"
+        },
+        {
+          "code": "09538",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "拉辛·法瑞",
+          "real_name": "Razin Farhi",
+          "en": "Alert. Hunter. Retaliate.\n<b>Forced</b> - After any key is shifted: If Razin Farhi is exhausted, ready him. Otherwise, he makes an immediate attack against the engaged investigator.",
+          "zh": "警戒。猎手。反击。\n<b>强制</b> - 在任意钥匙变换后：如果拉辛·法瑞已橫置，将其重整。否则，他立即对已交战的调查员进行一次攻击。"
+        },
+        {
+          "code": "09540",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "古代劫掠者",
+          "real_name": "Ancient Raider",
+          "en": "Hunter. Retaliate.\n<b>Forced</b> - After Ancient Raider attacks you: 1 civilian at your location is slain.",
+          "zh": "猎手。反击。\n<b>强制</b> - 在古代劫掠者攻击你后：你所在地点的1个平民遭到杀害。"
+        },
+        {
+          "code": "09563",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "血色监视者",
+          "real_name": "The Sanguine Watcher",
+          "en": "Retaliate.\n<b>Forced</b> - At the end of the enemy phase, if The Sanguine Watcher is ready: Each investigator must either take 2 damage or 2 horror.",
+          "zh": "反击。\n<b>强制</b> - 当敌军阶段结束时，如果血色监视者处于重整状态：每位调查员必须受到2点伤害或2点恐惧。"
+        },
+        {
+          "code": "09606a",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "德西德柔·戴佳多·欧瓦瑞兹",
+          "real_name": "Desiderio Delgado Álvarez",
+          "en": "Alert. Concealed 1 [per_investigator]. Hunter. Retaliate.\nDesiderio Delgado Álvarez gets +2 [per_investigator] health.\n<b>Forced</b> - When Desiderio Delgado Álvarez takes damage during act 1 or 2: Instead, automatically evade him.\n[reactio",
+          "zh": "警戒。隐匿1[per_investigator]。猎手。反击。\n德西德柔·戴佳多·欧瓦瑞兹得到+2[per_investigator]生命值。\n<b>强制</b> - 场景1或2期间，在德西德柔·戴佳多·欧瓦瑞兹受到伤害时：改为自动躲避他。\n[reaction]在躲避德西德柔·戴佳多·欧瓦瑞兹且超过难度至少2点后，如果你所在地点有另一张他，则那一张他对这一张他造成2点伤害。"
+        }
+      ]
+    },
+    "Seal": {
+      "count": 29,
+      "samples": [
+        {
+          "code": "07221",
+          "pack_code": "lif",
+          "type_code": "asset",
+          "name": "信仰之盾",
+          "real_name": "Shield of Faith",
+          "en": "Seal (up to 5 [bless]). If Shield of Faith has no tokens sealed on it, discard it.\n[reaction] When an enemy attacks an investigator at your location, exhaust Shield of Faith and release a chaos token sealed here: Cancel that attack.",
+          "zh": "封印(最多5[bless])。如果信仰之盾上没有封印的标记，将其弃掉。\n[reaction]在一个敌人攻击你所在地点的一位调查员时，横置信仰之盾并释放一个封印在此的混乱标记：取消该次攻击。"
+        },
+        {
+          "code": "07262",
+          "pack_code": "lod",
+          "type_code": "asset",
+          "name": "奈芙蒂斯",
+          "real_name": "Nephthys",
+          "en": "You get +1 [willpower].\n[reaction] When 1 or more [bless] tokens would be removed from the chaos bag during a skill test: Seal them on Nephthys, instead.\n[fast] Exhaust Nephthys: Either release 3 [bless] tokens sealed on her, or return 3 [b",
+          "zh": "你得到+1[willpower]。\n[reaction]技能检定期间在将要有1个或多个[bless]标记从混乱袋移除时：改为将其封印在奈芙蒂斯上。\n[free]横置奈芙蒂斯：释放封印在她上的3个[bless]标记，或将封印在她上的3个[bless]标记返回供应堆，以对你所在地点的一个敌人造成2点伤害。"
+        },
+        {
+          "code": "07268",
+          "pack_code": "lod",
+          "type_code": "asset",
+          "name": "外神的长笛",
+          "real_name": "Flute of the Outer Gods",
+          "en": "Exceptional. Seal (up to X [curse]).\n[action] Exhaust Flute of the Outer Gods and release 1 [curse] token sealed on it: Choose a non-[[Elite]] enemy at your location. Either move the chosen enemy to a connecting location, or deal its damage",
+          "zh": "卓越。封印(最多X[curse])。\n[action]横置外神的长笛并释放其上封印的1个[curse]标记：选择你所在地点的一个非[[精英]]敌人。将所选敌人移动到一个连接地点，或对其所在地点的任意一个敌人造成所选敌人的伤害。本行动不会触发趁乱攻击。"
+        },
+        {
+          "code": "07271",
+          "pack_code": "lod",
+          "type_code": "asset",
+          "name": "月之恩惠",
+          "real_name": "Favor of the Moon",
+          "en": "Fast. Seal (up to 3 [curse]). If there are no tokens sealed on Favor of the Moon, discard it.\n[reaction] When you would reveal a chaos token from the chaos bag, exhaust Favor of the Moon: Resolve a token sealed here instead, as if it were j",
+          "zh": "快速。封印(最多3[curse])。如果月之恩惠上没有封印标记，将其弃掉。\n[reaction]在你将要从混乱袋中揭示一个混乱标记时，横置月之恩惠：改为结算封印在此的一个标记，如果该标记刚刚从混乱袋揭示。然后，获得1资源。"
+        },
+        {
+          "code": "07272",
+          "pack_code": "lod",
+          "type_code": "asset",
+          "name": "日之恩惠",
+          "real_name": "Favor of the Sun",
+          "en": "Fast. Seal (up to 3 [bless]). If there are no tokens sealed on Favor of the Sun, discard it.\n[reaction] When you would reveal a chaos token from the chaos bag, exhaust Favor of the Sun: Resolve a token sealed here instead, as if it were jus",
+          "zh": "快速。封印(最多3[bless])。如果日之恩惠上没有封印标记，将其弃掉。\n[reaction]在你将要从混乱袋中揭示一个混乱标记时，横置日之恩惠：改为结算封印在此的一个标记，如果该标记刚刚从混乱袋揭示。"
+        },
+        {
+          "code": "07019",
+          "pack_code": "tic",
+          "type_code": "asset",
+          "name": "成圣仪式",
+          "real_name": "Rite of Sanctification",
+          "en": "Seal (up to 5 [bless]). If Rite of Sanctification has no tokens sealed on it, discard it.\n[reaction] When an investigator at your location plays a card, exhaust Rite of Sanctification and release a chaos token sealed on it: Reduce the cost ",
+          "zh": "封印(最多5[bless])。如果成圣仪式上没有封印的标记，将其弃掉。\n[reaction]在你所在地点的一位调查员打出一张卡牌时，横置成圣仪式并释放其上封印的一个混乱标记：该卡牌的费用降低2。"
+        }
+      ]
+    },
+    "Surge": {
+      "count": 37,
+      "samples": [
+        {
+          "code": "09559",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "猫抓老鼠",
+          "real_name": "Cat and Mouse",
+          "en": "Peril. Surge.\n<b>Revelation</b> - If there is a concealed mini-card at your location, you may expose it. If an enemy's mini-card would be exposed by this effect, instead flip it back over and shuffle it facedown with the concealed mini-card",
+          "zh": "险境。涌动。\n<b>显现</b> - 如果你所在地点有隐匿迷你卡牌，你可以将其揭露。如果此效果揭露了敌人迷你卡牌，改为将其翻回，与你所在地点的隐匿迷你卡牌一同正面朝下混洗。"
+        },
+        {
+          "code": "09730",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "钥匙充能",
+          "real_name": "Key Charge",
+          "en": "Surge.\n<b>Revelation</b> - Each [[Coterie]] enemy shifts each key attached to it.",
+          "zh": "涌动。\n<b>显现</b> - 每个[[同志会]]敌人变换附属到自己的钥匙。"
+        },
+        {
+          "code": "07255",
+          "pack_code": "lif",
+          "type_code": "enemy",
+          "name": "深潜者幼体",
+          "real_name": "Deep One Hatchling",
+          "en": "Surge.\n<b>Forced</b> - After you engage Deep One Hatchling: Either lose 1 action or it attacks you.\n<b>Forced</b> - After you defeat Deep One Hatchling: Move the nearest ready, unengaged [[Deep One]] enemy once toward your location. That en",
+          "zh": "涌动。\n<b>强制</b> - 深潜者幼体与你交战后：你必须失去一个行动，或它攻击你。\n<b>强制</b> - 在你击败深潜者幼体后：最近的未与调查员交战的重整[[深潜者]]敌人朝你所在地点移动一次。该敌人本次移动期间失去冷漠。"
+        },
+        {
+          "code": "04093",
+          "pack_code": "tfa",
+          "type_code": "treachery",
+          "name": "先祖恐惧",
+          "real_name": "Ancestral Fear",
+          "en": "Peril. Surge.\n<b>Revelation</b> - You must either (choose one):\n- Place 1 doom on your location and discard Ancestral Fear <i>(instead of placing it in the victory display)</i>.\n- Place Ancestral Fear in the victory display.",
+          "zh": "险境。涌动。\n<b>显现</b> - 你必须 (选择以下一项)：\n- 在你所在地点放置1个毁灭标记并弃掉先祖恐惧 <i>(而不是将它放到胜利区)</i>。\n- 将先祖恐惧放到胜利区。"
+        },
+        {
+          "code": "04101",
+          "pack_code": "tfa",
+          "type_code": "treachery",
+          "name": "毒性蔓延",
+          "real_name": "Creeping Poison",
+          "en": "Surge.\n<b>Revelation</b> - Each investigator who is poisoned takes 1 damage.",
+          "zh": "涌动。\n<b>显现</b> - 中毒的每位调查员受到1点伤害。"
+        },
+        {
+          "code": "06062",
+          "pack_code": "tde",
+          "type_code": "treachery",
+          "name": "森林迷途",
+          "real_name": "Lost in the Woods",
+          "en": "Surge.\n<b>Revelation</b> - Each investigator at an Enchanted Woods location tests [willpower] (3). Each investigator who fails loses 1 action and takes 1 horror.",
+          "zh": "涌动。\n<b>显现</b> - 位于魔幻森林地点的每位调查员检定[willpower](3)。每位检定失败的调查员失去1个行动并受到1点恐惧。"
+        }
+      ]
+    },
+    "Swarming": {
+      "count": 14,
+      "samples": [
+        {
+          "code": "06228",
+          "pack_code": "dsm",
+          "type_code": "enemy",
+          "name": "土星猫",
+          "real_name": "Cats from Saturn",
+          "en": "Hunter. Swarming X.\nX is your alarm level (or the highest alarm level among investigators if there is no active investigator).\n<b>Forced</b> - After the host Cats from Saturn moves or is evaded: Discard 1 of its swarm cards.",
+          "zh": "猎手。蜂拥X。\nX为你的警报等级(如果此时非调查阶段，则X为所有调查员之中最高的警报等级)。\n<b>强制</b> - 土星猫的头领移动或被躲避后：弃掉其1张蜂拥卡牌。"
+        },
+        {
+          "code": "06273",
+          "pack_code": "pnr",
+          "type_code": "enemy",
+          "name": "漆黑蜘蛛",
+          "real_name": "Pitch Spider",
+          "en": "<b>Spawn</b> - Any Sea of Pitch location (empty, if able).\nSwarming X. X is the amount of damage on the scenario reference card.\n<b>Forced</b> - When Pitch Spider attacks you: It deals either its damage or its horror, instead of both.",
+          "zh": "<b>生成</b> - 任意一个漆黑之海地点(如可能，生成在无人的漆黑之海地点)。\n蜂拥X。X为冒险参考卡牌上的伤害数量。\n<b>强制</b> - 在漆黑蜘蛛攻击你时：其不同时造成伤害和恐惧，改为造成其中一项。"
+        },
+        {
+          "code": "06145",
+          "pack_code": "sfk",
+          "type_code": "enemy",
+          "name": "乌撒之猫",
+          "real_name": "Cats of Ulthar",
+          "en": "Swarming 2.\nWhen you reveal chaos tokens while attempting to evade this enemy, reveal an additional token. (Limit once per test.)\n<b>Forced</b> - The first time an investigator defeats Cats of Ulthar <i>(or one of its swarm cards)</i>: Add ",
+          "zh": "蜂拥2。\n在你尝试躲避本敌人，揭示混乱标记时，揭示额外一个混乱标记。(每次检定仅限一次。)\n<b>强制</b> - 调查员第一次击败乌撒之猫<i>(或击败其1张蜂拥卡牌)</i>时：增加3张蜂拥卡牌到其头领卡牌，并在你的剧本日志中记录<i>(你的调查员姓名)已打破乌撒的法则</i>。"
+        },
+        {
+          "code": "06147",
+          "pack_code": "sfk",
+          "type_code": "enemy",
+          "name": "夜色怪群",
+          "real_name": "Horde of Night",
+          "en": "Massive. Swarming 1 [per_investigator].\nHorde of Night's swarm cards cannot attack.\nHorde of Night's host card cannot be defeated. If it would be defeated, exhaust Horde of Night, instead.",
+          "zh": "庞大。蜂拥1[per_investigator]。\n夜色怪群的蜂拥卡牌不能攻击。\n夜色怪群的头领卡牌不能被击败。如果其将被击败，改为横置夜色怪群。"
+        },
+        {
+          "code": "06148",
+          "pack_code": "sfk",
+          "type_code": "enemy",
+          "name": "伊伯生物",
+          "real_name": "Beings of Ib",
+          "en": "<b>Prey</b> - Investigator at a [[Ruins]] location only.\nAloof. Hunter. Swarming 1 [per_investigator].\nDuring the \"enemy attacks\" step of the enemy phase, instead of attacking its engaged investigator, Beings of Ib attacks each investigator",
+          "zh": "<b>猎物</b> - 仅限位于[[遗迹]]地点的调查员。\n冷漠。猎手。蜂拥1[per_investigator]。\n敌军阶段的“敌人攻击”步骤期间，伊伯生物不攻击与其交战的调查员，改为攻击位于其地点的每位调查员<i>(即便未与其交战)</i>。"
+        },
+        {
+          "code": "06151",
+          "pack_code": "sfk",
+          "type_code": "enemy",
+          "name": "一群乌尼斯",
+          "real_name": "Pack of Vooniths",
+          "en": "Swarming 1.\nWhile the host Pack of Vooniths has no attached swarm cards, it gets +2 fight and +2 evade.",
+          "zh": "蜂拥1。\n一群乌尼斯的头领卡牌没有附属蜂拥卡牌时，其得到攻击值+2和躲避值+2。"
+        }
+      ]
+    },
+    "Uses": {
+      "count": 354,
+      "samples": [
+        {
+          "code": "09022",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "符文斧",
+          "real_name": "Runic Axe",
+          "en": "Customizable. Uses (4 charges). Replenish 1 of these charges at the start of each round.\n[action]: <b>Fight.</b> You get +1 [combat] for this attack. Before this attack, you may spend any number of charges to imbue the axe with that many di",
+          "zh": "定制。使用(4充能)。当每轮开始时重新补满这些充能中的1点。\n[action]：<b>攻击</b>。你本次攻击得到+1[combat]。这次攻击前，你可以花费任意数量的充能，以此为斧子灌注对应数量的不同铭文——\n- <i>精准</i> - 你本次攻击得到额外+2[combat]。\n- <i>力量</i> - 本次攻击造成+1伤害。"
+        },
+        {
+          "code": "09032",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "鼓舞决心",
+          "real_name": "Bestow Resolve",
+          "en": "Uses (4 charges).\n[fast] During a skill test performed by an investigator at your location or a connecting location, spend 1 charge: Commit a non-weakness card from your hand to that skill test, treating all of its skill icons as [wild].",
+          "zh": "使用(4充能)。\n[free]你所在地点或连接地点的调查员执行的技能检定期间，花费1充能：从你手牌将一张非弱点卡牌投入该次技能检定，将其所有技能图标视为[wild]。"
+        },
+        {
+          "code": "09040",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "炼金蒸馏",
+          "real_name": "Alchemical Distillation",
+          "en": "Customizable. Uses (3 supplies).\n[action] Spend 1 supply: Choose an investigator at your location and test [intellect] (1). If you succeed, that investigator performs one of the following options -\n- Draw 2 cards.\n- Gain 2 resources.",
+          "zh": "定制。使用(3补给)。\n[action]花费1补给：选择你所在地点的一位调查员并检定[intellect](1)。如果你检定成功，该调查员执行下列一个选项——\n- 抽取2张卡牌。\n- 获得2资源。"
+        },
+        {
+          "code": "09044",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "凄惨传略",
+          "real_name": "Grim Memoir",
+          "en": "Uses (4 secrets).\n[action] Spend 1 secret: <b>Investigate.</b> You get +2 [intellect] for this investigation. If you succeed by 2 or more, you may draw 1 card.",
+          "zh": "使用(4秘密)。\n[action]花费1秘密：<b>调查</b>。你本次调查得到+2[intellect]。如果你检定成功且超过难度至少2点，你可以抽取1张卡牌。"
+        },
+        {
+          "code": "09051",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "俄耳甫斯教信条",
+          "real_name": "Orphic Theory",
+          "en": "Uses (4 secrets).\n[fast] Spend 1 secret: Choose any non-weakness treachery not attached to an [[Elite]] enemy. Until the end of the round, treat that card's printed text box as if it were blank (except for [[Traits]]).",
+          "zh": "使用(4秘密)。\n[free]花费1秘密：选择任意一个未附属到[[精英]]敌人的非弱点诡计。将所选卡牌的印刷文本框视为如同空白(除[[特性]]外)，直到本轮结束。"
+        },
+        {
+          "code": "09056",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "外科手术工具",
+          "real_name": "Surgical Kit",
+          "en": "Uses (4 supplies).\n[reaction] When one of your card effects heals damage from an investigator, spend 1 supply: Either that effect heals 1 additional damage, or you draw 1 card and heal 1 horror.\n[action][action]: Heal 3 damage from an inves",
+          "zh": "使用(4补给)。\n[reaction]在你的卡牌效果治愈调查员的伤害时，花费1补给：该效果治愈额外1点伤害，或你抽取1张卡牌并治愈1点恐惧。\n[action][action]：治愈你所在地点一位调查员或一个[[盟友]]支援的3点伤害。"
+        }
+      ]
+    },
+    "Vehicle": {
+      "count": 11,
+      "samples": [
+        {
+          "code": "07178",
+          "pack_code": "def",
+          "type_code": "asset",
+          "name": "渔船",
+          "real_name": "Fishing Vessel",
+          "en": "Vehicle.\nWhile you are in this vehicle, treat your location as if it were unflooded.\n[action]: Move Fishing Vessel to a connecting [[Ocean]] location.",
+          "zh": "载具。\n你在本载具时，将你的地点视为如同未淹没。\n[action]：将渔船移动到一个连接的[[海洋]]地点。"
+        },
+        {
+          "code": "07200",
+          "pack_code": "hhg",
+          "type_code": "agenda",
+          "name": "追逐开始！(版本二)",
+          "real_name": "The Chase is On! (v. II)",
+          "en": "As an additional cost for you to move while not in a vehicle, you must spend 2 actions.\n<b>Forced</b> - At the end of the round: Starting with the rearmost location, set each location with no vehicles, enemies, or investigators aside, out o",
+          "zh": "你不在载具上时，作为移动的额外费用，你必须花费2行动。\n<b>强制</b> - 当一轮结束时：从最后方的地点开始，将每个没有载具、敌人和调查员的地点放在一边，位于场外(或如果其有<b>胜利X</b>且没有线索，将其放入胜利区)。在到达有载具、敌人或调查员的地点时；或在最后方的调查员后方一个地点停下。"
+        },
+        {
+          "code": "07209a",
+          "pack_code": "hhg",
+          "type_code": "location",
+          "name": "荒凉道路",
+          "real_name": "Desolate Road",
+          "en": "Road 1.\n<b>Forced</b> - When a vehicle leaves this location: Investigators at this location, as a group, must spend 2 clues for each investigator in that vehicle. If they cannot, discard cards from the top of the encounter deck until a [[Ve",
+          "zh": "道路1。\n<b>强制</b> - 在有载具离开本地点时：该载具上每有一位调查员，该地点的调查员必须共同花费2个线索。如果其不能，从遭遇牌库顶弃牌，直到弃掉一个[[载具]]敌人，将其生成在荒凉道路。(每个载具每场游戏仅限一次。)"
+        },
+        {
+          "code": "07209b",
+          "pack_code": "hhg",
+          "type_code": "location",
+          "name": "荒凉道路",
+          "real_name": "Desolate Road",
+          "en": "Road 1.\n<b>Forced</b> - When a vehicle leaves this location: Investigators at this location, as a group, must spend 1 clue for each investigator in that vehicle. If they cannot, discard cards from the top of the encounter deck until a [[Veh",
+          "zh": "道路1。\n<b>强制</b> - 有载具离开本地点时：该载具上每有一位调查员，该地点的调查员必须共同花费1个线索。如果其不能，从遭遇牌库顶弃牌，直到弃掉一个[[载具]]敌人，将其生成在荒凉道路。(每个载具每场游戏仅限一次。)"
+        },
+        {
+          "code": "07211a",
+          "pack_code": "hhg",
+          "type_code": "asset",
+          "name": "托马斯·道森的车",
+          "real_name": "Thomas Dawson's Car",
+          "en": "Vehicle. Limit 2 investigators in this vehicle.\nThis vehicle is running. Investigators cannot enter or leave it.\n[action] If you are this vehicle's driver: Draw the top card of the encounter deck. Then, move this vehicle to a connecting [[R",
+          "zh": "载具。本载具上仅限2位调查员。\n本载具正在运行。调查员不能进入或离开本载具。\n[action]如果你是本载具的司机：抽取遭遇牌库顶的卡牌。然后，将本载具移动到一个连接的[[道路]]地点。(每轮最多一次。)\n[action]如果你是本载具的司机：你把车停下。将本载具翻面。"
+        },
+        {
+          "code": "07211b",
+          "pack_code": "hhg",
+          "type_code": "asset",
+          "name": "托马斯·道森的车",
+          "real_name": "Thomas Dawson's Car",
+          "en": "Vehicle. Limit 2 investigators in this vehicle.\nThis vehicle is stopped.\n[action] If you are this vehicle's driver: You start the car. Flip this vehicle over.",
+          "zh": "载具。本载具上仅限2位调查员。\n本载具已停止。\n[action]如果你是本载具的司机：你启动了车子。将本载具翻面。"
+        }
+      ]
+    },
+    "Veiled": {
+      "count": 23,
+      "samples": [
+        {
+          "code": "06254",
+          "pack_code": "pnr",
+          "type_code": "location",
+          "name": "辛之墓穴",
+          "real_name": "Vaults of Zin",
+          "en": "Veiled.",
+          "zh": "掩藏。"
+        },
+        {
+          "code": "06257",
+          "pack_code": "pnr",
+          "type_code": "location",
+          "name": "食尸鬼平原",
+          "real_name": "Plain of the Ghouls",
+          "en": "Veiled.\n[[Gug]] enemies cannot enter the Plain of the Ghouls. If a [[Gug]] enemy would spawn at the Plain of the Ghouls, spawn it at the City of Gugs instead.",
+          "zh": "掩藏。\n[[古革巨人]]敌人不能进入食尸鬼平原。如果[[古革巨人]]敌人将要生成在食尸鬼平原，改为将其生成在古革巨人之城。"
+        },
+        {
+          "code": "06258",
+          "pack_code": "pnr",
+          "type_code": "location",
+          "name": "食尸鬼峭壁",
+          "real_name": "Crag of the Ghouls",
+          "en": "Veiled.\nThe first treachery drawn during the mythos phase by an investigator at this location gains surge.",
+          "zh": "掩藏。\n本地点的调查员在神话阶段期间抽取的第一张诡计卡牌获得涌动。"
+        },
+        {
+          "code": "06261",
+          "pack_code": "pnr",
+          "type_code": "location",
+          "name": "潘斯山谷",
+          "real_name": "Vale of Pnath",
+          "en": "Veiled.\nWhile there are clues remaining on Vale of Pnath, investigators at Vale of Pnath cannot play cards or commit cards to skill tests.",
+          "zh": "掩藏。\n潘斯山谷上有线索时，位于潘斯山谷的调查员不能打出卡牌，也不能投入卡牌到技能检定。"
+        },
+        {
+          "code": "06262",
+          "pack_code": "pnr",
+          "type_code": "location",
+          "name": "漆黑之海",
+          "real_name": "Sea of Pitch",
+          "en": "Veiled.\nX is the number of damage tokens on the scenario reference card.",
+          "zh": "掩藏。\nX为冒险参考卡牌上的伤害标记数。"
+        },
+        {
+          "code": "06263",
+          "pack_code": "pnr",
+          "type_code": "location",
+          "name": "漆黑之海",
+          "real_name": "Sea of Pitch",
+          "en": "Veiled.\nX is the number of damage tokens on the scenario reference card.",
+          "zh": "掩藏。\nX为冒险参考卡牌上的伤害标记数。"
+        }
+      ]
+    },
+    "Vengeance": {
+      "count": 9,
+      "samples": [
+        {
+          "code": "04220",
+          "pack_code": "hote",
+          "type_code": "enemy",
+          "name": "蛇怪",
+          "real_name": "Basilisk",
+          "en": "<b>Prey</b> - Nearest to the Mouth of K'n-yan.\nHunter.\n<b>Forced</b> - After a pillar token is placed on the Mouth of K'n-yan: Shuffle one copy of Basilisk into the encounter deck. (Max once per round.)\n<b>Vengeance 2.</b>",
+          "zh": "<b>猎物</b> - 距离昆扬之口最近的调查员。\n猎手。\n<b>强制</b> - 在一个石柱标记被放置在昆扬之口上后：将一张蛇怪洗入遭遇牌库。(每轮最多一次。)"
+        },
+        {
+          "code": "04227",
+          "pack_code": "hote",
+          "type_code": "location",
+          "name": "深入幽嘶",
+          "real_name": "Descent to Yoth",
+          "en": "<b>Forced</b> - After Descent to Yoth enters play: Each investigator must either place 1 doom on Descent to Yoth or draw the top 2 cards of the encounter deck.\n[reaction] After you successfully investigate Descent to Yoth: Instead of discov",
+          "zh": "<b>强制</b> - 在深入幽嘶入场后：每位调查员必须在深入幽嘶上放置1个毁灭标记，或者抽取遭遇牌库顶2张卡牌。\n[reaction]在你成功调查深入幽嘶后：你可以不发现线索，改为将深入幽嘶上的1个毁灭标记翻至线索面。"
+        },
+        {
+          "code": "04315",
+          "pack_code": "sha",
+          "type_code": "agenda",
+          "name": "时间之线",
+          "real_name": "Threads of Time",
+          "en": "<b>Forced</b> - If an investigator with the Relic of Ages in his or her hand, deck, discard pile, or play area is eliminated: Immediately advance to agenda 3b.",
+          "zh": "<b>强制</b> - 如果一位手牌、牌库、弃牌堆或游戏区域内有古代遗物的调查员退场：立即推进到密谋3b。"
+        },
+        {
+          "code": "04316",
+          "pack_code": "sha",
+          "type_code": "agenda",
+          "name": "垂下的丝线",
+          "real_name": "Pendulous Threads",
+          "en": "<b>Forced</b> - If an investigator with the Relic of Ages in his or her hand, deck, discard pile, or play area is eliminated: Immediately advance to agenda 3b.",
+          "zh": "<b>强制</b> - 如果一位手牌、牌库、弃牌堆或游戏区域内有古代遗物的调查员退场：立即推进到密谋3b。"
+        },
+        {
+          "code": "04345",
+          "pack_code": "sha",
+          "type_code": "act",
+          "name": "再次进入遗迹",
+          "real_name": "Into the Ruins Once Again",
+          "en": "[action]: <b>Explore.</b> Draw the top card of the exploration deck. If it is a connecting location, put it into play and move to it.",
+          "zh": "[action]：<b>探索</b>。抽取探索牌库顶的一张卡牌。如果该卡牌是一个连接地点，将其放置入场，并移动到该地点。"
+        },
+        {
+          "code": "04346",
+          "pack_code": "sha",
+          "type_code": "act",
+          "name": "留存的石室",
+          "real_name": "The Chamber of Still Remains",
+          "en": "[action]: <b>Explore.</b> Draw the top card of the exploration deck. If it is a connecting location, put it into play and move to it.\n<b>Objective</b> - Only investigators in the Chamber of Time may spend the requisite number of clues, as a",
+          "zh": "[action]：<b>探索</b>。抽取探索牌库顶的一张卡牌。如果该卡牌是一个连接地点，将其放置入场，并移动到该地点。\n<b>目标</b> -  只有在时间石室的调查员可以共同花费所需数量的线索以推进场景。"
+        }
+      ]
+    },
+    "Victory": {
+      "count": 27,
+      "samples": [
+        {
+          "code": "07199",
+          "pack_code": "hhg",
+          "type_code": "agenda",
+          "name": "追逐开始！(版本一)",
+          "real_name": "The Chase is On! (v. I)",
+          "en": "As an additional cost for you to move while not in a vehicle, you must spend 2 actions.\n<b>Forced</b> - At the end of the round: Starting with the rearmost location, set each location with no vehicles, enemies, or investigators aside, out o",
+          "zh": "你不在载具上时，作为移动的额外费用，你必须花费2行动。\n<b>强制</b> - 当一轮结束时：从最后方的地点开始，将每个没有载具、敌人和调查员的地点放在一边，位于场外(或如果其有<b>胜利X</b>且没有线索，将其放入胜利区)。在到达有载具、敌人或调查员的地点时；或在最后方的调查员后方一个地点停下。"
+        },
+        {
+          "code": "07200",
+          "pack_code": "hhg",
+          "type_code": "agenda",
+          "name": "追逐开始！(版本二)",
+          "real_name": "The Chase is On! (v. II)",
+          "en": "As an additional cost for you to move while not in a vehicle, you must spend 2 actions.\n<b>Forced</b> - At the end of the round: Starting with the rearmost location, set each location with no vehicles, enemies, or investigators aside, out o",
+          "zh": "你不在载具上时，作为移动的额外费用，你必须花费2行动。\n<b>强制</b> - 当一轮结束时：从最后方的地点开始，将每个没有载具、敌人和调查员的地点放在一边，位于场外(或如果其有<b>胜利X</b>且没有线索，将其放入胜利区)。在到达有载具、敌人或调查员的地点时；或在最后方的调查员后方一个地点停下。"
+        },
+        {
+          "code": "07201",
+          "pack_code": "hhg",
+          "type_code": "agenda",
+          "name": "热力追踪",
+          "real_name": "Hot Pursuit",
+          "en": "As an additional cost for you to move while not in a vehicle, you must spend 2 actions.\n<b>Forced</b> - At the end of the round: Starting with the rearmost location, set each location with no vehicles, enemies, or investigators aside, out o",
+          "zh": "你不在载具上时，作为移动的额外费用，你必须花费2行动。\n<b>强制</b> - 当一轮结束时：从最后方的地点开始，将每个没有载具、敌人和调查员的地点放在一边，位于场外(或如果其有<b>胜利X</b>且没有线索，将其放入胜利区)。在到达有载具、敌人或调查员的地点时；或在最后方的调查员后方一个地点停下。"
+        },
+        {
+          "code": "07315",
+          "pack_code": "itm",
+          "type_code": "act",
+          "name": "回到深海",
+          "real_name": "Back into the Depths",
+          "en": "<b>Objective</b> - If each investigator is at Gateway to Y'ha-nthlei and the investigators possess each of the following keys (blue, red, yellow, and green), you may choose to advance.",
+          "zh": "<b>目标</b> - 如果每位调查员都位于伊哈·恩斯雷门扉，且调查员控制了蓝色、红色、黄色和绿色钥匙，你可以选择推进。"
+        },
+        {
+          "code": "07316",
+          "pack_code": "itm",
+          "type_code": "act",
+          "name": "深海之城(版本一)",
+          "real_name": "City of the Deep (v. I)",
+          "en": "[fast] Either remove 1 [per_investigator] damage from an [[Ancient One]] enemy at your location, or investigators at a [[Lair]] location spend 1 [per_investigator] clues, as a group: Decrease the flood level of any non-[[Sanctum]] location ",
+          "zh": "[free]从你所在地点的一个[[古神]]敌人上移除1[per_investigator]点伤害，或在一个[[巢穴]]地点的调查员共同花费1[per_investigator]个线索：降低场上任意一个非[[圣堂]]地点的淹没等级。\n<b>目标</b> - 要阻止深潜者的仪式，你得抽干整座城市。如果场上每个地点都未淹没，推进。"
+        },
+        {
+          "code": "07317",
+          "pack_code": "itm",
+          "type_code": "act",
+          "name": "深海之城(版本二)",
+          "real_name": "City of the Deep (v. II)",
+          "en": "<b>Objective</b> - Recover the riches of the Deep Ones. If the Lair of Dagon, the Lair of Hydra, and the Vault of Riches with the purple key have no clues on them, advance.",
+          "zh": "<b>目标</b> - 重获深潜者的宝藏。如果达贡巢穴、海德拉巢穴和放置了紫色钥匙的财富宝库上都没有线索，推进。"
+        }
+      ]
+    },
+    "Spawn": {
+      "count": 186,
+      "samples": [
+        {
+          "code": "09521",
+          "pack_code": "tskc",
+          "type_code": "agenda",
+          "name": "咬牙切齿",
+          "real_name": "Gnashing Teeth",
+          "en": "Each [[Risen]] enemy and each [[Ghoul]] enemy gains \"<b>Spawn</b> - Random location.\"",
+          "zh": "每个[[苏生]]敌人和每个[[食尸鬼]]敌人获得“<b>生成</b> - 随机地点。”"
+        },
+        {
+          "code": "09522",
+          "pack_code": "tskc",
+          "type_code": "agenda",
+          "name": "空荡荡的街道",
+          "real_name": "Empty Streets",
+          "en": "Each [[Risen]] enemy and each [[Ghoul]] enemy gains hunter and \"<b>Spawn</b> - Random location.\"",
+          "zh": "每个[[苏生]]敌人和每个[[食尸鬼]]敌人获得猎手和“<b>生成</b> - 随机地点。”"
+        },
+        {
+          "code": "09631",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "饥饿的灰熊",
+          "real_name": "Ravenous Grizzly",
+          "en": "Hunter. Retaliate.\n<b>Spawn</b> - Nearest [[Wilderness]] location.\nRavenous Grizzly cannot enter non-[[Wilderness]] locations.\nWhile Ravenous Grizzly is moving, it skips over connecting non-[[Wilderness]] locations.",
+          "zh": "猎手。反击。\n<b>生成</b> - 最近的[[荒地]]地点。\n饥饿的灰熊不能进入非[[荒地]]地点。\n饥饿的灰熊移动时，跳过连接的非[[荒地]]地点。"
+        },
+        {
+          "code": "09657",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "同志会煽动者",
+          "real_name": "Coterie Provocateur",
+          "en": "Aloof. Patrol (nearest location with a Key Locus).\n<b>Spawn</b> - Nearest location with a Key Locus.\nWhile Coterie Provocateur is ready, investigators at its location cannot attack anything with a title other than Coterie Provocateur.",
+          "zh": "冷漠。巡逻(有钥匙节点的最近地点)。\n<b>生成</b> - 有钥匙节点的最近地点。\n同志会煽动者处于重整状态时，其地点的调查员不能攻击名称非同志会煽动者的任何游戏元素。"
+        },
+        {
+          "code": "09691",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "原生质重组者",
+          "real_name": "Protoplasmic Reassembler",
+          "en": "Massive.\n<b>Spawn</b> - Location farthest from all investigators.\n<b>Forced</b> - At the end of the enemy phase, if this enemy is ready: Spawn the top card of the nearest investigator's deck facedown at its location as a Golem enemy. Golems",
+          "zh": "庞大。\n<b>生成</b> - 离所有调查员最远的地点。\n<b>强制</b> - 当敌军阶段结束时，如果本敌人处于重整状态：将最近的调查员牌库顶的卡牌正面朝下生成在本敌人的地点，作为一个魔像敌人。魔像拥有：“[[怪物]]，[[域外]] 猎手。1攻击值、1生命值、1躲避值、1伤害值。如果魔像被击败，将其放在一边，位于场外，作为一个空洞。”"
+        },
+        {
+          "code": "09753",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "红衣女郎",
+          "real_name": "La Chica Roja",
+          "en": "Aloof.\n<b>Spawn</b> - Location farthest from you.\n<b>Forced</b> - At the end of the enemy phase, if La Chica Roja is unengaged: Move 1 resource from each investigator to her. She shifts each of her attached keys.\n[reaction] After La Chica R",
+          "zh": "冷漠。\n<b>生成</b> - 离你最远的地点。\n<b>强制</b> - 当敌军阶段结束时，如果红衣女郎未交战：将每位调查员的1资源移动到她身上。她变换身上附属的每个钥匙。\n[reaction]红衣女郎被击败后：你将其资源在调查员中自由分配。"
+        }
+      ]
+    },
+    "Forced": {
+      "count": 1696,
+      "samples": [
+        {
+          "code": "09502",
+          "pack_code": "tskc",
+          "type_code": "agenda",
+          "name": "偏逢大雨······",
+          "real_name": "When It Rains...",
+          "en": "<b>Forced</b> - When this agenda advances: Move all doom on it to the next agenda.",
+          "zh": "<b>强制</b> - 在本密谋推进时：将上面所有的毁灭标记移动到下一个密谋。"
+        },
+        {
+          "code": "09503",
+          "pack_code": "tskc",
+          "type_code": "agenda",
+          "name": "雾中身影",
+          "real_name": "Figures in the Fog",
+          "en": "<b>Forced</b> - When this agenda advances: Move all doom on it to the next agenda.",
+          "zh": "<b>强制</b> - 在本密谋推进时：将上面所有的毁灭标记移动到下一个密谋。"
+        },
+        {
+          "code": "09510",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "伦敦雨街",
+          "real_name": "Rainy London Streets",
+          "en": "Rainy London Streets gets +X shroud. X is the current act number.\n<b>Forced</b> - If there are no clues on Rainy London Streets: Add clues to it until it has 1 [per_investigator] clues on it.\n[action]: <b>Resign.</b> <i>\"We should wait for ",
+          "zh": "伦敦雨街得到+X隐藏值。X为当前场景编号。\n<b>强制</b> - 如果伦敦雨街没有线索：在上面增加线索，直到其有1[per_investigator]个线索。\n[action]：<b>撤退</b>。“我们应该等等福林探员……”"
+        },
+        {
+          "code": "09513",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "肯辛顿花园",
+          "real_name": "Kensington Gardens",
+          "en": "[reaction] After you expose a decoy at Kensington Gardens: Heal 1 horror.\n<b>Forced</b> - After you expose an enemy at Kensington Gardens: Take 1 horror.",
+          "zh": "[reaction]你揭露在肯辛顿花园的诱饵后：治愈1点恐惧。\n<b>强制</b> - 你揭露在肯辛顿花园的敌人后：受到1点恐惧。"
+        },
+        {
+          "code": "09516",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "伦敦塔",
+          "real_name": "Tower of London",
+          "en": "<b>Forced</b> - After you end your turn at the Tower of London: You must either lose 2 resources, or each enemy in the shadows attacks you.",
+          "zh": "<b>强制</b> - 你在伦敦塔结束自己回合后：你必须失去2资源，或阴影中的每个敌人攻击你。"
+        },
+        {
+          "code": "09517",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "塔楼牢房",
+          "real_name": "Tower Prison",
+          "en": "[fast] While an investigator at Tower Prison is performing a skill test, spend 1 clue: That investigator gets +2 skill value for this test.\n<b>Forced</b> - When a concealed mini-card would enter play anywhere other than Tower Prison: Put it",
+          "zh": "[free]塔楼牢房的调查员执行技能检定时，花费1个线索：该调查员本次检定得到技能值+2。\n<b>强制</b> - 隐匿迷你卡牌将要在非塔楼牢房地点入场时：改为将其放在塔楼牢房入场。"
+        }
+      ]
+    },
+    "Revelation": {
+      "count": 889,
+      "samples": [
+        {
+          "code": "09542",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "饥荒",
+          "real_name": "Famine",
+          "en": "<b>Revelation</b> - Put Famine into play next to the agenda deck.\nIncrease the cost of each card you play by 1.\n<b>Forced</b> - At the end of the round: Discard Famine from play.",
+          "zh": "<b>显现</b> - 将饥荒放置入场，放在密谋牌库旁。\n你打出每张卡牌的费用提升1点。\n<b>强制</b> - 当一轮结束时：从场上弃掉饥荒。"
+        },
+        {
+          "code": "09543",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "围困！",
+          "real_name": "Cornered!",
+          "en": "<b>Revelation</b> - Test [combat] (3). If you fail, either (choose one):\n- 1 civilian at your location is slain.\n- Take 1 damage for each point you fail by.",
+          "zh": "<b>显现</b> - 检定[combat](3)。如果你检定失败，选择一项：\n- 你所在地点的1个平民遭到杀害。\n- 你检定失败且每低于难度1点，受到1点伤害。"
+        },
+        {
+          "code": "09559",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "猫抓老鼠",
+          "real_name": "Cat and Mouse",
+          "en": "Peril. Surge.\n<b>Revelation</b> - If there is a concealed mini-card at your location, you may expose it. If an enemy's mini-card would be exposed by this effect, instead flip it back over and shuffle it facedown with the concealed mini-card",
+          "zh": "险境。涌动。\n<b>显现</b> - 如果你所在地点有隐匿迷你卡牌，你可以将其揭露。如果此效果揭露了敌人迷你卡牌，改为将其翻回，与你所在地点的隐匿迷你卡牌一同正面朝下混洗。"
+        },
+        {
+          "code": "09560",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "来访名片",
+          "real_name": "Calling Card",
+          "en": "<b>Revelation</b> - Attach to a location without a target, and without a copy of Calling Card attached.\nWhile Calling Card is in play, clues cannot be spent <i>(at any location)</i>.\n[reaction] After you successfully investigate attached lo",
+          "zh": "<b>显现</b> - 附属到没有标的且没有附属来访名片的地点。\n来访名片在场上时，不能<i>(在任何地点)</i>花费线索。\n[reaction]在你成功调查所附属地点且超过难度至少2点后：弃掉来访名片。查看任意地点一张隐匿迷你卡牌的已揭示面<i>(不将其揭露)</i>。"
+        },
+        {
+          "code": "09561",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "技高一筹",
+          "real_name": "Outsmarted",
+          "en": "<b>Revelation</b> - Test [intellect] (4). If you fail, you must decide (choose one):\n- Place 1 doom on the current agenda. This effect can cause the agenda to advance.\n- The nearest [[Coterie]] enemy attacks you.",
+          "zh": "<b>显现</b> - 检定[intellect](4)。如果你检定失败，你必须决定(选择一项)：\n- 在当前密谋上放置1个毁灭标记。本效果能导致密谋推进。\n- 最近的[[同志会]]敌人攻击你。"
+        },
+        {
+          "code": "09587",
+          "pack_code": "tskc",
+          "type_code": "treachery",
+          "name": "阴影笼罩",
+          "real_name": "Shadowed",
+          "en": "<b>Revelation</b> - If there are no [[Cultist]] enemies in play, take 1 horror and Shadowed gains surge. Otherwise, find the [[Cultist]] enemy nearest to you. Place 1 doom on that enemy and test [willpower] (X), where X is that enemy's figh",
+          "zh": "<b>显现</b> - 如果场上没有[[异教徒]]敌人，受到1点恐惧，且阴影笼罩获得涌动。否则，找到离你最近的[[异教徒]]敌人。在该敌人上放置1个毁灭标记并检定[willpower](X)，其中X等于该敌人的攻击值。如果你检定失败，受到2点恐惧。"
+        }
+      ]
+    },
+    "Objective": {
+      "count": 399,
+      "samples": [
+        {
+          "code": "09506",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "纵横之谜",
+          "real_name": "Clues and Capers",
+          "en": "<b>Objective</b> - As a group, spend the requisite number of clues to advance before the agenda advances.",
+          "zh": "<b>目标</b> - 在密谋推进前，共同花费所需数量的线索以推进场景。"
+        },
+        {
+          "code": "09507",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "游戏开始！",
+          "real_name": "The Game is Afoot!",
+          "en": "<b>Objective</b> - Chase down the mysterious figure before the agenda advances. If an investigator engages The Red-Gloved Man, advance.",
+          "zh": "<b>目标</b> - 在密谋推进前追上神秘的身影。如果调查员与戴红手套的男子交战，推进。"
+        },
+        {
+          "code": "09508",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "塔上黑眼",
+          "real_name": "Eyes in the Tower",
+          "en": "<b>Objective</b> - Only investigators at the Tower of London may spend the requisite number of clues, as a group, to advance.",
+          "zh": "<b>目标</b> - 只有伦敦塔的调查员可以共同花费所需数量的线索以推进。"
+        },
+        {
+          "code": "09509",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "当场抓获",
+          "real_name": "Caught Red-Handed",
+          "en": "The Red-Gloved Man gains: \"[action]: <b>Parley.</b> Test [willpower] or [intellect] (5) to interrogate The Red-Gloved Man. If you succeed, place 1 resource on him.\"\n<b>Objective</b> - Stop The Red-Gloved Man from stealing The Eye of Ravens.",
+          "zh": "戴红手套的男子获得：“[action]：<b>谈判</b>。检定[willpower]或[intellect](5)以盘问戴红手套的男子。如果你检定成功，在他上面放置1资源。”\n<b>目标</b> - 阻止戴红手套的男子窃取渡鸦之眼。如果他被击败，或他上面有1[per_investigator]资源，推进。"
+        },
+        {
+          "code": "09523",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "找到苋",
+          "real_name": "Find Amaranth",
+          "en": "<b>Objective</b> - At the end of the round, investigators at a [[Ritual Site]] location may spend the requisite number of clues, as a group, to advance.",
+          "zh": "<b>目标</b> - 当一轮结束时，在[[仪式地]]的调查员可以共同花费所需数量的线索以推进。"
+        },
+        {
+          "code": "09524",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "生与死的仪式",
+          "real_name": "Ritual of Life and Death",
+          "en": "<b>Forced</b> - After a civilian is slain, if 4[per_investigator] or more civilians have been slain: Advance this act.\n<b>Objective</b> - If Amaranth would be defeated, advance.",
+          "zh": "<b>强制</b> - 在平民遭到杀害后，如果已有至少4 [per_investigator]个平民遭到杀害：推进本场景。\n<b>目标</b> - 如果苋将要被击败，推进。"
+        }
+      ]
+    },
+    "Explore": {
+      "count": 33,
+      "samples": [
+        {
+          "code": "04207",
+          "pack_code": "hote",
+          "type_code": "agenda",
+          "name": "丛林之心",
+          "real_name": "The Jungle's Heart",
+          "en": "[action]: <b>Explore.</b> Draw the top card of the exploration deck. If it is a connecting location, put it into play and move to it.",
+          "zh": "[action]：<b>探索</b>。抽取探索牌库顶的一张卡牌。如果该卡牌是一个连接地点，将其放置入场，并移动到该地点。"
+        },
+        {
+          "code": "04208",
+          "pack_code": "hote",
+          "type_code": "agenda",
+          "name": "夕阳",
+          "real_name": "Setting Sun",
+          "en": "[action]: <b>Explore.</b> Draw the top card of the exploration deck. If it is a connecting location, put it into play and move to it.",
+          "zh": "[action]：<b>探索</b>。抽取探索牌库顶的一张卡牌。如果该卡牌是一个连接地点，将其放置入场，并移动到该地点。"
+        },
+        {
+          "code": "04211",
+          "pack_code": "hote",
+          "type_code": "agenda",
+          "name": "孤独的洞穴群",
+          "real_name": "The Lonely Caverns",
+          "en": "[action] If there are no clues on your location: <b>Explore.</b> Draw the top card of the exploration deck. If it is a connecting location, put it into play and move to it.\n<b>Forced</b> - When this agenda advances: Do not remove doom from ",
+          "zh": "[action]如果你所在地点没有线索：<b>探索</b>。抽取探索牌库顶的一张卡牌。如果该卡牌是一个连接地点，将其放置入场，并移动到该地点。\n<b>强制</b> - 在本密谋推进时：不要从场上任何地点移除毁灭标记。"
+        },
+        {
+          "code": "04212",
+          "pack_code": "hote",
+          "type_code": "agenda",
+          "name": "黑暗中的眼睛",
+          "real_name": "Eyes in the Dark",
+          "en": "[action] If there are no clues on your location: <b>Explore.</b> Draw the top card of the exploration deck. If it is a connecting location, put it into play and move to it.\n*This agenda gets +1 [per_investigator] doom threshold.",
+          "zh": "[action]如果你所在地点没有线索：<b>探索</b>。抽取探索牌库顶的一张卡牌。如果该卡牌是一个连接地点，将其放置入场，并移动到该地点。\n*本密谋得到+1[per_investigator]毁灭阈值。"
+        },
+        {
+          "code": "04324",
+          "pack_code": "sha",
+          "type_code": "location",
+          "name": "恩凯联结点",
+          "real_name": "Nexus of N'kai",
+          "en": "<b>Forced</b> - After you move from Nexus of N'kai to an [[Otherworld]] location, or vice versa: Take 1 horror for each clue on that [[Otherworld]] location.\n[action]: <b>Explore.</b> Draw the top card of the exploration deck. If it is a co",
+          "zh": "<b>强制</b> - 在你从恩凯联结点移动到一个[[异界]]地点，或从一个[[异界]]地点移动到恩凯联结点后：该[[异界]]地点上每有一个线索，受到1点恐惧。\n[action]：<b>探索</b>。抽取探索牌库顶的一张卡牌。如果该卡牌是一个连接地点，将其放置入场，并移动到该地点。在通过此效果移动时，不从上述<b>强制</b>能力受到恐惧。"
+        },
+        {
+          "code": "04330",
+          "pack_code": "sha",
+          "type_code": "location",
+          "name": "时间之窗",
+          "real_name": "A Pocket in Time",
+          "en": "<b>Forced</b> - After you move from A Pocket in Time to a [[Shattered]] location, or vice versa: Take 1 damage for each clue on that [[Shattered]] location.\n[action]: <b>Explore.</b> Draw the top card of the exploration deck. If it is a con",
+          "zh": "<b>强制</b> - 在你从时间之窗移动到一个[[破碎]]地点，或从一个[[破碎]]地点移动到时间之窗后：该[[破碎]]地点上每有一个线索，受到1点伤害。\n[action]：<b>探索</b>。抽取探索牌顶的一张卡牌。如果该卡牌是一个连接地点，将其放置入场，并移动到该地点。在通过此效果移动时，不从上述<b>强制</b>能力受到伤害。"
+        }
+      ]
+    },
+    "Parley": {
+      "count": 233,
+      "samples": [
+        {
+          "code": "09509",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "当场抓获",
+          "real_name": "Caught Red-Handed",
+          "en": "The Red-Gloved Man gains: \"[action]: <b>Parley.</b> Test [willpower] or [intellect] (5) to interrogate The Red-Gloved Man. If you succeed, place 1 resource on him.\"\n<b>Objective</b> - Stop The Red-Gloved Man from stealing The Eye of Ravens.",
+          "zh": "戴红手套的男子获得：“[action]：<b>谈判</b>。检定[willpower]或[intellect](5)以盘问戴红手套的男子。如果你检定成功，在他上面放置1资源。”\n<b>目标</b> - 阻止戴红手套的男子窃取渡鸦之眼。如果他被击败，或他上面有1[per_investigator]资源，推进。"
+        },
+        {
+          "code": "09512",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "威斯敏斯特修道院",
+          "real_name": "Westminster Abbey",
+          "en": "[action]: <b>Parley.</b> Choose a location and test [willpower] (1) to ask around the abbey. For each point you succeed by, look at the revealed side of a concealed mini-card at the chosen location <i>(without exposing it)</i>. (Group limit",
+          "zh": "[action]：<b>谈判</b>。选择一个地点并检定[willpower](1)以在修道院周围打听。你检定成功且每超过难度1点，查看所选地点一张隐匿迷你卡牌的已揭示面<i>(不将其揭露)</i>。(团队每场游戏仅限一次。)"
+        },
+        {
+          "code": "09548",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "一路追踪",
+          "real_name": "In the Searchlight",
+          "en": "La Chica Roja gains: \"[action] <b>Parley.</b> Test [intellect] or [agility] (6) to outsmart the thief. You may spend 1 clue to reduce this test's difficulty by 2. If you fail, La Chica Roja attacks you.\"\n<b>Objective</b> - If La Chica Roja ",
+          "zh": "红衣女郎获得：“[action]：<b>谈判</b>。检定[intellect]或[agility](6)来胜过窃贼一筹。你可以花费1个线索以将本次检定难度降低2点。如果你检定失败，红衣女郎攻击你。”\n<b>目标</b> - 如果红衣女郎将要被击败，改为推进。\n<b>目标</b> - 如果有调查员与红衣女郎谈判，推进。"
+        },
+        {
+          "code": "09573",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "加拉塔",
+          "real_name": "Galata",
+          "en": "[fast] Spend 3 resources: <b>Parley.</b> Expose a concealed mini-card at any location. (Group limit once per round.)",
+          "zh": "[free]花费3资源：<b>谈判</b>。揭露任意地点一张隐匿迷你卡牌。(团队每轮仅限一次。)"
+        },
+        {
+          "code": "09579",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "大巴扎",
+          "real_name": "Grand Bazaar",
+          "en": "[fast]: <b>Parley.</b> Take control of 1 clue from a [[Cultist]] enemy at this location. Then, return that enemy to the shadows and resolve its concealed keyword. (Limit once per round.)",
+          "zh": "[free]：<b>谈判</b>。控制本地点[[异教徒]]敌人的1个线索。然后，将该敌人返回阴影中，结算其隐匿关键词。(每轮仅限一次。)"
+        },
+        {
+          "code": "09598",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "一失色(版本二)",
+          "real_name": "False Colors (v. II)",
+          "en": "[action] As a group, investigators at your location place clues they control on a [[Coterie]] enemy at your location equal to that enemy's remaining health: <b>Parley.</b> You gain some insight into the situation. Remove all doom from that ",
+          "zh": "[action]你所在地点的调查员共同将自己控制的线索放在此地点的一个[[同志会]]敌人上，放置的数量等于该敌人的剩余生命值：<b>谈判</b>。你洞察了些许当前的情况。移除该敌人所有的毁灭标记并自动躲避它。\n[action]：<b>撤退</b>。<i>“我们不是有过交易吗？！”</i>你趁着为时未晚溜出了这座城市。\n<b>目标</b> - 查明这些人为什么要追杀你。如果场上的敌人上总计有4[per_investigator]个线索，推进。"
+        }
+      ]
+    },
+    "Resign": {
+      "count": 97,
+      "samples": [
+        {
+          "code": "09510",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "伦敦雨街",
+          "real_name": "Rainy London Streets",
+          "en": "Rainy London Streets gets +X shroud. X is the current act number.\n<b>Forced</b> - If there are no clues on Rainy London Streets: Add clues to it until it has 1 [per_investigator] clues on it.\n[action]: <b>Resign.</b> <i>\"We should wait for ",
+          "zh": "伦敦雨街得到+X隐藏值。X为当前场景编号。\n<b>强制</b> - 如果伦敦雨街没有线索：在上面增加线索，直到其有1[per_investigator]个线索。\n[action]：<b>撤退</b>。“我们应该等等福林探员……”"
+        },
+        {
+          "code": "09526",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "马拉喀什火车站",
+          "real_name": "Marrakesh Railway Station",
+          "en": "[fast]: <b>Move</b> <i>(to a connecting location)</i>. (Group limit once per turn.)\n[action]: <b>Resign.</b> You flee the city. <i>(Note: If there are no investigators in play, all remaining civilians in play will be slain.)</i>\n<b>Forced</",
+          "zh": "[free]：<b>移动</b><i>(到一个连接地点)</i>。(团队每回合仅限一次。)\n[action]：<b>撤退</b>。你逃出了这座城。<i>(注意：如果场上没有调查员，那么场上剩余的所有平民都会遭到杀害。)</i>\n<b>强制</b> - 如果马拉喀什火车站上没有平民：将其与放在一边的[[废弃]]版本交换。"
+        },
+        {
+          "code": "09531",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "马拉喀什火车站",
+          "real_name": "Marrakesh Railway Station",
+          "en": "As an additional cost for you to move out of Marrakesh Railway Station, you must spend 1 resource.\n[action]: <b>Resign.</b> You run for your life. <i>(Note: If there are no investigators in play, all remaining civilians in play will be slai",
+          "zh": "作为移动离开马拉喀什火车站的额外费用，你必须花费1资源。\n[action]：<b>撤退</b>。你慌忙逃命。<i>(注意：如果场上没有调查员，那么场上剩余的所有平民都会遭到杀害。)</i>"
+        },
+        {
+          "code": "09549",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "五月大道",
+          "real_name": "Avenida de Mayo",
+          "en": "If your difficulty level is...\n- ...Easy, X is 2.\n- ...Standard, X is 3.\n - ...Hard, X is 4.\n- ...Expert, X is 5.\n[action]: <b>Resign.</b> Looks like La Chica Roja wins this game.",
+          "zh": "如果你的难度等级为……\n- ……简单，X为2。\n- ……普通，X为3。\n- ……困难，X为4。\n- ……专家，X为5。\n[action]：<b>撤退</b>。看来这次是红衣女郎赢了。"
+        },
+        {
+          "code": "09595",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "一失足(版本一)",
+          "real_name": "False Step (v. I)",
+          "en": "[action]: <b>Resign.</b> <i>\"The deal's off!\"</i> You leave Desi and his crew to their fate.\n<b>Forced</b> - If Desiderio Delgado Álvarez leaves play: Set him aside, out of play. Each investigator takes 1 horror.",
+          "zh": "[action]：<b>撤退</b>。<i>“交易结束了！”</i>你任凭德西和他的手下自生自灭。\n<b>强制</b> - 如果德西德柔·戴佳多·欧瓦瑞兹离场：将他放在一边，位于场外。每位调查员受到1点恐惧。"
+        },
+        {
+          "code": "09596",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "一失色(版本一)",
+          "real_name": "False Colors (v. I)",
+          "en": "[reaction] When an investigator would resolve an enemy's concealed X keyword, spend X clues, as a group: Spawn it engaged with that investigator instead.\n[action]: <b>Resign.</b> You leave Desi and his crew to their fate.\n<b>Objective</b> -",
+          "zh": "[reaction]在调查员将要结算敌人的隐匿X关键词时，共同花费X个线索：改为生成该敌人，与结算其关键词的调查员交战。\n[action]：<b>撤退</b>。你任凭德西和他的手下自生自灭。\n<b>目标</b> - 如果阴影中没有敌人，调查员可以花费所需的线索以推进。"
+        }
+      ]
+    },
+    "Fight": {
+      "count": 251,
+      "samples": [
+        {
+          "code": "09005",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "骨锯",
+          "real_name": "Bonesaw",
+          "en": "Vincent Lee deck only.\n[action]: <b>Fight.</b> You get +2 [combat] for this attack. If this attack is successful, you may take 1 damage to deal +1 damage for this attack.\n[action]: Heal 5 damage from an investigator at your location. Test [",
+          "zh": "文森特·李牌库专用。\n[action]：<b>攻击</b>。你本次攻击得到+2[combat]。如果本次攻击成功，你可以受到1点伤害，以使本次攻击造成+1伤害。\n[action]：治愈你所在地点一位调查员5点伤害。检定[intellect](4)。如果你检定失败，该调查员承受1点肉体创伤。(每场游戏最多一次。)"
+        },
+        {
+          "code": "09022",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "符文斧",
+          "real_name": "Runic Axe",
+          "en": "Customizable. Uses (4 charges). Replenish 1 of these charges at the start of each round.\n[action]: <b>Fight.</b> You get +1 [combat] for this attack. Before this attack, you may spend any number of charges to imbue the axe with that many di",
+          "zh": "定制。使用(4充能)。当每轮开始时重新补满这些充能中的1点。\n[action]：<b>攻击</b>。你本次攻击得到+1[combat]。这次攻击前，你可以花费任意数量的充能，以此为斧子灌注对应数量的不同铭文——\n- <i>精准</i> - 你本次攻击得到额外+2[combat]。\n- <i>力量</i> - 本次攻击造成+1伤害。"
+        },
+        {
+          "code": "09082",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "仪式镰刀",
+          "real_name": "Ceremonial Sickle",
+          "en": "[action]: <b>Fight.</b> Either use your [willpower] or get +1 [combat] for this attack. When you initiate this ability, choose one -\n- Exhaust Ceremonial Sickle and place 1 doom on it to get +1 skill value and deal +1 damage for this attack",
+          "zh": "[action]：<b>攻击</b>。本次攻击使用你的[willpower]，或得到+1[combat]。在你发动此能力时，选择一项——\n- 横置仪式镰刀并在上面放置1个毁灭标记，以使本次攻击得到+1技能值并造成+1伤害。\n- 如果本次攻击击败了敌人，移除仪式镰刀的1个毁灭标记。"
+        },
+        {
+          "code": "09096",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "仪式镰刀",
+          "real_name": "Ceremonial Sickle",
+          "en": "[action]: <b>Fight.</b> Either use your [willpower] or get +1 [combat] for this attack. When you initiate this ability, choose one -\n- Exhaust Ceremonial Sickle and place 1 doom on it to get +3 skill value and deal +1 damage for this attack",
+          "zh": "[action]：<b>攻击</b>。本次攻击使用你的[willpower]，或得到+1[combat]。在你发动此能力时，选择一项——\n- 横置仪式镰刀并在上面放置1个毁灭标记，以使本次攻击得到+3技能值并造成+1伤害。\n- 如果本次攻击击败了敌人，重整仪式镰刀并移除上面所有的毁灭标记。"
+        },
+        {
+          "code": "09113",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "球棒",
+          "real_name": "Baseball Bat",
+          "en": "[action]: <b>Fight.</b> You get +2 [combat] for this attack. This attack deals +1 damage. If a [skull] or [auto_fail] symbol is revealed during this attack, either (choose one):\n- Return Baseball Bat to your hand after this attack.\n- This a",
+          "zh": "[action]：<b>攻击</b>。你本次攻击得到+2[combat]。本次攻击造成+1伤害。如果本次攻击期间揭示了[skull]或[auto_fail]符号，(选择一项)——\n- 本次攻击后将球棒返回你的手牌。\n- 本次攻击造成额外+1伤害。本次攻击后弃掉球棒。"
+        },
+        {
+          "code": "07153",
+          "pack_code": "def",
+          "type_code": "event",
+          "name": "耀灿一击",
+          "real_name": "Radiant Smite",
+          "en": "<b>Fight.</b> You may use [willpower] instead of [combat] for this attack. When you initiate this attack, search the chaos bag for up to 3 [bless] tokens, and seal them here. For each [bless] token sealed on Radiant Smite, you get +1 skill ",
+          "zh": "<b>攻击</b>。你本次攻击可以不使用[combat]，改为使用[willpower]。在你发动本次攻击时，查找混乱袋，找出最多3个[bless]标记并将其封印在此。耀灿一击上每有一个封印的[bless]标记，你本次攻击得到技能值+1并造成+1伤害。如果本次攻击击败了被攻击敌人，将封印的标记返回供应堆。否则，释放这些标记。"
+        }
+      ]
+    },
+    "Evade": {
+      "count": 81,
+      "samples": [
+        {
+          "code": "09025",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "绊脚索",
+          "real_name": "Bolas",
+          "en": "<b>Evade.</b> Attempt to evade using [combat] instead of [agility]. If you succeed and the enemy is non-[[Elite]], attach Bolas to it.\nAttached enemy gets -1 evade value.\n<b>Forced</b> - After attached enemy moves: Exhaust it.",
+          "zh": "<b>躲避</b>。躲避尝试不使用[agility]，改为使用[combat]。如果你检定成功且该敌人非[[精英]]，将绊脚索附属到该敌人。\n附属的敌人得到-1躲避值。\n<b>强制</b> - 附属的敌人移动后：将其横置。"
+        },
+        {
+          "code": "09035",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "手铐",
+          "real_name": "Handcuffs",
+          "en": "Fast.\n[action] If Handcuffs is not attached to an enemy: <b>Evade.</b> Use only on a [[Humanoid]] enemy. This evasion attempt uses [combat] instead of [agility]. If you succeed, remove all doom from the just-evaded enemy and attach Handcuff",
+          "zh": "快速。\n[action]如果手铐没有附属到敌人：<b>躲避</b>。只用于[[类人]]敌人。本次躲避尝试不使用[agility]，改为使用[combat]。如果你检定成功，移除刚刚躲避的敌人所有的毁灭标记，并将手铐附属到该敌人。\n如果附属的敌人非[[精英]]，其不能重整，也不能在其上放置毁灭标记。"
+        },
+        {
+          "code": "09062",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "易容术",
+          "real_name": "Disguise",
+          "en": "Uses (4 supplies).\n[action] Spend 1 supply: <b>Evade.</b> You get +2 [agility] for this evasion attempt. If you succeed and the evaded enemy is non-[[Elite]], it does not ready during the next upkeep phase.",
+          "zh": "使用(4补给)。\n[action]花费1补给：<b>躲避</b>。你本次躲避尝试得到+2[agility]。如果你检定成功且躲避的敌人非[[精英]]，其在下一个补给阶段期间不重整。"
+        },
+        {
+          "code": "09069",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "逃生通道",
+          "real_name": "Quick Getaway",
+          "en": "Fast. Play when an enemy attacks you.\n<b>Evade.</b> Attempt to evade the attacking enemy. If you succeed, cancel that enemy's attack.",
+          "zh": "快速。在敌人攻击你时打出。\n<b>躲避</b>。尝试躲避攻击的敌人。如果你检定成功，取消该敌人的攻击。"
+        },
+        {
+          "code": "09085",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "缟玛瑙五芒星",
+          "real_name": "Onyx Pentacle",
+          "en": "[action]: <b>Evade.</b> Either use your [willpower] or get +1 [agility] for this evasion attempt. When you initiate this ability, choose one -\n- Exhaust Onyx Pentacle and place 1 doom on it to target any enemy at your location or a connecti",
+          "zh": "[action]：<b>躲避</b>。本次躲避尝试使用你的[willpower]，或得到+1[agility]。在你发动此能力时，选择一项——\n- 横置缟玛瑙五芒星并在上面放置1个毁灭标记，以将你所在地点或连接地点的任意一个敌人作为对象，且本次躲避尝试得到+1技能值。\n- 如果你检定成功且超过难度至少2点，移除缟玛瑙五芒星的1个毁灭标记。"
+        },
+        {
+          "code": "09098",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "缟玛瑙五芒星",
+          "real_name": "Onyx Pentacle",
+          "en": "[action]: <b>Evade.</b> Either use your [willpower] or get +1 [agility] for this evasion attempt. When you initiate this ability, choose one -\n- Exhaust Onyx Pentacle and place 1 doom on it to target any enemy at your location or a connecti",
+          "zh": "[action]：<b>躲避</b>。本次躲避尝试使用你的[willpower]，或得到+1[agility]。在你发动此能力时，选择一项——\n- 横置缟玛瑙五芒星并在上面放置1个毁灭标记，以将你所在地点或连接地点的任意一个敌人作为对象，且本次躲避尝试得到+3技能值。\n- 如果你检定成功且超过难度至少2点，重整缟玛瑙五芒星并移除上面所有的毁灭标记。"
+        }
+      ]
+    },
+    "Investigate": {
+      "count": 135,
+      "samples": [
+        {
+          "code": "09583",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "大巴扎",
+          "real_name": "Grand Bazaar",
+          "en": "[action]: <b>Investigate.</b> If you succeed, instead of discovering clues, you may play a [[Charm]] or [[Relic]] asset from your hand, reducing its cost by 1 for each point you succeeded by <i>(to a minimum of 0)</i>.",
+          "zh": "[action]：<b>调查</b>。如果你检定成功，你可以不发现线索，改为从自己手牌打出一张[[守护]]或[[遗物]]支援，且你每超过难度1点，就降低其费用1点<i>(最多降至0)</i>。"
+        },
+        {
+          "code": "09604",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "海景游艇俱乐部",
+          "real_name": "Miramar Yacht Club",
+          "en": "[action]: <b>Investigate.</b> Instead of discovering clues, look at the revealed side of a concealed mini-card at Miramar Yacht Club. For every 2 points you succeed by, look at the revealed side of an additional concealed mini-card at Miram",
+          "zh": "[action]：<b>调查</b>。不发现线索，改为查看海景游艇俱乐部一张隐匿迷你卡牌的已揭示面。你检定成功且每超过难度2点，额外查看海景游艇俱乐部一张隐匿迷你卡牌的已揭示面。"
+        },
+        {
+          "code": "09644",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "证券交易所",
+          "real_name": "The Bourse",
+          "en": "[action]: <b>Investigate.</b> If you succeed, instead of discovering clues, gain 4 resources. You may reduce the difficulty of this test by 2. If you do, gain 2 fewer resources if you succeed. (Group limit once per round.)",
+          "zh": "[action]：<b>调查</b>。如果你检定成功，不发现线索，改为获得4资源。你可以将此次检定的难度降低2点。如果你这么做，如果检定成功你少获得2资源。(团队每轮仅限一次。)"
+        },
+        {
+          "code": "09652",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "亚历山大地下陵墓",
+          "real_name": "Catacombs of Kom el Shoqafa",
+          "en": "[action]: <b>Investigate.</b> If you succeed, instead of discovering clues, draw 3 cards. You may reduce the difficulty of this test by 2. If you do, draw 1 fewer card if you succeed. (Group limit once per round.)",
+          "zh": "[action]：<b>调查</b>。如果你检定成功，不发现线索，改为抽取3张卡牌。你可以将此次检定的难度降低2点。如果你这么做，如果检定成功你少抽取1张卡牌。(团队每轮仅限一次。)"
+        },
+        {
+          "code": "09044",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "凄惨传略",
+          "real_name": "Grim Memoir",
+          "en": "Uses (4 secrets).\n[action] Spend 1 secret: <b>Investigate.</b> You get +2 [intellect] for this investigation. If you succeed by 2 or more, you may draw 1 card.",
+          "zh": "使用(4秘密)。\n[action]花费1秘密：<b>调查</b>。你本次调查得到+2[intellect]。如果你检定成功且超过难度至少2点，你可以抽取1张卡牌。"
+        },
+        {
+          "code": "09048",
+          "pack_code": "tskp",
+          "type_code": "event",
+          "name": "地区测绘",
+          "real_name": "Map the Area",
+          "en": "<b>Investigate.</b> Add your [willpower] or [agility] to your skill value for this investigation. If you succeed, instead of discovering clues at this location, attach Map the Area to it. Limit 1 per location.\nReduce the difficulty of all s",
+          "zh": "<b>调查</b>。本次调查将你的[willpower]或[agility]加入你的技能值。如果你检定成功，不发现该地点的线索，改为将地区测绘附属到该地点。每个地点仅限1张。\n所附属地点的所有技能检定难度降低1点。"
+        }
+      ]
+    },
+    "Move": {
+      "count": 297,
+      "samples": [
+        {
+          "code": "09502",
+          "pack_code": "tskc",
+          "type_code": "agenda",
+          "name": "偏逢大雨······",
+          "real_name": "When It Rains...",
+          "en": "<b>Forced</b> - When this agenda advances: Move all doom on it to the next agenda.",
+          "zh": "<b>强制</b> - 在本密谋推进时：将上面所有的毁灭标记移动到下一个密谋。"
+        },
+        {
+          "code": "09503",
+          "pack_code": "tskc",
+          "type_code": "agenda",
+          "name": "雾中身影",
+          "real_name": "Figures in the Fog",
+          "en": "<b>Forced</b> - When this agenda advances: Move all doom on it to the next agenda.",
+          "zh": "<b>强制</b> - 在本密谋推进时：将上面所有的毁灭标记移动到下一个密谋。"
+        },
+        {
+          "code": "09508",
+          "pack_code": "tskc",
+          "type_code": "act",
+          "name": "塔上黑眼",
+          "real_name": "Eyes in the Tower",
+          "en": "<b>Objective</b> - Only investigators at the Tower of London may spend the requisite number of clues, as a group, to advance.",
+          "zh": "<b>目标</b> - 只有伦敦塔的调查员可以共同花费所需数量的线索以推进。"
+        },
+        {
+          "code": "09526",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "马拉喀什火车站",
+          "real_name": "Marrakesh Railway Station",
+          "en": "[fast]: <b>Move</b> <i>(to a connecting location)</i>. (Group limit once per turn.)\n[action]: <b>Resign.</b> You flee the city. <i>(Note: If there are no investigators in play, all remaining civilians in play will be slain.)</i>\n<b>Forced</",
+          "zh": "[free]：<b>移动</b><i>(到一个连接地点)</i>。(团队每回合仅限一次。)\n[action]：<b>撤退</b>。你逃出了这座城。<i>(注意：如果场上没有调查员，那么场上剩余的所有平民都会遭到杀害。)</i>\n<b>强制</b> - 如果马拉喀什火车站上没有平民：将其与放在一边的[[废弃]]版本交换。"
+        },
+        {
+          "code": "09541",
+          "pack_code": "tskc",
+          "type_code": "enemy",
+          "name": "哈立德",
+          "real_name": "Khalid",
+          "en": "Hunter.\n<b>Forced</b> - After Khalid enters play: Move each other non-[[Elite]] enemy and civilian from its location to a connecting location (distributed as evenly as possible).",
+          "zh": "猎手。\n<b>强制</b> - 在哈立德入场后：将其所在地点的其他每个非[[精英]]敌人和平民移动到一个连接地点<i>(尽可能平均分配)</i>。"
+        },
+        {
+          "code": "09574",
+          "pack_code": "tskc",
+          "type_code": "location",
+          "name": "狄奥多西方尖碑",
+          "real_name": "Obelisk of Theodosius",
+          "en": "<b>Forced</b> - After you fail a skill test while investigating the Obelisk of Theodosius: Move 1 of your clues to the nearest [[Cultist]] enemy.",
+          "zh": "<b>强制</b> - 你调查狄奥多西方尖碑时技能检定失败后：将你的1个线索移动到最近的[[异教徒]]敌人上。"
+        }
+      ]
+    },
+    "Engage": {
+      "count": 14,
+      "samples": [
+        {
+          "code": "09008",
+          "pack_code": "tskp",
+          "type_code": "investigator",
+          "name": "基玛尼·琼斯",
+          "real_name": "Kymani Jones",
+          "en": "[fast]: Engage an exhausted enemy at your location.\n[reaction] When you attempt to evade an exhausted non-[[Elite]] enemy: Add your [intellect] to your skill value for this attempt. If you succeed by at least X, discard that enemy. X is tha",
+          "zh": "[free]：与你所在地点的一个已横置敌人交战。\n[reaction]在你尝试躲避一个已横置的非[[精英]]敌人时：本次尝试将你的[intellect]加入你的技能值。如果你检定成功且超过难度至少X点，弃掉该敌人。X为该敌人剩余的生命值。\n[elder_sign]效果：+1。如果你所在地点有已横置敌人，改为你自动成功。"
+        },
+        {
+          "code": "09034",
+          "pack_code": "tskp",
+          "type_code": "asset",
+          "name": "看门狗",
+          "real_name": "Guard Dog",
+          "en": "[fast] Exhaust Guard Dog: Engage an enemy at your location. That enemy attacks you.\n[reaction] When an enemy attack deals damage and/or horror to Guard Dog: Deal 1 damage to the attacking enemy.\n<b>Card design by the Council-in-Exile at Ark",
+          "zh": "[free]横置看门狗：与你所在地点的一个敌人交战。该敌人攻击你。\n[reaction]在敌人的攻击对看门狗造成伤害和/或恐惧时：对攻击的敌人造成1点伤害。"
+        },
+        {
+          "code": "07109",
+          "pack_code": "itd",
+          "type_code": "event",
+          "name": "正义猎杀",
+          "real_name": "Righteous Hunt",
+          "en": "<b>Engage.</b> Choose an enemy up to 2 locations away. Move (one location at a time) to that enemy's location, engage it, and add [bless] tokens to the chaos bag equal to that enemy's horror value.",
+          "zh": "<b>交战</b>。选择一个最多2个地点远的敌人。移动(每次一个地点)到该敌人的地点，与其交战，并在混乱袋中加入[bless]标记，数量等于该敌人的恐惧值。"
+        },
+        {
+          "code": "06234",
+          "pack_code": "pnr",
+          "type_code": "event",
+          "name": "英勇救援",
+          "real_name": "Heroic Rescue",
+          "en": "Fast. Play when a non-[[Elite]] enemy would attack another investigator at your location or a connecting location.\nMove to that location if you are not already there. Engage that enemy and resolve its attack against you instead. Then, deal ",
+          "zh": "快速。在一个非[[精英]]敌人将要攻击你所在地点或连接地点的另一位调查员时打出。\n如果你此时不在该地点，你移动到该地点。改为你与该敌人交战并对你结算它的攻击。然后，对其造成1点伤害。"
+        },
+        {
+          "code": "03106",
+          "pack_code": "eotp",
+          "type_code": "event",
+          "name": "英勇救援",
+          "real_name": "Heroic Rescue",
+          "en": "Fast. Play when a non-[[Elite]] enemy would attack another investigator at your location.\nEngage that enemy and resolve its attack against you instead. Then, deal it 1 damage.",
+          "zh": "快速。在一个非[[精英]]敌人将要攻击你所在地点的另一位调查员时打出。\n改为你与该敌人交战并对你结算它的攻击。然后，对其造成1点伤害。"
+        },
+        {
+          "code": "03147",
+          "pack_code": "tuo",
+          "type_code": "asset",
+          "name": "双刃短刀",
+          "real_name": "Trench Knife",
+          "en": "Engage actions you perform do not provoke attacks of opportunity.\n[action]: <b>Fight.</b> You get +X [combat] for this attack. X is the number of enemies engaged with you.",
+          "zh": "你执行的交战行动不会触发趁乱攻击。\n[action]：<b>攻击</b>。你本次攻击得到+X[combat]。X为与你交战的敌人数量。"
+        }
+      ]
+    },
+    "Shift": {
+      "count": 22,
+      "samples": [
+        {
+          "code": "09519a",
+          "pack_code": "tskc",
+          "type_code": "key",
+          "name": "渡鸦之眼",
+          "real_name": "The Eye of Ravens",
+          "en": "<b>Shift</b> - During a skill test at your location, the performing investigator sets their base skill value for this test to 6. Flip this key to its [[Unstable]] side.",
+          "zh": "<b>变换</b> - 在你地点的技能检定期间，执行检定的调查员将其本次检定的基础技能值设为6。将本钥匙翻至[[动荡]]面。"
+        },
+        {
+          "code": "09519b",
+          "pack_code": "tskc",
+          "type_code": "key",
+          "name": "渡鸦之眼",
+          "real_name": "The Eye of Ravens",
+          "en": "<b>Shift</b> - Draw the top card of the encounter deck. Then, if an investigator shifted this key, flip it to its [[Stable]] side.",
+          "zh": "<b>变换</b> - 抽取遭遇牌库顶的卡牌。然后，如果是调查员变换了本钥匙，将其翻至[[稳定]]面。"
+        },
+        {
+          "code": "09544a",
+          "pack_code": "tskc",
+          "type_code": "key",
+          "name": "末绽之花",
+          "real_name": "The Last Blossom",
+          "en": "<b>Shift</b> - Heal 1 damage and 1 horror from each investigator at your location. Flip this key to its [[Unstable]] side.",
+          "zh": "<b>变换</b> - 治愈你所在地点每位调查员1点伤害和1点恐惧。将本钥匙翻至[[动荡]]面。"
+        },
+        {
+          "code": "09544b",
+          "pack_code": "tskc",
+          "type_code": "key",
+          "name": "末绽之花",
+          "real_name": "The Last Blossom",
+          "en": "<b>Shift</b> - Heal 1 damage from each enemy in play. Then, if an investigator shifted this key, flip it to its [[Stable]] side.",
+          "zh": "<b>变换</b> - 治愈场上每个敌人1点伤害。然后，如果是调查员变换了本钥匙，将其翻至[[稳定]]面。"
+        },
+        {
+          "code": "09565a",
+          "pack_code": "tskc",
+          "type_code": "key",
+          "name": "恸哭女士",
+          "real_name": "The Weeping Lady",
+          "en": "<b>Shift</b> - Discover 1 clue at your location or a connecting location. Flip this key to its [[Unstable]] side.",
+          "zh": "<b>变换</b> - 发现你所在地点或连接地点的1个线索。将本钥匙翻至[[动荡]]面。"
+        },
+        {
+          "code": "09565b",
+          "pack_code": "tskc",
+          "type_code": "key",
+          "name": "恸哭女士",
+          "real_name": "The Weeping Lady",
+          "en": "<b>Shift</b> - Each investigator must discard an asset they control, if able. Then, if an investigator shifted this key, flip it to its [[Stable]] side.",
+          "zh": "<b>变换</b> - 如可能，每位调查员必须弃掉自己控制的一个支援。然后，如果是调查员变换了本钥匙，将其翻至[[稳定]]面。"
+        }
+      ]
+    },
+    "Setup": {
+      "count": 14,
+      "samples": [
+        {
+          "code": "05046",
+          "pack_code": "tcu",
+          "type_code": "investigator",
+          "name": "加弗瑞拉·米兹拉克",
+          "real_name": "Gavriella Mizrah",
+          "en": "[reaction] After an enemy attacks you, even if that attack was canceled: Discover 1 clue at your location. (Limit once per round.)\n[elder_sign] effect: +1. Heal 1 damage and 1 horror.",
+          "zh": "[reaction]敌人攻击你后，即便该次攻击被取消：发现你所在地点的1个线索。(每轮仅限一次。)\n[elder_sign]效果：+1。治愈1点伤害和1点恐惧。"
+        },
+        {
+          "code": "05047",
+          "pack_code": "tcu",
+          "type_code": "investigator",
+          "name": "杰罗姆·戴维斯",
+          "real_name": "Jerome Davids",
+          "en": "[reaction] When an investigator at your location draws a treachery from the encounter deck, discard cards from your hand with a total of at least 2 [intellect] icons: Cancel that card's revelation effect. (Limit once per round.)\n[elder_sign",
+          "zh": "[reaction]在你地点的调查员从遭遇牌库抽出诡计时，弃掉你总计至少带有2个[intellect]图标的手牌：取消该卡片的显现效果。(每轮仅限一次。)\n[elder_sign]效果：+1。发现你所在地点的1个线索。"
+        },
+        {
+          "code": "05048",
+          "pack_code": "tcu",
+          "type_code": "investigator",
+          "name": "瓦伦蒂诺·里瓦斯",
+          "real_name": "Valentino Rivas",
+          "en": "[fast] During a skill test you are performing, spend 2 resources: Reduce the difficulty of this test by 1. (Limit once per round.)\n[elder_sign] effect: +1. Gain 2 resources.",
+          "zh": "[free]在你执行的技能检定期间，花费2资源：本次检定难度降低1点。(每轮仅限一次。)\n[elder_sign]效果：+1。获得2资源。"
+        },
+        {
+          "code": "05049",
+          "pack_code": "tcu",
+          "type_code": "investigator",
+          "name": "佩妮·怀特",
+          "real_name": "Penny White",
+          "en": "[reaction] After you succeed at a skill test during a revelation effect: Discover 1 clue at your location. (Limit once per round.)\n[elder_sign] effect: +1. If this is a skill test during a revelation effect, you may take an additional actio",
+          "zh": "[reaction]你在显现效果期间的技能检定成功后：发现你所在地点的一个线索。(每轮仅限一次。)\n[elder_sign]效果：+1。如果本次技能检定在显现效果期间，则在你下个回合期间，你可以进行额外一次行动。"
+        },
+        {
+          "code": "87006",
+          "pack_code": "mtt",
+          "type_code": "story",
+          "name": "偉大遺產(過去)",
+          "real_name": "A Noble Legacy (Past)",
+          "en": "<b>Setup</b>: Place the Nikola Tesla asset at the [[Past]] River Docks. Flip this story card over.",
+          "zh": "<b>冒險設置</b>：將尼古拉·特斯拉支援放在[[過去]]的河濱碼頭。將此劇情卡牌翻面。"
+        },
+        {
+          "code": "87015",
+          "pack_code": "mtt",
+          "type_code": "story",
+          "name": "偉大遺產(現在)",
+          "real_name": "A Noble Legacy (Present)",
+          "en": "<b>Setup</b>: Place the Ezra Graves asset at the [[Present]] Arkham Advertiser. Flip this story card over.",
+          "zh": "<b>冒險設置</b>：將愛茲拉·格雷弗絲支援放在[[現在]]的阿卡姆報社。將此劇情卡牌翻面。"
+        }
+      ]
+    },
+    "Heirloom": {
+      "count": 4,
+      "samples": [
+        {
+          "code": "90017",
+          "pack_code": "bad",
+          "type_code": "investigator",
+          "name": "艾格尼丝·贝克",
+          "real_name": "Agnes Baker",
+          "en": "As an additional cost to play a [[Spell]] event, you may take 1 damage. If you do, reduce the cost to play that event by 2, and you may shuffle that event back into your deck instead of discarding it.\n[elder_sign] effect: +1. You may heal 1",
+          "zh": "作为打出一张[[法术]]事件的额外费用，你可以受到1点伤害。如果你这么做，减少打出该事件的费用2点，并且你可以不将该事件弃掉，改为将其洗回你的牌库。\n[elder_sign]效果：+1。你可以治愈1点伤害。"
+        },
+        {
+          "code": "90018",
+          "pack_code": "bad",
+          "type_code": "asset",
+          "name": "希波利尔传家宝",
+          "real_name": "Heirloom of Hyperborea",
+          "en": "Agnes Baker deck only. Advanced.\nOnly damage and/or horror from player card effects can be assigned to Heirloom of Hyperborea.\n[reaction] After you play a [[Spell]] card: Draw 1 card.",
+          "zh": "艾格尼丝·贝克牌库专用。进阶。\n只有来自玩家卡牌效果的伤害和/或恐惧能被分配到希波利尔传家宝。\n[reaction]你打出一张[[法术]]卡牌后：抽取1张卡牌。"
+        },
+        {
+          "code": "01004",
+          "pack_code": "core",
+          "type_code": "investigator",
+          "name": "艾格尼丝·贝克",
+          "real_name": "Agnes Baker",
+          "en": "[reaction] After 1 or more horror is placed on Agnes Baker: Deal 1 damage to an enemy at your location. (Limit once per phase.)\n[elder_sign] effect: +1 for each horror on Agnes Baker.",
+          "zh": "[reaction]有恐惧放置到艾格尼丝·贝克后：对你所在地点的1个敌人造成1点伤害。(每阶段仅限一次)\n[elder_sign]效果：艾格尼丝·贝克每有1点恐惧，+1。"
+        },
+        {
+          "code": "01504",
+          "pack_code": "rcore",
+          "type_code": "investigator",
+          "name": "艾格尼丝·贝克",
+          "real_name": "Agnes Baker",
+          "en": "[reaction] After 1 or more horror is placed on Agnes Baker: Deal 1 damage to an enemy at your location. (Limit once per phase.)\n[elder_sign] effect: +1 for each horror on Agnes Baker.",
+          "zh": "[reaction]有恐惧放置到艾格尼丝·贝克后：对你所在地点的1个敌人造成1点伤害。(每阶段仅限一次)\n[elder_sign]效果：艾格尼丝·贝克每有1点恐惧，+1。"
+        }
+      ]
+    },
+    "Transitory": {
+      "count": 0,
+      "samples": []
+    },
+    "Stalwart": {
+      "count": 0,
+      "samples": []
+    },
+    "Steadfast": {
+      "count": 1,
+      "samples": [
+        {
+          "code": "05022",
+          "pack_code": "tcu",
+          "type_code": "skill",
+          "name": "坚定不移",
+          "real_name": "Steadfast",
+          "en": "While you have 5 or more total remaining health and sanity, Steadfast gains [willpower] [combat] (while you have 10 or more total remaining health and sanity, Steadfast gains [willpower] [willpower] [combat] [combat], instead).",
+          "zh": "你剩余生命值和剩余神志值总和至少为5时，坚定不移获得[willpower][combat](你剩余生命值和剩余神志值总和至少为10时，改为坚定不移获得[willpower][willpower][combat][combat])。"
+        }
+      ]
+    },
+    "Startled": {
+      "count": 1,
+      "samples": [
+        {
+          "code": "03204",
+          "pack_code": "apot",
+          "type_code": "act",
+          "name": "巴黎阴谋(版本一)",
+          "real_name": "The Parisian Conspiracy (v. I)",
+          "en": "<b>Objective</b> - Spend the requisite number of clues to advance.\n<b>Objective</b> - At the end of the round, if there are 3 or more doom in play, advance.",
+          "zh": "<b>目标</b> - 花费所需数量的线索以推进场景。\n<b>目标</b> - 当一轮结束时，如果场上有至少3个毁灭标记，推进场景。"
+        }
+      ]
+    },
+    "Feral": {
+      "count": 0,
+      "samples": []
+    },
+    "Devour": {
+      "count": 2,
+      "samples": [
+        {
+          "code": "89001",
+          "pack_code": "blbe",
+          "type_code": "investigator",
+          "name": "个体代号5U-21",
+          "real_name": "Subject 5U-21",
+          "en": "You begin the game with Ravenous <i>(Controlled Hunger)</i> in play.\nDuring each upkeep phase, draw 1 additional card and devour a non-weakness player card in your hand.\n[fast]: Devour a non-story card controlled by an investigator at your ",
+          "zh": "你以饥肠辘辘<i>(饥饿可控)</i>在场上开始游戏。\n在每个补给阶段期间，抽取额外1张卡牌并吞噬你手中一张非弱点玩家卡牌。\n[fast]： 吞噬你所在地点的一位调查员控制的一张非剧情卡牌。(每轮仅限一次。)\n[elder_sign]效果：+2。本次检定结束后，你可以将一张被吞噬的卡牌加入其所有者的手牌。"
+        },
+        {
+          "code": "89002b",
+          "pack_code": "blbe",
+          "type_code": "asset",
+          "name": "饥肠辘辘",
+          "real_name": "Ravenous",
+          "en": "Subject 5U-21 deck only. Permanent.\nEach time you devour a card, set it aside, out of play. You get +1 to each of your skills for each card beneath Ravenous (max +5).\n<b>Forced</b> - At the end of your turn: Devour a non-story card beneath ",
+          "zh": "个体代号5U-21牌库专用。永久。\n每次你吞噬卡牌时，将其放在一边，位于场外。饥肠辘辘底下每有一张卡牌，你得到每项技能值+1（最多+5）。\n<b>强制</b> - 当你的回合结束时：吞噬饥肠辘辘底下或你所在地点的一位调查员控制的一张非剧情卡牌。如果饥肠辘辘底下没有卡牌，将其翻面。"
+        }
+      ]
+    },
+    "Wandering": {
+      "count": 0,
+      "samples": []
+    }
+  },
+  "keyword_tips_terms": [
+    {
+      "term": "猎手",
+      "source": "余烬兄弟会 · 烈火渐起",
+      "prefixes": []
+    },
+    {
+      "term": "反击",
+      "source": "余烬兄弟会 · 烈火渐起",
+      "prefixes": []
+    },
+    {
+      "term": "险境",
+      "source": "余烬兄弟会 · 烈火渐起",
+      "prefixes": []
+    },
+    {
+      "term": "猎物",
+      "source": "余烬兄弟会 · 烈火渐起",
+      "prefixes": []
+    },
+    {
+      "term": "厄运",
+      "source": "余烬兄弟会 · 烈火渐起",
+      "prefixes": []
+    },
+    {
+      "term": "冷漠",
+      "source": "余烬兄弟会 · 烟与镜",
+      "prefixes": []
+    },
+    {
+      "term": "警戒",
+      "source": "余烬兄弟会 · 烟与镜",
+      "prefixes": []
+    },
+    {
+      "term": "逃逸",
+      "source": "余烬兄弟会 · 烟与镜（指南中称\"避战\"）",
+      "prefixes": []
+    },
+    {
+      "term": "巡逻",
+      "source": "猩红钥匙",
+      "prefixes": []
+    },
+    {
+      "term": "蜂拥",
+      "source": "幻梦追凶",
+      "prefixes": []
+    },
+    {
+      "term": "封印",
+      "source": "失落的时代",
+      "prefixes": []
+    },
+    {
+      "term": "不屈",
+      "source": "淹没之城",
+      "prefixes": []
+    },
+    {
+      "term": "隐私",
+      "source": "卡尔克萨之路（指南中称\"隐匿\"）",
+      "prefixes": []
+    },
+    {
+      "term": "隐藏",
+      "source": "幻梦追凶",
+      "prefixes": []
+    },
+    {
+      "term": "闹鬼",
+      "source": "万象无终",
+      "prefixes": []
+    },
+    {
+      "term": "探索",
+      "source": "失落的时代",
+      "prefixes": []
+    },
+    {
+      "term": "补给",
+      "source": "失落的时代",
+      "prefixes": []
+    },
+    {
+      "term": "复仇",
+      "source": "失落的时代",
+      "prefixes": []
+    },
+    {
+      "term": "伙伴",
+      "source": "地球边缘",
+      "prefixes": []
+    },
+    {
+      "term": "载具",
+      "source": "印斯茅斯暗潮 · 魔鬼礁",
+      "prefixes": []
+    },
+    {
+      "term": "隐匿",
+      "source": "幻梦追凶 · 寻觅卡达斯",
+      "prefixes": [
+        "06"
+      ]
+    },
+    {
+      "term": "隐匿",
+      "source": "猩红钥匙",
+      "prefixes": [
+        "09"
+      ]
+    }
+  ],
+  "ai_knowledge_rule_titles": [
+    {
+      "id": "priority",
+      "topic": "入口",
+      "title": "规则优先级与版本",
+      "tags": [
+        "冲突",
+        "黄金规则",
+        "禁止",
+        "版本",
+        "FAQ",
+        "规则裁定"
+      ]
+    },
+    {
+      "id": "opening_hand",
+      "topic": "开局",
+      "title": "开局和调度",
+      "tags": [
+        "起手",
+        "换牌",
+        "mulligan",
+        "资源"
+      ]
+    },
+    {
+      "id": "round",
+      "topic": "开局",
+      "title": "回合阶段顺序",
+      "tags": [
+        "轮次",
+        "round",
+        "调查",
+        "敌军",
+        "整备",
+        "神话"
+      ]
+    },
+    {
+      "id": "mythos",
+      "topic": "阶段",
+      "title": "神话阶段",
+      "tags": [
+        "mythos",
+        "密谋",
+        "毁灭",
+        "遭遇"
+      ]
+    },
+    {
+      "id": "investigation",
+      "topic": "阶段",
+      "title": "调查阶段和行动预算",
+      "tags": [
+        "investigation",
+        "actions",
+        "轮到谁",
+        "行动",
+        "回合"
+      ]
+    },
+    {
+      "id": "enemy",
+      "topic": "阶段",
+      "title": "敌军阶段",
+      "tags": [
+        "enemy",
+        "猎手",
+        "攻击",
+        "横置"
+      ]
+    },
+    {
+      "id": "upkeep",
+      "topic": "阶段",
+      "title": "整备阶段",
+      "tags": [
+        "upkeep",
+        "手牌上限",
+        "抽牌",
+        "重整"
+      ]
+    },
+    {
+      "id": "basic_actions",
+      "topic": "行动",
+      "title": "基本行动",
+      "tags": [
+        "draw",
+        "resource",
+        "move",
+        "play",
+        "activate",
+        "engage",
+        "fight",
+        "evade",
+        "investigate"
+      ]
+    },
+    {
+      "id": "movement",
+      "topic": "行动",
+      "title": "移动和连通",
+      "tags": [
+        "move",
+        "路径",
+        "连接",
+        "地点"
+      ]
+    },
+    {
+      "id": "investigate",
+      "topic": "行动",
+      "title": "调查地点",
+      "tags": [
+        "线索",
+        "阴森值",
+        "investigate",
+        "shroud"
+      ]
+    },
+    {
+      "id": "fight",
+      "topic": "行动",
+      "title": "攻击敌人",
+      "tags": [
+        "fight",
+        "战斗",
+        "伤害",
+        "对友伤害"
+      ]
+    },
+    {
+      "id": "evade",
+      "topic": "行动",
+      "title": "躲避与脱离",
+      "tags": [
+        "evade",
+        "agility",
+        "敏捷",
+        "解除交战"
+      ]
+    },
+    {
+      "id": "engagement",
+      "topic": "行动",
+      "title": "交战、猎物与冷漠",
+      "tags": [
+        "engage",
+        "aloof",
+        "prey",
+        "冷漠",
+        "威胁区"
+      ]
+    },
+    {
+      "id": "opportunity",
+      "topic": "行动",
+      "title": "借机攻击",
+      "tags": [
+        "AOO",
+        "attack",
+        "of",
+        "opportunity",
+        "借机"
+      ]
+    },
+    {
+      "id": "ability_timing",
+      "topic": "行动",
+      "title": "能力时机与费用",
+      "tags": [
+        "fast",
+        "快速",
+        "reaction",
+        "反应",
+        "forced",
+        "强制",
+        "当",
+        "之后",
+        "colon"
+      ]
+    },
+    {
+      "id": "play_cards",
+      "topic": "行动",
+      "title": "支援、事件与技能牌",
+      "tags": [
+        "asset",
+        "event",
+        "skill",
+        "打出",
+        "投入"
+      ]
+    },
+    {
+      "id": "slots",
+      "topic": "行动",
+      "title": "槽位与唯一",
+      "tags": [
+        "slot",
+        "unique",
+        "手部",
+        "身体",
+        "法术",
+        "盟友",
+        "饰品"
+      ]
+    },
+    {
+      "id": "test",
+      "topic": "检定",
+      "title": "技能检定流程",
+      "tags": [
+        "skill",
+        "test",
+        "ST",
+        "难度",
+        "成功",
+        "自动失败"
+      ]
+    },
+    {
+      "id": "commit",
+      "topic": "检定",
+      "title": "检定投入",
+      "tags": [
+        "commit",
+        "图标",
+        "万能",
+        "wild",
+        "同一地点"
+      ]
+    },
+    {
+      "id": "chaos",
+      "topic": "检定",
+      "title": "混乱袋与符号",
+      "tags": [
+        "chaos",
+        "bag",
+        "骷髅",
+        "异教徒",
+        "石板",
+        "古神",
+        "旧印"
+      ]
+    },
+    {
+      "id": "damage",
+      "topic": "结算",
+      "title": "伤害、恐惧和战败",
+      "tags": [
+        "damage",
+        "horror",
+        "直接伤害",
+        "生命",
+        "理智",
+        "创伤"
+      ]
+    },
+    {
+      "id": "weakness",
+      "topic": "结算",
+      "title": "弱点",
+      "tags": [
+        "weakness",
+        "基础弱点",
+        "启示",
+        "遭遇"
+      ]
+    },
+    {
+      "id": "empty_deck",
+      "topic": "结算",
+      "title": "牌库耗尽",
+      "tags": [
+        "empty",
+        "deck",
+        "牌库",
+        "抽牌",
+        "洗牌",
+        "1恐惧"
+      ]
+    },
+    {
+      "id": "act",
+      "topic": "结算",
+      "title": "目标与密谋推进",
+      "tags": [
+        "act",
+        "agenda",
+        "幕",
+        "目标",
+        "线索",
+        "密谋"
+      ]
+    },
+    {
+      "id": "deck",
+      "topic": "构筑",
+      "title": "构筑资格检查",
+      "tags": [
+        "deckbuilding",
+        "牌组",
+        "数量",
+        "等级",
+        "职阶",
+        "副职业"
+      ]
+    },
+    {
+      "id": "xp",
+      "topic": "构筑",
+      "title": "经验与升级",
+      "tags": [
+        "xp",
+        "升级",
+        "经验",
+        "胜利区",
+        "购买"
+      ]
+    },
+    {
+      "id": "standalone",
+      "topic": "构筑",
+      "title": "独立剧本组牌",
+      "tags": [
+        "standalone",
+        "单场冒险",
+        "基础弱点",
+        "经验",
+        "10"
+      ]
+    },
+    {
+      "id": "taboo",
+      "topic": "构筑",
+      "title": "禁限表与勘误",
+      "tags": [
+        "taboo",
+        "errata",
+        "勘误",
+        "chain",
+        "禁限",
+        "等级"
+      ]
+    },
+    {
+      "id": "advanced_deck",
+      "topic": "构筑",
+      "title": "永久、非凡与万千",
+      "tags": [
+        "permanent",
+        "exceptional",
+        "myriad",
+        "exiled",
+        "流放"
+      ]
+    },
+    {
+      "id": "campaign",
+      "topic": "战役",
+      "title": "战役记录与奖励",
+      "tags": [
+        "campaign",
+        "log",
+        "story",
+        "asset",
+        "奖励",
+        "经验",
+        "创伤"
+      ]
+    },
+    {
+      "id": "hunter",
+      "topic": "关键词",
+      "title": "猎手与巡逻",
+      "tags": [
+        "hunter",
+        "patrol",
+        "移动",
+        "敌军",
+        "猎物"
+      ]
+    },
+    {
+      "id": "retaliate_alert",
+      "topic": "关键词",
+      "title": "反击与警戒",
+      "tags": [
+        "retaliate",
+        "alert",
+        "检定失败",
+        "攻击"
+      ]
+    },
+    {
+      "id": "massive",
+      "topic": "关键词",
+      "title": "巨型敌人",
+      "tags": [
+        "massive",
+        "巨型",
+        "庞大"
+      ]
+    },
+    {
+      "id": "peril_hidden",
+      "topic": "关键词",
+      "title": "险境和隐藏信息",
+      "tags": [
+        "peril",
+        "hidden",
+        "隐私",
+        "隐藏",
+        "手牌",
+        "通讯",
+        "隐匿"
+      ]
+    },
+    {
+      "id": "surge_doom",
+      "topic": "关键词",
+      "title": "涌动与厄运",
+      "tags": [
+        "surge",
+        "doom",
+        "再抽",
+        "遭遇"
+      ]
+    },
+    {
+      "id": "haunted",
+      "topic": "关键词",
+      "title": "闹鬼",
+      "tags": [
+        "haunted",
+        "调查失败"
+      ]
+    },
+    {
+      "id": "special_tokens",
+      "topic": "关键词",
+      "title": "特殊标记与扩展关键词",
+      "tags": [
+        "frost",
+        "bless",
+        "curse",
+        "blood",
+        "血",
+        "冰霜",
+        "祝福",
+        "诅咒",
+        "封印",
+        "蜂拥",
+        "复仇",
+        "隐匿",
+        "伙伴",
+        "探索",
+        "补给",
+        "载具"
+      ]
+    },
+    {
+      "id": "seat_workflow",
+      "topic": "操作",
+      "title": "AI 席位执行顺序",
+      "tags": [
+        "MCP",
+        "look",
+        "watch",
+        "click",
+        "手牌",
+        "私密",
+        "提示"
+      ]
+    },
+    {
+      "id": "scenario_lookup",
+      "topic": "操作",
+      "title": "按剧本查阅卡牌",
+      "tags": [
+        "scenario",
+        "campaign",
+        "剧本",
+        "专属奖励",
+        "关联",
+        "章节",
+        "spoilers"
+      ]
+    },
+    {
+      "id": "elusive",
+      "topic": "关键词",
+      "title": "逃逸（避战）",
+      "tags": [
+        "elusive",
+        "逃逸",
+        "避战"
+      ]
+    },
+    {
+      "id": "swarm",
+      "topic": "关键词",
+      "title": "蜂拥",
+      "tags": [
+        "swarming",
+        "蜂拥"
+      ]
+    },
+    {
+      "id": "seal",
+      "topic": "关键词",
+      "title": "封印",
+      "tags": [
+        "seal",
+        "混乱袋",
+        "封印",
+        "释放"
+      ]
+    },
+    {
+      "id": "unyielding",
+      "topic": "关键词",
+      "title": "不屈",
+      "tags": [
+        "unyielding",
+        "连续攻击"
+      ]
+    },
+    {
+      "id": "exploration",
+      "topic": "关键词",
+      "title": "探索与补给",
+      "tags": [
+        "explore",
+        "supplies",
+        "失落的时代",
+        "探索",
+        "补给"
+      ]
+    },
+    {
+      "id": "vengeance",
+      "topic": "关键词",
+      "title": "复仇点",
+      "tags": [
+        "vengeance",
+        "胜利区",
+        "蛇父"
+      ]
+    },
+    {
+      "id": "partners",
+      "topic": "关键词",
+      "title": "探险队伙伴",
+      "tags": [
+        "partner",
+        "地球边缘",
+        "伙伴"
+      ]
+    },
+    {
+      "id": "vehicles",
+      "topic": "关键词",
+      "title": "载具与位置",
+      "tags": [
+        "vehicle",
+        "载具",
+        "魔鬼礁",
+        "进出"
+      ]
+    },
+    {
+      "id": "concealed",
+      "topic": "关键词",
+      "title": "两种「隐匿」",
+      "tags": [
+        "concealed",
+        "veiled",
+        "隐匿",
+        "搜索",
+        "猩红钥匙",
+        "寻觅卡达斯"
+      ]
+    }
+  ]
+}

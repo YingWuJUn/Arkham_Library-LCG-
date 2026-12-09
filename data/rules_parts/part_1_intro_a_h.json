@@ -1,0 +1,2631 @@
+{
+  "part": "intro_a_h",
+  "entries": [
+    {
+      "order": 1,
+      "id": "Intro",
+      "slug": "intro",
+      "level": 2,
+      "section": "intro",
+      "letter": null,
+      "parent_section": "",
+      "title_en": "A Note from ArkhamDB",
+      "title_zh": "ArkhamDB 说明",
+      "summary_zh": "说明本规则参考收录了基础游戏规则参考手册，以及豪华扩展新增规则与官方 FAQ 更新内容。",
+      "body_md_zh": "本页面完整收录了《诡镇奇谈：卡牌版》（*Arkham Horror: The Card Game*）基础游戏随附的《规则参考》（Rules Reference）文本，并整合了后续规则更新：包括各大豪华/剧本扩展中新增的规则，以及官方《常见问题解答》（FAQ）中增补与修订的规则裁定。",
+      "season2_notes": "本规则参考对应第一季（Chapter 1）规则体系并已整合至 FAQ v2.5（2026年2月）。第二季（Chapter 2，2026版基础游戏与《Grimoire v1.1》）的规则增补与关键词变化会在各相关词条的“第二季/FAQ补充说明”中注明。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq-2.5"
+      ]
+    },
+    {
+      "order": 2,
+      "id": "The_Thing_That_Should_Not_Be",
+      "slug": "the-thing-that-should-not-be",
+      "level": 1,
+      "section": "intro",
+      "letter": null,
+      "parent_section": null,
+      "title_en": "The Thing That Should Not Be...",
+      "title_zh": "不应存在之物……",
+      "summary_zh": "介绍《规则参考》的定位、阅读顺序与整体结构（词汇表与四大附录）。",
+      "body_md_zh": "> *“我认为，世上最仁慈的事，莫过于人类心智无法将自身所含的一切内容关联起来。”*\n> —— H. P. 洛夫克拉夫特，《克苏鲁的呼唤》\n\n**停步！** 请先阅读《游戏教学指南》（Learn to Play）。在游戏过程中遇到疑问时，请使用本文件后方的词汇表进行查阅。在完成教学局后，我们建议阅读从第22页开始的{{RULE:Appendix_I_Initiation_Sequence|各篇附录}}。\n\n本文件旨在作为规则信息的权威最终依据，但并不用于从零教学如何游玩本游戏。玩家应先完整阅读《游戏教学指南》，并在实际游玩过程中按需查阅本《规则参考》。\n\n本指南的主体部分是一份按字母顺序编排的词汇表，列出了玩家在游戏过程中可能遇到的各类规则、术语与结算情形。每当玩家遇到规则疑问时，这里应当是首要查阅的位置。\n\n本指南的后半部分包含四个附录：\n- **附录 I** 详述打出卡牌或发动触发能力的流程。\n- **附录 II** 提供展示游戏一轮结构的时机流程图，并对图中每个游戏步骤的处理方式进行逐一详解。\n- **附录 III** 列出设置一局《诡镇奇谈：卡牌版》的完整步骤。\n- **附录 IV** 提供每种卡牌类型的详细牌面结构图解。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 3,
+      "id": "The_Golden_Rules",
+      "slug": "the-golden-rules",
+      "level": 2,
+      "section": "intro",
+      "letter": null,
+      "parent_section": "The Thing That Should Not Be...",
+      "title_en": "The Golden Rules",
+      "title_zh": "黄金规则",
+      "summary_zh": "确立规则优先级：《规则参考》优先于《教学指南》，卡牌文本优先于规则书文本。",
+      "body_md_zh": "- 如果本《规则参考》的文本与《游戏教学指南》的文本发生直接冲突，**以本《规则参考》的文本为准**。\n- 如果某张卡牌的文本与本《规则参考》或《游戏教学指南》的文本发生直接冲突，**以该卡牌的文本为准**。",
+      "season2_notes": "在官方规则优先级裁定中，“明确的禁止（不能/Cannot）优先于许可”；第一季旧内容以《Rules Reference》及对应 FAQ（至 v2.5）为准，第二季内容以第二季《Rulebook》及官方《Arkham Grimoire v1.1》为准。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "chapter2",
+        "grimoire-1.1"
+      ]
+    },
+    {
+      "order": 4,
+      "id": "The_Grim_Rule",
+      "slug": "the-grim-rule",
+      "level": 2,
+      "section": "intro",
+      "letter": null,
+      "parent_section": "The Thing That Should Not Be...",
+      "title_en": "The Grim Rule",
+      "title_zh": "严酷法则",
+      "summary_zh": "当玩家无法在规则书中查到规则或时机冲突的答案时，按对赢得冒险最不利的方式裁定以维持游戏推进。",
+      "body_md_zh": "如果玩家无法在本《规则参考》中找到某个规则或时机冲突的答案，则按照玩家当时认为**对赢得当前冒险最不利的方式**来结算该冲突，然后继续游戏。\n\n当调查员被迫作出选择且存在多个合法选项时，由调查员队长在这些选项中作出决定。**严酷法则不适用于此类选择。**\n\n*示例：“上锁的门”（Locked Door）文本写明：“附属到线索最多且未附属‘上锁的门’的地点。”如果场上有 3 个地点线索数并列最多，且均未附属“上锁的门”，则由调查员队长在这 3 个地点中任选其一，玩家不必强行挑选客观上最糟糕的那个地点。*\n\n严酷法则仅在玩家无法查到规则或时机冲突的答案、从而导致游戏无法继续时才生效。它旨在避免翻查细节耗费过多时间或影响流畅度时让游戏得以继续推进。严酷法则并非解决一切规则/时机冲突的万能答案。",
+      "season2_notes": "官方 FAQ 第 1.5 条（Choices, and the Grim Rule）进一步明确了合法平局/多选由调查员队长决定，严酷法则仅作规则空白时的临时兜底。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 5,
+      "id": "The_Silver_Rule",
+      "slug": "the-silver-rule",
+      "level": 2,
+      "section": "intro",
+      "letter": null,
+      "parent_section": "The Thing That Should Not Be...",
+      "title_en": "\"The Silver Rule\" (added in FAQ, section 'Card Ability Interpretation', point 2.20)",
+      "title_zh": "白银规则（FAQ 新增，卡牌能力解读第 2.20 条）",
+      "summary_zh": "当两张卡牌文本发生无法调和的直接冲突时，遭遇卡优先于玩家卡；同类卡冲突由调查员队长决定。",
+      "body_md_zh": "如果两张卡牌的文本发生直接冲突且完全无法调和：\n- **遭遇卡优先于玩家卡**。\n- 如果冲突的两张卡牌同为遭遇卡或同为玩家卡，则由**调查员队长决定**以哪张为准。",
+      "season2_notes": "由官方 FAQ 第 2.20 条增补（FAQ v2.5 沿用），作为“黄金规则”在卡与卡冲突时的补充准则。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 6,
+      "id": "Glossary",
+      "slug": "glossary",
+      "level": 1,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": null,
+      "title_en": "Glossary",
+      "title_zh": "词汇表",
+      "summary_zh": "按英文字母顺序编排的游戏规则、核心术语与常见结算情形总表。",
+      "body_md_zh": "以下为按英文术语首字母顺序编排的词汇表，详细说明游戏过程中可能出现的各项规则、术语及结算情形。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 7,
+      "id": "A_An",
+      "slug": "a-an",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "A, An",
+      "title_zh": "一个 / 一张（A, An）",
+      "summary_zh": "在条件描述中，表示“存在至少一个”即可满足条件。",
+      "body_md_zh": "当英文文本使用不定冠词“a”或“an”来描述某项条件（中文常译为“一个”、“一张”或直接描述拥有某种元素）时，只要存在**一个或更多**符合条件的元素，即视为满足该条件。\n\n*示例：拥有 3 点资源的调查员，依然满足“每位拥有资源的调查员（Each investigator with a resource）”这一条件。*",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 8,
+      "id": "Ability",
+      "slug": "ability",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Ability",
+      "title_zh": "能力",
+      "summary_zh": "定义卡牌如何影响游戏的专门文本，分为持续、强制、显现、触发、关键词及敌人指令六大类。",
+      "body_md_zh": "能力是指明某张卡牌如何影响游戏的专门游戏文本。\n\n- 除非该能力（或该卡牌类型的规则）明确提及可从场外区域使用，否则只有当承载该能力的卡牌**在场**时，卡牌能力才能与游戏产生交互。\n- 除非该能力明确提及与场外区域的卡牌交互，否则卡牌能力只能与其他**在场**卡牌产生交互。\n- 如果场上有多个相同的能力实例同时存在，每个实例各自独立地与游戏状态交互（或可以独立交互）。\n\n卡牌能力的各种类型包括：持续能力（Constant abilities）、强制能力（Forced abilities）、显现能力（Revelation abilities）、触发能力（Triggered abilities）、关键词（Keywords）以及敌人指令（生成与猎物）。各类能力详见下文各子条目。\n\n另见：{{RULE:Costs|费用}}、{{RULE:Effects|效果}}、{{RULE:Qualifiers|修饰限定词}}、{{RULE:Self_Referential_Text|自指文本}}。",
+      "season2_notes": "",
+      "related_keywords": [
+        "forced",
+        "revelation",
+        "spawn",
+        "prey",
+        "activate"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 9,
+      "id": "Abilities_Constant",
+      "slug": "abilities-constant",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Ability",
+      "title_en": "Constant Abilities",
+      "title_zh": "持续能力",
+      "summary_zh": "无特殊触发格式、只要卡牌在场（或满足特定状态条件）便始终自动生效的能力。",
+      "body_md_zh": "持续能力在牌面上以普通文本直接陈述，没有任何特殊格式前缀。只要承载该能力的卡牌在场，持续能力便始终与游戏状态交互。（部分持续能力会持续检测特定条件，通常带有“期间（during）”或“当……时/在……时（while）”等字眼；每当指定条件满足时，这类能力的效果即生效。）持续能力没有发动时点。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 10,
+      "id": "Abilities_Forced",
+      "slug": "abilities-forced",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Ability",
+      "title_en": "Forced Abilities",
+      "title_zh": "强制能力",
+      "summary_zh": "以粗体“强制 – ”标识，在满足指定时机点且能改变游戏状态时必须自动发动。",
+      "body_md_zh": "强制能力以粗体的“**强制** – ”（Forced – ）指令标识。强制能力会在指定时机点自动发动并与游戏状态交互。这类时机点通常以“当……时（when）”、“在……之后（after）”、“如果（if）”或“在……（at）”等词标明。\n\n- 如果某项强制能力**没有可能改变游戏状态**，则该能力不会发动。\n- 只要强制能力有可能改变游戏状态，每次到达其指定时机点时都**必须**发动。\n- 时机点以“当……时（when...）”开头的强制能力，在到达指定时机点后、但其对游戏状态的影响尚未结算之前自动发动。\n- 时机点以“在……之后（after...）”开头的强制能力，在指定时机点对游戏状态的影响结算完毕后立即自动发动。\n- 对于任意给定的时机点，所有以相同方式引用该时机点的强制能力，必须先于任何以相同方式引用该时机点的 `[反应]` 能力（见下文）结算。\n\n参见：{{RULE:Priority_of_Simultaneous_Resolution|同时结算优先级}}。",
+      "season2_notes": "",
+      "related_keywords": [
+        "forced"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 11,
+      "id": "Abilities_Revelation",
+      "slug": "abilities-revelation",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Ability",
+      "title_en": "Revelation Abilities",
+      "title_zh": "显现能力",
+      "summary_zh": "以粗体“显现 – ”标识，在调查员抽到遭遇卡、弱点或困境卡时结算。",
+      "body_md_zh": "显现能力见于遭遇卡或弱点卡上（以及《猩红钥匙》的“困境（Dilemma）”玩家卡），以粗体的“**显现** – ”（Revelation – ）指令标识，并在调查员抽取（或将卡牌加入手牌）时发动并结算（详见{{RULE:Revelation|显现}}）。",
+      "season2_notes": "",
+      "related_keywords": [
+        "revelation"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 12,
+      "id": "Abilities_Triggered",
+      "slug": "abilities-triggered",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Ability",
+      "title_en": "Triggered Abilities",
+      "title_zh": "触发能力",
+      "summary_zh": "以 [免费]、[反应] 或 [行动] 图标开头的玩家可选发动能力，及其合法发动来源范围。",
+      "body_md_zh": "触发能力是指任何以 `[免费]` 图标、`[反应]` 图标或 `[行动]` 图标开头的能力。如果该能力包含一项或多项前置要求（费用和/或条件），这些要求会列于图标紧后方的文本中。玩家必须始终满足触发能力的前置要求，才能触发该能力。触发能力共有三种类型：\n\n- **自由触发能力（`[免费]`）**：可在任意玩家窗口（Player Window）作为玩家能力触发（完整玩家窗口列表见{{RULE:Appendix_II_Timing_and_Gameplay|附录 II：时机与游戏流程}}）。\n- **反应触发能力（`[反应]`）**：带有特定触发条件，每当该触发条件满足时即可触发。例如：`[反应] 在你击败一个敌人后：`\n  - 触发条件以“当……时（when...）”开头的 `[反应]` 能力，可在指定触发条件开始后、但其对游戏状态的影响结算之前使用。\n  - 触发条件以“在……之后（after...）”开头的 `[反应]` 能力，可在指定触发条件对游戏状态的影响结算完毕后立即使用。\n  - 每个 `[反应]` 能力在每次满足其指定条件时**只能触发一次**。例如，“在 X 发生后”触发的能力，在每次“X”发生时只能使用一次。\n- **行动触发能力（`[行动]`）**：可在调查阶段中轮到玩家回合时，通过执行“启动（Activate）”行动来触发，且玩家必须为能力费用中的每个 `[行动]` 图标花费 1 个行动。\n\n所有触发能力均遵循以下通则：\n- 玩家控制卡牌上的触发能力，由该玩家在能力所指明的适当时机点自主选择是否触发。\n- 只有当触发能力的效果**有可能改变游戏状态**，且其费用（如有）在计入生效的费用修正后**有可能全额支付**时，才能发动该能力。评估此可能性时，不考虑支付费用本身产生的后果或其他能力的联动。\n- 一旦能力发动，玩家必须尽可能完整地结算其效果，除非效果文本使用了“可以（may）”一词（参见{{RULE:May|可以}}）。\n\n*(FAQ 新增，游戏流程第 1.2 条)* 调查员被允许从以下来源使用触发能力（`[免费]`、`[反应]` 和 `[行动]` 能力）：\n- 在场且由其控制的卡牌（包括其调查员卡本身）。\n- 在场且与该调查员位于同一地点的冒险/场景卡牌（包括该地点本身、放置在该地点的遭遇卡，以及位于该地点的任意调查员威胁区中的所有遭遇卡）。\n- 当前场景卡或当前密谋卡。\n- 任何明确允许该调查员启动其能力的卡牌。",
+      "season2_notes": "FAQ 第 1.2 条补充了触发能力（包括 `[免费]` 和 `[反应]`）与“启动行动”适用完全一致的来源范围。",
+      "related_keywords": [
+        "activate"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 13,
+      "id": "Abilities_Keywords",
+      "slug": "abilities-keywords",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Ability",
+      "title_en": "Keywords",
+      "title_zh": "关键词",
+      "summary_zh": "赋予卡牌特定规则机制的简写词条能力。",
+      "body_md_zh": "关键词是一种为其所在卡牌赋予特定游戏规则的卡牌能力（详见{{RULE:Keywords|关键词}}）。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 14,
+      "id": "Spawn_Instructions_and_Prey_Instructions",
+      "slug": "spawn-instructions-and-prey-instructions",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Ability",
+      "title_en": "Spawn Instructions and Prey Instructions",
+      "title_zh": "生成指令与猎物指令",
+      "summary_zh": "指示敌人入场时的生成地点以及追猎、交战时的目标调查员。",
+      "body_md_zh": "- **生成指令（Spawn instructions）** 指示敌人在入场时应生成在何处（详见{{RULE:Spawn|生成}}）。\n- **猎物指令（Prey instructions）** 指示敌人在面临选择时应追逐和/或与哪位调查员交战（详见{{RULE:Prey|猎物}}）。",
+      "season2_notes": "",
+      "related_keywords": [
+        "spawn",
+        "prey"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 15,
+      "id": "Action_Designators",
+      "slug": "action-designators",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Ability",
+      "title_en": "Action Designators",
+      "title_zh": "行动标识",
+      "summary_zh": "以粗体标示的基础行动类型（如攻击、躲避、调查、移动），按能力文本修正后执行该类行动。",
+      "body_md_zh": "部分能力带有粗体的行动标识（例如 **攻击**（Fight）、**躲避**（Evade）、**调查**（Investigate）或 **移动**（Move））。启动此类能力时，按规则正常执行对应的指定行动，但依据该能力文本所述的方式进行修正。",
+      "season2_notes": "",
+      "related_keywords": [
+        "fight",
+        "evade",
+        "investigate",
+        "move",
+        "engage",
+        "parley",
+        "resign",
+        "explore"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 16,
+      "id": "Switch_And_Swap_Abilities",
+      "slug": "switch-and-swap-abilities",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "\"Switch\" and \"Swap\" Abilities (added in FAQ, section 'Card Ability Interpretation', point 2.26)",
+      "title_zh": "“切换 / 交换（Switch / Swap）”能力（FAQ 新增，第 2.26 条）",
+      "summary_zh": "指令互换或替换两张牌位置时保留其状态与标记，但“交换位置”不视为“移动”。",
+      "body_md_zh": "部分效果指示玩家“切换（switch）”或“交换（swap）”两张在场卡牌，或将一张在场卡牌与一张场外区域的卡牌交换。表述为“切换”与“交换”的效果在机制上完全相同。交换卡牌时，除非另有说明，每张卡牌保留其原有状态（重整/横置）以及上面的所有标记（伤害、恐惧、使用次数等）。如果其中有附属牌，则在交换过程中先从原目标游戏元素上卸除，再重新附属到新的游戏元素上。\n\n*示例：如果一位调查员通过“虚影易位”（Ethereal Slip）与一个敌人交换位置，双方均视为离开了原地点并进入了对方地点，但对于诸如“被埋葬的秘密”（Buried Secrets）等卡牌效果而言，这并不视为“移动”。*",
+      "season2_notes": "由 FAQ 第 2.26 条新增，明确交换不计入“移动”触发且保留标记与横置状态。",
+      "related_keywords": [
+        "move"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 17,
+      "id": "Act_Deck_and_Agenda_Deck",
+      "slug": "act-deck-and-agenda-deck",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Act Deck and Agenda Deck",
+      "title_zh": "场景牌库与密谋牌库",
+      "summary_zh": "场景牌库代表调查员的正面推进进度，密谋牌库代表神话势力的倒计时与阴谋推进。",
+      "body_md_zh": "**场景牌库（Act deck）** 代表调查员在冒险中能够取得的进展；**密谋牌库（Agenda deck）** 代表冒险中敌对黑暗势力的进展与图谋。通常而言，推进场景牌库对调查员有利，而推进密谋牌库对调查员不利。\n\n- 当调查员作为一个团队共同花费足够数量的{{RULE:Clues|线索}}（如场景卡所示）时，场景牌库推进。场景卡可能标明固定数值（如“4”），或按调查员人数计算的数值（以 `[每位调查员]` 图标标示）。花费线索推进场景通常作为 `[免费]` 玩家能力执行，任意或全部调查员均可贡献任意数量的线索以凑足所需总数。若场景卡带有“**目标** – （Objective – ）”指令，该指令会替代或额外规定花费线索的条件。\n- 当场上的{{RULE:Doom|毁灭标记}}总数（包括密谋卡上的毁灭标记以及场上其他所有卡牌上的毁灭标记）达到密谋卡标示的数量时，密谋牌库推进。密谋卡同样可能标明固定数值或 `[每位调查员]` 数值。若密谋卡带有“**目标** – ”指令，该指令会替代或额外规定满足毁灭数量的条件。\n- 各自牌库最顶端的场景卡/密谋卡被称为“当前”场景卡/密谋卡。\n\n推进场景牌库或密谋牌库时，按以下顺序依次执行步骤：\n1. 移除将要推进的卡牌上的所有标记。如果是密谋牌库推进，移除**场上每张卡牌**上的所有毁灭标记。\n2. 将正在推进的卡牌翻面，并结算其背面（“b”面）的指示。\n   - 如果场景卡或密谋卡的背面是一张遭遇卡，按照抽取该遭遇卡类型的规则处理；否则直接遵循牌面指示结算。\n3. 推进的场景/密谋有时会指明下一张当前场景/密谋卡是哪一张；若未指明，则由该牌库中的下一张卡牌成为新的当前场景/密谋。当新卡牌成为当前场景/密谋的同时，刚刚推进完毕的卡牌移出游戏。\n   - 场景牌库和密谋牌库（以及其他遭遇卡类型）中的部分指示包含结局节点，格式为“**(→R#)**”（中文常作“**(→结局#)**”）。若到达结局节点，本场冒险立即结束，查阅剧本指南中指定的对应结局。\n\n另见：{{RULE:Clues|线索}}、{{RULE:Doom|毁灭标记}}。",
+      "season2_notes": "",
+      "related_keywords": [
+        "objective"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 18,
+      "id": "Action",
+      "slug": "action",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Action",
+      "title_zh": "行动",
+      "summary_zh": "调查员每回合默认拥有 3 个行动；同时详述“额外行动”消耗顺序与“失去行动”规则。",
+      "body_md_zh": "在调查阶段轮到调查员的回合时，每位调查员允许执行至多 **3** 个行动。执行行动时，先支付该行动的所有费用，然后结算该行动的后果。\n\n- 如果调查员被指示失去 1 个或多个行动，其在该轮内可执行的行动数相应减少同等数量。\n\n*(FAQ 新增，游戏流程第 1.10 条)* 部分卡牌能力会赋予调查员“额外行动（additional actions）”。如果调查员在自己回合中拥有一项或多项额外行动，其执行的第一个符合该额外行动限定条件的行动，会自动优先消耗该额外行动。\n\n*示例：黛西·沃克（Daisy Walker）的文本为：“你在你的回合中可以执行一个额外行动，但只能用于启动[[书籍]]的 `[行动]` 能力。”黛西每回合第一次启动[[书籍]]的 `[行动]` 能力时，会自动消耗这个额外行动，而非消耗她 3 个标准行动中的 1 个。*\n\n- 如果某个行动同时符合调查员拥有的多项额外行动的条件，由该调查员选择消耗哪一项额外行动。\n- 如果某项效果使调查员失去 1 个或多个行动，调查员在该回合可执行的标准行动先减少同等数量（**先失去标准行动**）。如果调查员仅剩额外行动，则随后以调查员选择的顺序失去这些额外行动。\n\n*示例：某个效果使黛西失去 2 个行动。她在自己回合中可执行的标准行动减少 2 个。她不能选择“失去”自己的额外行动，除非那是她唯一剩余的行动。*\n\n完整可用行动列表参见{{RULE:2_2_1_Investigator_takes_an_action_if_able|2.2.1 调查员执行行动（若可行）}}。",
+      "season2_notes": "FAQ 第 1.10 条明确了额外行动自动优先消耗，失去行动先扣除标准行动。",
+      "related_keywords": [
+        "activate"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 19,
+      "id": "Only_As_Your_First_Action",
+      "slug": "only-as-your-first-action",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Action",
+      "title_en": "\"...only as your first action\" (added in FAQ, section 'Card Ability Interpretation', point 2.18)",
+      "title_zh": "“……仅作为你的第一个行动”（FAQ 新增，第 2.18 条）",
+      "summary_zh": "限定为“第一个行动”的卡牌或能力必须实际花费回合的第一个行动，快速或免行动效果不可使用。",
+      "body_md_zh": "如果某张卡牌只能作为你的“第一个行动”打出，或其能力只能作为你的“第一个行动”触发，则它必须实际花费你的 1 个行动，且该行动必须是你在本回合中执行的第一个行动。如果它是快速牌、自由触发能力、忽略行动费用或发生在你的回合之外，则不能以此方式打出或触发。",
+      "season2_notes": "由 FAQ 第 2.18 条增补，澄清“第一个行动”不得用快速打出或免费用效果绕过。",
+      "related_keywords": [
+        "fast"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 20,
+      "id": "Take_An_Action_Vs_Perform_An_Action",
+      "slug": "take-an-action-vs-perform-an-action",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Action",
+      "title_en": "\"Take an action\" vs \"Perform/resolve an action\" (added in FAQ, section 'Card Ability Interpretation', point 2.19)",
+      "title_zh": "“获得/执行一个行动（Take an action）”与“执行/结算一个行动（Perform/resolve an action）”（FAQ 新增，第 2.19 条）",
+      "summary_zh": "区分允许“进行一个行动”（等价于获得并立即花费 1 行动，会触发借机攻击）与“结算一个行动（忽略行动费用）”。",
+      "body_md_zh": "- **进行/获得一个行动（Take an action）**：部分效果允许调查员“进行”特定类型的行动——例如厄休拉·唐斯（Ursula Downs）或“快手”（Haste）的能力。当效果允许调查员“进行”一个行动时，相当于其**先获得 1 个行动，然后立即花费该行动**去执行相应操作，因此需遵循正常执行行动的全部规则：可能会触发借机攻击、会计入统计已执行行动数的卡牌效果等。\n- **执行/结算一个行动（Perform / resolve an action）**：另一些效果（例如“快拔枪套” Quickdraw Holster）允许调查员“执行”或“结算”一个行动。这类效果通常会指明忽略该行动的 `[行动]` 费用。在此情况下，并没有获得或花费任何行动，而是直接按文本规定结算该行动本身。",
+      "season2_notes": "由 FAQ 第 2.19 条增补（在中文卡面中两者有时均译作“执行”，判断核心在于是否花费/获得了行动还是“忽略其[行动]费用”）。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 21,
+      "id": "Basic_Action_Types",
+      "slug": "basic-action-types",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Action",
+      "title_en": "Basic Action Types (added in FAQ, section 'Game Play', point 1.30)",
+      "title_zh": "基本行动类型（FAQ 新增，第 1.30 条）",
+      "summary_zh": "列明 7 种基本行动（抽牌、资源、移动、调查、战斗、交战、躲避），启动、打出、撤退、谈判不属于基本行动。",
+      "body_md_zh": "**基本行动（Basic action）** 是指玩家无需任何其他修正或卡牌能力（包括粗体行动标识）即可完整执行并结算的行动。以下 7 项属于基本行动：**抽牌（Draw）**、**资源（Resource）**、**移动（Move）**、**调查（Investigate）**、**战斗/攻击（Fight）**、**交战（Engage）** 以及 **躲避（Evade）**。\n\n**启动（Activate）**、**打出（Play）**、**撤退（Resign）** 和 **谈判（Parley）** **不属于**基本行动。\n\n*示例：调查员可以使用“闭环”（Close the Circle）的能力来执行一次基本战斗（Fight）行动，但不能用它来**打出**一张带有战斗（Fight）行动标识的事件卡，因为“打出事件”不属于基本行动。*",
+      "season2_notes": "由 FAQ 第 1.30 条新增，明确区分“基本行动”与卡牌能力/事件。",
+      "related_keywords": [
+        "fight",
+        "evade",
+        "investigate",
+        "move",
+        "engage",
+        "parley",
+        "resign",
+        "activate"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 22,
+      "id": "Gaining_Spending_And_Forfeiting_Actions",
+      "slug": "gaining-spending-and-forfeiting-actions",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Action",
+      "title_en": "Gaining, Spending, and Forfeiting Actions (added in FAQ, section 'Game Play', point 1.31, updated FAQ v2.5)",
+      "title_zh": "获得、花费与放弃行动（FAQ 新增第 1.31 条，v2.5 更新）",
+      "summary_zh": "说明行动在整备阶段 4.2 重置、回合结束时未用行动弃权，以及调查员开局固定拥有 3 个行动。",
+      "body_md_zh": "调查员在整备阶段（Upkeep phase）的步骤 4.2{{RULE:4_2_Reset_actions|重置行动}}时获得行动。在调查员回合结束时（调查阶段步骤 2.2.2），所有未使用的行动均会放弃。调查员可能在自己的回合之外因卡牌效果而失去行动，但除非卡牌效果明确授予，否则不得在自己回合之外自愿花费行动。\n\n*注意：调查员开局时**始终**拥有 3 个行动。*",
+      "season2_notes": "FAQ v2.5 明确增补“调查员开局时始终拥有 3 个行动”，防止部分效果在第一轮无神话阶段时对行动数产生歧义。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq-2.5"
+      ]
+    },
+    {
+      "order": 23,
+      "id": "Activate_Action",
+      "slug": "activate-action",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Activate Action",
+      "title_zh": "启动行动",
+      "summary_zh": "调查阶段中用于触发卡牌上带有 [行动] 费用能力的操作及其合法源范围。",
+      "body_md_zh": "“启动（Activate）”是调查员在调查阶段轮到自己回合时可以执行的一项行动。\n\n执行该行动时，调查员发动一个在能力费用中包含一个或多个 `[行动]` 图标的能力。能力费用中 `[行动]` 图标的数量决定了执行这次启动行动需要花费多少个行动。执行启动行动时，该行动的所有费用同时支付，随后结算该行动的后果。\n\n调查员被允许从以下来源启动能力：\n- 在场且由其控制的卡牌（包括其调查员卡本身）。\n- 在场且与该调查员位于同一地点的冒险/场景卡牌（包括该地点本身、放置在该地点的遭遇卡，以及位于该地点的任意调查员威胁区中的所有遭遇卡）。\n- 当前场景卡或当前密谋卡。",
+      "season2_notes": "FAQ 第 1.2 条（见{{RULE:Abilities_Triggered|触发能力}}）将其补充扩展为“任何明确允许调查员启动其能力的卡牌”，且统一适用于 `[免费]`、`[反应]` 与 `[行动]`。",
+      "related_keywords": [
+        "activate"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 24,
+      "id": "Active_Player",
+      "slug": "active-player",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Active Player",
+      "title_zh": "当前玩家 / 当前行动玩家",
+      "summary_zh": "调查阶段中正在进行自己回合的玩家。",
+      "body_md_zh": "当前玩家（Active player）是指在调查阶段中正在进行其个人回合的玩家（对应的调查员称为当前调查员 Active investigator）。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 25,
+      "id": "After",
+      "slug": "after",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "After",
+      "title_zh": "在……之后（After）",
+      "summary_zh": "指指定时机点或触发条件完全结算完毕后的瞬间。",
+      "body_md_zh": "“在……之后（after）”一词指代指定时机点或触发条件**完全结算完毕**后的那一瞬间。\n\n*（例如，文本为“在你抽到一张敌人牌之后（After you draw an enemy card）”的能力，会在抽到敌人牌的所有步骤——包括结算其显现能力、将其生成等——全部完成后立即发动。）*\n\n另见：{{RULE:Ability|能力}}、{{RULE:Priority_of_Simultaneous_Resolution|同时结算优先级}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 26,
+      "id": "Additional_Costs",
+      "slug": "additional-costs",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Additional Costs (added in FAQ, section 'Game Play', point 1.6, updated v2.5)",
+      "title_zh": "额外费用（FAQ 新增第 1.6 条，v2.5 更新）",
+      "summary_zh": "解析“作为……的额外费用，你必须……”等可在常规付酬时机之外结算的附加代价规则。",
+      "body_md_zh": "部分卡牌会增加执行特定效果或行动时必须支付的额外费用，通常表述为“作为（指定效果/行动）的额外费用，你必须（额外费用）”或“你必须（额外费用）才能（指定效果/行动）”。\n\n额外费用是可以在常规支付费用时机点之外（例如在效果结算过程中）支付的费用。如果某个需要支付额外费用的效果将要结算，必须在彼时支付该额外费用；若无法支付，则该效果的相应部分结算失败。\n\n当强制性指示（例如《剧本指南》或场景卡/密谋卡背面的指示）要求调查员结算某项效果时，**无需支付额外费用**。\n\n*示例：“灰堆”皮特（“Ashcan” Pete）位于大学广场（Miskatonic Quad），并启动了杜克（Duke）的第二个能力：“`[行动]` 横置杜克：**调查**。你以基础值为 4 的技能进行调查。在通过本效果进行调查前，你可以移动到一个连接地点。”皮特支付了启动该能力的费用，即花费 1 个行动并横置杜克。随后皮特结算能力，先移动到奥恩图书馆（Orne Library），再进行调查。但奥恩图书馆上有效果：“你必须额外花费 1 个行动才能调查奥恩图书馆。”这便增加了一项调查奥恩图书馆时必须支付的额外费用。该额外费用在调查行动将要结算时支付（位于常规支付费用时机之外）。如果皮特此时无法再花费 1 个额外行动，则杜克效果中“调查”的那部分结算失败。*",
+      "season2_notes": "FAQ v2.5 更新明确补充：由剧本指南、场景卡背面或密谋卡背面等强制性指令要求调查员结算效果时，不需支付额外费用。",
+      "related_keywords": [
+        "investigate",
+        "move"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq-2.5"
+      ]
+    },
+    {
+      "order": 27,
+      "id": "Agenda_Deck",
+      "slug": "agenda-deck",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Agenda Deck",
+      "title_zh": "密谋牌库",
+      "summary_zh": "参见“场景牌库与密谋牌库”条目。",
+      "body_md_zh": "参见{{RULE:Act_Deck_and_Agenda_Deck|场景牌库与密谋牌库}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 28,
+      "id": "Alert",
+      "slug": "alert",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Alert (added in The Forgotten Age)",
+      "title_zh": "警戒（《失落的时代》新增）",
+      "summary_zh": "躲避带有警戒关键词的重整敌人失败后，该敌人立即攻击尝试躲避的调查员且不横置。",
+      "body_md_zh": "每当调查员在尝试躲避一个处于重整状态且带有**警戒**关键词的敌人时技能检定失败，在应用该技能检定的所有结果后，该敌人对进行躲避的调查员执行一次攻击。敌人进行警戒攻击后**不会横置**。无论该敌人当时是否与进行躲避的调查员交战，都会发生此次攻击。",
+      "season2_notes": "官方中文版统一译为“警戒”，并在第二季基础游戏（Core 2026）与《Children of Blood》中继续作为核心怪物机制使用。",
+      "related_keywords": [
+        "alert",
+        "evade"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "keyword-tips",
+        "chapter2"
+      ]
+    },
+    {
+      "order": 29,
+      "id": "Aloof",
+      "slug": "aloof",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Aloof",
+      "title_zh": "冷漠",
+      "summary_zh": "冷漠敌人不会自动与同地点调查员交战，且在未与任何调查员交战时不能被攻击。",
+      "body_md_zh": "**冷漠（Aloof）** 是一项关键词能力。带有冷漠关键词的敌人不会自动与其所在地点的调查员交战。\n\n- 冷漠敌人生成时处于未交战状态。\n- 调查员可以使用“交战”行动或卡牌能力来与冷漠敌人交战。\n- 在冷漠敌人未与任何调查员交战期间，调查员不能攻击该敌人（在《规则/客户端提示》中亦强调未交战时也不能以基本躲避动作去躲避它，因为基本躲避仅限与自己交战的敌人）。",
+      "season2_notes": "第二季（Core 2026 / 《Children of Blood》）中冷漠关键词沿用不变。",
+      "related_keywords": [
+        "aloof",
+        "engage"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "keyword-tips",
+        "chapter2"
+      ]
+    },
+    {
+      "order": 30,
+      "id": "As_If",
+      "slug": "as-if",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "\"As if...\" (added in FAQ, section 'Card Ability Interpretation', point 2.10, amended October 2020, updated FAQ v2.5)",
+      "title_zh": "“如同……（As if...）”（FAQ 新增第 2.10 条，2020年10月修订，v2.5 更新）",
+      "summary_zh": "在能力或行动期间于虚拟变更状态下结算全部相关效果与代价，但真实物理游戏状态不变。",
+      "body_md_zh": "部分卡牌效果允许调查员以“仿佛某一游戏状态被改变”的方式来结算能力或执行行动，文本中以“如同……（as if...）”标明这一假定差异。该指定能力或行动会按照变更后的游戏状态来结算，但**实际的游戏状态保持不变**。\n\n- 在该指定能力或行动的整个持续期间——从发动阶段（包括支付费用、触发借机攻击等）直到各部分效果结算完毕并彻底完成为止——游戏状态均视为处于该假定变更状态。\n- 在此期间结算的其他卡牌能力或游戏效果，同样按照变更后的游戏状态进行结算。\n- 游戏状态不会在物理上发生任何实际改变（例如，若你“如同”位于另一个地点，你并不会把你的小立牌移动到该地点，该地点的敌人也不会真正移动到你的威胁区等）。\n- 除非另有说明，否则在结算该指定能力或行动期间，调查员的威胁区不会自动随之改变。（例如，若你在结算“如同位于连接地点”的能力前就已经与一个敌人交战，该敌人仍然与你处于交战状态，依然会发动借机攻击，尽管它实际上并未离开你们共同所在的真实地点。）\n\n*示例：卢克·罗宾逊（Luke Robinson）想打出“荒唐的素描像”（Preposterous Sketches），但他所在地点没有线索。与他相邻的一个地点上有线索，于是他使用自己的能力，如同自己位于该连接地点且与该地点的每个敌人交战般打出“荒唐的素描像”。在打出“荒唐的素描像”的整个过程中（从发动到结算完成），游戏状态都按此变更状态结算，这可能意味着：(a) 如果该连接地点有敌人，打出“荒唐的素描像”会触发借机攻击；(b) 如果该连接地点有修改打出费用的能力，该修正会生效；(c) 因卢克抽牌而触发的其他能力也会如同他身处该地点且与这些敌人交战般结算。一旦“荒唐的素描像”结算完毕并置入弃牌堆，卢克便不再视为位于该地点或与那些敌人交战。*\n\n- *(FAQ 新增，常见问题解答)* **问**：当效果使一个敌人“如同在敌军阶段般（as if it were the enemy phase）”进行攻击时，该敌人会横置吗？如果是未带此措辞的攻击效果呢？\n  **答**：是的，若敌人“如同在敌军阶段般”攻击，它会在攻击后横置；若使敌人攻击的效果没有该措辞，则敌人攻击后**不会横置**。",
+      "season2_notes": "FAQ v2.5 进一步巩固了“如同……”期间威胁区不自动改动的裁定（已交战的敌人不会因为你暂时“如同”在别处就脱离你的威胁区）。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq-2.5"
+      ]
+    },
+    {
+      "order": 31,
+      "id": "Asset_Cards",
+      "slug": "asset-cards",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Asset Cards",
+      "title_zh": "支援卡",
+      "summary_zh": "代表道具、盟友、天赋与法术等持久资源；打出后留场，可占槽位并分担伤害/恐惧。",
+      "body_md_zh": "支援卡（Asset cards）代表调查员在冒险期间可以借助或使用的物品、盟友、天赋、法术及其他储备资源。\n\n- 当你打出一张支援卡时，将其放置入你的游戏区域。通常情况下，除非被卡牌能力或游戏步骤弃置，否则支援卡会持续留在场上。\n- 部分支援卡具有生命值（Health）和/或神智值（Sanity）。当调查员受到伤害或恐惧时，该调查员可以将部分或全部伤害或恐惧分配给其控制的合法支援卡（参见{{RULE:Dealing_Damage_Horror|伤害与恐惧的结算}}）。\n- 大多数支援卡在场时会占用一个或多个槽位（参见{{RULE:Slots|槽位}}）。\n- 部分支援卡带有遭遇组图标且没有等级标识。这类支援卡称为**剧情支援（Story Assets）**。剧情支援属于遭遇组的一部分，除非冒险设置或结局明确授予玩家许可，否则不得加入玩家牌组。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 32,
+      "id": "At",
+      "slug": "at",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "At (added in FAQ, section 'Card Ability Interpretation', point 2.2)",
+      "title_zh": "在……时（At）（FAQ 新增，第 2.2 条）",
+      "summary_zh": "使用“at”或“if”表述的触发条件，在相同触发条件的“当……时（when）”与“在……之后（after）”之间触发。",
+      "body_md_zh": "部分能力的触发条件使用“at”或“if”（中文常译为“在……时”或“如果……”），而未明确使用“当……时（when）”或“在……之后（after）”，例如“在一轮结束时（at the end of the round）”或“如果食尸鬼祭司被击败（if the Ghoul Priest is defeated）”。这些能力的触发时机介于同触发条件的任何“当……时（when...）”能力与任何“在……之后（after...）”能力之间。\n\n另见：{{RULE:If|如果（If）}}。",
+      "season2_notes": "由 FAQ 第 2.2 条新增。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 33,
+      "id": "Attach_To",
+      "slug": "attach-to",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Attach To",
+      "title_zh": "附属到（Attach To）",
+      "summary_zh": "规范附属牌入场时的合法性检查、附属后的存续条件及独立横置/重整规则。",
+      "body_md_zh": "如果一张卡牌使用了“附属到（attach to）”的表述，则它在入场时必须附属（压放并稍微露出一角地置于下方）到指定的游戏元素上。一旦附属，该卡牌即被称为**附属牌（Attachment）**。\n\n- “附属到”的合法性仅在卡牌每次将要附属到某游戏元素时检查一次，附属完成之后不再重新检查该条件。如果最初的“附属到”检查未通过，该卡牌不能被附属，留在其原先的状态或游戏区域；若无法留在原状态或原游戏区域，则将其弃置。\n- 一旦入场，附属牌会持续保持附属状态，直到附属牌本身或其所附属的游戏元素离场（在此情况下附属牌被弃置），或直到某项卡牌能力明确将该卡牌卸除。\n- 附属牌与其所附属的游戏元素相互独立地进行横置和重整。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 34,
+      "id": "Control_of_Attachments",
+      "slug": "control-of-attachments",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Attach To",
+      "title_en": "Control of Attachments (added in FAQ, section 'Game Play', point 1.14)",
+      "title_zh": "附属牌的控制权（FAQ 新增，游戏流程第 1.14 条）",
+      "summary_zh": "规定附属牌附属到玩家卡或遭遇卡时的控制权归属与转移规则，以及永久牌的附属限制。",
+      "body_md_zh": "附属牌的控制权可能会根据其所附属的卡牌而发生改变：\n\n- 如果调查员将一张玩家卡附属到**自己控制**的玩家卡上，其保留该附属牌的控制权。\n- 如果调查员将一张玩家卡附属到**另一位调查员控制**的玩家卡上，该另一位调查员获得该附属牌的控制权。\n- 如果一张带有 1 张或多张玩家附属牌的玩家卡改变了控制权，该卡牌的新控制者同时获得这些玩家附属牌的控制权。\n- 如果调查员将一张玩家卡附属到一张遭遇卡上，其保留该附属牌的控制权（但不会因此获得该遭遇卡的控制权）。\n- 除非明确另有说明，否则带有**永久（Permanent）**关键词的卡牌不能被选择用于附属到另一张玩家卡上。",
+      "season2_notes": "由 FAQ 第 1.14 条新增；第 1.29 条进一步补充了永久牌控制权与附属限制。",
+      "related_keywords": [
+        "permanent"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 35,
+      "id": "Moving_Attachments",
+      "slug": "moving-attachments",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Attach To",
+      "title_en": "Moving Attachments (added in FAQ, section 'Game Play', point 1.25)",
+      "title_zh": "移动附属牌（FAQ 新增，第 1.25 条）",
+      "summary_zh": "附属牌被移动或重新附属到其他元素时，先从原游戏元素卸除再附属到新目标。",
+      "body_md_zh": "如果一张附属牌从一个游戏元素“移动”到另一个游戏元素，或者在已经附属到某个游戏元素的情况下又附属到另一个游戏元素，它会先从原游戏元素上卸除，再附属到新的游戏元素上。",
+      "season2_notes": "由 FAQ 第 1.25 条新增。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 36,
+      "id": "Controlling_and_Attaching_Permanent_Cards",
+      "slug": "controlling-and-attaching-permanent-cards",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Attach To",
+      "title_en": "Controlling and Attaching Permanent Cards (added in FAQ, section 'Game Play', point 1.29)",
+      "title_zh": "永久卡牌的控制与附属（FAQ 新增，第 1.29 条）",
+      "summary_zh": "永久卡牌不能因玩家效果离场、不能被附属到其他玩家卡，且不能被其他调查员夺取控制权。",
+      "body_md_zh": "除非受到冒险/场景卡牌效果的指示，否则带有**永久（Permanent）**关键词的卡牌不能离开其控制者的游戏区域。带有永久关键词的卡牌不能附属到调查员游戏区域中的其他卡牌上。调查员也不能夺取另一位调查员的永久卡牌的控制权。\n\n*示例：即使“食罪者”（Sin-Eater）上面放置了 1 个或多个毁灭标记，调查员也不能将它附属到“艾勒·鲁巴什”（Elle Rubash）上。*",
+      "season2_notes": "由 FAQ 第 1.29 条新增。",
+      "related_keywords": [
+        "permanent"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 37,
+      "id": "Enemy_Attachments_with_Victory_X",
+      "slug": "enemy-attachments-with-victory-x",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Attach To",
+      "title_en": "Enemy Attachments with Victory X (added in FAQ, section 'Game Play', point 1.33)",
+      "title_zh": "带有胜利 X 的敌人附属牌（FAQ 新增，第 1.33 条）",
+      "summary_zh": "当敌人被击败时，其身上带有胜利 X 的附属牌也进入胜利区而非常规弃牌堆。",
+      "body_md_zh": "如果一张带有**胜利 X（Victory X）**关键词的卡牌附属在某个敌人身上，且该敌人被击败，则该附属牌同样置入**胜利区**，而不是置入对应其卡牌类型的常规场外区域（如弃牌堆）。",
+      "season2_notes": "由 FAQ 第 1.33 条新增。",
+      "related_keywords": [
+        "victory"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 38,
+      "id": "Attacker_Attacked",
+      "slug": "attacker-attacked",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Attacker, Attacked",
+      "title_zh": "攻击者 / 被攻击者",
+      "summary_zh": "定义正在结算攻击的一方（攻击者）与承受该攻击的一方（被攻击敌人/调查员）。",
+      "body_md_zh": "**攻击者（Attacker）** 是指正在对另一实体结算攻击的一方实体（通常是敌人或调查员）。承受该攻击的实体则被称为**被攻击的敌人（attacked enemy）**或**被攻击的调查员（attacked investigator）**。",
+      "season2_notes": "",
+      "related_keywords": [
+        "fight"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 39,
+      "id": "Attack_of_Opportunity",
+      "slug": "attack-of-opportunity",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Attack of Opportunity",
+      "title_zh": "借机攻击",
+      "summary_zh": "与重整敌人交战时，执行战斗、躲避、谈判或撤退以外的花费行动的操作会引发所有已交战重整敌人各攻击一次。",
+      "body_md_zh": "（注：部分早期简体中文卡牌文本中亦译为“趁乱攻击”。）\n\n每当一名调查员与一个或多个处于**重整**状态的敌人交战，且该调查员执行了一个**非**战斗（fight）、躲避（evade）或启动谈判（parley）/撤退（resign）能力的行动时，上述每个重整且已交战的敌人都会按调查员选择的顺序，对该调查员发动一次**借机攻击（Attack of Opportunity）**。每次借机攻击都会对该调查员造成该敌人的伤害与恐惧。\n\n- 借机攻击发生在引发该攻击的行动的**所有发动费用支付完毕之后**，但**在该行动的效果应用于游戏状态之前**。\n- 即使某个能力需要花费不止一个行动（如 `[行动][行动]`），也只会引发每个已交战敌人各发动**一次**借机攻击。\n- 敌人在发动借机攻击后**不会横置**。\n- 在所有借机攻击全部结算完毕后，继续结算最初引发攻击的那个行动。\n- 对于其他卡牌能力而言，借机攻击计作一次敌人攻击。\n\n*(FAQ 新增，游戏流程第 1.1 条)* 只有在花费或使用调查员的 1 个或多个行动去触发某个能力或行动时，才会触发借机攻击。带有粗体行动标识的 `[免费]` 能力**不会**引发借机攻击。",
+      "season2_notes": "FAQ 第 1.1 条确认 `[免费]` 自由触发能力（即使带有粗体“攻击”“调查”等行动标识）不花费行动，因此不会触发借机攻击。",
+      "related_keywords": [
+        "fight",
+        "evade",
+        "parley",
+        "resign",
+        "fast"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 40,
+      "id": "Automatic_Failure_Success",
+      "slug": "automatic-failure-success",
+      "level": 2,
+      "section": "glossary",
+      "letter": "A",
+      "parent_section": "Glossary",
+      "title_en": "Automatic Failure/Success (expanded in FAQ, section 'Card Ability Interpretation', point 2.9)",
+      "title_zh": "自动失败 / 自动成功（FAQ 第 2.9 条扩充）",
+      "summary_zh": "定义技能检定自动成功与自动失败时的数值判定、混乱标记抽取跳过规则，以及“自动躲避”与“自动成功躲避”的区别。",
+      "body_md_zh": "部分卡牌或混乱标记能力会使技能检定**自动失败**或**自动成功**。当技能检定自动失败或自动成功时，它在{{RULE:Skill_Test_Timing|技能检定时机}}流程的步骤“ST.6”结算：\n\n- 如果技能检定**自动失败**，调查员在该次检定中的总技能值视为 **0**。\n- 如果技能检定**自动成功**，该次检定的总难度视为 **0**。\n\n**（以下为 FAQ 扩充规则，其中部分条目覆盖了上方基础条目中的早期描述：）**\n某些卡牌效果会使调查员在技能检定中自动成功或自动失败。根据此类效果生效时机的不同，技能检定中的某些步骤可能会被整体跳过：\n\n- 如果在步骤 3（“揭示混乱标记”）发生**之前**就已经确定调查员会在本次技能检定中自动成功或自动失败，则**跳过步骤 3 和步骤 4**。不会从混乱袋中揭示任何混乱标记，调查员直接进入步骤 5。技能检定的其余所有步骤仍按常规结算。\n- 如果是由**混乱标记效果**导致调查员在技能检定中自动成功或自动失败，则步骤 3 与步骤 4 按常规继续完成。\n- 如果某个能力使调查员“自动躲避（automatically evades）”1 个或多个敌人，这**不等同于**在躲避尝试中自动成功。依照{{RULE:Evade_Action|躲避}}规则条目，若能力自动躲避了 1 个或多个敌人，则**根本不进行任何技能检定**。因此，由于没有进行技能检定，这也不计作一次“成功的”躲避检定；调查员直接执行躲避敌人的后续步骤（将其横置并解除交战）。\n\n*示例：派翠丝·海瑟薇（Patrice Hathaway）使用“希望”（Hope）的能力：“`[行动]` 如果希望处于重整状态，将其横置或弃置：**躲避**。以基础值为 5 的 `[敏捷]` 尝试躲避。（如果你弃置了希望，本次检定自动成功。）”如果派翠丝选择弃置希望，该技能检定在揭示混乱标记之前便已确定自动成功，因此跳过步骤 3 和步骤 4。但技能检定依然在进行：玩家仍可投入卡牌，且仍需计算调查员修正后的总技能值（因为其他卡牌能力可能依赖于此数值）。相对地，如果派翠丝改为使用“野猫”（Stray Cat）的能力：“`[免费]` 弃置野猫：自动躲避你所在地点的一个非[[精英]]敌人”，则根本不会进行任何技能检定。*",
+      "season2_notes": "FAQ 第 2.9 条彻底厘清了检定前自动成败（跳过 ST.3/ST.4 但仍执行 ST.2/ST.5/ST.6/ST.7/ST.8）与“自动躲避”（完全不发起技能检定）的界限。",
+      "related_keywords": [
+        "evade"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 41,
+      "id": "Base_Value",
+      "slug": "base-value",
+      "level": 2,
+      "section": "glossary",
+      "letter": "B",
+      "parent_section": "Glossary",
+      "title_en": "Base Value",
+      "title_zh": "基础值",
+      "summary_zh": "未应用任何修正前的元素初始数值，通常即为卡牌上印刷的数值。",
+      "body_md_zh": "**基础值（Base value）** 是指应用任何修正（Modifiers）之前的某项元素数值。除非另有说明，源自某张卡牌的元素的基础值即为其卡牌上印刷的数值。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 42,
+      "id": "Bearer",
+      "slug": "bearer",
+      "level": 2,
+      "section": "glossary",
+      "letter": "B",
+      "parent_section": "Glossary",
+      "title_en": "Bearer",
+      "title_zh": "承受者 / 持有者（Bearer）",
+      "summary_zh": "在游戏开始时牌库或游戏区域中携带某张弱点的调查员。",
+      "body_md_zh": "某张弱点的**承受者（Bearer）** 是指在游戏开始时，牌库或游戏区域中携带该弱点的调查员。\n\n详见：{{RULE:Weakness|弱点}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 43,
+      "id": "Blank",
+      "slug": "blank",
+      "level": 2,
+      "section": "glossary",
+      "letter": "B",
+      "parent_section": "Glossary",
+      "title_en": "Blank",
+      "title_zh": "空白（Blank）",
+      "summary_zh": "牌面印刷文本框视作空白时，失去所有印刷的特性、关键词与能力，但不影响从其他来源获得的文本/图标。",
+      "body_md_zh": "如果某项能力使一张卡牌的印刷文本框被视为“空白（blank）”，则该文本框被视作没有任何印刷内容。但该卡牌**从其他来源获得（gained）的文本和/或图标不会被置为空白**。\n\n- 一张卡牌的文本框包括：特性（Traits）、关键词（Keywords）、卡牌文本以及各类能力。",
+      "season2_notes": "FAQ v2.5 在“永久（Permanent）”条目中明确规定：带有永久关键词的卡牌其文本框不能被置为空白或视作空白。",
+      "related_keywords": [
+        "permanent"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq-2.5"
+      ]
+    },
+    {
+      "order": 44,
+      "id": "Bonded",
+      "slug": "bonded",
+      "level": 2,
+      "section": "glossary",
+      "letter": "B",
+      "parent_section": "Glossary",
+      "title_en": "Bonded (added in The Dream-Eaters)",
+      "title_zh": "绑定（《食梦者》新增）",
+      "summary_zh": "绑定牌无等级、不计入牌库且开局放在一旁，由括号中指定的来源卡牌召唤入局；开局预留上限为原盒收录张数。",
+      "body_md_zh": "带有**绑定（Bonded）**关键词的卡牌链接于另一张玩家卡牌。它们没有等级（Level），因此不能在构筑牌库时直接选用，而是由其所绑定的卡牌（标注在该关键词旁边的括号内）将其带入游戏。\n\n- 如果你的牌库包含一张会召唤 1 张或多张绑定卡的卡牌，则在每局游戏开始时将这些绑定卡**放在一边（set aside）**。\n- 如果一张带有绑定关键词的**弱点**加入了调查员的牌库、手牌、威胁区或游戏区域，它**不会**像其他弱点那样在整个战役后续流程中持续留在调查员的牌库内，而是于每局游戏开始时与该调查员的其他绑定卡一同放在一边。\n\n*示例：“希望”（Hope）、“热诚”（Zeal）与“预见”（Augur）都带有“绑定（道尔女士）”关键词，说明它们均绑定于“道尔女士”（Miss Doyle）。这三张卡牌没有等级，因此不能在构筑牌库时直接加入；但当玩家打出道尔女士时，她会召唤这些卡牌。因此，牌库中包含道尔女士的玩家在每局游戏开始时都应将希望、热诚与预见放在一边。这些卡牌不属于调查员的牌库，也不计入牌库张数上限。*\n\n*(FAQ 新增，游戏流程第 1.19 条)* 如果调查员的牌库包含召唤 1 张或多张绑定卡的卡牌，在每局游戏开始时将这些绑定卡放在一边。每种不同绑定卡以此方式放在一边的张数，**等于该绑定卡初次登场的那款产品中所包含的张数**；你牌库中有几张卡牌能够召唤该绑定卡，不影响此上限。\n\n*示例：一名调查员在游戏开始时最多只能将 3 张“舒缓旋律”（Soothing Melody）放在一边。同理，无论其牌库中加入了多少张“梦境日记”（Dream Diary），游戏开始时都只能将 1 张“梦的本质”（Essence of the Dream）放在一边。*",
+      "season2_notes": "FAQ 第 1.19 条明确了绑定卡放在一边的最大张数以首发产品附带张数为准。",
+      "related_keywords": [
+        "bonded"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 45,
+      "id": "Campaign_Play",
+      "slug": "campaign-play",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Campaign Play",
+      "title_zh": "剧本模式 / 战役模式（Campaign Play）",
+      "summary_zh": "由多场关联冒险组成的连续剧本玩法，跨局继承调查员牌库、经验值、创伤与剧本日志记录。",
+      "body_md_zh": "**剧本战役（Campaign）** 是由一系列相互关联的冒险组成的连续游戏，每位玩家从一场冒险到下一场冒险持续使用同一名调查员。随着战役推进，调查员会获得{{RULE:Experience|经验值}}与{{RULE:Trauma|创伤}}，并反映在调查员牌库的变动上。在战役中作出的每一项决定，都可能在后续冒险中产生连锁影响。\n\n开始一场战役时，遵循《剧本指南》中该战役的设置指示。在完成战役中的某场冒险后，将指定的结果记录在《剧本日志》（Campaign Log）中。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 46,
+      "id": "Experience",
+      "slug": "experience",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Campaign Play",
+      "title_en": "Experience",
+      "title_zh": "经验值",
+      "summary_zh": "详述冒险结束后统计胜利区与结局奖励经验、购买新牌（最低 1 经验）与同名升级（付等级差且最低 1 经验）的流程。",
+      "body_md_zh": "记录完毕本场冒险的结果后，调查员即可总结经历并为自己的牌库购买新卡牌。请按以下顺序依次执行步骤：\n\n1. **统计经验值（Count experience）**：每位调查员获得等同于**胜利区中所有卡牌的胜利点总和**的经验值，并加上或减去《剧本指南》对应结局中注明的任何奖惩。此总和与调查员在本次战役之前保留的未花费经验值相加。\n2. **购买新卡牌（Purchase new cards）**：通过花费等于卡牌等级（以牌面左上角圆点数标示）的经验值，可以购买新卡牌并加入玩家牌库。购买新卡牌时必须遵守以下规则：\n   - 购买新卡牌时，必须始终遵守调查员的牌库构建指南（见调查员卡背面），只能购买调查员有权限使用的卡牌。同时必须维持牌库卡牌张数要求，每购买并加入 1 张（非永久）卡牌，就必须从牌库中移除 1 张不同的卡牌。弱点卡与必须在调查员牌库中包含的卡牌（如专属卡）在购买新卡牌时不得移除。\n   - 每张新卡牌的经验值费用等于该卡牌的等级，**最低为 1**（购买 0 级卡牌仍需花费 1 点经验值）。卡牌费用下方的圆点数量即标示该卡牌的等级。\n   - *(FAQ 新增，游戏流程第 1.8 条)* 在战役模式购买新卡牌时，调查员必须支付至少 1 点经验值，因此 0 级牌购买费用为 1 经验。但此最低消费仅适用于**购买新牌**，不会永久改变卡牌的等级或经验费用，也不适用于将低级卡牌**升级**为更高等级版本。\n   - 当购买与牌库中已有卡牌**同名（相同标题）**的更高等级版本时，调查员可以选择“升级（upgrade）”该卡牌：只需支付两张卡牌的**等级差**（最低为 1）的经验值，并将低等级版本从牌库中移除。\n   - 新卡牌须逐张单独购买（或升级）。如果调查员希望购买超过 1 张某新卡牌，每张都需要单独付费，且每加入 1 张都必须从牌库中移除 1 张卡牌。\n   - 上述流程以及《剧本指南》提供的任何特定指示，是在战役期间修改玩家牌库的唯一方式。\n3. **记录未花费经验值（Record unspent experience）**：每位调查员在《剧本日志》中记录尚未花费的经验值，留待本次战役的后续幕间继续花费。",
+      "season2_notes": "FAQ 第 1.8 条确认“最低 1 XP”仅在买新牌时强制生效，且部分关键词（如`多重 Myriad`、`卓越 Exceptional`、`定制 Customizable`、禁限表附加费用）会按各自规则修改具体经验支付。",
+      "related_keywords": [
+        "victory",
+        "permanent",
+        "exceptional",
+        "myriad",
+        "customizable"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 47,
+      "id": "Trauma",
+      "slug": "trauma",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Campaign Play",
+      "title_en": "Trauma",
+      "title_zh": "创伤",
+      "summary_zh": "肉体创伤与精神创伤使调查员每局开局自带伤害/恐惧，累积至印刷生命值或神智值时导致阵亡或发疯。",
+      "body_md_zh": "**创伤（Trauma）** 反映了调查员的身体健康和/或精神理智所遭受的永久性损伤。\n\n- 调查员在单场冒险中被击败后，其从本场冒险{{RULE:Elimination|退场}}，但未必退出整场战役。\n- 如果调查员因承受等于或高于其生命值的伤害而被击败，其遭受 **1 点肉体创伤（physical trauma）**（记录在《剧本日志》中）。调查员每有 1 点肉体创伤，在之后该战役的每一场冒险开始时，都会在调查员卡上预先放置 1 点伤害。如果调查员的肉体创伤等于或大于其印刷生命值，该调查员**阵亡（killed）**。\n- 如果调查员因承受等于或高于其神智值的恐惧而被击败，其遭受 **1 点精神创伤（mental trauma）**（记录在《剧本日志》中）。调查员每有 1 点精神创伤，在之后该战役的每一场冒险开始时，都会在调查员卡上预先放置 1 点恐惧。如果调查员的精神创伤等于或大于其印刷神智值，该调查员**发疯（driven insane）**。\n- 如果调查员**同时**因伤害达到生命值且恐惧达到神智值而被击败，由该调查员选择遭受哪一种创伤。\n- 如果调查员阵亡或发疯，该玩家必须在下一场冒险中选择一位新的调查员并为其构建新牌库。已阵亡或发疯的调查员在该战役剩余流程中均不能再被选用（参见{{RULE:Killed_Insane_Investigators|阵亡/发疯的调查员}}）。\n- 如果玩家尝试选择新调查员时，可用调查员池中已无任何剩余调查员，则玩家失败，战役就此结束。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 48,
+      "id": "Defeat_by_Card_Ability",
+      "slug": "defeat-by-card-ability",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Campaign Play",
+      "title_en": "Defeat by Card Ability",
+      "title_zh": "因卡牌能力而被击败",
+      "summary_zh": "被卡牌能力直接击败的调查员立即退场，是否有长期创伤或后果依该能力具体说明执行。",
+      "body_md_zh": "调查员可能因卡牌能力而被击败。已被击败的调查员从游戏中{{RULE:Elimination|退场}}。若发生此情况，遵循该卡牌能力的文本指示，以确定这次被击败是否会带来任何长期后果（如承受创伤、阵亡或发疯等）。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 49,
+      "id": "Advancing_to_Next_Scenario",
+      "slug": "advancing-to-next-scenario",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Campaign Play",
+      "title_en": "Advancing to Next Scenario",
+      "title_zh": "推进至下一场冒险",
+      "summary_zh": "完成当前冒险、更新日志与升级牌库后，除非结局另有指示，否则按剧本顺序进入下一场冒险。",
+      "body_md_zh": "在完成一场冒险、结算其结局、更新《剧本日志》并购买/升级任何新卡牌之后，除非该冒险的结局明确指示调查员前往另一场特定冒险，否则按剧本顺序推进至战役中的下一场冒险。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 50,
+      "id": "Joining_or_Leaving_a_Campaign",
+      "slug": "joining-or-leaving-a-campaign",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Campaign Play",
+      "title_en": "Joining or Leaving a Campaign",
+      "title_zh": "中途加入或离开战役",
+      "summary_zh": "玩家可在各场冒险之间自由加入或暂离战役；中途加入者以 0 经验、0 创伤的新调查员开局。",
+      "body_md_zh": "战役开始后，玩家可以在两场冒险之间自由加入或离开该战役。\n\n- 如果有玩家离开战役，请勿从《剧本日志》中删除该玩家的信息，因为其随时可能在之后的冒险之间重新回归。\n- 如果有新玩家加入战役，该玩家必须选择一位本次战役此前未使用过的调查员。该玩家以 0 经验值和 0 创伤的状态开始（如同其正在进行本次战役的第一场冒险）。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 51,
+      "id": "Transferring_Investigators_to_a_New_Campaign",
+      "slug": "transferring-investigators-to-a-new-campaign",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Campaign Play",
+      "title_en": "Transferring Investigators to a New Campaign (added in FAQ, section 'Game Play', point 1.11)",
+      "title_zh": "将调查员转移至新战役（FAQ 新增，第 1.11 条）",
+      "summary_zh": "规范将通关后幸存的调查员带入下一场新战役的可选规则：保留牌库/创伤/经验与专属剧情牌，重置日志与混乱袋。",
+      "body_md_zh": "本节补充说明《狂热之夜》（Night of the Zealot）《剧本指南》“结局……还是未知？”章节中最初提及的“将已完成战役的调查员转移至另一场战役”的规则。\n\n*注意：本游戏的标准规则要求玩家以全新状态（全新牌库与 0 经验）开启每场战役。以下内容属于极可能影响游戏平衡性的可选变体规则，仅建议愿意拥抱混沌的勇敢调查员选用。*\n\n当将 1 位或多位调查员从已完成的战役转移至新战役时，玩家应遵循以下规则：\n- 原战役中的幸存调查员并非必须全部转移；可以转移其中部分调查员，而其他玩家以全新调查员重新开始。\n- 调查员牌库保持原样。这包括原战役中获得的全部剧情支援与弱点、累计的经验值以及承受的创伤。在《剧本日志》中该调查员名下“已获得的剧情支援/弱点”栏记录的一切内容也一并带入新战役。\n- 《剧本日志》中的所有其他记录均需清空，不会转移至新战役。\n- 混乱袋按新战役规则重置（原战役期间加入混乱袋的所有额外混乱标记不予继承）。\n- 如果某位调查员拥有“在战役开始时”或“在创建牌库时”生效的能力（例如马泰奥神父 Father Mateo 的初始额外经验），在将该调查员转移至新战役时，该能力**不会**第二次触发。\n- 卡牌与《剧本指南》撰写时默认调查员不会跨战役转移，因此有时会提及“本战役（the campaign）”（例如“在剩余的战役期间……”）。通常而言，解读此类效果时应将各场战役视为相互独立；但部分涉及已获得弱点或剧情支援运作方式、或特定调查员必须遵守的额外规则（例如“在剩余的战役期间，本弱点承受者只能说法语”），应视同各场战役属于同一段连续不断的战役来解读。",
+      "season2_notes": "由 FAQ 第 1.11 条新增。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 52,
+      "id": "Cancel",
+      "slug": "cancel",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Cancel",
+      "title_zh": "取消（Cancel）",
+      "summary_zh": "“取消”能力打断效果的发动并阻止其结算，但原能力仍视作已发动且费用照常支付。",
+      "body_md_zh": "部分卡牌能力可以“取消（cancel）”其他卡牌效果或游戏效果。取消能力会打断该效果的发动，并阻止该效果生效。\n\n- 每当某项能力的效果被取消时，该能力本身（除其效果外）仍被视为已发动，且其所有费用仍须照常支付；仅该能力的效果被阻止发动且不予结算。\n- 如果一张事件卡的效果被取消，该事件卡仍被视为已打出，并照常置入其拥有者的弃牌堆。\n- 如果一张诡计卡的效果被取消，该诡计卡仍被视为已被抽取，并照常置入遭遇弃牌堆。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 53,
+      "id": "Cannot",
+      "slug": "cannot",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Cannot",
+      "title_zh": "不能（Cannot）",
+      "summary_zh": "“不能”具有绝对优先级，任何其他允许性能力均无法推翻。",
+      "body_md_zh": "“不能（cannot）”一词具有**绝对约束力**，无法被任何其他卡牌能力推翻或覆盖。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 54,
+      "id": "Cardtypes",
+      "slug": "cardtypes",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Cardtypes",
+      "title_zh": "卡牌类型",
+      "summary_zh": "规定卡牌类型改变时的互斥原则，并索引至四大附录及各类卡牌详述。",
+      "body_md_zh": "本游戏的所有卡牌类型均在{{RULE:Appendix_IV_Card_Anatomy|附录 IV：牌面结构}}中附有详细图解。\n\n- 如果某项能力使一张卡牌改变了其卡牌类型，该卡牌失去其原先拥有的所有其他卡牌类型，并完全按照新卡牌类型的规则运作。\n\n另见：{{RULE:Asset_Cards|支援卡}}、{{RULE:Enemy_Cards|敌人卡}}、{{RULE:Event_Cards|事件卡}}、{{RULE:Location_Cards|地点卡}}、{{RULE:Skill_Cards|技能卡}}、{{RULE:Treachery_Cards|诡计卡}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 55,
+      "id": "Chaos_Tokens",
+      "slug": "chaos-tokens",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Chaos Tokens",
+      "title_zh": "混乱标记",
+      "summary_zh": "技能检定时从混乱袋抽出的随机修正标记，涵盖数字、场景符号、自动失败与旧印。",
+      "body_md_zh": "**混乱标记（Chaos tokens）** 是在技能检定期间从混乱袋中揭示的标记，用于修正或影响技能检定的结果。\n\n- `[骷髅]` `[异教徒]` `[古神]` `[石碑]`：如果在技能检定中揭示了上述任意标记，结算当前冒险的冒险参考卡上对应符号的效果。\n- `[自动失败]`：此为自动失败标记。如果在技能检定中揭示了此标记，调查员自动失败于本次技能检定（参见{{RULE:Automatic_Failure_Success|自动失败/自动成功}}）。\n- `[旧印]`：此为旧印标记。如果在技能检定中揭示了此标记，结算正在执行本次技能检定的调查员卡牌上的 `[旧印]` 能力。\n\n如果揭示的混乱标记（或混乱标记所参照的效果）带有数字修正值，将该修正值应用到调查员本次检定的技能值上。\n\n参见：{{RULE:ST_3_Reveal_chaos_token|ST.3 揭示混乱标记}}。",
+      "season2_notes": "后续扩展与第二季进一步引入了特殊混乱标记：如《印斯茅斯暗潮》的 `[祝福]` 与 `[诅咒]`、《地球边缘》的 `[寒霜]`，以及第二季《鲜血之子》（Children of Blood）引入的**鲜血标记**（`[鲜血]` / `[blood]`）：揭示第 1 个 `[鲜血]` 标记时“-1。再揭示一个标记。如果本次技能检定失败，将本次检定期间揭示的 1 个 `[鲜血]` 标记封印在执行检定的调查员上”（单名调查员至多封印 3 个，混乱袋与场上总计至多 12 个，跨冒险保留）。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "chapter2"
+      ]
+    },
+    {
+      "order": 56,
+      "id": "Bless_and_Curse_Tokens",
+      "slug": "bless-and-curse-tokens",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Chaos Tokens",
+      "title_en": "Bless and Curse Tokens (added in The Innsmouth Conspiracy)",
+      "title_zh": "祝福与诅咒标记（《印斯茅斯暗潮》新增）",
+      "summary_zh": "规范 +2/-2 重抽且用后移出混乱袋的祝福/诅咒标记上限（各 10 枚）及战役间清理规则。",
+      "body_md_zh": "该扩展引入了两种全新的混乱标记：**祝福（`[祝福]`）**标记与**诅咒（`[诅咒]`）**标记。默认情况下混乱袋中不包含任何 `[祝福]` 或 `[诅咒]` 标记，但特定卡牌效果可以将它们加入或移出混乱袋。\n\n- 技能检定期间揭示的 `[祝福]` 标记具有以下效果：“`+2。再揭示另一个标记。不将本标记放回混乱袋，改为放回标记池。`”\n  - 任意时刻混乱袋中以及场上卡牌上封印的 `[祝福]` 标记总数**不得超过 10 个**。\n- 技能检定期间揭示的 `[诅咒]` 标记具有以下效果：“`–2。再揭示另一个标记。不将本标记放回混乱袋，改为放回标记池。`”\n  - 任意时刻混乱袋中以及场上卡牌上封印的 `[诅咒]` 标记总数**不得超过 10 个**。\n- 在技能检定之外揭示的 `[祝福]` 或 `[诅咒]` 标记本身没有任何效果，除非卡牌效果另有说明。\n\n*(FAQ 新增，常见问题解答)* **常见祝福与诅咒问题：**\n1. **在技能检定之外揭示 `[祝福]` 和 `[诅咒]` 标记时，它们是否有修正值或数值？**\n   没有。在技能检定之外揭示的 `[祝福]` 和 `[诅咒]` 标记没有任何修正值或数值。\n2. **如果向混乱袋加入一定数量的 `[祝福]` 或 `[诅咒]` 标记是某能力效果的一部分，而剩余可用标记不足，如何处理？**\n   尽可能多地执行该能力，将剩余可用的 `[祝福]` 或 `[诅咒]` 标记全部加入混乱袋，直至没有可加入的标记为止。\n3. **如果向混乱袋加入一定数量的 `[祝福]` 或 `[诅咒]` 标记是某卡牌或能力费用的一部分，而剩余可用标记不足，如何处理？**\n   如果费用无法全额支付，则该卡牌/能力**不能打出或触发**。\n4. **战役期间，`[祝福]` 和 `[诅咒]` 标记会从一场冒险延续保留到下一场冒险吗？**\n   不会。`[祝福]` 和 `[诅咒]` 标记不会跨冒险保留在混乱袋中。\n5. **究竟在何时从混乱袋移除 `[祝福]` 和 `[诅咒]` 标记？在冒险结局结算期间它们还在混乱袋里吗？**\n   应在冒险结局结算完毕后清理游戏场地时，将 `[祝福]` 和 `[诅咒]` 标记从混乱袋移除；这一步发生在进入任何后续剧情幕间之前，除非另有注明。*（FAQ v2.0，2022年8月）*",
+      "season2_notes": "含 FAQ v2.0 对祝福/诅咒标记池上限、费用支付及幕间清理时机的正式裁定。",
+      "related_keywords": [
+        "seal"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 57,
+      "id": "Frost_Tokens",
+      "slug": "frost-tokens",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Chaos Tokens",
+      "title_en": "Frost Tokens (added in Edge of the Earth)",
+      "title_zh": "寒霜标记（《地球边缘》新增）",
+      "summary_zh": "第一个寒霜标记视作 -1 并重抽；抽到第二个寒霜标记立即自动失败。上限 8 枚且跨冒险保留。",
+      "body_md_zh": "该扩展引入了一种新的混乱标记：**寒霜（`[寒霜]`）**标记。在《地球边缘》（Edge of the Earth）战役开始时，混乱袋中几乎不含或仅含少量相对温和的 `[寒霜]` 标记；随着探险深入，根据调查员的抉择与遭遇，更多 `[寒霜]` 标记可能会被加入混乱袋（或从中移除），使每次检定愈发艰难。\n\n- 技能检定期间从混乱袋揭示的**第一个 `[寒霜]` 标记**具有以下效果：“`–1。再揭示另一个标记。`”如果在同一次检定中再从混乱袋揭示出**另一个 `[寒霜]` 标记**，立即结束本次技能检定的“揭示混乱标记”步骤，并将本次检定结算为**自动失败**。（检定结束后，将所有揭示的 `[寒霜]` 标记放回混乱袋。）\n  - *示例：鲍勃正在调查一个地点，混乱袋中有两个 `[寒霜]` 标记。第一次调查时，他抽到了一个 `[寒霜]` 标记，技能值 -1 并再抽一个标记；第二个标记是 +1，两个标记合计为 0，鲍勃检定成功！鼓起勇气的鲍勃第二次调查时，先抽到一个 `[寒霜]` 标记，紧接着又抽到第二个 `[寒霜]` 标记——鲍勃必须立即停止抽标记，并将本次调查结算为自动失败。*\n- 任意时刻混乱袋中和/或封印在场上卡牌上的 `[寒霜]` 标记总数**不得超过 8 个**。\n- 在技能检定之外揭示的 `[寒霜]` 标记本身没有任何效果，除非卡牌效果另有说明。\n- 加入混乱袋中的 `[寒霜]` 标记会**跨冒险保留**在混乱袋中，除非被卡牌或游戏效果移除。请在《剧本日志》的“混乱袋”栏记录当前袋中的标记。",
+      "season2_notes": "",
+      "related_keywords": [
+        "seal"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 58,
+      "id": "Resolving_Multiple_Revealed_Chaos_Tokens",
+      "slug": "resolving-multiple-revealed-chaos-tokens",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Chaos Tokens",
+      "title_en": "Resolving Multiple Revealed Chaos Tokens (added in FAQ, section 'Card Ability Interpretation', point 2.5)",
+      "title_zh": "结算多个被揭示的混乱标记（FAQ 新增，第 2.5 条）",
+      "summary_zh": "同时结算多个混乱标记时，原规则中单数“该混乱标记”的引用均适用于所有被结算的标记。",
+      "body_md_zh": "如果调查员被指示“结算（resolve）”多个被揭示的混乱标记，任何在规则或卡牌文本中以单数形式提及“被揭示的混乱标记（the revealed chaos token）”的表述，均应解读为适用于**每一个**被结算的混乱标记。例如，在技能检定步骤 4 应用混乱符号效果或步骤 5 计算修正值时，即使规则文本写作“该被揭示的混乱标记”，仍应应用**所有**被结算标记的效果与修正值；同样，引用“被揭示的混乱标记”的卡牌效果也指代全部被结算的标记。\n\n*示例：一名调查员打出“危险预感”（Premonition），文本为：“将危险预感放置入场，从混乱袋中随机揭示一个混乱标记，将其封印在危险预感上。”该调查员随后使用“奥利芙·麦克布莱德”（Olive McBride）的能力：“改为揭示 3 个混乱标记，选择其中 2 个结算，忽略另 1 个。”在此情形下，即使危险预感文本中使用单数指代揭示的标记，**这两个被结算的标记都将封印在危险预感上**；同样，当危险预感指示“结算封印在此的标记，如同其刚从混乱袋揭示”时，该调查员须同时结算封印在其上的这两个标记。*\n\n此外，当结算多个混乱标记时，若卡牌效果在“揭示了特定混乱标记”时触发——例如“追忆未来”（Recall the Future）上的“如果在本次技能检定中揭示了指定的混乱标记……”——只要任意一个被结算的标记满足条件就会触发，且即使有 2 个满足条件的标记同时被结算，此类效果**也不会触发两次**。\n\n*注意：本条目仅适用于同时“结算”多个混乱标记的情况。如果揭示了多个标记但其中除了 1 个之外其余均被取消或忽略，则不适用本条目。*",
+      "season2_notes": "由 FAQ 第 2.5 条新增。",
+      "related_keywords": [
+        "seal"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 59,
+      "id": "Checkpoints",
+      "slug": "checkpoints",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Checkpoints (added in Edge of the Earth)",
+      "title_zh": "检查点（《地球边缘》新增）",
+      "summary_zh": "多段式冒险各段之间的过渡节点，可选择连续游玩或记录日志休整后下次再续。",
+      "body_md_zh": "《地球边缘》（Edge of the Earth）战役中的部分冒险被划分为多个段落。玩家可以选择一次只游玩其中一段（段与段之间休息），也可以在较长的游戏聚会中连续推进多个段落。每一段都是一场拥有独立冒险设置与结局的完整对局。\n\n在完成某段冒险后，《剧本指南》会引导调查员进入一个**检查点（Checkpoint）**，指示接下来的处理方式：\n- 如果调查员希望直接继续下一段冒险，检查点会指示如何清理桌面为下一段做准备。\n- 如果调查员希望暂停休息并在下次聚会时接着游玩，检查点会指示在《剧本日志》中记录必要信息，以便下次快速无缝完成设置。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 60,
+      "id": "Choices_and_the_Grim_Rule",
+      "slug": "choices-and-the-grim-rule",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Choices, and the Grim Rule (added in FAQ, section 'Game Play', point 1.5)",
+      "title_zh": "选择与严酷法则（FAQ 新增，第 1.5 条）",
+      "summary_zh": "明确多项合法平局选择由调查员队长决定，严酷法则仅在规则无法判定时救急。",
+      "body_md_zh": "当调查员被迫作出选择且存在多个合法选项时，由**调查员队长**在这些选项中作出决定。**严酷法则不适用于此类选择。**\n\n*示例：“上锁的门”（Locked Door）文本写明：“附属到线索最多且未附属‘上锁的门’的地点。”如果场上有 3 个地点线索数并列最多，且均未附属“上锁的门”，则由调查员队长在这 3 个地点中任选其一，玩家不必强行挑选客观上最糟糕的那个地点。*\n\n严酷法则仅在玩家无法查到规则或时机冲突的答案、从而导致游戏无法继续时才生效。它旨在避免翻查细节耗费过多时间或影响流畅度时让游戏得以继续推进。严酷法则并非解决一切规则/时机冲突的万能答案。",
+      "season2_notes": "FAQ 第 1.5 条，同时对应引言中的{{RULE:The_Grim_Rule|严酷法则}}。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 61,
+      "id": "Clues",
+      "slug": "clues",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Clues",
+      "title_zh": "线索",
+      "summary_zh": "揭示地点时按线索值放置，调查或卡牌能力可发现线索，团队通常花费线索以推进场景牌库。",
+      "body_md_zh": "**线索（Clues）** 代表调查员在解开谜团、揭露阴谋和/或推进冒险方面所取得的进展。\n\n- 调查员首次进入一个地点时，将该地点翻至已揭示面，并按该地点的线索值（从标记池中取用）在该地点上放置同等数量的线索。大多数线索值以“每位调查员（`[每位调查员]`）”数值表示。这一过程也可能在冒险设置期间发生。\n- 地点上的线索可通过成功{{RULE:Investigate_Action|调查}}该地点或卡牌能力来“发现（discover）”。当调查员发现线索时，其从该地点拿取线索并放置在自己的调查员卡上，置于自己控制之下。\n- 如果当前场景卡没有“**目标** – ”推进条件，则在任意调查员回合中，调查员作为一个团队可以花费调查员卡上所需数量的线索（通常按 `[每位调查员]` 计算）来推进场景牌库。这通常作为 `[免费]` 玩家能力执行。任意或全部调查员均可各自贡献任意数量的线索以凑足总数。\n- 若卡牌能力提及“某个地点的线索（at a location）”，所指的是当前仍放置在该地点上尚未被发现的线索。\n\n另见：{{RULE:Act_Deck_and_Agenda_Deck|场景牌库与密谋牌库}}、{{RULE:Tokens|标记用尽}}。",
+      "season2_notes": "",
+      "related_keywords": [
+        "investigate",
+        "objective"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 62,
+      "id": "Clues_on_Player_Cards",
+      "slug": "clues-on-player-cards",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Clues",
+      "title_en": "Clues on Player Cards (added in FAQ, section 'Game Play', point 1.28)",
+      "title_zh": "玩家卡牌上的线索（FAQ 新增，第 1.28 条）",
+      "summary_zh": "放置在玩家卡上的线索仍受控制且可正常花费；该牌离场或失去控制权时线索落回其所在地点。",
+      "body_md_zh": "部分卡牌效果（例如凯特·温斯罗普 Kate Winthrop 的能力）可能会将线索放置在由调查员控制的卡牌上。放置在玩家卡牌上的线索依然由该玩家控制，并可照常花费。如果游戏效果使带有线索的卡牌离场或离开调查员的控制，则将该卡牌上的每个线索放置到其所在的地点上。",
+      "season2_notes": "由 FAQ 第 1.28 条新增。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 63,
+      "id": "Collection",
+      "slug": "collection",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Collection",
+      "title_zh": "收藏 / 卡牌收藏（Collection）",
+      "summary_zh": "组牌玩家的个人实体牌池；位于游戏之外，且多套同款产品仅计作单份。",
+      "body_md_zh": "如果某项能力提及一名玩家的“收藏（collection）”（例如“查找收藏 / search the collection”），则使用构建该玩家牌库时所依托的那套卡牌收藏。\n\n*示例：肖恩（Sean）和艾蒂安（Etienne）的牌库均由肖恩的卡牌收藏构建而成。若艾蒂安被指示“查找收藏”，他查找的是肖恩的收藏。*\n\n- *(FAQ 新增，规则书勘误，v2.5)* 收藏存在于**游戏之外**。查找收藏的效果不能查找任何游戏内区域（例如牌库或放在一边的卡牌）。\n- *(FAQ 新增，规则书勘误，v2.5)* 如果一名玩家拥有多份同一款产品，就游戏效果而言，其收藏仍仅定义为所拥有的每款独立产品的**单份拷贝**。",
+      "season2_notes": "FAQ v2.5 规则书勘误新增两项关键澄清：收藏属于场外空间不可查场内/一旁区，且多盒同款产品仅按单份计算。",
+      "related_keywords": [
+        "exile"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq-2.5"
+      ]
+    },
+    {
+      "order": 64,
+      "id": "Concealed_X",
+      "slug": "concealed-x",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Concealed X (added in The Scarlet Keys)",
+      "title_zh": "隐匿 X（《猩红钥匙》新增）",
+      "summary_zh": "隐匿敌人生成于密谋牌库上方的“阴影”区，并配合 1 张自身小卡与 X 张诱饵小卡面朝下分布到场上地点。",
+      "body_md_zh": "**隐匿 X（Concealed X）** 是出现在《猩红钥匙》（The Scarlet Keys）战役部分敌人卡牌上的关键词。隐匿敌人代表藏匿起来的敌人；在调查员设法揭露其真正所在之处——有时甚至揭露其真实身份——以前，其位置始终是个谜。\n\n当冒险中包含一个或多个隐匿敌人时，调查员会被指示将若干**隐匿小卡（concealed mini-cards / 隐匿迷你卡牌）**放在一边。这些小卡为双面卡牌：面朝下的一面代表隐匿敌人可能所在的位置；已揭示的一面则显示小卡的真实性质——某名敌人的真实位置，或仅仅是一个诱饵（decoy）。\n\n当调查员抽到带有“隐匿 X”关键词的敌人（或被指示结算一名敌人的隐匿关键词）时：\n1. 将该敌人生成在密谋牌库上方的游戏区域，而非任何地点。该区域称为**“阴影（the shadows）”**，代表调查员知道地图上某处潜伏着这些敌人，却不确定其确切位置。\n2. 该调查员拿取放在一边的、与该敌人对应的隐匿小卡，连同 **X 张诱饵**（X 由该敌人的隐匿 X 数值决定），将它们面朝下混洗。\n3. 从离自己最近的地点开始，尽可能平均地将这些小卡放置入场分配到场上的各个地点。若上述地点中任意地点原本已经放置了 1 张或更多隐匿小卡，则也将这些地点上的所有隐匿小卡面朝下重新混洗。\n\n*示例：阿米娜（Amina）抽到带有“隐匿 2”的结社特工（A）（Coterie Agent (A)）。她先将结社特工生成在阴影中；随后拿取放在一边的结社特工（A）小卡与 2 张诱饵，面朝下混洗后，在离她最近的三个地点各放置一张。如果其中任意地点原本已有 1 张或更多隐匿小卡，她也需将该地点的所有隐匿小卡一并混洗。*\n\n**阴影中的敌人遵循下列额外规则：**\n- 阴影中的敌人视为**在场**，但不位于任何特定地点。在离开阴影之前，它们不能移动。\n- 阴影中的敌人可以满足“最近的（nearest）”敌人的条件，但**仅限**场上没有任何其他敌人位于任何地点的情况下。\n- 阴影中的敌人不能因玩家卡牌效果而受到伤害或离场。",
+      "season2_notes": "中文版译名消歧：《猩红钥匙》（09xxx）敌人关键词 Concealed X 译为“隐匿X”；注意勿与《幻梦追凶》（06xxx）地点的“掩藏”（Veiled，官方指南曾亦称“隐匿”）及《卡尔克萨之路》的“隐私/隐藏”（Hidden）混淆。",
+      "related_keywords": [
+        "concealed"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "keyword-tips"
+      ]
+    },
+    {
+      "order": 65,
+      "id": "Concealed_Mini_Cards",
+      "slug": "concealed-mini-cards",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Concealed Mini-Cards (added in The Scarlet Keys)",
+      "title_zh": "隐匿小卡 / 隐匿迷你卡牌（《猩红钥匙》新增）",
+      "summary_zh": "通过攻击、躲避或调查（难度均为地点隐藏值）或替代对应效果来翻开揭露隐匿小卡，确定敌人真身或移除诱饵。",
+      "body_md_zh": "在场期间，隐匿小卡代表阴影中某名敌人的可能所在位置。为了对付阴影中的敌人，调查员必须首先通过“揭露（exposing）”其隐匿小卡来查明其真实位置。这可以通过攻击（fighting）、躲避（evading）或调查（investigating）三种方式之一来完成：\n\n- 隐匿小卡不是敌人，不能像敌人那样被交战。但是，与隐匿小卡位于同一地点的任何调查员都可以尝试通过**成功攻击它或躲避它**（如同它是一个已交战的敌人），或者通过**成功调查其所在地点**来将其揭露。攻击或躲避隐匿小卡的难度等于**其所在地点的隐藏值**。\n- 调查员也可以使用能“自动躲避敌人”、“对敌人造成伤害”或“在地点发现线索”的卡牌效果，来**改为**揭露一张隐匿小卡。\n- 如果调查员选择揭露一张隐匿小卡，该揭露效果**替代**原先触发它的行动或能力的标准效果（即：若通过躲避或造成伤害来揭露敌人的小卡，对应的敌人不会被躲避也不会受到伤害；若通过发现线索或调查来揭露小卡，不会发现任何线索）。\n- 当一张隐匿小卡被揭露（通过上述任意方式）时，将其翻至已揭示面：\n  - 如果是**诱饵（decoy）**，将其放在一边，移出场外，无事发生。\n  - 如果是**某个敌人的小卡**，该敌人现在被揭露：将阴影中对应的该敌人放置到该小卡所在的地点，然后将该小卡放在一边，移出场外（该敌人不再处于阴影中，现在位于其小卡原先所在的地点）。之后，如果阴影中已没有任何其他敌人，将场上剩余的所有隐匿小卡全部放在一边，移出场外。\n- 除非明确说明，否则每次效果**只能揭露一张**隐匿小卡。（例如，一个“对一个地点的每个敌人造成 3 点伤害”的效果不能揭露该地点的所有隐匿小卡，只能揭露其中一张。）\n\n*示例：阴影中有一名结社特工和一名结社刺客。基玛尼（Kymani）所在地点有一张隐匿小卡，一个连接地点也有一张隐匿小卡。(1) 基玛尼先打出一张能在所在地点发现 1 个线索的事件，但选择不发现线索，而是改为揭露所在地点的隐匿小卡并翻开；该小卡是诱饵，放在一边且无效果。(2) 接着他们移动到连接地点，尝试使用躲避行动揭露那里的隐匿小卡；检定成功并翻开小卡……揭示了结社刺客的小卡！(3) 将结社刺客的小卡放在一边，把阴影中的结社刺客移动到基玛尼所在地点并与之交战。由于阴影中还有另一名敌人，他们不会移除场上其他的隐匿小卡。*\n\n*(FAQ 新增，常见问题解答)* **常见隐匿小卡问题：**\n1. **如果我结算一个包含多项效果的能力——例如带有“连续口令（Tonguetwister）”或“三声令下（Thrice Spoken）”升级的“号令真言”（Power Word），或者“破门而入”（Breaking and Entering）——我能揭露多少张隐匿小卡？**\n   一个包含多项“能够揭露敌人”效果的能力，**只能将其中一项效果替换为一次揭露**。隐匿小卡可以通过以下五类效果替代揭露：成功攻击、成功/自动躲避、成功调查其地点、自动造成伤害、或自动在其地点发现线索；其中任意一项效果都可以被替换为揭露**1 张**隐匿小卡，且每次此类效果一次只能揭露 1 张小卡。例如，“破门而入”包含两项效果：调查，以及若成功则自动躲避一名敌人；你可以选择将这两者之一替换为揭露隐匿小卡，但不能两项都替换。同理，如果你通过号令真言的“连续口令”下达“叛变（Betray）”和“坦白（Confess）”命令，也只有造成伤害或发现线索之一能被替换为揭露，另一项按正常结算。即使通过“三声令下”向 3 个敌人同时下达两条命令也是如此：在结算对这 3 个不同敌人的效果期间，总共也只能揭露 **1 张**隐匿小卡。\n2. **对于依赖“你所在地点有敌人”的卡牌效果而言，隐匿小卡算作敌人吗？**\n   不算。隐匿小卡可以被“如同它是已交战敌人般”进行攻击或躲避，但在其他所有效果中，它都**不视作该地点的敌人**。例如，如果特里希·斯卡波罗（Trish Scarborough）在一个只有隐匿小卡而没有敌人的地点发现线索，她无法触发自己的 `[反应]` 能力，因为该线索并非在“有敌人的地点”发现。此外，要求调查员“选择一个敌人”的卡牌效果（如“暴露弱点” Expose Weakness）也不能以隐匿小卡作为目标。",
+      "season2_notes": "FAQ 新增的隐匿小卡 Q&A 明确了单次能力最多替代揭露 1 张，且隐匿小卡不视作地点上的敌人。",
+      "related_keywords": [
+        "concealed",
+        "fight",
+        "evade",
+        "investigate"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 66,
+      "id": "Constant_Abilities",
+      "slug": "constant-abilities",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Constant Abilities",
+      "title_zh": "持续能力",
+      "summary_zh": "参见“能力（持续能力）”条目。",
+      "body_md_zh": "参见{{RULE:Abilities_Constant|能力：持续能力}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 67,
+      "id": "Control",
+      "slug": "control",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Control",
+      "title_zh": "控制 / 控制权",
+      "summary_zh": "参见“所有权与控制权”条目。",
+      "body_md_zh": "参见{{RULE:Ownership_and_Control|所有权与控制权}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 68,
+      "id": "Copy",
+      "slug": "copy",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Copy",
+      "title_zh": "同名卡牌 / 拷贝（Copy）",
+      "summary_zh": "由牌名（标题）定义是否为同一卡牌的不同拷贝，不论类型、文本、插画或等级。",
+      "body_md_zh": "一张卡牌的“拷贝（Copy / 同名卡牌）”由其**卡牌标题（title）**定义。无论卡牌类型、文本框、插画或卡牌间的其他任何特征是否不同，任何另一张共享相同标题的卡牌均视作该卡牌的另一张拷贝。",
+      "season2_notes": "另见{{RULE:Treachery_and_Event_Subtitles|诡计与事件副标题}}（FAQ v2.5）：即使括弧内副标题不同，只要主标题相同即视作彼此的拷贝。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq-2.5"
+      ]
+    },
+    {
+      "order": 69,
+      "id": "Costs",
+      "slug": "costs",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Costs",
+      "title_zh": "费用",
+      "summary_zh": "区分为资源费用与能力费用（冒号前），规定同时支付、只用己方元素及必须能改变游戏状态等原则。",
+      "body_md_zh": "游戏中存在两种类型的费用：**资源费用（resource costs）** 与 **能力费用（ability costs）**。\n\n- **资源费用**是指从手牌打出某张卡牌时必须支付的资源数值。支付资源费用时，调查员从自己的资源池取用指定数量的资源，并放回标记池。\n- 部分触发卡牌能力采用“**费用：效果（cost: effect）**”的结构。在此结构中，冒号前的部分指明了触发该能力必须支付的能力费用及必须满足的任何触发条件；冒号后的部分则是效果。\n\n支付费用遵循以下规则：\n- 如果单张卡牌或单一能力需要支付多项费用，这些费用必须**同时支付**。\n- 只有卡牌或能力的**控制者**才能支付其费用；其他玩家控制的游戏元素不能用来支付费用。\n- 当玩家通过横置、牺牲或以其他方式使用卡牌来支付费用时，除非费用文本明确指定场外状态，否则只能使用**在场且处于该玩家控制之下**的卡牌。\n- 如果某项费用要求使用不在场的游戏元素，支付该费用的玩家只能使用位于**自己游戏区域**（例如自己的手牌或牌库）中的游戏元素来支付费用。\n- 如果规则指示调查员“作为一个团队（as a group）”共同支付一项费用，每位调查员（或该能力所限定群体中的每位调查员）均可分摊支付该费用。\n- 如果能力效果的结算**无法改变游戏状态**，则该能力不能发动——因而其费用也不能支付。\n- 如果调查员作为费用承受伤害或恐惧，并将其中的部分或全部重新分配给支援卡，该费用仍视为已支付。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 70,
+      "id": "Ignoring_All_Costs",
+      "slug": "ignoring-all-costs",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Costs",
+      "title_en": "\"Ignoring all costs\" (added in FAQ, section 'Card Ability Interpretation', point 2.24)",
+      "title_zh": "“忽略所有费用”（FAQ 新增，第 2.24 条）",
+      "summary_zh": "“忽略所有费用”仅豁免冒号前的激活/打出费用，不能忽略冒号后的附加代价及放逐/移出游戏代价。",
+      "body_md_zh": "部分卡牌（如“知识就是力量” Knowledge is Power 或“受难真言” Word of Woe）允许调查员“忽略所有费用（ignoring all costs）”打出卡牌或启动支援卡上的能力。此类效果**仅忽略能力的启动费用**——如 `[行动]` 费用、资源费用、花费使用次数等——换言之，即写在**“冒号之前”**的任何内容。\n\n它们**不能忽略**结算该能力时必须支付的额外费用或写在**“冒号之后”**的其他代价，这些内容仍必须照常支付。此外，任何将卡牌**放逐（exile）**和/或**移出游戏**的效果或费用均不能被忽略。\n\n*示例：如果调查员使用“知识就是力量”启动“智慧古书”（Old Book of Lore）上的 `[行动]` 能力，“知识就是力量”只让你忽略启动能力所需的行动费用和横置智慧古书来查找牌库，但不能免除后续为打出那张牌而“花费 1 个秘密”的额外费用。同样，打出“受难真言”免除了启动“尘世宁静”（Earthly Serenity）的行动费用，但不能免除治愈同地点调查员所需的花费充能的费用。此外，“破釜沉舟”（Pushed to the Limit）也不允许调查员在结算“灭火器”（Fire Extinguisher）第二个能力时免除将其放逐的代价。*",
+      "season2_notes": "由 FAQ 第 2.24 条新增。",
+      "related_keywords": [
+        "exile",
+        "uses",
+        "activate"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 71,
+      "id": "Costs_and_Restrictions_during_the_Initiation_Sequence",
+      "slug": "costs-and-restrictions-during-the-initiation-sequence",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Costs",
+      "title_en": "Costs and Restrictions during the Initiation Sequence (added in FAQ, section 'Game Play', point 1.32)",
+      "title_zh": "发动流程中的费用与限制检查（FAQ 新增，第 1.32 条）",
+      "summary_zh": "若卡牌自身在发动或结算过程中修改了限制或费用使其在生效前得以满足，则前置合法性确认视为通过。",
+      "body_md_zh": "在检查打出限制和费用以判定某张卡牌能否打出或某个能力能否触发时，如果该卡牌或能力本身会在发动或结算期间改变这些限制或费用，使其在实际生效之前能够被满足或支付，则初步确认视为已成功通过。\n\n*示例：调查员可以打出“幽灵利刃”（Spectral Razor）并以一个未交战的**冷漠**敌人为目标，前提是该调查员随后会通过幽灵利刃自身的文本效果先与该敌人交战，从而满足“战斗行动不能对未交战的冷漠敌人执行”的限制。*",
+      "season2_notes": "由 FAQ 第 1.32 条新增。",
+      "related_keywords": [
+        "aloof",
+        "fight",
+        "engage"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 72,
+      "id": "Customizable",
+      "slug": "customizable",
+      "level": 2,
+      "section": "glossary",
+      "letter": "C",
+      "parent_section": "Glossary",
+      "title_en": "Customizable (added in The Scarlet Keys)",
+      "title_zh": "定制（《猩红钥匙》新增）",
+      "summary_zh": "定制卡自带升级卡，通过花费经验勾选方框永久解锁能力；卡牌等级等于已勾选方框数的一半向上取整（最多 10 框/5 级）。",
+      "body_md_zh": "**定制（Customizable）** 是部分玩家卡上出现的关键词。定制卡初看或许平平无奇，但在战役过程中具备极高的成长潜力——通过花费经验值，调查员可以将其量身改造成牌库中的强力工具。\n\n每张定制卡起始等级均为 0 级，并配有一张独立的**升级卡（upgrade sheet）**，上面列有可用经验值购买的升级项清单，每项升级旁附带一个或多个方框。\n\n- 除非卡牌效果另有说明，调查员只能在冒险之间升级牌库或购买新牌时勾选升级卡上的方框。每花费 **1 点经验值**，即可在该卡牌升级卡上勾选 1 个方框。\n- 必须勾选某项升级的**全部方框**，才算购买了该升级。一旦购得升级，所有与该升级卡配对的**每一张同名卡牌**对那位调查员而言都视为获得了该升级（作为获得的能力）。\n  - *示例：“猎手的护甲”（Hunter's Armor）有升级项：“**耐用。**猎手的护甲得到+2生命值”（2 个方框）。若只花 1 点经验值勾选其中一个方框，尚未购买该升级；当两个方框全部勾选（共花费 2 点经验值）后，该升级即购得，该调查员牌库中每一张猎手的护甲都会受此升级加成。*\n- **等级计算**：定制卡的等级等于其升级卡上已勾选方框总数的**一半（向上取整）**。（例如，勾选了 3 个方框的定制卡是 2 级卡；再花 3 点经验勾选 3 个方框使其达到 6 个方框时，成为 3 级卡。）注意：如果某调查员的牌库构建选项禁止其在升级后继续携带更高等级的该卡牌，则其不能将该定制卡升级超过该等级上限。\n- 一张升级卡上总共**不能勾选超过 10 个方框**（即单张定制卡最多可投入 10 点经验值，最高等级为 5 级）。\n- 为牌库中已有的定制卡花费经验值购买升级，在卡牌效果中视为**“升级（upgrading）”**卡牌。\n- 调查员可以直接花费所需升级的经验值来直接购买 1 张或多张已带有升级项的新定制卡（此举视为**购买新牌**，而非升级现有卡牌）。\n- 定制卡的升级在所有时间均视为存在于该卡牌上（即使卡牌位于手牌、弃牌堆等场外区域）。\n- 花费在定制卡升级卡上的经验值是**永久性的**，不能退还。\n- 游玩期间，升级卡应置于一旁的场外区域以便随时查阅。（若使用不透明牌套，也可将升级卡垫在对应的卡牌背面。）\n- 可从 Fantasy Flight Games 官网下载打印额外的升级卡。\n\n*(FAQ 新增，常见问题解答)* **常见定制卡问题：**\n1. **如果我将牌库中最后一张已升级的定制卡放逐（Exile），之后重新购买该卡牌时，它还会保留之前的升级吗？**\n   不会。如果你牌库中该定制卡的所有拷贝都已移除，其升级卡上的所有升级也会一并清除。若日后重新购买这些卡牌，须视同带有空白升级卡的新购卡牌处理。\n2. **如果我牌库中有 2 张已升级的定制卡，放逐了其中 1 张，重新购买回那张卡需要多少经验值费用？**\n   你有两个选择来重新购买被放逐的定制卡：要么按照其升级卡当前总勾选数对应的等级支付经验费用；要么（若仍有空余方框）在升级卡上花费经验勾选升级，同时免费将 1 张该卡牌的拷贝加回牌库。\n3. **如果我打出或获得了另一位调查员的定制卡的控制权，该卡牌是否保留其升级？**\n   是的。由定制卡拥有者为其购买的任何升级，均视为印刷在该卡牌上，不论当前由谁打出或控制。",
+      "season2_notes": "简中社区与部分民间资料中亦曾称为“客制”；官方简体中文卡面采用“定制”。",
+      "related_keywords": [
+        "customizable",
+        "exile"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 73,
+      "id": "Day_and_Night",
+      "slug": "day-and-night",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Day and Night (added in The Feast of Hemlock Vale)",
+      "title_zh": "白日与黑夜（《毒堇谷盛宴》新增）",
+      "summary_zh": "以时间标记卡指示当前天数与昼夜时段，仅在对应白日或黑夜时激活带 (白日)/(黑夜) 标识的文本。",
+      "body_md_zh": "在《毒堇谷盛宴》（The Feast of Hemlock Vale）战役的冒险设置期间，玩家可能会被指示将“时间标记（Time Marker）”卡牌放置入场。执行时，从对应当前天数的“第一日（The First Day）”、“第二日（The Second Day）”或“第三日（The Third Day）”遭遇组中找出时间标记卡，放置在密谋牌库旁，以标示当前的天数与时段。\n\n- 部分卡牌会根据当前冒险或序幕处于**白日（Day）**还是**黑夜（Night）**而具有不同效果。跟在 `(白日)` 或 `(黑夜)` 关键词后的文本，仅当所游玩的冒险或序幕分别处于白日或黑夜时才生效；未被这些关键词引导的其他能力无论处于哪个时段均始终生效。\n- 冒险设置指示也可能依据当前的天数与时段作出专门规定（例如，“如果是**第 2 日白日**，将瑞玟·霍桑 River Hawthorne 放置入场于蔓越莓沼泽”仅在游玩第 2 日白日冒险时适用，而不适用于第 2 日黑夜）。",
+      "season2_notes": "",
+      "related_keywords": [
+        "setup"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 74,
+      "id": "Dealing_Damage_Horror",
+      "slug": "dealing-damage-horror",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Dealing Damage/Horror",
+      "title_zh": "造成伤害与恐惧",
+      "summary_zh": "详述受创的两步流程：1. 分配伤害/恐惧（可分担至有相应生命/神智容量的合法支援）→ 2. 同时应用标记并检查击败。",
+      "body_md_zh": "游戏中有两种可能降临在调查员身上的折磨：**伤害（damage）** 与 **恐惧（horror）**。伤害削减调查员的生命值，恐惧削减调查员的神智值。\n\n当一名调查员或一个敌人被造成伤害和/或恐惧时，按以下顺序依次执行步骤：\n\n**1. 分配伤害/恐惧（Assign Damage/Horror）**：\n确定被造成的伤害和/或恐惧数量，并在即将承受伤害/恐惧的卡牌旁放置等同数量的伤害和/或恐惧标记。\n- 当一名调查员受到伤害或恐惧时，该调查员可以将其分配给其控制的合法支援卡。支援卡必须具有**生命值**才可被分配伤害，必须具有**神智值**才可被分配恐惧。\n- 一张支援卡被分配的伤害不能超过击败该卡所需的伤害量，被分配的恐惧不能超过击败该卡所需的恐惧量。\n- 所有无法分配给支援卡的伤害/恐惧，必须全部分配给该调查员本人。\n\n**2. 应用伤害/恐惧（Apply Damage/Horror）**：\n将所有在步骤 1 分配且未被阻止的伤害/恐惧同时放置到每张对应卡牌上。若在此步骤中没有任何伤害/恐惧被实际应用，则视为没有成功造成任何伤害/恐惧。\n- 能够阻止（prevent）、减少（reduce）或重新分配（reassign）正在造成的伤害和/或恐惧的能力，于**步骤 1 与步骤 2 之间**结算。\n- 应用伤害/恐惧后，如果调查员身上的伤害等于或高于其生命值，或恐惧等于或高于其神智值，该调查员**已被击败（defeated）**，从本场冒险{{RULE:Elimination|退场}}。\n- 应用伤害/恐惧后，如果敌人身上的伤害等于或高于其生命值，该敌人已被击败，并置入遭遇弃牌堆（若是弱点则置入拥有者的弃牌堆）。\n- 应用伤害/恐惧后，如果支援卡身上的伤害等于或高于其生命值，或恐惧等于或高于其神智值，该支援卡已被击败，并置入其拥有者的弃牌堆。\n\n另见：{{RULE:Interpreting_You_When_Taking_or_Being_Dealt_Damage|受到或被造成伤害时对“你”的解读}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 75,
+      "id": "Deck",
+      "slug": "deck",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Deck",
+      "title_zh": "牌库",
+      "summary_zh": "游戏中的四大主要牌库（调查员、遭遇、场景、密谋）及牌序不可擅自改变的通则。",
+      "body_md_zh": "每局游戏中主要有 4 种牌库：**调查员牌库（Investigator Deck）**、**遭遇牌库（Encounter Deck）**、**场景牌库（Act Deck）** 以及 **密谋牌库（Agenda Deck）**。\n\n- 除非受卡牌能力指示，否则玩家**不得擅自改变**任何牌库中卡牌的排列顺序。\n\n另见：{{RULE:Investigator_Deck|调查员牌库}}、{{RULE:Encounter_Deck|遭遇牌库}}、{{RULE:Act_Deck_and_Agenda_Deck|场景牌库与密谋牌库}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 76,
+      "id": "Deckbuilding",
+      "slug": "deckbuilding",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Deckbuilding",
+      "title_zh": "牌库构建",
+      "summary_zh": "自定义牌库必须遵守调查员牌张数、同名限 2 张、可用选项、初始 0 经验及随机基础弱点等规则。",
+      "body_md_zh": "构建自定义调查员牌库时，必须遵守以下准则：\n\n- 每位玩家必须恰好选择 **1 张调查员卡牌**。\n- 玩家的调查员牌库必须包含调查员卡背面“牌库卡牌张数（Deck Size）”所示的**确切张数**的玩家卡牌。弱点卡、调查员专属卡牌以及加入牌库的剧情/冒险卡牌均**不计入**该张数。\n- 玩家的调查员牌库中，任何给定玩家卡牌的同名拷贝（按标题计）**不得超过 2 张**。\n- 调查员牌库中的每一张标准玩家卡牌都必须从调查员卡背面的“牌库构建选项（Deckbuilding Options）”范围内挑选。\n- 大多数调查员在战役开始时拥有 0 点可用经验值，这意味着他们在开局只能将 0 级卡牌放入牌库。部分调查员和/或部分战役会在开局提供额外经验值，可用于在组牌时直接购买更高等级卡牌（参见{{RULE:Campaign_Play|战役模式}}）。\n- 调查员卡背面列出的所有其他“牌库构建需求（Deckbuilding Requirements）”均必须遵守。\n- 所需数量的随机基础弱点在构建牌库流程的**最后一步**加入玩家牌库。\n- 除非冒险设置或结局授予权限，否则**剧情支援（Story Assets）**不得加入玩家牌库。剧情支援的特征是没有等级标识且带有遭遇组图标（参见{{RULE:Asset_Cards|支援卡}}）。\n- 在战役期间，玩家在首场冒险前构建牌库；各场冒险之间可依据{{RULE:Campaign_Play|战役模式}}下的规则购买新卡牌或升级牌库中的卡牌。\n\n*(FAQ 新增，游戏流程第 1.18 条)* 如果有 1 张或多张卡牌被强制从调查员的牌库中移除并归还收藏（例如被放逐，或战役效果强制调查员从牌库移除卡牌），该调查员必须购买卡牌以维持合法的牌库张数。以此方式购买卡牌时，该调查员可以以 **0 经验值**的价格购买 0 级卡牌，直至重新达到合法牌库张数。\n- 如果某项效果改变了调查员的牌库卡牌张数、牌库构建限制或构建选项，导致必须从其牌库中移除或向其添加 1 张或多张卡牌，本条规则同样适用。",
+      "season2_notes": "FAQ 第 1.18 条补充了因放逐或选项变化导致张数不足时的 0 XP 补牌规则。第二季（2026版基础游戏与《Children of Blood》）还新增了“奖励（Reward）”关键词永久卡（如 `12181` 收藏家），可在创建牌库时购买并动态修改牌库卡牌张数与构建选项。",
+      "related_keywords": [
+        "permanent",
+        "exceptional",
+        "myriad",
+        "exile",
+        "reward"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq",
+        "chapter2"
+      ]
+    },
+    {
+      "order": 77,
+      "id": "Classes",
+      "slug": "classes",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Deckbuilding",
+      "title_en": "Classes",
+      "title_zh": "职阶（Classes）",
+      "summary_zh": "介绍游戏的五大玩家职阶（守护者、探求者、流浪者、潜修者、求生者）与中立卡牌。",
+      "body_md_zh": "大多数玩家卡牌（包括调查员在内）都属于 5 个职阶之一。每个职阶都有各自鲜明的主题定位与机制特色：\n\n- **守护者（Guardian，`[守护者]`）**：以捍卫人类为己任，主动挺身对抗神话势力。他们有着强烈的责任感与无私精神，驱使自己保护同伴并将怪物消灭殆尽。\n- **潜修者（Mystic，`[潜修者]`）**：受神话奥秘之力的吸引与影响。其中许多人精通施法能力，能够凭借魔法天赋操控宇宙间的法则。\n- **流浪者（Rogue，`[流浪者]`）**：行事以自身利益为重。他们机敏狡黠、善于投机，总是敏锐地寻找利用当前局势的机会。\n- **探求者（Seeker，`[探求者]`）**：主要致力于探寻世界与神话背后的真相。他们渴望研习失落的学识、测绘未知的区域并研究奇异的生物。\n- **求生者（Survivor，`[求生者]`）**：只是在错误的时间出现在错误地点的普通人，仅仅为了活命而挣扎。虽然准备匮乏、装备简陋，但求生者作为弱者在生命受到威胁时总能爆发出惊人韧性。\n\n部分卡牌不属于任何职阶，这些卡牌称为**中立（Neutral）**卡牌。通常情况下，调查员只能使用自己所属职阶的卡牌；但许多调查员拥有跨职阶使用卡牌的权限，请查阅调查员卡背面的“牌库构建选项”以确认具体可用范围。",
+      "season2_notes": "注意区分不带职阶的“中立”玩家卡与同样无职阶颜色的玩家型弱点卡：据 FAQ 第 1.35 条，玩家卡类型的弱点**不属于中立卡牌**。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 78,
+      "id": "Synergy_and_Neutral_Cards",
+      "slug": "synergy-and-neutral-cards",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Deckbuilding",
+      "title_en": "Synergy and Neutral Cards (added in FAQ, section 'Card Ability Interpretation', point 2.27)",
+      "title_zh": "协同（Synergy）与中立卡牌（FAQ 新增，第 2.27 条）",
+      "summary_zh": "带有“协同”特性的卡牌在统计场上控制的职阶种类数量时，不计入中立（无职阶）卡牌。",
+      "body_md_zh": "带有 **协同（Synergy）** 特性的卡牌在判定一名调查员控制的所有卡牌共涵盖多少个不同职阶时，**不计入中立（无职阶）玩家卡牌**。",
+      "season2_notes": "由 FAQ 第 2.27 条新增。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 79,
+      "id": "Deckbuilding_Options",
+      "slug": "deckbuilding-options",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Deckbuilding",
+      "title_en": "Deckbuilding Options (added in FAQ, section 'Game Play', point 1.15)",
+      "title_zh": "牌库构建选项解读（FAQ 新增，第 1.15 条）",
+      "summary_zh": "澄清构建选项中“其他（other）”类别不占无限制栏位，以及按文本关键词筛选选项的匹配标准。",
+      "body_md_zh": "本节阐明部分调查员的“牌库构建选项”如何运作：\n\n- 如果调查员构建选项中的某一类别包含**“其他（other）”**一词，则只有当卡牌**不落入任何其他类别**时，才归入该限制类别。（例如，若某调查员构建选项为：“守护者卡牌等级 0–5，至多 10 张其他[[武器]]卡牌”，那么带有[[武器]]特性的守护者卡牌首先落入无张数限制的守护者类别，不会占用那 10 个有限名额。）\n- 如果调查员构建选项中的某一类别列明了**特定的卡牌文本**，则只要卡牌在任何部分出现了所列文本（即便只在特定条件下触发），即落入该类别。（例如，若构建选项为“能‘治愈恐惧’的卡牌等级 0–5”，则任何拥有治愈任意数量恐惧的能力的卡牌都符合该类别，即便它只在满足特定条件时才能治愈恐惧。）",
+      "season2_notes": "由 FAQ 第 1.15 条新增，并与{{RULE:Multiclass_Cards|多职阶卡牌}}条目联动适用。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 80,
+      "id": "Purchasing_Player_Cards_with_Deckbuilding_Effects",
+      "slug": "purchasing-player-cards-with-deckbuilding-effects",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Deckbuilding",
+      "title_en": "Purchasing Player Cards with Deckbuilding Effects (added in FAQ, section 'Game Play', point 1.37)",
+      "title_zh": "购买具有牌库构建效果的玩家卡牌（FAQ 新增，第 1.37 条）",
+      "summary_zh": "幕间购买卡牌时逐张即时生效，若所购卡牌影响构筑/升级/购买规则，在当前购买阶段立即启用。",
+      "body_md_zh": "在两场冒险之间购买卡牌时，每张卡牌均为逐张依次购买。如果购买的卡牌带有影响牌库构建、升级或购买卡牌的能力，这些能力在**当前的购买阶段即刻生效**。\n\n*示例：购买“适应性”（Adaptable）后，调查员可以立即交换 0 级卡牌；购买“地下市场”（Underworld Market）后，调查员的牌库卡牌张数立即增加。*",
+      "season2_notes": "由 FAQ 第 1.37 条新增。",
+      "related_keywords": [
+        "permanent"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 81,
+      "id": "Defeat",
+      "slug": "defeat",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Defeat",
+      "title_zh": "击败 / 已被击败（Defeat）",
+      "summary_zh": "当调查员、敌人或支援的伤害≥生命值或恐惧≥神智值（或因卡效）时被击败，分别触发退场、创伤或入弃牌堆。",
+      "body_md_zh": "承受伤害和/或恐惧可能导致调查员、敌人或支援卡被击败（defeated）。\n\n- 如果调查员身上的伤害**等于或大于**其生命值（或恐惧**等于或大于**其神智值），该调查员被击败；调查员也可能因卡牌能力而被击败。调查员被击败后从本场冒险{{RULE:Elimination|退场}}。\n- 在{{RULE:Campaign_Play|战役模式}}中，因承受等同生命值伤害而被击败的调查员遭受 1 点肉体创伤；因承受等同神智值恐惧而被击败的调查员遭受 1 点精神创伤。累积创伤可能导致调查员阵亡或发疯（详见{{RULE:Trauma|创伤}}）。\n- 如果敌人身上的伤害**等于或大于**其生命值，该敌人被击败并置入遭遇弃牌堆（若是弱点则置入其拥有者的弃牌堆）。\n- 如果带有生命值的支援卡身上的伤害**等于或大于**其生命值，或带有神智值的支援卡身上的恐惧**等于或大于**其神智值，该支援卡被击败并置入其拥有者的弃牌堆。",
+      "season2_notes": "",
+      "related_keywords": [
+        "doomed",
+        "vengeance",
+        "victory"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 82,
+      "id": "Delayed_Effects",
+      "slug": "delayed-effects",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Delayed Effects",
+      "title_zh": "延迟效果",
+      "summary_zh": "指定未来某一时机点或条件触发的效果，届时作为强制能力自动对当时在指定区域内的合法对象结算。",
+      "body_md_zh": "部分能力会制造**延迟效果（delayed effects）**。这类能力会指定一个未来的时机点，或指出未来可能出现的特定条件，并规定在彼时将会发生何种效果。\n\n- 当其指定的未来时机点或未来条件发生时，每项延迟效果都会立即作为一项**强制能力**自动发动。\n- 延迟效果在结算时，作用于当时处于指定游戏区域内且符合条件的所有指定实体。",
+      "season2_notes": "",
+      "related_keywords": [
+        "forced"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 83,
+      "id": "Different",
+      "slug": "different",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "\"Different\" (added in FAQ, section 'Card Ability Interpretation', point 2.17)",
+      "title_zh": "“不同（Different）”（FAQ 新增，第 2.17 条）",
+      "summary_zh": "区分“不同卡牌”（主标题不同，不含副标题；地点除外）与“不同行动/能力”（非同一能力、同卡不同条或不同卡）。",
+      "body_md_zh": "- **不同的卡牌（Different cards）**：部分卡牌能力提及“不同的”卡牌。不同的卡牌是指**标题（不含副标题）不同**的卡牌。（例如，两张“守护结界” Ward of Protection 即使等级不同，也不视作“不同的”卡牌。）\n  - **例外情况是地点（locations）**：由于各张独立的地点卡本质上就不是同一个地点，因此即使是同名地点的多张拷贝，依然被视为**不同的地点**。\n- **不同的行动或能力（Different actions / abilities）**：部分卡牌能力提及“不同的”行动或能力。若两个行动/能力彼此并非完全相同的能力、属于同一张卡牌上的不同条能力、或来自两张不同的卡牌，则视作彼此不同。（例如，“长柄大锤” Sledgehammer 上的两条攻击能力彼此不同；但两把“大砍刀” Machete 上完全相同的攻击能力互不视为“不同”，两次基本战斗行动也互不视为“不同”。）",
+      "season2_notes": "由 FAQ 第 2.17 条新增。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 84,
+      "id": "Difficulty_level",
+      "slug": "difficulty-level",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Difficulty (level)",
+      "title_zh": "难度等级",
+      "summary_zh": "提供简单、普通、困难与专家四种难度，决定开局混乱袋构成及冒险参考卡的使用面。",
+      "body_md_zh": "《诡镇奇谈：卡牌版》共有四个难度等级：**简单（Easy）**、**普通（Standard）**、**困难（Hard）** 与 **专家（Expert）**。在战役或独立冒险开始时，玩家须共同选择所要游玩的难度等级。《剧本指南》中的战役设置部分标明了不同难度下应放入混乱袋的混乱标记组合。\n\n- 在简单或普通模式下游玩时，使用每场冒险参考卡的**“简单/普通（Easy/Standard）”**一面；在困难或专家模式下游玩时，改为使用冒险参考卡的**“困难/专家（Hard/Expert）”**一面。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 85,
+      "id": "Difficulty_skill_tests",
+      "slug": "difficulty-skill-tests",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Difficulty (skill tests)",
+      "title_zh": "检定难度（技能检定）",
+      "summary_zh": "调查员修正后技能值须达到或超过的目标值；默认分别取敌人攻击值、地点隐藏值、敌人躲避值或括号数值。",
+      "body_md_zh": "技能检定的**难度（Difficulty）** 是指调查员为了通过该检定而必须以修正后的技能值达到或超过的目标数值。\n\n- 攻击敌人时，技能检定的基础难度为该敌人的**攻击值（fight value）**。\n- 调查地点时，技能检定的基础难度为该地点的**隐藏值（shroud value，部分资料亦称阴森值）**。\n- 尝试躲避敌人时，技能检定的基础难度为该敌人的**躲避值（evade value）**。\n- 结算由卡牌能力发起的技能检定时，基础难度以紧跟在检定技能名称后的括号数字标明，例如：`[智力] (3)`。\n\n完整技能检定流程见{{RULE:Skill_Test_Timing|技能检定时机}}。",
+      "season2_notes": "",
+      "related_keywords": [
+        "fight",
+        "investigate",
+        "evade"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 86,
+      "id": "Direct_Damage_Direct_Horror",
+      "slug": "direct-damage-direct-horror",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Direct Damage, Direct Horror",
+      "title_zh": "直接伤害 / 直接恐惧",
+      "summary_zh": "必须直接分配给指定卡牌（通常是调查员本人），不能转嫁或重分配到支援或其他牌上。",
+      "body_md_zh": "如果某项能力使一张卡牌受到**直接伤害（direct damage）**或**直接恐惧（direct horror）**，则该伤害或恐惧必须**直接分配给被指定的卡牌**，不能被分配或重新分配到其他卡牌（例如盟友或装备支援）上。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 87,
+      "id": "Discard_Piles",
+      "slug": "discard-piles",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Discard Piles",
+      "title_zh": "弃牌堆",
+      "summary_zh": "属场外公开信息且不得擅改牌序；阐述同时弃牌顺序及“单张牌不能洗入空牌库”规则。",
+      "body_md_zh": "每当一张卡牌被弃置（discarded）时，将其正面朝上放置到其拥有者的弃牌堆顶端。遭遇卡由遭遇牌库拥有。\n\n- 每个弃牌堆都是**场外（out-of-play）**区域。\n- 每位调查员拥有各自独立的弃牌堆，遭遇牌库也拥有自己的遭遇弃牌堆。\n- 每个弃牌堆均为**公开信息**，任何玩家可随时查看。\n- 除非受到卡牌能力指示，否则玩家不得改变弃牌堆中卡牌的排列顺序。\n- 如果多张玩家卡被同时弃置，卡牌的拥有者可以按任意顺序将它们逐张物理叠放至其弃牌堆顶端；如果多张遭遇卡被同时弃置，它们以任意顺序（由调查员队长决定）放置至遭遇弃牌堆顶端。\n- 任何会将包含 **0 张牌**的弃牌堆洗回牌库的能力，不会实际执行洗牌。\n- *(FAQ 新增，游戏流程第 1.13 条)* 不能通过卡牌效果将**单张卡牌**洗入一个**空的**玩家牌库或遭遇牌库中。如果该洗入效果发生在一张通常在结算后弃置的卡牌（例如事件卡或诡计卡）打出或显现的过程中，则将其直接弃置；否则该卡牌留在其当前所处的游戏区域。",
+      "season2_notes": "FAQ 第 1.13 条解决了对空牌库洗入单卡时的无限洗牌/无意义循环问题。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 88,
+      "id": "Doom",
+      "slug": "doom",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Doom",
+      "title_zh": "毁灭标记",
+      "summary_zh": "象征神话势力的进度；在神话阶段放置与检查阈值，所有在场牌上的毁灭标记均计入总和。",
+      "body_md_zh": "**毁灭标记（Doom）** 代表神话势力在完成邪恶仪式、召唤宇宙存在和/或推进冒险密谋方面所取得的进展。\n\n- 在每个神话阶段期间，向当前密谋放置 1 个毁灭标记（参见{{RULE:Mythos_Phase|I. 神话阶段}}）。\n- 如果当前密谋没有“**目标** – ”推进条件，且场上的毁灭标记总数（包括密谋本身以及场上所有其他卡牌上的毁灭标记）达到推进要求，则密谋在神话阶段的“检查毁灭阈值”步骤推进。除非某张卡牌另有明确说明可直接推进密谋，否则**这是唯一能使密谋推进的时机**。\n- 放置在密谋以外的其他在场卡牌（如敌人、盟友、地点等）上的毁灭标记，同样**计入**场上的毁灭标记总数。\n\n另见：{{RULE:Act_Deck_and_Agenda_Deck|场景牌库与密谋牌库}}、{{RULE:Tokens|标记用尽}}。",
+      "season2_notes": "第二季（Core 2026 & 《Children of Blood》）引入了敌人关键词 **厄运降临 / 厄运（Doomed）**：当带有该关键词的敌人被击败时（单纯弃置不触发），立即在当前密谋上放置 1 个毁灭标记，且此效果能够直接导致当前密谋推进。",
+      "related_keywords": [
+        "doomed",
+        "objective"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "chapter2"
+      ]
+    },
+    {
+      "order": 89,
+      "id": "Doubt_and_Conviction",
+      "slug": "doubt-and-conviction",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Doubt and Conviction (added in The Path to Carcosa)",
+      "title_zh": "疑惑与确信（《卡尔克萨之路》新增）",
+      "summary_zh": "《卡尔克萨之路》专属的团队共享战役计数，仅在指南或卡效提及两者大小比较时产生影响。",
+      "body_md_zh": "在《卡尔克萨之路》（The Path to Carcosa）战役的部分结局与幕间剧情中，会指示玩家在《剧本日志》中“标记一点**疑惑（Doubt）**”或“标记一点**确信（Conviction）**”。操作方式是勾选《剧本日志》底部“疑惑”或“确信”旁边的其中一格方框。\n\n在战役后续进程中，部分冒险会根据调查员“**疑惑多于确信**”还是“**确信多于疑惑**”而产生分支或改变（若疑惑旁勾选的格数大于确信，则称为疑惑多于确信，反之亦然）。**疑惑与确信由所有调查员共享**，不绑定于任何特定调查员；除非《剧本指南》或卡牌效果明确提及，否则它们本身没有任何游戏效果。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 90,
+      "id": "Draw_Action",
+      "slug": "draw-action",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Draw Action",
+      "title_zh": "抽牌行动",
+      "summary_zh": "在调查阶段自己回合花费 1 个行动从调查员牌库顶抽取 1 张卡牌。",
+      "body_md_zh": "“抽牌（Draw）”是调查员在调查阶段轮到自己回合时可以执行的一项基本行动。\n\n执行该行动时，调查员从自己的调查员牌库顶抽取 **1 张卡牌**加入手牌。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 91,
+      "id": "Drawing_Cards",
+      "slug": "drawing-cards",
+      "level": 2,
+      "section": "glossary",
+      "letter": "D",
+      "parent_section": "Glossary",
+      "title_en": "Drawing Cards",
+      "title_zh": "抽取卡牌",
+      "summary_zh": "同时抽多张牌规则、牌库抽干时洗牌受 1 点恐惧机制，以及“抽取”与“加入手牌”的区别。",
+      "body_md_zh": "当玩家被指示抽取 1 张或多张玩家卡牌时，从其调查员牌库顶端拿取相应卡牌并加入其手牌；当玩家被指示抽取 1 张或多张遭遇卡时，从遭遇牌库顶端抽取并按框架步骤{{RULE:1_4_Each_investigator_draws_1_encounter_card|1.4 每位调查员抽取 1 张遭遇卡}}的规则结算。\n\n- 当玩家因单个能力或游戏步骤抽取 2 张或更多卡牌时，这些卡牌视作**同时抽取**。若在抽取中途牌库耗尽，先重置牌库再完成剩余抽取。\n- 每位玩家每轮可抽取的卡牌数量**没有上限**。\n- 如果调查员牌库已空却需要抽牌，该调查员先将自己的弃牌堆洗回自己的牌库，再继续抽牌；并在**完成整次抽牌之后**承受 **1 点恐惧**。\n- *(FAQ 新增，卡牌能力解读第 2.14 条，“抽取”与“加入手牌”)* 如果某张卡牌明确将一张卡牌“加入调查员手牌（add to hand）”而未使用“抽取（draw）”一词，则对于其他卡牌效果而言，这**不计作“抽取”卡牌**。（但请注意，弱点卡和**困境（Dilemma）**牌上的显现能力无论该牌是被“抽取”还是被“加入”手牌都会触发。）",
+      "season2_notes": "FAQ 第 2.14 条区分了“加入手牌”与“抽取”的触发差异。",
+      "related_keywords": [
+        "revelation"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 92,
+      "id": "Effects",
+      "slug": "effects",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Effects",
+      "title_zh": "效果",
+      "summary_zh": "分为卡牌效果与框架效果；须尽最大可能结算非“可以”条款，且效果自身结算优先于其引发的“之后”触发。",
+      "body_md_zh": "**卡牌效果（card effect）** 是指由卡牌上印刷或获得的文本能力结算而产生的任何效果；**框架效果（framework effect）** 是指由框架事件结算而产生的任何效果（参见{{RULE:Framework_Event_Details|框架事件详解}}）。\n\n- 卡牌效果前面可能带有费用、触发条件、打出限制和/或打出许可；这些前置要素**不属于**效果（参见{{RULE:Ability|能力}}）。\n- 一旦发动，除非效果中使用了“可以（may）”一词，否则玩家必须尽可能完整地结算效果的每一个部分。\n- 当一项非指定目标的效果试图对超过指定区域内现存数量的实体生效（例如“抽取 3 张卡牌”或“查找你牌库顶 5 张卡牌”）时，该效果对**尽可能多**的实体生效。\n- 持续效果（lasting effect）的到期终止（或持续能力的停止生效）不被视为“卡牌效果制造了游戏状态变化”。\n- 一项效果的所有组成部分在时机优先级上均高于因该效果而产生的任何“在……之后（after...）”触发条件。（例如，如果效果文本为“获得 3 点资源并抽取 3 张卡牌”，必须先完整结算获得资源与抽牌两部分效果，然后才可发动“在抽取卡牌后……”的能力。）\n\n另见：{{RULE:Delayed_Effects|延迟效果}}、{{RULE:Lasting_Effects|持续效果}}、{{RULE:Priority_of_Simultaneous_Resolution|同时结算优先级}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 93,
+      "id": "Elimination",
+      "slug": "elimination",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Elimination",
+      "title_zh": "退场（Elimination）",
+      "summary_zh": "调查员被击败或撤退时即从当前冒险退场，按顺序移除其控制卡牌、落回线索与敌人并交接队长。",
+      "body_md_zh": "每当一名调查员**被击败**或**撤退（resigns）**时，该玩家即从当前冒险中**退场（eliminated）**。退场后的调查员与游戏唯一产生关联之处，在于计算“每位调查员（`[每位调查员]`）”数值时仍计入其人数（参见{{RULE:Per_Investigator|每位调查员}}）。每当一位玩家退场时：\n\n0. 就结算弱点卡而言，对该退场调查员而言游戏已经结束：触发其所拥有的每张在场弱点卡上的“当游戏结束时”能力，随后将这些弱点卡移出游戏。\n1. 该玩家在场上控制的卡牌，以及其所有场外区域（如手牌、牌库、弃牌堆）中的卡牌均**移出游戏**。\n   - 该玩家拥有但目前不在其控制之下的在场卡牌继续留在场上；但若该卡牌之后离场，则移出游戏。\n2. 该玩家持有的所有线索标记放置到其退场时所在的地点，其所有资源标记放回标记池。\n3. 与该玩家交战的所有敌人放置到其退场时所在的地点，变为未交战状态，但保持其当前游戏状态（如伤害、横置/重整）。\n4. 退场调查员威胁区中的所有其他卡牌置入对应的弃牌堆（FAQ 第 1.22 条亦规定其手中带有“隐藏/隐私”关键词的遭遇卡同样置入遭遇弃牌堆）。\n5. 如果调查员队长退场，剩余玩家（如有）共同推选一位新的调查员队长。\n6. 如果场上已没有剩余玩家，本场冒险立即结束，查阅《剧本指南》中该冒险的“没有达成任何结局（no resolution was reached）”条目。",
+      "season2_notes": "参见{{RULE:Hidden_Cards_in_Hand_When_Eliminated|退场时手牌中的隐藏卡牌}}（FAQ 第 1.22 条）。",
+      "related_keywords": [
+        "resign",
+        "hidden"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 94,
+      "id": "Elusive",
+      "slug": "elusive",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Elusive (added in The Feast of Hemlock Vale)",
+      "title_zh": "逃逸 / 避战（《毒堇谷盛宴》新增）",
+      "summary_zh": "处于重整状态的逃逸敌人攻击或受到攻击结算后，立即与所有调查员脱离交战、优先移动至无人连接地点并横置。",
+      "body_md_zh": "**逃逸（Elusive）**（注：《余烬兄弟会/毒堇谷》官方中文指南中亦称**“避战”**，卡牌文本普遍采用**“逃逸”**）是部分敌人身上的关键词能力，代表为了生存或达成自身目标而刻意回避调查员的敌人。\n\n如果一个处于**重整**状态且带有逃逸关键词的敌人**攻击**或**被攻击**，在该次攻击结算完毕后，该敌人立即：\n1. 与所有调查员解除交战；\n2. 移动到一个连接地点（如可行，优先移动到**没有调查员的地点**）；\n3. **横置**。\n\n- 无论该敌人当时是否与进行攻击的调查员交战，都会触发此效果。",
+      "season2_notes": "在第二季（2026版基础游戏如 `12138`、`12142`、`12162` 及《Children of Blood》）中，逃逸已成为常驻核心敌人关键词，简体中文牌面统一印作“逃逸”。",
+      "related_keywords": [
+        "elusive"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "keyword-tips",
+        "chapter2"
+      ]
+    },
+    {
+      "order": 95,
+      "id": "Empty_Location",
+      "slug": "empty-location",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Empty Location",
+      "title_zh": "空地点 / 无人地点（Empty Location）",
+      "summary_zh": "既没有敌人也没有调查员位于其上的地点。",
+      "body_md_zh": "**空地点（Empty location）**（部分卡牌亦译作“无人地点”）是指当前**没有任何敌人且没有任何调查员**位于该处的地点。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 96,
+      "id": "Encounter_Cards_Vs_Scenario_Cards",
+      "slug": "encounter-cards-vs-scenario-cards",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "\"Encounter Cards\" vs \"Scenario Cards\" (added in FAQ, section 'Card Ability Interpretation', point 2.15)",
+      "title_zh": "“遭遇卡”与“冒险卡 / 场景卡”（FAQ 新增，第 2.15 条）",
+      "summary_zh": "“遭遇卡”与“冒险卡/场景卡”在规则中可互换使用，均指代冒险中使用的任何非玩家卡。",
+      "body_md_zh": "在规则与卡牌文本中，“遭遇卡（Encounter Cards）”与“冒险卡 / 场景卡（Scenario Cards）”这两个术语可互换使用，均指代一场冒险中所使用的**任何非玩家卡牌**——例如遭遇牌库中的所有卡牌、地点卡、场景卡、密谋卡、冒险参考卡等。",
+      "season2_notes": "由 FAQ 第 2.15 条新增。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 97,
+      "id": "Encounter_Deck",
+      "slug": "encounter-deck",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Encounter Deck",
+      "title_zh": "遭遇牌库",
+      "summary_zh": "由敌人、诡计及剧情支援组成的共享牌库；抽空时立即将遭遇弃牌堆洗回形成新牌库。",
+      "body_md_zh": "**遭遇牌库（Encounter deck）** 包含调查员在冒险过程中可能遭遇的各类遭遇卡（敌人卡、诡计卡以及剧情支援卡）。\n\n- 如果遭遇牌库已空，立即将**遭遇弃牌堆**洗牌后重新组成遭遇牌库（与调查员牌库不同，遭遇牌库耗尽洗回时**不会**带来额外惩罚）。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 98,
+      "id": "Encounter_Set",
+      "slug": "encounter-set",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Encounter Set",
+      "title_zh": "遭遇组",
+      "summary_zh": "由各卡卡牌类型附近共有的遭遇组图标标识的一组关联遭遇卡牌。",
+      "body_md_zh": "**遭遇组（Encounter set）** 是一组相互配套的遭遇卡牌，通过每张卡牌的卡牌类型附近所印制的共同遭遇组图标（encounter set symbol）进行识别与集结。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 99,
+      "id": "Enemy_Cards",
+      "slug": "enemy-cards",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Enemy Cards",
+      "title_zh": "敌人卡",
+      "summary_zh": "抽到敌人时按生成指令入场（无指令则与抽牌者交战）；详述自动交战、借机攻击与敌军阶段行为。",
+      "body_md_zh": "**敌人卡（Enemy cards）** 代表反派、异教徒、恶徒、骇人怪物以及来自异次元或外层宇宙的不可名状存在。当调查员抽到一张敌人卡时，必须按该卡上的任何{{RULE:Spawn|生成指令}}将其放置入场；如果该敌人没有生成指令（且不具备冷漠关键词），则生成时直接与抽到该卡的调查员交战，并放入该调查员的威胁区。\n\n参见：{{RULE:1_4_Each_investigator_draws_1_encounter_card|1.4 每位调查员抽取 1 张遭遇卡}}。\n\n- 处于**重整且未交战**状态的敌人，只要与调查员位于同一地点就会立即自动交战（参见{{RULE:Enemy_Engagement|敌人交战}}）。\n- 如果调查员与一个重整状态的敌人交战，且执行了除战斗、躲避或启动谈判/撤退能力以外的行动，该敌人会发动{{RULE:Attack_of_Opportunity|借机攻击}}。\n- 带有**猎手**关键词的敌人在敌军阶段移动（参见{{RULE:Enemy_Phase|III. 敌军阶段}}）。\n- 已交战的敌人在敌军阶段攻击（参见{{RULE:Enemy_Phase|III. 敌军阶段}}）。",
+      "season2_notes": "",
+      "related_keywords": [
+        "spawn",
+        "hunter",
+        "aloof",
+        "predator",
+        "elusive"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 100,
+      "id": "Enemy_Engagement",
+      "slug": "enemy-engagement",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Enemy Engagement",
+      "title_zh": "敌人交战",
+      "summary_zh": "敌人在场时要么已交战（在调查员威胁区，随其移动），要么未交战（在地点）；重整未交战敌人随时自动交战同地点调查员。",
+      "body_md_zh": "敌人卡在场时，要么**与一名调查员交战**（放置在该调查员的威胁区中），要么**未交战且位于某个地点**（放置在该地点上）。位于调查员威胁区中的每个敌人，均视为与该调查员处于同一地点；若该调查员移动，已交战的敌人保持交战状态并与该调查员同时移动到新地点。\n\n每当一个处于**重整且未交战**状态的敌人与一名调查员位于同一地点时，它立即与该调查员交战并放入其威胁区。若同一地点有多名调查员，则依据敌人的{{RULE:Prey|猎物}}指令决定与谁交战（若无猎物指令或平局，由调查员队长决定）。单名调查员可同时交战的敌人数量**没有上限**。\n\n*例如，在以下情形中，重整且未交战的敌人会立即交战：*\n- *它生成在有调查员的地点；*\n- *它移动进有调查员的地点；*\n- *一名调查员移动进该敌人所在的地点。*\n\n处于**横置且未交战**状态的敌人不会自动交战；但当位于调查员同地点的横置敌人变为重整状态时，它在重整的瞬间立即自动交战。\n\n- *注意：带有{{RULE:Aloof|冷漠}}关键词的敌人不会按上述方式自动交战。*\n\n详见下文：{{RULE:Engage_Action|交战行动}}。",
+      "season2_notes": "",
+      "related_keywords": [
+        "aloof",
+        "prey",
+        "engage",
+        "massive"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 101,
+      "id": "Enemy_Phase",
+      "slug": "enemy-phase-ref",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Enemy Phase",
+      "title_zh": "敌军阶段",
+      "summary_zh": "参见附录 II 中“III. 敌军阶段”的详细流程。",
+      "body_md_zh": "参见{{RULE:Enemy_Phase|III. 敌军阶段}}。",
+      "season2_notes": "",
+      "related_keywords": [
+        "hunter"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 102,
+      "id": "Engage_Action",
+      "slug": "engage-action",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Engage Action",
+      "title_zh": "交战行动",
+      "summary_zh": "花费 1 行动将同地点的敌人（如横置、冷漠或与其他调查员交战的敌人）放入自己威胁区。",
+      "body_md_zh": "“交战（Engage）”是调查员在调查阶段轮到自己回合时可以执行的一项基本行动。\n\n要与位于同一地点的敌人交战（例如与横置的敌人、冷漠敌人，或正与另一位调查员交战的敌人），执行该行动的调查员将所选敌人放入自己的威胁区。此时该调查员与该敌人处于交战状态。\n\n- 调查员可以执行交战行动去交战一个正与同地点另一位调查员交战的敌人：该敌人同时与原调查员解除交战，并与执行交战行动的调查员交战。\n- 调查员不能对自己**已经与之交战**的敌人执行交战行动。\n\n*(FAQ 新增，卡牌能力解读第 2.3 条)* 当一位调查员与一个敌人交战时，该敌人也同时与该调查员交战，反之亦然。“你与敌人交战（you engage an enemy）”与“敌人与你交战（an enemy engages you）”没有任何区别；在“当一个敌人与你交战后”触发的效果，与在“当你与一个敌人交战后”触发的效果在同一时机触发。",
+      "season2_notes": "FAQ 第 2.3 条确认主动交战与被动被交战完全等价，同时触发两类反应/强制能力。",
+      "related_keywords": [
+        "engage",
+        "aloof"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 103,
+      "id": "Enters_Play",
+      "slug": "enters-play",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Enters Play",
+      "title_zh": "入场（Enters Play）",
+      "summary_zh": "指卡牌从任何场外状态转变为在场状态的时刻；若直接以特殊状态入场则不触发状态转换。",
+      "body_md_zh": "“入场（enters play）”是指一张卡牌从**场外（out-of-play）**区域转换进入**在场（in-play）**游戏区域的任意时刻（参见{{RULE:In_Play_and_Out_of_Play|在场与场外}}）。\n\n- 如果某项能力（无论是在该卡自身还是另一张卡上）使该卡牌以不同于规则默认状态的方式入场（例如“以横置状态入场”），则不存在向该状态的转换过程——该卡牌仅仅是直接以该状态入场。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 104,
+      "id": "Evade_Action",
+      "slug": "evade-action",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Evade, Evade Action",
+      "title_zh": "躲避 / 躲避行动",
+      "summary_zh": "以敏捷对抗已交战敌人的躲避值；成功（或自动躲避）时将敌人横置并移出威胁区置于当前地点。",
+      "body_md_zh": "“躲避（Evade）”是调查员在调查阶段轮到自己回合时可以执行的一项基本行动。\n\n要躲避一个**与自己交战**的敌人，该调查员以 `[敏捷]` 进行一次{{RULE:Skill_Tests|技能检定}}，难度等于该敌人的躲避值。\n\n- 如果检定成功，调查员成功躲避该敌人（结算发生在技能检定步骤 7，参见{{RULE:ST_7_Apply_skill_test_results|ST.7 应用技能检定结果}}）。\n- 如果检定失败，调查员未能躲避该敌人，该敌人依然与其保持交战状态。\n- 如果某项能力“自动（automatically）”躲避 1 个或多个敌人，则该次躲避尝试**不进行任何技能检定**。\n- 每当一个敌人被躲避时（无论是通过躲避行动还是卡牌能力），如果该敌人处于重整状态则将其**横置**，并解除交战：将该敌人从调查员的威胁区移动到该调查员所在的地点，以标示它不再与该调查员交战。\n- 与“战斗”和“交战”行动不同，调查员基本躲避行动只能对**已与自己交战**的敌人执行。",
+      "season2_notes": "",
+      "related_keywords": [
+        "evade",
+        "alert"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 105,
+      "id": "Event_Cards",
+      "slug": "event-cards",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Event Cards",
+      "title_zh": "事件卡",
+      "summary_zh": "一次性战术与法术卡；无“快速”需花打出行动，结算或被取消后均置入弃牌堆。",
+      "body_md_zh": "**事件卡（Event cards）** 代表供玩家调遣的战术行动、机动技巧、法术、伎俩以及其他瞬时效果。\n\n- 如果一张事件卡不具备**快速（Fast）**关键词，则只能在轮到玩家自己回合时通过执行“打出（Play）”行动从手牌打出，且必须遵守该卡的所有打出许可与限制。\n- 带有快速关键词的事件卡可在其打出指示所规定的任意时机从手牌打出（参见{{RULE:Fast|快速}}）。\n- 每当玩家打出一张事件卡时，支付其费用，结算（或被取消）其效果，随后在效果结算完毕（或被取消）后将该事件卡置入其拥有者的弃牌堆。\n- 如果一张事件卡的效果被取消，该卡仍视为已被打出，其费用也已支付，仅效果被取消。\n- 从手牌打出（或不打出）事件卡对玩家而言始终是**可选的**，除非该事件卡在其打出指示中使用了“必须（must）”一词。\n- 除非事件卡效果的结算有可能改变游戏状态，否则不能打出该事件卡（注：弱点事件卡除外，参见 FAQ 第 1.27 条）。\n- 有关事件卡副标题规则，参见{{RULE:Treachery_and_Event_Subtitles|诡计与事件副标题}}。",
+      "season2_notes": "",
+      "related_keywords": [
+        "fast"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 106,
+      "id": "Exceptional",
+      "slug": "exceptional",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Exceptional",
+      "title_zh": "卓越（Exceptional）",
+      "summary_zh": "牌库构建关键词：购买费用等于印刷经验值的两倍，且同标题至多携带 1 张。",
+      "body_md_zh": "**卓越（Exceptional）**（部分早期民间译作“非凡”）是一项牌库构建关键词能力。\n\n- 带有卓越关键词的卡牌在购买时，需花费其**印刷经验值费用的两倍**。\n- 玩家的调查员牌库中，任何给定卓越卡牌（按标题计）**不得超过 1 张拷贝**。",
+      "season2_notes": "",
+      "related_keywords": [
+        "exceptional"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 107,
+      "id": "Exhaust",
+      "slug": "exhaust",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Exhaust, Exhausted",
+      "title_zh": "横置 / 已横置（Exhaust, Exhausted）",
+      "summary_zh": "将卡牌横转 90 度以表示已使用或失效；已横置卡牌在重整前不能再次横置。",
+      "body_md_zh": "卡牌能力或游戏步骤有时会使一张卡牌**横置（exhaust）**，以标示其已被用于执行某项功能（或敌人已被躲避/攻击完毕）。当卡牌横置时，将其旋转 90 度；处于此状态的卡牌称为**已横置（exhausted）**。\n\n- 一张已横置的卡牌在变为重整（ready）状态之前（通常通过游戏步骤或卡牌能力重整），**不能再次横置**。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 108,
+      "id": "Exile",
+      "slug": "exile",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Exile (added in The Dunwich Legacy)",
+      "title_zh": "放逐（《敦威治遗产》新增）",
+      "summary_zh": "放逐卡牌会移出游戏并彻底从玩家牌库移除归还收藏，战役中须花经验重买并可用 0 XP 买 0 级牌补足牌库最低张数。",
+      "body_md_zh": "《敦威治遗产》（The Dunwich Legacy）循环及后续产品中的部分玩家卡在使用时必须被**放逐（exiled）**。当一张卡牌被放逐时，它被移出游戏并**退回你的收藏**。\n\n- 在战役模式中，已被放逐的卡牌若想重新放回你的牌库，必须在冒险之间再次花费经验值购买。\n- 如果放逐 1 张或多张卡牌导致你的牌库张数低于你调查员的牌库卡牌张数要求，则在冒险之间购买卡牌时，你必须购买卡牌以维持合法的牌库张数（以此方式补足张数时，你可以以 **0 经验值**的价格购买 0 级卡牌，直至达到合法牌库张数为止）。",
+      "season2_notes": "与 FAQ 第 1.18 条（{{RULE:Deckbuilding|牌库构建}}）及{{RULE:Customizable|定制}}中“放逐最后一张定制卡将清空升级卡”规则联动。",
+      "related_keywords": [
+        "exile",
+        "customizable"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 109,
+      "id": "Experience",
+      "slug": "experience-ref",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Experience",
+      "title_zh": "经验值（索引）",
+      "summary_zh": "参见“战役模式：经验值”条目。",
+      "body_md_zh": "参见{{RULE:Experience|战役模式：经验值}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 110,
+      "id": "Explore",
+      "slug": "explore",
+      "level": 2,
+      "section": "glossary",
+      "letter": "E",
+      "parent_section": "Glossary",
+      "title_en": "Explore (added in The Forgotten Age)",
+      "title_zh": "探索（《失落的时代》新增）",
+      "summary_zh": "《失落的时代》专属行动标识：从单面地点与诡计构成的探索牌库抽取，找到指定地点则入场并移动（成功），抽到诡计则结算并洗回旁置地点（失败）。",
+      "body_md_zh": "《失落的时代》（The Forgotten Age）战役（及部分其他剧本）中的部分能力带有粗体的 **探索（Explore）** 行动标识。这类能力通常用于寻找新地点并放置入场，需使用“启动（Activate）”行动发动。\n\n**探索**能力会指示你抽取**探索牌库（exploration deck）**顶端的 1 张卡牌。探索牌库在部分冒险设置期间构建，由若干单面地点与诡计卡组成：\n\n- 每项探索能力都会指定你正在寻找的地点条件。**如果抽到符合该类型的地点，将其放置入场，且你移动到该地点**；这视为一次**“成功（successful）”的探索**。\n- 如果抽到任何其他地点，将其放置在探索牌库旁，然后继续抽取探索牌库的下一张牌；重复此过程，直到抽到指定类型的地点或抽到一张诡计卡。当该次探索行动结束后，将探索牌库旁的所有地点洗回探索牌库。\n- 如果抽到**诡计卡**，照常结算该卡；若被弃置，照常置入遭遇弃牌堆。探索牌库没有弃牌堆；这视为一次**“失败（unsuccessful）”的探索**。\n- 每当一张单面地点从探索牌库放置入场时，在其上放置等同于其线索值的线索。\n\n*示例：密谋 1a——“荒野探险”（Expedition into the Wild）带有能力：“`[行动]`：**探索**。抽取探索牌库顶的一张卡牌。如果该卡牌是一个连接地点，将其放置入场，并移动到该地点。”厄休拉·唐斯（Ursula Downs）位于探险营地（Expedition Camp），希望找到一个新地点前往。她花费第 1 个行动进行探索，抽取探索牌库顶的卡牌，抽到“曲折小道”（Circuitous Trail）。由于曲折小道并未与探险营地相连，她将其放到探索牌库旁，再抽取下一张牌；这次她抽到“补给短缺”（Low on Supplies）诡计卡，于是照常结算该卡并放入遭遇弃牌堆。此次探索失败，她必须把先前放到一旁的曲折小道洗回探索牌库。厄休拉决定花费第 2 个行动再探索一次；这次她抽到“荆棘之路”（Path of Thorns），它与探险营地相连，探索成功！荆棘之路放置入场并放上等于其线索值的线索，厄休拉立即从探险营地移动到荆棘之路。*",
+      "season2_notes": "注意：《重返失落的时代》（Return to the Forgotten Age）修改了探索牌库的默认构筑机制（初始通常不再预先混入基础诡计卡，改为在探索失败/特定条件下才向探索牌库洗入遭遇牌），实际游玩时请以对应版本剧本指南为准。",
+      "related_keywords": [
+        "explore",
+        "activate",
+        "move"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "keyword-tips"
+      ]
+    },
+    {
+      "order": 111,
+      "id": "Farthest_From_All_Investigators",
+      "slug": "farthest-from-all-investigators",
+      "level": 2,
+      "section": "glossary",
+      "letter": "F",
+      "parent_section": "Glossary",
+      "title_en": "\"Farthest from all investigators\" (added in FAQ, section 'Card Ability Interpretation', point 2.16, updated FAQ v2.5)",
+      "title_zh": "“离所有调查员最远”（FAQ 新增第 2.16 条，v2.5 更新）",
+      "summary_zh": "判定离所有调查员最远的地点时，比较每个合法地点到“距离其最近的那名调查员”的步数，取最大值。",
+      "body_md_zh": "部分卡牌效果指示调查员将某张卡牌放置在“离所有调查员最远的地点（farthest from all investigators）”。判定方式为：在所有合法地点中，先计算每个地点到**离它最近的那名调查员**的最短移动步数（按连接数计），然后取该最短距离**最大**的那个地点。若出现平局，按通则由调查员队长决定。\n\n*示例：地点 A 距离调查员 A 有 5 步连接，距离调查员 B 有 1 步连接（最近调查员距离为 1）。地点 B 距离调查员 A 有 3 步连接，距离调查员 B 有 4 步连接（最近调查员距离为 3）。因此，地点 B 才是离所有调查员最远的地点，因为它到最近调查员的距离大于地点 A（即便地点 A 离调查员 A 本身更远）。*",
+      "season2_notes": "FAQ v2.5 更新明确了“离所有调查员最远”的计算基准为最大化“到最近调查员的距离”。",
+      "related_keywords": [
+        "spawn",
+        "move"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq-2.5"
+      ]
+    },
+    {
+      "order": 112,
+      "id": "Fast",
+      "slug": "fast",
+      "level": 2,
+      "section": "glossary",
+      "letter": "F",
+      "parent_section": "Glossary",
+      "title_en": "Fast",
+      "title_zh": "快速（Fast）",
+      "summary_zh": "带有快速关键词的卡牌打出时不花费行动、不使用打出行动，且不会引发借机攻击。",
+      "body_md_zh": "**快速（Fast）** 是一项关键词能力。带有快速关键词的卡牌打出时**不花费行动**，也不使用“打出（Play）”行动。\n\n- **快速事件卡**可以在其打出指示所指定的任意时刻从手牌打出：\n  - 若指示指明在某个时机点“当……时 / 在……之后（when/after）”，则视该时机点为打出该卡的触发条件，按相应反应窗口打出。\n  - 若指示指明一段持续时间或时间段（例如“只能在你回合期间”），则可在该时间段内的任意**玩家窗口**打出。\n  - 若同时指明了“当/之后”时机点与时间段，则可在该时间段内每次满足该触发条件时打出。\n- **快速支援卡**可由调查员在自己回合期间的任意**玩家窗口**打出。\n- 由于快速卡牌打出时不花费行动，因此它们**不会触发{{RULE:Attack_of_Opportunity|借机攻击}}**。",
+      "season2_notes": "",
+      "related_keywords": [
+        "fast"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 113,
+      "id": "Fight_Action",
+      "slug": "fight-action",
+      "level": 2,
+      "section": "glossary",
+      "letter": "F",
+      "parent_section": "Glossary",
+      "title_en": "Fight Action",
+      "title_zh": "战斗 / 攻击行动（Fight Action）",
+      "summary_zh": "以战力对抗同地点敌人的攻击值；成功造成 1 点（或修正后）伤害，攻击他人交战的敌人失败则伤害改击中该队友。",
+      "body_md_zh": "“战斗 / 攻击（Fight）”是调查员在调查阶段轮到自己回合时可以执行的一项基本行动。\n\n要攻击位于自己地点的敌人，调查员以 `[战力]` 进行一次{{RULE:Skill_Tests|技能检定}}来对该敌人结算攻击，难度等于该敌人的攻击值（fight value）。\n\n- 如果检定成功，攻击命中，并对被攻击敌人造成伤害。一次攻击的基础默认伤害为 **1**；某些武器、法术或特殊攻击效果会修正此伤害数值（结算发生在步骤 7，参见{{RULE:ST_7_Apply_skill_test_results|ST.7 应用技能检定结果}}）。\n- 如果检定失败，不对被攻击敌人造成伤害。但若调查员攻击的是**与另一名单一调查员交战**的敌人并检定失败，本次攻击的伤害将改为**造成给与该敌人交战的那位调查员**。（注：对于**庞大**敌人，因其不能放入威胁区且攻击不误伤队友，参见{{RULE:Massive|庞大}}。）\n- 调查员可以攻击位于自己地点的任意敌人（除未交战的**冷漠**敌人外），包括：与自己交战的敌人、同地点未交战的敌人，或同地点与其他调查员交战的敌人。",
+      "season2_notes": "",
+      "related_keywords": [
+        "fight",
+        "retaliate",
+        "massive",
+        "aloof"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 114,
+      "id": "Flavor_Text",
+      "slug": "flavor-text",
+      "level": 2,
+      "section": "glossary",
+      "letter": "F",
+      "parent_section": "Glossary",
+      "title_en": "Flavor Text",
+      "title_zh": "背景风味文本（Flavor Text）",
+      "summary_zh": "为卡牌提供剧情与氛围烘托的斜体描述文字，不与任何游戏规则交互。",
+      "body_md_zh": "**风味文本（Flavor text）** 是为卡牌和/或其能力提供主题背景烘托的附加文字（通常以斜体印刷）。风味文本**不以任何方式与游戏规则产生交互**。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 115,
+      "id": "Flood_Tokens",
+      "slug": "flood-tokens",
+      "level": 2,
+      "section": "glossary",
+      "letter": "F",
+      "parent_section": "Glossary",
+      "title_en": "Flood Tokens (added in The Innsmouth Conspiracy)",
+      "title_zh": "淹没标记（《印斯茅斯暗潮》新增）",
+      "summary_zh": "用双面淹没标记记录地点处于未淹没、部分淹没或完全淹没三级水位；等级本身无自带效果，但影响相关卡牌结算。",
+      "body_md_zh": "在《印斯茅斯暗潮》（The Innsmouth Conspiracy）战役期间，冒险卡牌效果会使地点发生淹水。每个地点均处于三种不同**淹没等级（flood levels）**之一：**未淹没（unflooded）**、**部分淹没（partially flooded）** 或 **完全淹没（fully flooded）**。地点的淹没等级使用该豪华扩展附带的双面淹没标记进行追踪。\n\n**地点的淹没等级本身没有任何自带游戏效果**；但是，部分卡牌效果在你位于“已淹没（flooded）”地点——尤其是“完全淹没”地点——时会发生变化或变得更危险。\n\n- 没有淹没标记的地点处于**未淹没**状态。\n- 若地点变为**部分淹没**，在其上放置 1 枚淹没标记，将“部分淹没”面朝上以示区分。\n- 若地点变为**完全淹没**，在其上放置 1 枚淹没标记并将“完全淹没”面朝上（若原本已处于部分淹没，则将其淹没标记翻面）。\n- 如果地点的淹没等级**“提升（increased）”**，它从“未淹没”变为“部分淹没”，或从“部分淹没”变为“完全淹没”。完全淹没的地点不能再提升淹没等级。\n- 如果地点的淹没等级**“降低（decreased）”**，它从“完全淹没”变为“部分淹没”，或从“部分淹没”变为“未淹没”；当某地点变为未淹没时，移除其淹没标记。\n- 对于卡牌效果而言，部分淹没的地点和完全淹没的地点均被视为**“已淹没（flooded）”**。\n\n*(FAQ 新增，常见问题解答)* **常见淹没问题：**\n1. **如果调查员在完全淹没地点开始回合，移动进入一个没有淹没标记的未揭示地点，且该地点在“被揭示后”变为已淹没，那么该调查员依然会“挣扎呼吸（struggle for air）”吗？还是这算作进入了一个未淹没地点？**\n   严格来说，该调查员进入的是一个当时尚未淹没的地点，随后它才在揭示后变为已淹没，因此该调查员不会因这次移动而挣扎呼吸。",
+      "season2_notes": "《淹灭之城》（The Drowned City）同样沿用了双面淹没标记机制。",
+      "related_keywords": [
+        "flooded"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "faq"
+      ]
+    },
+    {
+      "order": 116,
+      "id": "For_Each_Or_For_Every",
+      "slug": "for-each-or-for-every",
+      "level": 2,
+      "section": "glossary",
+      "letter": "F",
+      "parent_section": "Glossary",
+      "title_en": "\"For each\" or \"for every\" (added in FAQ, section 'Card Ability Interpretation', point 2.23)",
+      "title_zh": "“每有一个……（For each / for every）”（FAQ 新增，第 2.23 条）",
+      "summary_zh": "可计算并同时结算的“每有一个……”效果合为单一累计效果；有先后依赖或逐次选择的则作为多个独立效果逐一结算。",
+      "body_md_zh": "部分卡牌效果指示调查员针对某特定条件的每一个实例多次执行某项效果（例如“你身上每有一点恐惧……”或“你手牌中每有一张牌……”）。\n\n- 如果此类效果可以事先计算出总值并**同时结算**，则应作为**单一累计效果**来统一结算（并可作为一个整体被取消、忽略或阻止）。\n- 如果此类效果**无法同时结算**（例如包含多个步骤、逐次选择或其他依赖关系），则每个实例均须作为**独立的效果**逐一结算（也必须分别单独取消、忽略或阻止）。\n\n*示例：一张诡计卡指示“你检定失败且每低于难度 1 点，受到 1 点恐惧”。由于你可以先计算出低于难度多少点并同时造成所有恐惧，因此它作为单一一次造成恐惧的效果来结算。*\n*另一张诡计卡指示：“你检定失败且每低于难度 1 点，你必须失去 1 个行动或受到 1 点恐惧。”这张诡计必须作为多个独立效果逐次结算——每低于难度 1 点都需要你重新作出一次选择（失去 1 个行动或受到 1 点恐惧），即便最终选择结果全都是受到恐惧，每次依然作为独立实例分别结算。*",
+      "season2_notes": "由 FAQ 第 2.23 条新增。",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 117,
+      "id": "Forced_Abilities",
+      "slug": "forced-abilities",
+      "level": 2,
+      "section": "glossary",
+      "letter": "F",
+      "parent_section": "Glossary",
+      "title_en": "Forced Abilities",
+      "title_zh": "强制能力（索引）",
+      "summary_zh": "参见“能力：强制能力”条目。",
+      "body_md_zh": "参见{{RULE:Abilities_Forced|能力：强制能力}}。",
+      "season2_notes": "",
+      "related_keywords": [
+        "forced"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 118,
+      "id": "Gains",
+      "slug": "gains",
+      "level": 2,
+      "section": "glossary",
+      "letter": "G",
+      "parent_section": "Glossary",
+      "title_en": "Gains",
+      "title_zh": "获得（Gains）",
+      "summary_zh": "涵盖获得资源、获得额外行动及卡牌获得特征（所获特征不视作卡牌上的“印刷”特征）。",
+      "body_md_zh": "“获得（gains）”一词在游戏中有多种语境用法：\n\n- 如果玩家**获得 1 点或多点资源**，玩家从标记池拿取指定数量的资源并加入自己的资源池。\n- 如果调查员**获得 1 个行动**，该调查员在指定的时间段内获准额外执行 1 个行动。\n- 如果卡牌**获得某项特征**（例如技能图标、特性、关键词或能力文本），该卡牌运作时视同自身拥有该获得的特征。\n- “获得的（gained）”特征**不被视为“印刷（printed）”在该卡牌上**。如果某项能力提及卡牌的“印刷”特征，它不包含该卡后天获得的特征。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 119,
+      "id": "Game",
+      "slug": "game",
+      "level": 2,
+      "section": "glossary",
+      "letter": "G",
+      "parent_section": "Glossary",
+      "title_en": "Game",
+      "title_zh": "一局游戏（Game）",
+      "summary_zh": "“一局游戏”指单场冒险而非整部战役；新一场冒险开始即标志着新一局游戏的开始。",
+      "body_md_zh": "“一局游戏（a 'game'）”是指**单独的一场冒险（single scenario）**，而非整部战役。在战役游玩中，每当开启一场新的冒险，即标志着新一局游戏的开始（故“每局游戏限一次”限制每场冒险均可重新使用）。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 120,
+      "id": "Hand_Size",
+      "slug": "hand-size",
+      "level": 2,
+      "section": "glossary",
+      "letter": "H",
+      "parent_section": "Glossary",
+      "title_en": "Hand Size",
+      "title_zh": "手牌上限",
+      "summary_zh": "默认为 8 张，于整备阶段步骤 4.5 检查并弃掉多余手牌。",
+      "body_md_zh": "每位调查员默认手牌上限为 8 张，并于每轮整备阶段（步骤 4.5）检查手牌数量；参见{{RULE:Upkeep_Phase|IV. 整备阶段}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 121,
+      "id": "Heal",
+      "slug": "heal",
+      "level": 2,
+      "section": "glossary",
+      "letter": "H",
+      "parent_section": "Glossary",
+      "title_en": "Heal",
+      "title_zh": "治愈（Heal）",
+      "summary_zh": "从卡牌上移除指定数量的伤害或恐惧；若当前数量不足，尽量移除全部现有标记。",
+      "body_md_zh": "“治愈（Heal）”是指示从一张卡牌上移除指定数量伤害或指定数量恐惧的指令。\n\n- 如果某张卡牌被指示治愈超过其当前所承受数量的伤害或恐惧，则尽可能多地移除（即移除全部现有的伤害或恐惧）。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 122,
+      "id": "Haunted",
+      "slug": "haunted",
+      "level": 2,
+      "section": "glossary",
+      "letter": "H",
+      "parent_section": "Glossary",
+      "title_en": "Haunted (added in The Circle Undone)",
+      "title_zh": "闹鬼（《万象无终》新增）",
+      "summary_zh": "调查带“闹鬼 – ”能力的地点检定失败时，须结算该地点上的所有闹鬼能力。",
+      "body_md_zh": "**闹鬼（Haunted）** 是部分地点上出现的新型能力。每当调查员在**调查**一个地点时技能检定失败，在应用该次技能检定的所有结果后，该调查员必须结算该地点上的所有“**闹鬼** – ”能力。\n\n- 如果一个地点拥有至少一个“**闹鬼** – ”能力（无论是印刷的还是通过其他方式获得的），则对于其他卡牌效果而言，该地点视作“闹鬼的（haunted）”地点。",
+      "season2_notes": "注意：只有通过“调查”行动或能力在该地点检定失败才会触发闹鬼；在该地点进行的普通智力检定或其他非调查技能检定失败不会触发闹鬼。",
+      "related_keywords": [
+        "haunted",
+        "investigate"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "keyword-tips"
+      ]
+    },
+    {
+      "order": 123,
+      "id": "Health_and_Damage",
+      "slug": "health-and-damage",
+      "level": 2,
+      "section": "glossary",
+      "letter": "H",
+      "parent_section": "Glossary",
+      "title_en": "Health and Damage",
+      "title_zh": "生命值与伤害",
+      "summary_zh": "衡量物理耐久与所受损伤；累积伤害达到生命值即击败目标，剩余生命值为基础值减伤害加减修正。",
+      "body_md_zh": "**生命值（Health）** 代表卡牌的物理承受力；**伤害（Damage）** 追踪卡牌在冒险过程中承受的物理损伤。\n\n- 每当一张卡牌受到伤害时，在该卡牌上放置等同于所受伤害量的伤害标记（参见{{RULE:Dealing_Damage_Horror|造成伤害与恐惧}}）。\n- 如果调查员身上的伤害**等于或大于**其生命值，该调查员被击败，并从本场冒险{{RULE:Elimination|退场}}。\n- 在{{RULE:Campaign_Play|战役模式}}中，因伤害达到生命值而被击败的调查员遭受 1 点肉体创伤；肉体创伤可能导致调查员阵亡（详见{{RULE:Trauma|创伤}}）。\n- 如果敌人身上的伤害等于或大于其生命值，该敌人被击败并置入遭遇弃牌堆（若是弱点则置入拥有者弃牌堆）。\n- 如果带有生命值的支援卡身上的伤害等于或大于其生命值，它被击败并置入其拥有者的弃牌堆。\n- 没有生命值的支援卡**不视作**拥有 0 点生命值，不能获得生命值，也不能被分配伤害。\n- 一张卡牌的“剩余生命值（remaining health）”等于其基础生命值减去其上的伤害标记数，再加上或减去任何生效的生命值修正。\n\n另见：{{RULE:Direct_Damage_Direct_Horror|直接伤害与直接恐惧}}。",
+      "season2_notes": "",
+      "related_keywords": [],
+      "sources": [
+        "arkhamdb",
+        "legacy"
+      ]
+    },
+    {
+      "order": 124,
+      "id": "Hidden",
+      "slug": "hidden",
+      "level": 2,
+      "section": "glossary",
+      "letter": "H",
+      "parent_section": "Glossary",
+      "title_en": "Hidden (added in The Path to Carcosa, updated in The Dream-Eaters)",
+      "title_zh": "隐私 / 隐藏（《卡尔克萨之路》新增，《食梦者》修订）",
+      "summary_zh": "抽到后秘密加入手牌且不得向队友透露；占手牌上限，在手中持续能力生效，除卡面方式外不可弃置。",
+      "body_md_zh": "带有**隐私 / 隐藏（Hidden）**关键词的遭遇卡或弱点卡拥有显现能力，会**秘密地**将该卡牌加入你的手牌。执行此操作时，不得向其他调查员展示该卡牌或其文本。\n\n- **隐藏/隐私诡计卡**在你的手牌中时，视同位于你的**威胁区**：其持续能力生效，且其上的能力可以触发，但**仅限由你触发**。\n- **隐藏/隐私敌人卡**在你的手牌中时，**不视为**与你交战或位于你的威胁区，除非另有说明否则不会攻击；但其持续能力生效，且其上的能力可以触发，但**仅限由你触发**。\n- 隐藏/隐私卡牌计入你的手牌上限，但除了卡牌自身文本所述方式之外，不能通过任何方式离开你的手牌（被弃置时置入对应弃牌堆；弱点则置入玩家弃牌堆）。\n\n为了获得最佳游戏体验，鼓励玩家保持“角色扮演”状态，不要向队友口头透露手牌中隐藏/隐私卡牌的具体信息。",
+      "season2_notes": "中文版译名历史消歧：《卡尔克萨之路》（03xxx）及《食梦者》（06xxx）卡牌文本普遍将该关键词译作**“隐私”**，而《食梦者》规则书亦作**“隐藏”**、《卡尔克萨之路》指南中曾作“隐匿”。请务必与《幻梦追凶》地点的 **掩藏（Veiled）** 及《猩红钥匙》敌人的 **隐匿 X（Concealed X）** 区分开来。",
+      "related_keywords": [
+        "hidden",
+        "revelation",
+        "peril"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "keyword-tips"
+      ]
+    },
+    {
+      "order": 125,
+      "id": "Hidden_Cards_in_Hand_When_Eliminated",
+      "slug": "hidden-cards-in-hand-when-eliminated",
+      "level": 3,
+      "section": "glossary",
+      "letter": null,
+      "parent_section": "Hidden (added in The Path to Carcosa, updated in The Dream-Eaters)",
+      "title_en": "Hidden Cards in Hand When Eliminated (added in FAQ, section 'Game Play', point 1.22)",
+      "title_zh": "退场时手牌中的隐藏/隐私卡牌（FAQ 新增，第 1.22 条）",
+      "summary_zh": "调查员退场时，其手牌中带有隐藏/隐私关键词的遭遇卡置入遭遇弃牌堆，而非移出游戏。",
+      "body_md_zh": "当一名调查员退场（eliminated）时，其手牌中每张带有**隐藏 / 隐私（hidden）**关键词的遭遇卡，应置入**遭遇弃牌堆**，处理方式与调查员威胁区中的遭遇卡相同（而不是随玩家手牌移出游戏）。",
+      "season2_notes": "由 FAQ 第 1.22 条新增。",
+      "related_keywords": [
+        "hidden"
+      ],
+      "sources": [
+        "arkhamdb",
+        "faq"
+      ]
+    },
+    {
+      "order": 126,
+      "id": "Hunter",
+      "slug": "hunter",
+      "level": 2,
+      "section": "glossary",
+      "letter": "H",
+      "parent_section": "Glossary",
+      "title_en": "Hunter",
+      "title_zh": "猎手（Hunter）",
+      "summary_zh": "敌军阶段步骤 3.2 时，每个重整且未交战的猎手敌人沿最短路径向最近调查员移动 1 步；等距时参考猎物或由队长决定。",
+      "body_md_zh": "**猎手（Hunter）** 是一项关键词能力。\n\n在敌军阶段中（{{RULE:3_2_Hunter_enemies_move|框架步骤 3.2}}），每个处于**重整且未交战**状态且带有猎手关键词的敌人，沿最短路径朝最近的调查员移动至 1 个连接地点。已经与 1 名或多名调查员处于同一地点的敌人不会移动。\n\n- 如果有多名与该敌人距离相等的“最近调查员”，该敌人朝最符合其{{RULE:Prey|猎物}}指令的那位调查员移动；如果无人符合，或该敌人没有猎物指令，则由**调查员队长**选择一名调查员作为该敌人的移动目标。\n- 如果猎手敌人本应朝某地点移动，但该移动被某项卡牌能力阻挡，则该敌人**不移动**。\n\n另见：{{RULE:Prey|猎物}}。",
+      "season2_notes": "第二季基础游戏（Core 2026）与《鲜血之子》（Children of Blood）中猎手关键词沿用不变，并与新关键词**掠食（Predator）**（敌军阶段猎手移动后、敌人攻击前，未交战且重整的掠食敌人对同地点攻击值低于自己的非精英敌人造成 1 点伤害）及**逃逸（Elusive）**配合出现。",
+      "related_keywords": [
+        "hunter",
+        "prey",
+        "patrol",
+        "predator"
+      ],
+      "sources": [
+        "arkhamdb",
+        "legacy",
+        "keyword-tips",
+        "chapter2"
+      ]
+    }
+  ]
+}
