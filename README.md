@@ -3,6 +3,8 @@
 **ArkhamLibrary** 是一套完全离线、零第三方依赖的《诡秘镇魂曲 / 魔镇奇谈：卡牌版》（*Arkham Horror: The Card Game*）官方资料库，整合了中文（含简繁/第二季）官方卡牌、调查员档案、关键词百科、ArkhamDB 规则参考（含 FAQ v2.5 与第二季补充）以及全部 10 版官方禁限表。
 
 > **收录边界声明**：本库**仅收录官方正式卡牌与官方规则资料**，**不包含**任何自制/同人（Homebrew）内容，**不包含**预设玩家牌组（Decklists）。**遭遇与剧本卡牌在 CLI、Web 界面及 Markdown 百科中默认开启剧透保护**。
+>
+> **协议与版权声明**：本项目的程序源码与工具脚本以 [MIT License](LICENSE) 开源；《诡镇奇谈：卡牌版》相关卡图、立绘、符号图标及官方卡牌/规则内容的版权均归原版权方（Fantasy Flight Games / Asmodee）及各插画、美术原作者所有，详见文末「开源协议与版权声明」。
 
 ---
 
@@ -196,3 +198,19 @@ python -X utf8 tools/build_web_bundle.py
 # 3. 运行 8 项独立自动化验收门禁（完整性、死链、HTML 清洗、关键词审计、规则、CLI、Web、卡图）
 python -X utf8 tools/verify_library.py
 ```
+
+---
+
+## 八、开源协议与版权声明 (License & Copyright)
+
+### 1. 开源代码本体（MIT License）
+
+本仓库中的原创程序代码与工程内容（包括但不限于 `web/` 离线图鉴与卡组工坊前端、`tools/` 数据构建/校验/CLI/本地服务脚本及项目文档框架）均依据 [MIT License](LICENSE) 开源（Copyright © 2026 YingWuJUn），允许自由使用、复制、修改与再分发（须保留原始版权声明与许可声明）。
+
+### 2. 图片资源与第三方内容版权（归属原作者 / 原版权方）
+
+- 《诡镇奇谈：卡牌版》（*Arkham Horror: The Card Game*）的全部**卡牌插画、调查员立绘、技能与游戏符号图标、卡牌名称与效果文本、官方规则参考（Rules Reference / FAQ）及禁限表**，其完整著作权、美术版权与商标权均归原版权方 **Fantasy Flight Games (FFG)**、**Asmodee** 及各自**插画师 / 美术原作者**所有；所涉 ArkhamDB 及中文社区整理与译文内容之权益同样归属各自原作者。
+- **上述 [MIT License](LICENSE) 仅适用于本项目开源代码本体，不涵盖、亦不授权任何受版权保护的图片资源、美术素材、图标与官方游戏文本内容。**
+- 本仓库已通过 `.gitignore` 排除大体积官方卡图资源目录（`assets/cards/`、`assets/portraits/`、`assets/portraits-wide/`）。若用户自行从客户端解包，或通过配套本地图包 / 外部图床加载卡图资源，相关图片仅供个人学习、桌面辅助查阅与非商业同好交流使用，严禁用于任何商业用途。如有版权或署名问题需要调整或撤除，请联系仓库维护者及时处理。
+
+> *Notice: The source code of this project is licensed under the MIT License. All card artwork, portraits, game icons, card texts, rules, and trademarks of Arkham Horror: The Card Game are the property of Fantasy Flight Games / Asmodee and their respective original artists and authors. Provided solely for non-commercial personal fan reference.*

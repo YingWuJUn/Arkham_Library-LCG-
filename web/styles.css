@@ -1708,6 +1708,11 @@ input:focus, select:focus {
   color: var(--ink-dim);
   border-top: 1px solid rgba(200, 162, 83, 0.12);
 }
+.site-footer .footer-legal {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
 
 /* Responsive */
 @media (max-width: 960px) {
