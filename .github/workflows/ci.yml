@@ -2,19 +2,27 @@ name: CI
 
 # Pull requests and pushes to main: run the tests and build every platform's app.
 # Publishing a GitHub Release: do the same, then attach the apps to that release.
+# Manual run with a tag: rebuild that tag and (re)attach the apps to its existing release,
+# for when a publish run could not finish (for example no macOS runner was available).
 on:
   pull_request:
   push:
     branches: [main]
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag of an existing release to rebuild and attach the apps to (e.g. v1.0.0)"
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'release' }}
+  group: ci-${{ github.event_name }}-${{ inputs.tag || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -22,6 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag }}
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -47,6 +57,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag }}
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -103,12 +115,17 @@ jobs:
             label: Windows
             artifact: app-windows
             files: dist/desktop/*.exe
-          - os: macos-latest
+          # Intel runners: the arm64 macOS pool is often out of capacity, and a job that
+          # gets no runner within 15 minutes is cancelled. Both dmgs (arm64 and x64) are
+          # still built here; the launch test runs the x64 app.
+          - os: macos-15-intel
             label: macOS
             artifact: app-macos
             files: dist/desktop/*.dmg
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag }}
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -135,6 +152,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag }}
       - name: Install XcodeGen
         run: command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
       - name: Build simulator app and unsigned ipa
@@ -157,36 +176,52 @@ jobs:
 
   publish:
     name: Attach apps to the release
-    if: github.event_name == 'release'
+    # Runs even when a platform job did not finish, so one missing runner does not hold back
+    # the other platforms' apps. It then fails if anything is missing, which keeps the run
+    # red; "Re-run failed jobs" later builds the rest and uploads again.
+    if: ${{ always() && (github.event_name == 'release' || github.event_name == 'workflow_dispatch') && needs.test.result == 'success' }}
     needs: [test, android, desktop, ios]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag }}
       - uses: actions/download-artifact@v6
         with:
           pattern: app-*
           path: release-assets
           merge-multiple: true
       - name: Upload to the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
         run: |
+          mkdir -p release-assets
           ls -lh release-assets
-          gh release upload "$TAG" release-assets/* --clobber --repo "$GITHUB_REPOSITORY"
+          if [ -n "$(ls -A release-assets)" ]; then
+            gh release upload "$TAG" release-assets/* --clobber --repo "$GITHUB_REPOSITORY"
+          fi
       # Notes live in the repo (.github/release-notes/<tag>.md) and are only used when the
       # person publishing the release left the description empty.
       - name: Fill in empty release notes
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
-          RELEASE_BODY: ${{ github.event.release.body }}
         run: |
           NOTES=".github/release-notes/$TAG.md"
-          if [ -z "$RELEASE_BODY" ] && [ -f "$NOTES" ]; then
+          BODY="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)"
+          if [ -z "$BODY" ] && [ -f "$NOTES" ]; then
             gh release edit "$TAG" --notes-file "$NOTES" --repo "$GITHUB_REPOSITORY"
           else
             echo "Release notes left as written."
+          fi
+      - name: Fail if a platform is missing
+        env:
+          ANDROID: ${{ needs.android.result }}
+          DESKTOP: ${{ needs.desktop.result }}
+          IOS: ${{ needs.ios.result }}
+        run: |
+          echo "android=$ANDROID desktop=$DESKTOP ios=$IOS"
+          if [ "$ANDROID" != "success" ] || [ "$DESKTOP" != "success" ] || [ "$IOS" != "success" ]; then
+            echo "::error::Not every platform was built; the release is missing some apps. Re-run the failed jobs."
+            exit 1
           fi
