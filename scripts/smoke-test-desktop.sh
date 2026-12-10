@@ -25,14 +25,16 @@ export ARKHAM_SMOKE_RESULT="$ROOT_DIR/$RESULT"
 export ARKHAM_SMOKE_TEST=1
 export ARKHAM_SMOKE_SCREENSHOT="$ROOT_DIR/dist/smoke/desktop.png"
 
-EXTRA=()
-RUN=()
+# No empty arrays here: macOS ships bash 3.2, where expanding one under `set -u` is an error.
 if [ "$(uname -s)" = "Linux" ]; then
-  EXTRA=(--no-sandbox)
-  if [ -z "${DISPLAY:-}" ] && command -v xvfb-run >/dev/null 2>&1; then RUN=(xvfb-run -a); fi
+  if [ -z "${DISPLAY:-}" ] && command -v xvfb-run >/dev/null 2>&1; then
+    xvfb-run -a "$APP" --no-sandbox > "$LOG" 2>&1
+  else
+    "$APP" --no-sandbox > "$LOG" 2>&1
+  fi
+else
+  "$APP" > "$LOG" 2>&1
 fi
-
-"${RUN[@]}" "$APP" "${EXTRA[@]}" > "$LOG" 2>&1
 CODE=$?
 tail -n 30 "$LOG"
 [ -f "$RESULT" ] && cat "$RESULT"
