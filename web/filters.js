@@ -238,19 +238,99 @@
     return card._slotTags;
   }
 
+  function matchesSingleSlot(tags, slotToken) {
+    if (!slotToken) return true;
+    return tags.includes(slotToken);
+  }
+
   function matchesSlot(card, slotFilter) {
     if (!slotFilter) return true;
-    const tags = parseSlotTags(card);
-    return tags.includes(slotFilter);
+    if (Array.isArray(slotFilter)) {
+      const active = slotFilter.filter(Boolean);
+      if (!active.length) return true;
+      const tags = parseSlotTags(card);
+      return active.some((s) => matchesSingleSlot(tags, s));
+    }
+    return matchesSingleSlot(parseSlotTags(card), slotFilter);
+  }
+
+  function matchesSingleCost(card, costToken) {
+    if (!costToken) return true;
+    const cost = card ? card.cost : undefined;
+    if (costToken === "X") return cost === -2;
+    if (costToken === "none") return cost === undefined || cost === null;
+    if (costToken === "4+") return typeof cost === "number" && cost >= 4;
+    return typeof cost === "number" && cost === Number(costToken);
   }
 
   function matchesCost(card, costFilter) {
     if (!costFilter) return true;
-    const cost = card ? card.cost : undefined;
-    if (costFilter === "X") return cost === -2;
-    if (costFilter === "none") return cost === undefined || cost === null;
-    if (costFilter === "4+") return typeof cost === "number" && cost >= 4;
-    return typeof cost === "number" && cost === Number(costFilter);
+    if (Array.isArray(costFilter)) {
+      const active = costFilter.filter(Boolean);
+      if (!active.length) return true;
+      return active.some((c) => matchesSingleCost(card, c));
+    }
+    return matchesSingleCost(card, costFilter);
+  }
+
+  function matchesSingleXp(effXp, xpToken) {
+    if (!xpToken) return true;
+    if (xpToken === "none") return effXp === undefined || effXp === null;
+    if (xpToken === "1-5") return typeof effXp === "number" && effXp >= 1 && effXp <= 5;
+    return effXp === Number(xpToken);
+  }
+
+  function matchesXp(card, xpFilter, effectiveXp) {
+    const effXp = arguments.length >= 3 ? effectiveXp : (card ? card.xp : undefined);
+    if (!xpFilter) return true;
+    if (Array.isArray(xpFilter)) {
+      const active = xpFilter.filter(Boolean);
+      if (!active.length) return true;
+      return active.some((x) => matchesSingleXp(effXp, x));
+    }
+    return matchesSingleXp(effXp, xpFilter);
+  }
+
+  function matchesSingleFaction(card, factionToken) {
+    if (!factionToken) return true;
+    if (!card) return false;
+    if (factionToken === "__dual__") return Boolean(card.faction2_code);
+    return (
+      card.faction_code === factionToken ||
+      card.faction2_code === factionToken ||
+      card.faction3_code === factionToken
+    );
+  }
+
+  function matchesFactions(card, factionFilter) {
+    if (!factionFilter) return true;
+    if (Array.isArray(factionFilter)) {
+      const active = factionFilter.filter(Boolean);
+      if (!active.length) return true;
+      return active.some((f) => matchesSingleFaction(card, f));
+    }
+    return matchesSingleFaction(card, factionFilter);
+  }
+
+  function matchesKeywords(card, keywordFilter) {
+    if (!keywordFilter) return true;
+    const allKw = (card && card._allKw) || [];
+    if (Array.isArray(keywordFilter)) {
+      const active = keywordFilter.filter(Boolean);
+      if (!active.length) return true;
+      return active.some((k) => allKw.includes(k));
+    }
+    return allKw.includes(keywordFilter);
+  }
+
+  function matchesCodeList(codeValue, selectedFilter) {
+    if (!selectedFilter) return true;
+    if (Array.isArray(selectedFilter)) {
+      const active = selectedFilter.filter(Boolean);
+      if (!active.length) return true;
+      return active.includes(codeValue);
+    }
+    return codeValue === selectedFilter;
   }
 
   function isWeaknessCard(card) {
@@ -260,6 +340,102 @@
           card.subtype_code === "weakness" ||
           card.subtype_code === "basicweakness")
     );
+  }
+
+  function isCurseOrWeaknessCard(card) {
+    return isWeaknessCard(card);
+  }
+
+  function buildExclusiveCodeSet(cards) {
+    const set = new Set();
+    for (const c of cards || []) {
+      if (!c || c.type_code !== "investigator") continue;
+      const reqCards = c.deck_requirements && c.deck_requirements.card;
+      if (reqCards && typeof reqCards === "object") {
+        for (const [k, v] of Object.entries(reqCards)) {
+          if (k) set.add(String(k));
+          if (v && typeof v === "object") {
+            for (const subCode of Object.keys(v)) {
+              if (subCode) set.add(String(subCode));
+            }
+          }
+        }
+      }
+    }
+    return set;
+  }
+
+  const LINKED_EXCLUSIVE_CODE_RE = /^(?:0801[1-4]b|03009b|06015[ab]|10005b|90052b)$/i;
+
+  function isExclusiveCard(card, exclusiveCodeSet) {
+    if (!card || card.type_code === "investigator") return false;
+    const restInv = card.restrictions && card.restrictions.investigator;
+    if (restInv && typeof restInv === "object" && Object.keys(restInv).length > 0) {
+      return true;
+    }
+    const code = String(card.code || "");
+    if (exclusiveCodeSet && exclusiveCodeSet.has(code)) return true;
+    if (card.duplicate_of_code && exclusiveCodeSet && exclusiveCodeSet.has(String(card.duplicate_of_code))) {
+      return true;
+    }
+    if (card.alternate_of_code && exclusiveCodeSet && exclusiveCodeSet.has(String(card.alternate_of_code))) {
+      return true;
+    }
+    if (LINKED_EXCLUSIVE_CODE_RE.test(code)) return true;
+    return false;
+  }
+
+  function getLatestDedupGroupKey(card, getEffectiveXp) {
+    if (!card || card.is_encounter) return null;
+    const normName = String(card.real_name || card.name || "").trim().toLowerCase();
+    if (!normName) return null;
+    const normSub = String(card.real_subname || card.subname || "").trim().toLowerCase();
+    const xpVal = getEffectiveXp ? getEffectiveXp(card) : card.xp;
+    const xpKey = typeof xpVal === "number" ? String(xpVal) : "none";
+    const factionsKey = [card.faction_code || "", card.faction2_code || "", card.faction3_code || ""].join(",");
+    const isPar = card.cycle_code === "parallel" ? "par" : "std";
+    const alphaSuffix = /^\d+[a-z]$/i.test(String(card.code || ""))
+      ? String(card.code).slice(-1).toLowerCase()
+      : "";
+    return `${normName}||${normSub}||${xpKey}||${factionsKey}||${card.type_code || ""}||${isPar}||${alphaSuffix}`;
+  }
+
+  function isNewerCardPrinting(candidate, incumbent, packByCode) {
+    const candPromo = candidate.cycle_code === "promotional" || candidate._origCycleCode === "promotional" ? 1 : 0;
+    const incPromo = incumbent.cycle_code === "promotional" || incumbent._origCycleCode === "promotional" ? 1 : 0;
+    if (candPromo !== incPromo) return candPromo < incPromo;
+
+    const pCand = packByCode && candidate.pack_code ? packByCode.get(candidate.pack_code) : null;
+    const pInc = packByCode && incumbent.pack_code ? packByCode.get(incumbent.pack_code) : null;
+    const dCand = String((pCand && pCand.date_release) || "");
+    const dInc = String((pInc && pInc.date_release) || "");
+    if (dCand !== dInc) return dCand > dInc;
+
+    const cCand = String(candidate.code || "").padStart(8, "0");
+    const cInc = String(incumbent.code || "").padStart(8, "0");
+    return cCand > cInc;
+  }
+
+  function deduplicateLatestCards(cards, opts) {
+    if (!Array.isArray(cards) || cards.length <= 1) return Array.isArray(cards) ? cards.slice() : [];
+    const packByCode = opts && opts.packByCode ? opts.packByCode : null;
+    const getEffectiveXp = opts && opts.getEffectiveXp ? opts.getEffectiveXp : null;
+    const winnerByKey = new Map();
+
+    for (const card of cards) {
+      const key = getLatestDedupGroupKey(card, getEffectiveXp);
+      if (!key) continue;
+      const prev = winnerByKey.get(key);
+      if (!prev || isNewerCardPrinting(card, prev, packByCode)) {
+        winnerByKey.set(key, card);
+      }
+    }
+
+    return cards.filter((card) => {
+      const key = getLatestDedupGroupKey(card, getEffectiveXp);
+      if (!key) return true;
+      return winnerByKey.get(key) === card;
+    });
   }
 
   function compareCards(a, b, sortMode, ctx) {
@@ -320,6 +496,85 @@
     return String(a.code).localeCompare(String(b.code));
   }
 
+  function normalizeTabooSigText(str) {
+    return String(str || "").replace(/\s+/g, " ").trim();
+  }
+
+  function groupTabooEntries(entries, cardByCode) {
+    if (!Array.isArray(entries) || !entries.length) return [];
+    const lookup = (code) => {
+      if (!cardByCode) return null;
+      if (typeof cardByCode.get === "function") return cardByCode.get(code) || null;
+      return cardByCode[code] || null;
+    };
+
+    const groupsMap = new Map();
+    for (const entry of entries) {
+      if (!entry || !entry.code) continue;
+      const base = lookup(entry.code) || entry;
+      const normName = String(base.real_name || base.name || entry.real_name || entry.name || entry.code)
+        .trim()
+        .toLowerCase();
+      const normSub = String(base.real_subname || base.subname || entry.subname || "")
+        .trim()
+        .toLowerCase();
+      const factionsKey = [
+        base.faction_code || entry.faction_code || "",
+        base.faction2_code || "",
+        base.faction3_code || ""
+      ].join(",");
+      const typeKey = String(base.type_code || entry.type_code || "");
+      const xpKey = typeof base.xp === "number" ? String(base.xp) : "none";
+      const limitKey = entry.deck_limit !== undefined && entry.deck_limit !== null ? String(entry.deck_limit) : "";
+      const tabooXpKey = typeof entry.taboo_xp === "number" ? String(entry.taboo_xp) : "";
+      const excKey = entry.exceptional ? "1" : "";
+      const changeKey = normalizeTabooSigText(entry.taboo_text_change || entry.real_taboo_text_change || "");
+      const bodyKey = normalizeTabooSigText(entry.text_md_tpl || entry.text || "");
+
+      const groupKey = [
+        normName,
+        normSub,
+        factionsKey,
+        typeKey,
+        xpKey,
+        limitKey,
+        tabooXpKey,
+        excKey,
+        changeKey,
+        bodyKey
+      ].join("||");
+
+      let grp = groupsMap.get(groupKey);
+      if (!grp) {
+        grp = [];
+        groupsMap.set(groupKey, grp);
+      }
+      grp.push(entry);
+    }
+
+    const result = [];
+    for (const grpEntries of groupsMap.values()) {
+      const sorted = grpEntries.slice().sort((a, b) =>
+        String(a.code).padStart(8, "0").localeCompare(String(b.code).padStart(8, "0"))
+      );
+      const primary =
+        sorted.find((e) => {
+          const c = lookup(e.code);
+          return Boolean(c && c.img);
+        }) || sorted[0];
+      const codes = [];
+      for (const e of sorted) {
+        if (!codes.includes(e.code)) codes.push(e.code);
+      }
+      result.push({
+        entry: primary,
+        entries: sorted,
+        codes
+      });
+    }
+    return result;
+  }
+
   const api = {
     SLOT_OPTIONS,
     COST_OPTIONS,
@@ -332,8 +587,17 @@
     parseSlotTags,
     matchesSlot,
     matchesCost,
+    matchesXp,
+    matchesFactions,
+    matchesKeywords,
+    matchesCodeList,
     isWeaknessCard,
-    compareCards
+    isCurseOrWeaknessCard,
+    buildExclusiveCodeSet,
+    isExclusiveCard,
+    deduplicateLatestCards,
+    compareCards,
+    groupTabooEntries
   };
 
   root.ArkhamFilters = api;

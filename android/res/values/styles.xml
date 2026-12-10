@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/arkham_obsidian</item>
+        <item name="android:colorPrimary">@color/arkham_obsidian</item>
+        <item name="android:colorPrimaryDark">@color/arkham_obsidian</item>
+        <item name="android:colorAccent">@color/arkham_brass</item>
+        <item name="android:statusBarColor">@color/arkham_obsidian</item>
+        <item name="android:navigationBarColor">@color/arkham_obsidian</item>
+    </style>
+
+    <color name="arkham_obsidian">#FF0B1014</color>
+    <color name="arkham_brass">#FFC8A253</color>
+</resources>

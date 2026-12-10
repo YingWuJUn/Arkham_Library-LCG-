@@ -140,17 +140,24 @@
     activeTab: "decks",
     spoilers: false,
 
-    // Cards tab state
+    // Cards tab state (multi-select arrays)
     cardSearch: "",
-    cardFaction: "",
-    cardCycle: "",
-    cardPack: "",
+    cardFactions: [],
+    cardCycles: [],
+    cardPacks: [],
+    cardEncounters: [],
     cardHideReturn: false,
-    cardType: "",
-    cardXp: "",
-    cardSlot: "",
-    cardCost: "",
-    cardKeyword: "",
+    cardOnlyLatest: false,
+    cardHideCurse: false,
+    cardHideExclusive: false,
+    cardTypes: [],
+    cardXps: [],
+    cardSlots: [],
+    cardCosts: [],
+    cardKeywords: [],
+    openMsKey: "",
+    msSearchByKey: {},
+    cardsAdvOpen: false,
     cardTraitsInclude: [],
     cardTraitsExclude: [],
     cardTraitsMode: "AND",
@@ -198,12 +205,20 @@
 
     // Modal & Drawer state
     modalCode: "",
+    modalOrigInvCode: "",
     modalLang: "zh",
     modalSide: "front",
     modalTabooVersion: "off",
     modalListCodes: [],
     flippedGallery: new Set(),
-    drawerSlug: ""
+    drawerSlug: "",
+
+    // Global Quick Search Command Palette state
+    globalSearchOpen: false,
+    globalSearchQuery: "",
+    globalSearchActiveIdx: 0,
+    globalSearchItems: [],
+    suppressHashSync: false
   };
 
   const store = {
@@ -231,7 +246,8 @@
     tabooHistoryByCode: new Map(),
     coreInvestigators: [],
     allInvestigators: [],
-    invSignatures: new Map()
+    invSignatures: new Map(),
+    exclusiveCardCodes: new Set()
   };
 
   // ========================================================================
@@ -338,13 +354,20 @@
     return `<strong class="card-self-ref">[${escapeHtml(raw)}]</strong>`;
   }
 
+  const MD_CACHE_MAX = 1600;
+  const mdRenderCache = new Map();
+
   /**
    * Render card/rule Markdown text safely into HTML with interactive
    * {{KW:slug|display}} pills, {{RULE:id|label}} links, and [icon] badges.
    */
   function renderRichMarkdown(rawText, options = {}) {
     if (!rawText) return "";
-    let text = String(rawText).replace(/\r\n/g, "\n");
+    const strText = String(rawText);
+    const cacheKey = `${options.isEnglish ? 1 : 0}:${options.timingChart ? 1 : 0}:${strText}`;
+    const cached = mdRenderCache.get(cacheKey);
+    if (cached !== undefined) return cached;
+    let text = strText.replace(/\r\n/g, "\n");
 
     // Protect interactive tokens before escaping/formatting
     const tokens = [];
@@ -512,6 +535,11 @@
     for (let pass = 0; pass < 2; pass++) {
       finalHtml = finalHtml.replace(/\u0000T(\d+)T\u0000/g, (_, idx) => tokens[Number(idx)] || "");
     }
+    if (mdRenderCache.size >= MD_CACHE_MAX) {
+      const oldestKey = mdRenderCache.keys().next().value;
+      if (oldestKey !== undefined) mdRenderCache.delete(oldestKey);
+    }
+    mdRenderCache.set(cacheKey, finalHtml);
     return finalHtml;
   }
 
@@ -806,6 +834,10 @@
       }
     }
 
+    store.exclusiveCardCodes = window.ArkhamFilters
+      ? window.ArkhamFilters.buildExclusiveCodeSet(store.cards)
+      : new Set();
+
     // Default active taboo version to latest (2.5) if present
     if (store.tabooVersions.length) {
       state.tabooVersion = store.tabooVersions[0].name;
@@ -816,53 +848,352 @@
   // Filter Dropdown Population & Global Controls
   // ========================================================================
 
-  function populateFilterControls() {
-    const meta = store.data.meta || {};
-    const statsEl = document.getElementById("header-stats");
-    if (statsEl) {
-      statsEl.textContent =
-        `${(meta.card_count || store.cards.length).toLocaleString()} 张官方卡牌 ` +
-        `(${meta.player_count || "?"} 玩家 + ${meta.encounter_count || "?"} 遭遇) · ` +
-        `${store.keywords.length} 个关键词 · ${store.rules.length} 条规则 · ` +
-        `${store.tabooVersions.length} 版禁限表`;
-    }
+  const XP_MULTI_OPTIONS = [
+    { value: "0", label: "0 XP (基础)", shortLabel: "0 XP" },
+    { value: "1", label: "1 XP", shortLabel: "1 XP" },
+    { value: "2", label: "2 XP", shortLabel: "2 XP" },
+    { value: "3", label: "3 XP", shortLabel: "3 XP" },
+    { value: "4", label: "4 XP", shortLabel: "4 XP" },
+    { value: "5", label: "5 XP", shortLabel: "5 XP" },
+    { value: "1-5", label: "1-5 XP (升级卡)", shortLabel: "1-5 XP" },
+    { value: "none", label: "无经验值标记", shortLabel: "无XP" }
+  ];
 
-    // Cycles
-    const cycleSelect = document.getElementById("filter-cycle");
-    const sortedCycles = [...store.cycles].sort((a, b) => (a.position || 999) - (b.position || 999));
-    for (const cyc of sortedCycles) {
-      const opt = document.createElement("option");
-      opt.value = cyc.code;
-      opt.textContent = `${cyc.name || cyc.real_name} (${cyc.real_name || cyc.code})`;
-      cycleSelect.appendChild(opt);
-    }
+  function getAvailablePacksForCycles(cycleCodes) {
+    const hasCycles = Array.isArray(cycleCodes) && cycleCodes.length > 0;
+    return store.packs
+      .filter((p) => !hasCycles || cycleCodes.includes(p.cycle_code))
+      .filter((p) => !(state.cardHideReturn && p._isReturn))
+      .sort((a, b) => (a.date_release || "").localeCompare(b.date_release || ""));
+  }
 
-    populatePackSelect("");
-
-    // Types
-    const typeSelect = document.getElementById("filter-type");
-    for (const [code, label] of Object.entries(TYPE_META)) {
-      const opt = document.createElement("option");
-      opt.value = code;
-      opt.textContent = label;
-      typeSelect.appendChild(opt);
-    }
-
-    // Keywords grouped by category
-    const kwSelect = document.getElementById("filter-keyword");
-    for (const cat of store.kwCategories) {
-      const matching = store.keywords.filter((k) => k.category === cat.id);
-      if (!matching.length) continue;
-      const grp = document.createElement("optgroup");
-      grp.label = `${cat.name_zh} (${cat.name_en})`;
-      for (const kw of matching) {
-        const opt = document.createElement("option");
-        opt.value = kw.slug;
-        opt.textContent = `${kw.name_zh} · ${kw.name_en}`;
-        grp.appendChild(opt);
+  function getAvailableEncountersForSelection(cycleCodes, packCodes) {
+    const hasCycles = Array.isArray(cycleCodes) && cycleCodes.length > 0;
+    const hasPacks = Array.isArray(packCodes) && packCodes.length > 0;
+    let allowedCodes = null;
+    if (hasCycles || hasPacks || state.cardHideReturn) {
+      allowedCodes = new Set();
+      for (const c of store.cards) {
+        if (!c.encounter_code) continue;
+        if (state.cardHideReturn && c._isReturn) continue;
+        if (hasCycles && !cycleCodes.includes(c.cycle_code)) continue;
+        if (hasPacks && !packCodes.includes(c.pack_code)) continue;
+        allowedCodes.add(c.encounter_code);
       }
-      kwSelect.appendChild(grp);
     }
+    return store.encSets
+      .filter((es) => !allowedCodes || allowedCodes.has(es.code))
+      .sort((a, b) =>
+        String(a.name || a.real_name || a.code).localeCompare(String(b.name || b.real_name || b.code), "zh-CN")
+      );
+  }
+
+  const MS_DROPDOWN_SPECS = {
+    cycle: {
+      elId: "ms-cycle",
+      stateProp: "cardCycles",
+      placeholder: "全部循环",
+      ariaLabel: "循环筛选",
+      searchable: true,
+      getOptions: () =>
+        [...store.cycles]
+          .sort((a, b) => (a.position || 999) - (b.position || 999))
+          .map((cyc) => {
+            const zh = cyc.name || cyc.real_name || cyc.code;
+            return {
+              value: cyc.code,
+              label: `${zh} (${cyc.real_name || cyc.code})`,
+              shortLabel: zh
+            };
+          })
+    },
+    pack: {
+      elId: "ms-pack",
+      stateProp: "cardPacks",
+      placeholder: "全部扩充包",
+      ariaLabel: "扩充包筛选",
+      searchable: true,
+      getOptions: () =>
+        getAvailablePacksForCycles(state.cardCycles).map((p) => {
+          const zh = p.name || p.real_name || p.code;
+          return {
+            value: p.code,
+            label: `${zh} (${p.code})`,
+            shortLabel: zh
+          };
+        })
+    },
+    encounter: {
+      elId: "ms-encounter",
+      stateProp: "cardEncounters",
+      placeholder: "全部遭遇组",
+      ariaLabel: "遭遇组筛选",
+      searchable: true,
+      getOptions: () =>
+        getAvailableEncountersForSelection(state.cardCycles, state.cardPacks).map((es) => {
+          const zh = es.name || es.real_name || es.code;
+          const en = es.real_name && es.real_name !== zh ? ` · ${es.real_name}` : "";
+          return {
+            value: es.code,
+            label: zh + en,
+            shortLabel: zh
+          };
+        })
+    },
+    type: {
+      elId: "ms-type",
+      stateProp: "cardTypes",
+      placeholder: "全部类型",
+      ariaLabel: "类型筛选",
+      searchable: false,
+      getOptions: () =>
+        Object.entries(TYPE_META).map(([code, label]) => ({
+          value: code,
+          label,
+          shortLabel: label.split(" ")[0] || label
+        }))
+    },
+    xp: {
+      elId: "ms-xp",
+      stateProp: "cardXps",
+      placeholder: "全部等级",
+      ariaLabel: "经验筛选",
+      searchable: false,
+      getOptions: () => XP_MULTI_OPTIONS
+    },
+    keyword: {
+      elId: "ms-keyword",
+      stateProp: "cardKeywords",
+      placeholder: "全部关键词",
+      ariaLabel: "关键词与标识筛选",
+      searchable: true,
+      getOptions: () => {
+        const list = [];
+        for (const cat of store.kwCategories) {
+          const matching = store.keywords.filter((k) => k.category === cat.id);
+          if (!matching.length) continue;
+          const groupTitle = `${cat.name_zh} (${cat.name_en})`;
+          for (const kw of matching) {
+            list.push({
+              value: kw.slug,
+              label: `${kw.name_zh} · ${kw.name_en}`,
+              shortLabel: kw.name_zh,
+              group: groupTitle
+            });
+          }
+        }
+        return list;
+      }
+    },
+    slot: {
+      elId: "ms-slot",
+      stateProp: "cardSlots",
+      placeholder: "全部槽位",
+      ariaLabel: "槽位筛选",
+      searchable: false,
+      getOptions: () =>
+        (window.ArkhamFilters ? window.ArkhamFilters.SLOT_OPTIONS : [])
+          .filter((o) => Boolean(o.value))
+          .map((o) => ({
+            value: o.value,
+            label: o.label,
+            shortLabel: o.label.split(" ")[0] || o.label
+          }))
+    },
+    cost: {
+      elId: "ms-cost",
+      stateProp: "cardCosts",
+      placeholder: "全部费用",
+      ariaLabel: "费用筛选",
+      searchable: false,
+      getOptions: () =>
+        (window.ArkhamFilters ? window.ArkhamFilters.COST_OPTIONS : [])
+          .filter((o) => Boolean(o.value))
+          .map((o) => ({
+            value: o.value,
+            label: o.label,
+            shortLabel: o.label.split(" ")[0] || o.label
+          }))
+    }
+  };
+
+  function formatMsSummary(spec, options, selected) {
+    if (!selected.length) return spec.placeholder;
+    const byVal = new Map(options.map((o) => [o.value, o.shortLabel || o.label]));
+    const names = selected.map((v) => byVal.get(v) || v);
+    if (names.length <= 2) return names.join("、");
+    return `${names.slice(0, 2).join("、")} 等 ${names.length} 项`;
+  }
+
+  function renderMsOptionsListHtml(msKey) {
+    const spec = MS_DROPDOWN_SPECS[msKey];
+    if (!spec) return "";
+    const options = spec.getOptions();
+    const selectedSet = new Set(state[spec.stateProp] || []);
+    const q = String(state.msSearchByKey[msKey] || "").trim().toLowerCase();
+    const visible = q
+      ? options.filter((o) => o.label.toLowerCase().includes(q) || String(o.value).toLowerCase().includes(q))
+      : options;
+    if (!visible.length) {
+      return '<div class="ms-empty">无匹配选项</div>';
+    }
+    let html = "";
+    let lastGroup = "";
+    for (const opt of visible) {
+      if (opt.group && opt.group !== lastGroup) {
+        lastGroup = opt.group;
+        html += `<div class="ms-group-title">${escapeHtml(opt.group)}</div>`;
+      }
+      const checked = selectedSet.has(opt.value);
+      html += `
+        <label class="ms-option${checked ? " is-checked" : ""}">
+          <input type="checkbox" class="ms-checkbox" data-ms-opt="${escapeAttr(msKey)}" value="${escapeAttr(opt.value)}"${checked ? " checked" : ""}>
+          <span class="ms-opt-text">${escapeHtml(opt.label)}</span>
+        </label>
+      `;
+    }
+    return html;
+  }
+
+  function renderMultiSelectDropdown(msKey) {
+    const spec = MS_DROPDOWN_SPECS[msKey];
+    if (!spec) return;
+    const rootEl = document.getElementById(spec.elId);
+    if (!rootEl) return;
+    const options = spec.getOptions();
+    const validSet = new Set(options.map((o) => o.value));
+    const curSelected = (state[spec.stateProp] || []).filter((v) => validSet.has(v));
+    state[spec.stateProp] = curSelected;
+
+    const isOpen = state.openMsKey === msKey;
+    const summaryText = formatMsSummary(spec, options, curSelected);
+    const searchVal = state.msSearchByKey[msKey] || "";
+
+    let alignRight = false;
+    if (isOpen && typeof rootEl.getBoundingClientRect === "function") {
+      const rect = rootEl.getBoundingClientRect();
+      const gridEl = rootEl.closest(".filters-grid");
+      const rightBound = gridEl ? gridEl.getBoundingClientRect().right : window.innerWidth - 20;
+      alignRight = rect.width > 0 && rect.left + Math.max(rect.width, 290) > rightBound + 4;
+    }
+
+    rootEl.classList.toggle("is-open", isOpen);
+    rootEl.classList.toggle("is-align-right", alignRight);
+    rootEl.innerHTML = `
+      <button
+        type="button"
+        class="ms-trigger${curSelected.length ? " has-selection" : ""}${isOpen ? " is-open" : ""}"
+        data-ms-toggle="${escapeAttr(msKey)}"
+        aria-haspopup="true"
+        aria-expanded="${isOpen ? "true" : "false"}"
+        aria-label="${escapeAttr(`${spec.ariaLabel}：${summaryText}`)}"
+      >
+        <span class="ms-trigger-text">${escapeHtml(summaryText)}</span>
+        ${curSelected.length ? `<span class="ms-count-badge">${curSelected.length}</span>` : ""}
+        <span class="ms-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="ms-panel" ${isOpen ? "" : "hidden"}>
+        <div class="ms-panel-head">
+          <span class="ms-panel-status">${curSelected.length ? `已选 ${curSelected.length} 项` : "可多选"}</span>
+          <button type="button" class="ms-clear-btn" data-ms-clear="${escapeAttr(msKey)}" ${curSelected.length ? "" : "disabled"}>清空</button>
+        </div>
+        ${
+          spec.searchable
+            ? `<div class="ms-search-wrap">
+                 <input type="search" class="ms-search-input" data-ms-search="${escapeAttr(msKey)}" value="${escapeAttr(searchVal)}" placeholder="搜索选项…" aria-label="筛选${escapeAttr(spec.ariaLabel)}选项" autocomplete="off">
+               </div>`
+            : ""
+        }
+        <div class="ms-list" role="group" aria-label="${escapeAttr(spec.ariaLabel)}">
+          ${renderMsOptionsListHtml(msKey)}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAllMultiSelectDropdowns() {
+    for (const msKey of Object.keys(MS_DROPDOWN_SPECS)) {
+      renderMultiSelectDropdown(msKey);
+    }
+  }
+
+  function updateMsTriggerInPlace(msKey) {
+    const spec = MS_DROPDOWN_SPECS[msKey];
+    const rootEl = spec ? document.getElementById(spec.elId) : null;
+    if (!spec || !rootEl) return;
+    const options = spec.getOptions();
+    const curSelected = state[spec.stateProp] || [];
+    const summaryText = formatMsSummary(spec, options, curSelected);
+    const triggerBtn = rootEl.querySelector(".ms-trigger");
+    if (triggerBtn) {
+      triggerBtn.classList.toggle("has-selection", curSelected.length > 0);
+      triggerBtn.setAttribute("aria-label", `${spec.ariaLabel}：${summaryText}`);
+      const txtEl = triggerBtn.querySelector(".ms-trigger-text");
+      if (txtEl) txtEl.textContent = summaryText;
+      let badgeEl = triggerBtn.querySelector(".ms-count-badge");
+      if (curSelected.length > 0) {
+        if (!badgeEl) {
+          badgeEl = document.createElement("span");
+          badgeEl.className = "ms-count-badge";
+          triggerBtn.insertBefore(badgeEl, triggerBtn.querySelector(".ms-chevron"));
+        }
+        badgeEl.textContent = String(curSelected.length);
+      } else if (badgeEl) {
+        badgeEl.remove();
+      }
+    }
+    const statusEl = rootEl.querySelector(".ms-panel-status");
+    if (statusEl) {
+      statusEl.textContent = curSelected.length ? `已选 ${curSelected.length} 项` : "可多选";
+    }
+    const clearBtn = rootEl.querySelector(".ms-clear-btn");
+    if (clearBtn) {
+      clearBtn.disabled = curSelected.length === 0;
+    }
+  }
+
+  function closeOpenMultiSelect() {
+    if (!state.openMsKey) return false;
+    const prevKey = state.openMsKey;
+    state.openMsKey = "";
+    renderMultiSelectDropdown(prevKey);
+    return true;
+  }
+
+  function syncFactionPillsUI() {
+    const active = state.cardFactions;
+    document.querySelectorAll("#card-faction-pills .faction-pill").forEach((b) => {
+      const f = b.dataset.faction || "";
+      const isOn = f === "" ? active.length === 0 : active.includes(f);
+      b.classList.toggle("is-active", isOn);
+      b.setAttribute("aria-pressed", isOn ? "true" : "false");
+    });
+  }
+
+  function countCardsAdvancedFilters() {
+    let cnt = state.cardTraitsInclude.length + state.cardTraitsExclude.length;
+    for (const k of ["willpower", "intellect", "combat", "agility", "wild", "total"]) {
+      if ((Number(state.cardIcons[k]) || 0) > 0) cnt += 1;
+    }
+    if (state.cardIcons.wildCountsAsSkill) cnt += 1;
+    if (state.cardHideReturn) cnt += 1;
+    return cnt;
+  }
+
+  function syncCardsAdvToggleUI() {
+    const box = document.getElementById("cards-advanced-filters");
+    const btn = document.getElementById("cards-adv-toggle-btn");
+    const cnt = countCardsAdvancedFilters();
+    if (box) box.hidden = !state.cardsAdvOpen;
+    if (btn) {
+      btn.setAttribute("aria-expanded", state.cardsAdvOpen ? "true" : "false");
+      btn.classList.toggle("is-active", state.cardsAdvOpen || cnt > 0);
+      btn.textContent = cnt > 0 ? `高级筛选 (${cnt})` : "高级筛选";
+    }
+  }
+
+  function populateFilterControls() {
+    renderAllMultiSelectDropdowns();
 
     // Taboo dropdown in Cards view
     const tabooSelect = document.getElementById("filter-taboo");
@@ -874,20 +1205,8 @@
       tabooSelect.appendChild(opt);
     }
 
-    // Slot, Cost & Trait autocomplete in Cards view
+    // Trait autocomplete in Cards view
     if (window.ArkhamFilters) {
-      const slotSelect = document.getElementById("filter-slot");
-      if (slotSelect) {
-        slotSelect.innerHTML = window.ArkhamFilters.SLOT_OPTIONS.map(
-          (o) => `<option value="${escapeAttr(o.value)}">${escapeHtml(o.label)}</option>`
-        ).join("");
-      }
-      const costSelect = document.getElementById("filter-cost");
-      if (costSelect) {
-        costSelect.innerHTML = window.ArkhamFilters.COST_OPTIONS.map(
-          (o) => `<option value="${escapeAttr(o.value)}">${escapeHtml(o.label)}</option>`
-        ).join("");
-      }
       const traitDatalist = document.getElementById("cards-trait-datalist");
       if (traitDatalist) {
         const traitIdx = window.ArkhamFilters.buildTraitIndex(store.cards);
@@ -897,6 +1216,8 @@
       }
     }
     renderCardsTraitPills();
+    syncFactionPillsUI();
+    syncCardsAdvToggleUI();
 
     // Investigator scope labels
     document.getElementById("inv-scope-core").textContent =
@@ -930,27 +1251,6 @@
 
     // Rules alpha jump bar & TOC
     buildRulesControls();
-  }
-
-  function populatePackSelect(cycleCode) {
-    const packSelect = document.getElementById("filter-pack");
-    const prev = packSelect.value;
-    packSelect.innerHTML = '<option value="">全部扩充包</option>';
-    const packs = store.packs
-      .filter((p) => !cycleCode || p.cycle_code === cycleCode)
-      .filter((p) => !(state.cardHideReturn && p._isReturn))
-      .sort((a, b) => (a.date_release || "").localeCompare(b.date_release || ""));
-    for (const p of packs) {
-      const opt = document.createElement("option");
-      opt.value = p.code;
-      opt.textContent = `${p.name || p.real_name} (${p.code})`;
-      packSelect.appendChild(opt);
-    }
-    if (packs.some((p) => p.code === prev)) {
-      packSelect.value = prev;
-    } else {
-      state.cardPack = "";
-    }
   }
 
   function updateSpoilerUI() {
@@ -992,6 +1292,8 @@
     else if (tabName === "rules") renderRulesView();
     else if (tabName === "taboo") renderTabooView();
     else if (tabName === "decks" && window.ArkhamDeckBuilder) window.ArkhamDeckBuilder.render();
+
+    syncUrlHash();
   }
 
   // ========================================================================
@@ -1010,11 +1312,17 @@
   }
 
   function matchesXpFilter(card, xpFilter, tabooEntry) {
-    if (!xpFilter) return true;
     const effXp = getEffectiveXp(card, tabooEntry);
-    if (xpFilter === "none") return effXp === undefined || effXp === null;
-    if (xpFilter === "1-5") return typeof effXp === "number" && effXp >= 1 && effXp <= 5;
-    return effXp === Number(xpFilter);
+    if (window.ArkhamFilters && window.ArkhamFilters.matchesXp) {
+      return window.ArkhamFilters.matchesXp(card, xpFilter, effXp);
+    }
+    if (!xpFilter || (Array.isArray(xpFilter) && !xpFilter.length)) return true;
+    const list = Array.isArray(xpFilter) ? xpFilter : [xpFilter];
+    return list.some((tok) => {
+      if (tok === "none") return effXp === undefined || effXp === null;
+      if (tok === "1-5") return typeof effXp === "number" && effXp >= 1 && effXp <= 5;
+      return effXp === Number(tok);
+    });
   }
 
   function getCardUsage(code, investigatorCodeOrNull) {
@@ -1049,32 +1357,32 @@
     const activeTaboo = state.cardTaboo;
     const filters = window.ArkhamFilters;
 
-    const results = store.cards.filter((card) => {
+    let results = store.cards.filter((card) => {
       if (!state.spoilers && card.is_encounter) return false;
       if (state.cardHideReturn && card._isReturn) return false;
-      if (state.cardCycle && card.cycle_code !== state.cardCycle) return false;
-      if (state.cardPack && card.pack_code !== state.cardPack) return false;
-      if (state.cardType && card.type_code !== state.cardType) return false;
-      if (state.cardKeyword && !(card._allKw || []).includes(state.cardKeyword)) return false;
-
-      if (state.cardFaction) {
-        if (state.cardFaction === "__dual__") {
-          if (!card.faction2_code) return false;
-        } else {
-          const matchesFaction =
-            card.faction_code === state.cardFaction ||
-            card.faction2_code === state.cardFaction ||
-            card.faction3_code === state.cardFaction;
-          if (!matchesFaction) return false;
-        }
+      if (filters) {
+        if (state.cardHideCurse && filters.isCurseOrWeaknessCard(card)) return false;
+        if (state.cardHideExclusive && filters.isExclusiveCard(card, store.exclusiveCardCodes)) return false;
+        if (!filters.matchesCodeList(card.cycle_code, state.cardCycles)) return false;
+        if (!filters.matchesCodeList(card.pack_code, state.cardPacks)) return false;
+        if (!filters.matchesCodeList(card.encounter_code, state.cardEncounters)) return false;
+        if (!filters.matchesCodeList(card.type_code, state.cardTypes)) return false;
+        if (!filters.matchesKeywords(card, state.cardKeywords)) return false;
+        if (!filters.matchesFactions(card, state.cardFactions)) return false;
+      } else {
+        if (state.cardCycles.length && !state.cardCycles.includes(card.cycle_code)) return false;
+        if (state.cardPacks.length && !state.cardPacks.includes(card.pack_code)) return false;
+        if (state.cardEncounters.length && !state.cardEncounters.includes(card.encounter_code)) return false;
+        if (state.cardTypes.length && !state.cardTypes.includes(card.type_code)) return false;
+        if (state.cardKeywords.length && !state.cardKeywords.some((k) => (card._allKw || []).includes(k))) return false;
       }
 
       const tabooEntry = getTabooForCard(card.code, activeTaboo);
-      if (!matchesXpFilter(card, state.cardXp, tabooEntry)) return false;
+      if (!matchesXpFilter(card, state.cardXps, tabooEntry)) return false;
 
       if (filters) {
-        if (!filters.matchesSlot(card, state.cardSlot)) return false;
-        if (!filters.matchesCost(card, state.cardCost)) return false;
+        if (!filters.matchesSlot(card, state.cardSlots)) return false;
+        if (!filters.matchesCost(card, state.cardCosts)) return false;
         if (
           !filters.matchesTraits(card, {
             include: state.cardTraitsInclude,
@@ -1106,6 +1414,12 @@
           }
         })
       );
+      if (state.cardOnlyLatest) {
+        results = filters.deduplicateLatestCards(results, {
+          packByCode: store.packByCode,
+          getEffectiveXp: (c) => getEffectiveXp(c, getTabooForCard(c.code, activeTaboo))
+        });
+      }
     } else {
       results.sort((a, b) => String(a.code).localeCompare(String(b.code)));
     }
@@ -1114,18 +1428,38 @@
     return results;
   }
 
+  const SKILL_ICON_META = {
+    willpower: { img: "assets/icons/skill_willpower.svg", label: "意志" },
+    intellect: { img: "assets/icons/skill_intellect.svg", label: "智力" },
+    combat:    { img: "assets/icons/skill_combat.svg",    label: "战力" },
+    agility:   { img: "assets/icons/skill_agility.svg",   label: "敏捷" },
+    wild:      { img: "assets/icons/skill_wild.svg",      label: "狂野" }
+  };
+
+  function renderSkillIconImg(skillKey, extraClass = "is-inline") {
+    const meta = SKILL_ICON_META[skillKey];
+    if (!meta) return "";
+    return `<img class="ah-skill-ico${extraClass ? " " + extraClass : ""}" src="${escapeAttr(assetUrl(meta.img))}" alt="${escapeAttr(meta.label)}" title="${escapeAttr(meta.label)}">`;
+  }
+
   function renderCardStatsSummary(card, tabooEntry) {
     const chips = [];
     if (typeof card.cost === "number") {
-      chips.push(`<span class="stat-chip">费用 ${card.cost}</span>`);
+      chips.push(`<span class="stat-chip">费用 ${card.cost === -2 ? "X" : card.cost}</span>`);
     }
     if (card.slot) {
       chips.push(`<span class="stat-chip">${escapeHtml(card.slot)}</span>`);
     }
     if (card.type_code === "investigator") {
-      chips.push(
-        `<span class="stat-chip">意${card.skill_willpower ?? "-"} 智${card.skill_intellect ?? "-"} 战${card.skill_combat ?? "-"} 敏${card.skill_agility ?? "-"}</span>`
-      );
+      const invSkillsHtml = [
+        ["willpower", card.skill_willpower],
+        ["intellect", card.skill_intellect],
+        ["combat", card.skill_combat],
+        ["agility", card.skill_agility]
+      ]
+        .map(([k, v]) => `<span class="stat-ico-pair">${renderSkillIconImg(k)}${escapeHtml(v ?? "-")}</span>`)
+        .join("");
+      chips.push(`<span class="stat-chip stat-chip-icons">${invSkillsHtml}</span>`);
       chips.push(`<span class="stat-chip">血${card.health ?? "-"} / 脑${card.sanity ?? "-"}</span>`);
     } else if (card.type_code === "enemy" || card.type_code === "enemy_location") {
       const f = `${card.enemy_fight ?? "-"}${card.enemy_fight_per_investigator ? "👤" : ""}`;
@@ -1144,18 +1478,18 @@
     }
 
     // Commit icons
-    const iconStr = [
+    const iconPairsHtml = [
       ["willpower", card.skill_willpower],
       ["intellect", card.skill_intellect],
       ["combat", card.skill_combat],
       ["agility", card.skill_agility],
       ["wild", card.skill_wild]
     ]
-      .filter(([k, v]) => card.type_code !== "investigator" && v > 0)
-      .map(([k, v]) => `${k === "willpower" ? "意" : k === "intellect" ? "智" : k === "combat" ? "战" : k === "agility" ? "敏" : "狂"}×${v}`)
-      .join(" ");
-    if (iconStr) {
-      chips.push(`<span class="stat-chip">${escapeHtml(iconStr)}</span>`);
+      .filter(([, v]) => card.type_code !== "investigator" && v > 0)
+      .map(([k, v]) => `<span class="stat-ico-pair">${renderSkillIconImg(k)}×${escapeHtml(v)}</span>`)
+      .join("");
+    if (iconPairsHtml) {
+      chips.push(`<span class="stat-chip stat-chip-icons">${iconPairsHtml}</span>`);
     }
 
     if (typeof card.victory === "number") {
@@ -1403,25 +1737,26 @@
     if (!state.spoilers) {
       noticeEl.hidden = false;
       noticeEl.className = "spoiler-badge-inline";
-      noticeEl.textContent = `已隐藏 ${hiddenEncCount.toLocaleString()} 张遭遇/剧本剧透卡`;
+      noticeEl.textContent = `已隐藏遭遇卡 (${hiddenEncCount.toLocaleString()})`;
     } else {
       noticeEl.hidden = false;
       noticeEl.className = "spoiler-badge-inline is-warning";
-      noticeEl.textContent = "剧透模式已开启（包含遭遇与剧本卡牌）";
+      noticeEl.textContent = "已开启遭遇剧透";
     }
 
     const container = document.getElementById("cards-container");
     if (!pageItems.length) {
-      const mythosBlocked = !state.spoilers && state.cardFaction === "mythos";
+      const onlyMythosFaction = state.cardFactions.length === 1 && state.cardFactions[0] === "mythos";
+      const mythosBlocked = !state.spoilers && (onlyMythosFaction || state.cardEncounters.length > 0);
+      const selEnc = state.cardEncounters.length === 1 ? store.encSetByCode.get(state.cardEncounters[0]) : null;
       container.innerHTML = mythosBlocked
         ? `
           <div class="empty-state">
-            <p><strong>神话遭遇卡牌当前处于剧透保护状态。</strong></p>
-            <p>点击下方按钮开启【遭遇剧透开关】即可浏览全部 4,064 张剧本与遭遇卡牌。</p>
+            <p><strong>${selEnc ? `遭遇组「${escapeHtml(selEnc.name || selEnc.real_name)}」` : "神话遭遇卡牌"}已受剧透保护隐藏</strong></p>
             <button type="button" class="btn btn-gold" id="inline-enable-spoilers">开启遭遇剧透并查看</button>
           </div>
         `
-        : `<div class="empty-state"><p>未找到匹配卡牌，请尝试放宽关键词或筛选条件。</p></div>`;
+        : `<div class="empty-state"><p>未找到匹配卡牌</p></div>`;
     } else if (state.cardViewMode === "table") {
       container.innerHTML = renderCardTable(pageItems);
     } else if (state.cardViewMode === "gallery") {
@@ -1532,14 +1867,16 @@
       <article class="inv-card ${getFactionClass(inv)}">
         ${bannerHtml}
         <div class="inv-card-head">
-          <div>
-            <h3 class="ah-card-title">
-              ${inv.is_unique ? '<span class="unique-star">✦</span>' : ""}${escapeHtml(inv.name || inv.real_name)}
-            </h3>
+          <div class="inv-title-block">
+            <div class="inv-title-line">
+              <h3 class="ah-card-title">
+                ${inv.is_unique ? '<span class="unique-star">✦</span>' : ""}${escapeHtml(inv.name || inv.real_name)}
+              </h3>
+              <span class="card-code">#${escapeHtml(inv.code)}</span>
+            </div>
             <div class="ah-card-sub">${escapeHtml(inv.real_name || "")}${inv.subname ? ` · ${escapeHtml(inv.subname)}` : ""}</div>
           </div>
-          <div class="ah-card-badges">
-            <span class="card-code">#${escapeHtml(inv.code)}</span>
+          <div class="inv-head-actions">
             <button type="button" class="btn btn-xs" data-open-card="${escapeAttr(inv.code)}">详情</button>
             ${!inv.is_encounter && !inv.encounter_code ? `<button type="button" class="btn btn-xs btn-gold" data-build-inv="${escapeAttr(inv.code)}">用此调查员组牌</button>` : ""}
           </div>
@@ -1553,12 +1890,12 @@
         ${inv.traits ? `<div class="ah-card-traits">${escapeHtml(inv.traits)}</div>` : ""}
 
         <div class="inv-stats-bar">
-          <div class="inv-stat-box"><span class="lbl">意志</span><span class="val">${inv.skill_willpower ?? "-"}</span></div>
-          <div class="inv-stat-box"><span class="lbl">智力</span><span class="val">${inv.skill_intellect ?? "-"}</span></div>
-          <div class="inv-stat-box"><span class="lbl">战力</span><span class="val">${inv.skill_combat ?? "-"}</span></div>
-          <div class="inv-stat-box"><span class="lbl">敏捷</span><span class="val">${inv.skill_agility ?? "-"}</span></div>
-          <div class="inv-stat-box"><span class="lbl">生命</span><span class="val">${inv.health ?? "-"}</span></div>
-          <div class="inv-stat-box"><span class="lbl">神志</span><span class="val">${inv.sanity ?? "-"}</span></div>
+          <div class="inv-stat-box is-skill is-will"><span class="lbl"><img class="inv-stat-ico" src="${escapeAttr(assetUrl("assets/icons/skill_willpower.svg"))}" alt="">意志</span><span class="val">${inv.skill_willpower ?? "-"}</span></div>
+          <div class="inv-stat-box is-skill is-int"><span class="lbl"><img class="inv-stat-ico" src="${escapeAttr(assetUrl("assets/icons/skill_intellect.svg"))}" alt="">智力</span><span class="val">${inv.skill_intellect ?? "-"}</span></div>
+          <div class="inv-stat-box is-skill is-com"><span class="lbl"><img class="inv-stat-ico" src="${escapeAttr(assetUrl("assets/icons/skill_combat.svg"))}" alt="">战力</span><span class="val">${inv.skill_combat ?? "-"}</span></div>
+          <div class="inv-stat-box is-skill is-agi"><span class="lbl"><img class="inv-stat-ico" src="${escapeAttr(assetUrl("assets/icons/skill_agility.svg"))}" alt="">敏捷</span><span class="val">${inv.skill_agility ?? "-"}</span></div>
+          <div class="inv-stat-box is-vital is-health"><span class="lbl">♥ 生命</span><span class="val">${inv.health ?? "-"}</span></div>
+          <div class="inv-stat-box is-vital is-sanity"><span class="lbl">◈ 神志</span><span class="val">${inv.sanity ?? "-"}</span></div>
         </div>
 
         <div class="inv-section-box">
@@ -1575,7 +1912,7 @@
             : ""
         }
 
-        <div class="inv-section-box">
+        <div class="inv-section-box is-sig-box">
           <h4>专属支援与专属弱点</h4>
           <div class="sig-chips">${sigChipsHtml}</div>
         </div>
@@ -1653,8 +1990,34 @@
           ? `<div class="kw-aliases">${kw.aliases_zh.map((a) => `<span class="alias-chip">${escapeHtml(a)}</span>`).join("")}</div>`
           : "";
 
+        const isHighlighted = state.kwHighlightSlug === kw.slug;
+        const hasNotes = Boolean(kw.season2_notes || kw.pitfalls_zh);
+        const notesHitQuery =
+          Boolean(q) &&
+          [kw.season2_notes, kw.pitfalls_zh].filter(Boolean).join(" ").toLowerCase().includes(q);
+        const notesSummaryTitle =
+          kw.season2_notes && kw.pitfalls_zh
+            ? "FAQ 说明与常见误区"
+            : kw.season2_notes
+              ? "第二季 / FAQ 说明"
+              : "结算提示与常见误区";
+        const notesCount = (kw.season2_notes ? 1 : 0) + (kw.pitfalls_zh ? 1 : 0);
+
+        const notesFoldHtml = hasNotes
+          ? `<details class="kw-fold"${notesHitQuery || isHighlighted ? " open" : ""}>
+               <summary class="kw-fold-summary">
+                 <span class="kw-fold-title">${notesSummaryTitle}</span>
+                 <span class="kw-fold-meta">${notesCount} 项补充</span>
+               </summary>
+               <div class="kw-fold-body">
+                 ${kw.season2_notes ? `<div class="kw-callout is-s2"><strong>第二季 / FAQ 说明：</strong>${renderRichMarkdown(kw.season2_notes)}</div>` : ""}
+                 ${kw.pitfalls_zh ? `<div class="kw-callout is-pitfall"><strong>结算提示与常见误区：</strong>${renderRichMarkdown(kw.pitfalls_zh)}</div>` : ""}
+               </div>
+             </details>`
+          : "";
+
         return `
-          <article class="kw-entry-card${state.kwHighlightSlug === kw.slug ? " is-highlighted" : ""}" id="kw-entry-${escapeAttr(kw.slug)}">
+          <article class="kw-entry-card${isHighlighted ? " is-highlighted" : ""}" id="kw-entry-${escapeAttr(kw.slug)}">
             <div class="kw-entry-head">
               <div>
                 <h3>${escapeHtml(kw.name_zh)} <span class="muted-meta">· ${escapeHtml(kw.name_en)}</span></h3>
@@ -1668,9 +2031,6 @@
             ${kw.summary_zh ? `<div class="rule-summary-box">${escapeHtml(kw.summary_zh)}</div>` : ""}
 
             <div class="ah-card-body">${renderRichMarkdown(kw.rules_zh)}</div>
-
-            ${kw.season2_notes ? `<div class="kw-callout is-s2"><strong>第二季 / FAQ 说明：</strong>${renderRichMarkdown(kw.season2_notes)}</div>` : ""}
-            ${kw.pitfalls_zh ? `<div class="kw-callout is-pitfall"><strong>结算提示与常见误区：</strong>${renderRichMarkdown(kw.pitfalls_zh)}</div>` : ""}
 
             ${
               (kw.related_keywords || []).length || (kw.related_rules || []).length
@@ -1687,11 +2047,19 @@
                 : ""
             }
 
-            <div class="inv-section-box">
-              <h4>关联卡牌 (玩家 ${playerCards.length} · 遭遇 ${encCards.length})</h4>
-              ${playerChips ? `<div class="sig-chips" style="margin-bottom:6px;">${playerChips}</div>` : '<div class="muted-meta">暂无玩家卡牌</div>'}
-              ${encSection}
-              ${cards.length ? `<div style="margin-top:8px;"><button type="button" class="btn btn-xs" data-filter-by-kw="${escapeAttr(kw.slug)}">在卡牌图鉴中筛选全部 (${cards.length})</button></div>` : ""}
+            <div class="kw-folds-stack">
+              ${notesFoldHtml}
+              <details class="kw-fold"${isHighlighted ? " open" : ""}>
+                <summary class="kw-fold-summary">
+                  <span class="kw-fold-title">关联卡牌</span>
+                  <span class="kw-fold-meta">玩家 ${playerCards.length} · 遭遇 ${encCards.length}</span>
+                </summary>
+                <div class="kw-fold-body">
+                  ${playerChips ? `<div class="sig-chips" style="margin-bottom:6px;">${playerChips}</div>` : '<div class="muted-meta">暂无玩家卡牌</div>'}
+                  ${encSection}
+                  ${cards.length ? `<div style="margin-top:8px;"><button type="button" class="btn btn-xs" data-filter-by-kw="${escapeAttr(kw.slug)}">在卡牌图鉴中筛选全部 (${cards.length})</button></div>` : ""}
+                </div>
+              </details>
             </div>
           </article>
         `;
@@ -1772,19 +2140,42 @@
       switchTab("rules");
     } else {
       renderRulesView();
+      syncUrlHash();
     }
     document.getElementById("rules-content").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function highlightQueryHtml(rawStr, queryLower) {
+    const text = String(rawStr ?? "");
+    if (!queryLower) return escapeHtml(text);
+    const escapedQuery = queryLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`(${escapedQuery})`, "ig");
+    return text
+      .split(re)
+      .map((part, idx) => (idx % 2 === 1 ? `<mark class="search-hl">${escapeHtml(part)}</mark>` : escapeHtml(part)))
+      .join("");
   }
 
   function renderRulesView() {
     const backBtn = document.getElementById("rule-history-back");
     backBtn.disabled = state.ruleHistory.length === 0;
 
-    // Highlight active TOC item
+    // Highlight active TOC item and gently keep it visible inside the TOC scroll container
+    let activeTocBtn = null;
     document.querySelectorAll(".toc-item").forEach((btn) => {
       const active = btn.dataset.ruleSlug === state.activeRuleId || btn.dataset.ruleId === state.activeRuleId;
       btn.classList.toggle("is-active", active);
+      if (active) activeTocBtn = btn;
     });
+    const tocEl = document.getElementById("rules-toc");
+    if (activeTocBtn && tocEl) {
+      const btnTop = activeTocBtn.offsetTop - tocEl.offsetTop;
+      const viewTop = tocEl.scrollTop;
+      const viewBottom = viewTop + tocEl.clientHeight;
+      if (btnTop < viewTop + 24 || btnTop + activeTocBtn.offsetHeight > viewBottom - 24) {
+        tocEl.scrollTop = Math.max(0, btnTop - tocEl.clientHeight / 2 + activeTocBtn.offsetHeight / 2);
+      }
+    }
 
     const contentEl = document.getElementById("rules-content");
     const q = state.rulesSearch.trim().toLowerCase();
@@ -1814,15 +2205,19 @@
             .slice(0, 60)
             .map((r) => {
               const key = r.slug || r.id;
+              const rawBody = (r.summary_zh || r.body_md_zh || "").replace(/\{\{[^}]+\}\}/g, "").replace(/\s+/g, " ").trim();
+              const hitPos = rawBody.toLowerCase().indexOf(q);
+              const snippetStart = hitPos > 48 ? hitPos - 36 : 0;
+              const snippet = (snippetStart > 0 ? "…" : "") + rawBody.slice(snippetStart, snippetStart + 145) + (rawBody.length > snippetStart + 145 ? "…" : "");
               return `
                 <div class="rule-hit-card" data-jump-rule="${escapeAttr(key)}">
                   <div class="ah-card-meta-row" style="margin-bottom:4px;">
                     <span class="badge">${escapeHtml(r.section || "")}</span>
                     ${r.letter ? `<span class="badge">${escapeHtml(r.letter)}</span>` : ""}
-                    <span class="muted-meta">${escapeHtml(r.title_en || "")}</span>
+                    <span class="muted-meta">${highlightQueryHtml(r.title_en || "", q)}</span>
                   </div>
-                  <strong>${escapeHtml(r.title_zh || r.title_en)}</strong>
-                  <div class="muted-meta" style="margin-top:4px;">${escapeHtml((r.summary_zh || r.body_md_zh || "").replace(/\{\{[^}]+\}\}/g, "").slice(0, 140))}…</div>
+                  <strong>${highlightQueryHtml(r.title_zh || r.title_en, q)}</strong>
+                  <div class="muted-meta" style="margin-top:4px;">${highlightQueryHtml(snippet, q)}</div>
                 </div>
               `;
             })
@@ -1881,6 +2276,7 @@
          </div>`
       : "";
 
+    contentEl.classList.toggle("is-wide-entry", Boolean(isTimingEntry));
     contentEl.innerHTML = `
       <div class="rule-article-head">
         <div class="rule-breadcrumb">
@@ -1888,12 +2284,15 @@
           ${active.parent_section ? ` › ${escapeHtml(active.parent_section)}` : ""}
         </div>
         <h2>${escapeHtml(active.title_zh || active.title_en)}</h2>
-        <p class="rule-en-title">${escapeHtml(active.title_en || "")} · <code>#${escapeHtml(active.id)}</code></p>
+        <div class="rule-en-row">
+          <p class="rule-en-title">${escapeHtml(active.title_en || "")}</p>
+          <button type="button" class="rule-copy-link-btn" data-copy-rule-link="${escapeAttr(activeKey)}" title="复制此规则条目的直达链接">复制链接</button>
+        </div>
       </div>
 
       ${active.summary_zh ? `<div class="rule-summary-box">${escapeHtml(active.summary_zh)}</div>` : ""}
 
-      <div class="rule-body-md">${renderRichMarkdown(active.body_md_zh, { timingChart: isTimingEntry })}</div>
+      <div class="rule-body-md">${renderRichMarkdown(active.body_md_tpl || active.body_md_zh, { timingChart: isTimingEntry })}</div>
 
       ${
         active.season2_notes
@@ -1930,14 +2329,20 @@
       btn.classList.toggle("is-active", btn.dataset.ver === ver);
     });
 
-    const filtered = entries.filter((entry) => {
+    const allGroups =
+      window.ArkhamFilters && window.ArkhamFilters.groupTabooEntries
+        ? window.ArkhamFilters.groupTabooEntries(entries, store.cardByCode)
+        : entries.map((e) => ({ entry: e, entries: [e], codes: [e.code] }));
+
+    const filtered = allGroups.filter((grp) => {
+      const entry = grp.entry;
       const base = store.cardByCode.get(entry.code) || entry;
       const kind = classifyTabooEntry(entry);
       if (kindFilter && kind !== kindFilter) return false;
       if (factionFilter && (base.faction_code || entry.faction_code) !== factionFilter) return false;
       if (q) {
         const hay = [
-          entry.code,
+          ...grp.codes,
           base.name,
           base.real_name,
           entry.taboo_text_change,
@@ -1953,8 +2358,10 @@
       return true;
     });
 
+    const reprintNote =
+      entries.length > allGroups.length ? `（含重印编号共 ${entries.length} 项）` : "";
     document.getElementById("taboo-summary").textContent =
-      `v${ver} 共收录 ${entries.length} 项改动 · 当前显示 ${filtered.length} 项`;
+      `v${ver} 共收录 ${allGroups.length} 张卡牌${reprintNote} · 当前显示 ${filtered.length} 张`;
 
     const container = document.getElementById("taboo-container");
     if (!filtered.length) {
@@ -1963,7 +2370,8 @@
     }
 
     container.innerHTML = filtered
-      .map((entry) => {
+      .map((grp) => {
+        const entry = grp.entry;
         const base = store.cardByCode.get(entry.code) || entry;
         const kind = classifyTabooEntry(entry);
         const baseXp = base.xp;
@@ -1985,6 +2393,16 @@
         const alteredText = entry.text_md_tpl || entry.text || "";
         const tabooTitle = base.name || entry.name || base.real_name || entry.code;
 
+        const codesHtml =
+          grp.codes.length > 1
+            ? `<span class="taboo-codes-wrap">${grp.codes
+                .map(
+                  (c) =>
+                    `<button type="button" class="card-code taboo-code-btn" data-taboo-open-code="${escapeAttr(c)}" data-taboo-open-ver="${escapeAttr(ver)}" title="查看 #${escapeAttr(c)} 印刷版详情">#${escapeHtml(c)}</button>`
+                )
+                .join("")}</span>`
+            : `<span class="card-code">#${escapeHtml(entry.code)}</span>`;
+
         return `
           <article class="taboo-card ${getFactionClass(base)}" data-taboo-code="${escapeAttr(entry.code)}" data-taboo-ver="${escapeAttr(ver)}">
             <div class="taboo-card-top">
@@ -1998,7 +2416,7 @@
                     <div class="ah-card-sub">${escapeHtml(base.real_name || entry.real_name || "")}</div>
                   </div>
                   <div class="ah-card-badges">
-                    <span class="card-code">#${escapeHtml(entry.code)}</span>
+                    ${codesHtml}
                     ${deltaPill}
                   </div>
                 </div>
@@ -2006,6 +2424,7 @@
                 <div class="ah-card-meta-row">
                   <span class="badge badge-faction">${escapeHtml(getFactionLabel(base))}</span>
                   <span class="badge">${escapeHtml(TYPE_META[base.type_code]?.split(" ")[0] || base.type_code || "")}</span>
+                  ${grp.codes.length > 1 ? `<span class="muted-meta">合并 ${grp.codes.length} 个重印编号</span>` : ""}
                 </div>
               </div>
             </div>
@@ -2026,12 +2445,43 @@
   // Card Detail Modal
   // ========================================================================
 
+  function getInvestigatorParallelPair(card) {
+    if (!card || card.type_code !== "investigator") return null;
+    const isPar = card.cycle_code === "parallel" && Boolean(card.alternate_of_code);
+    const baseCode = isPar ? card.alternate_of_code : (card.duplicate_of_code || card.code);
+    const parallelCard = store.allInvestigators.find(
+      (c) => c.cycle_code === "parallel" && c.alternate_of_code === baseCode
+    );
+    if (!parallelCard) return null;
+    let origCard = !isPar ? card : null;
+    if (!origCard && state.modalOrigInvCode) {
+      const hinted = store.cardByCode.get(state.modalOrigInvCode);
+      if (hinted && (hinted.code === baseCode || hinted.duplicate_of_code === baseCode)) {
+        origCard = hinted;
+      }
+    }
+    if (!origCard) {
+      origCard = store.cardByCode.get(baseCode) || card;
+    }
+    return {
+      baseCode,
+      origCard,
+      parallelCard,
+      isParallelCurrent: card.code === parallelCard.code
+    };
+  }
+
   function openCardModal(code, opts = {}) {
     const card = store.cardByCode.get(code);
     if (!card) return;
 
     state.modalCode = code;
-    state.modalSide = "front";
+    if (card.type_code === "investigator" && !(card.cycle_code === "parallel" && card.alternate_of_code)) {
+      state.modalOrigInvCode = card.code;
+    } else if (card.type_code !== "investigator") {
+      state.modalOrigInvCode = "";
+    }
+    state.modalSide = opts.preserveSide ? state.modalSide : "front";
     if (opts.tabooVersion) {
       state.modalTabooVersion = opts.tabooVersion;
     } else if (state.activeTab === "cards") {
@@ -2060,6 +2510,7 @@
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
     renderCardModal();
+    syncUrlHash();
   }
 
   function closeCardModal() {
@@ -2067,6 +2518,7 @@
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
     state.modalCode = "";
+    syncUrlHash();
   }
 
   function getRelatedUpgradeCards(card) {
@@ -2129,7 +2581,15 @@
     const custZh = (activeTaboo && activeTaboo.customization_text_md_tpl) || card.customization_text_md_tpl || card.real_customization_text || "";
     const custEn = (activeTaboo && activeTaboo.real_customization_text) || card.real_customization_text || "";
 
-    const renderDualBlock = (title, zhStr, enStr) => {
+    const parallelPair = getInvestigatorParallelPair(card);
+    const parallelSwitchHtml = parallelPair
+      ? `<div class="modal-parallel-switch" role="group" aria-label="切换原版或平行版调查员">
+           <button type="button" class="seg-btn btn-xs${!parallelPair.isParallelCurrent ? " is-active" : ""}" data-modal-inv-variant="${escapeAttr(parallelPair.origCard.code)}"${!parallelPair.isParallelCurrent ? ' aria-pressed="true"' : ' aria-pressed="false"'}>原版</button>
+           <button type="button" class="seg-btn btn-xs${parallelPair.isParallelCurrent ? " is-active" : ""}" data-modal-inv-variant="${escapeAttr(parallelPair.parallelCard.code)}"${parallelPair.isParallelCurrent ? ' aria-pressed="true"' : ' aria-pressed="false"'}>平行版</button>
+         </div>`
+      : "";
+
+    const renderDualBlock = (title, zhStr, enStr, headerExtraHtml = "") => {
       if (!zhStr && !enStr) return "";
       let inner = "";
       if (lang === "zh") inner = renderRichMarkdown(zhStr || enStr);
@@ -2140,7 +2600,10 @@
           ${enStr ? `<hr><div>${renderRichMarkdown(enStr, { isEnglish: true })}</div>` : ""}
         `;
       }
-      return `<div class="modal-text-block"><h4>${escapeHtml(title)}</h4>${inner}</div>`;
+      const headHtml = headerExtraHtml
+        ? `<div class="modal-text-head"><h4>${escapeHtml(title)}</h4>${headerExtraHtml}</div>`
+        : `<h4>${escapeHtml(title)}</h4>`;
+      return `<div class="modal-text-block">${headHtml}${inner}</div>`;
     };
 
     const tabooSection = tabooHist.length
@@ -2168,7 +2631,7 @@
                     ${activeTaboo.taboo_xp != null ? `经验值调整：${activeTaboo.taboo_xp > 0 ? "+" : ""}${activeTaboo.taboo_xp} XP（当前总计 ${effXp} XP）` : ""}
                     ${activeTaboo.deck_limit === 0 ? "本卡牌在该版本禁限表中被禁止使用。" : ""}
                   </div>`
-               : `<div class="muted-meta">选择上方下拉版本即可预览该卡牌在对应禁限表下的改动。</div>`
+               : ""
            }
          </div>`
       : "";
@@ -2228,43 +2691,53 @@
         : `<div class="art-fallback-box modal-art-fallback"><span>暂无卡图</span></div>`;
     }
 
+    const artTipText = `点击卡图查看高清原图${hasBackArt ? " · 按 F 键快速正反翻面" : ""}`;
     const artColHtml = `
       <div class="modal-art-col">
-        ${artControlsHtml}
+        <div class="modal-art-head-bar">
+          ${artControlsHtml}
+          <span class="ah-tip-icon is-bottom" tabindex="0" role="note" data-tip="${escapeAttr(artTipText)}" aria-label="${escapeAttr(artTipText)}">!</span>
+        </div>
         <div class="modal-art-stage${card.img_land ? " is-landscape" : ""}">
           ${artStageHtml}
         </div>
-        <div class="modal-art-hint">点击卡图放大原图${hasBackArt ? " · 按 F 键快速翻面" : ""}</div>
       </div>
     `;
 
     const body = document.getElementById("card-modal-body");
     const isPlayerNonInv = !card.is_encounter && card.type_code !== "investigator";
     const usage = isPlayerNonInv ? getCardUsage(card.code, null) : null;
-    const usageSection = isPlayerNonInv
-      ? usage
-        ? `<div class="modal-usage-box">
-             <div class="ah-card-meta-row" style="justify-content:space-between;">
-               <strong>本地卡组使用率（去重 ${usage.global.totalLineages} 条构筑路线）</strong>
-               <span class="badge badge-usage">${(usage.rate * 100).toFixed(1)}% (${usage.usedCount}/${usage.denomCount} 可用牌组)</span>
-             </div>
-             <div class="muted-meta" style="margin-top:4px;">
-               全局占比：${(usage.global.globalRate * 100).toFixed(1)}% · 平均带入：${usage.avgCopies > 0 ? usage.avgCopies.toFixed(2) : "0"} 张/副
-               ${
-                 usage.global.topInvestigators.length
-                   ? ` · 常用调查员：${usage.global.topInvestigators
-                       .slice(0, 4)
-                       .map((t) => {
-                         const ic = store.cardByCode.get(t.invCode);
-                         return `${escapeHtml(ic ? ic.name : t.invCode)} (${t.count}/${t.invLineages})`;
-                       })
-                       .join("、")}`
-                   : ""
-               }
-             </div>
-           </div>`
-        : `<div class="modal-usage-box muted-meta">尚无本地牌组记录，可在「牌组工坊」新建或导入牌组后查看此卡使用率。</div>`
-      : "";
+    let inlineUsageHtml = "";
+    if (isPlayerNonInv) {
+      if (usage) {
+        const topInvStr = usage.global.topInvestigators.length
+          ? ` · 常用调查员：${usage.global.topInvestigators
+              .slice(0, 4)
+              .map((t) => {
+                const ic = store.cardByCode.get(t.invCode);
+                return `${ic ? ic.name : t.invCode} (${t.count}/${t.invLineages})`;
+              })
+              .join("、")}`
+          : "";
+        const usageDetailTip = `去重 ${usage.global.totalLineages} 条构筑路线 · 全局占比 ${(usage.global.globalRate * 100).toFixed(1)}% · 平均带入 ${usage.avgCopies > 0 ? usage.avgCopies.toFixed(2) : "0"} 张/副${topInvStr}`;
+        inlineUsageHtml = `
+          <div class="modal-usage-inline">
+            <span class="modal-usage-lbl">本地卡组使用率</span>
+            <span class="badge badge-usage">${(usage.rate * 100).toFixed(1)}% (${usage.usedCount}/${usage.denomCount})</span>
+            <span class="ah-tip-icon is-left" tabindex="0" role="note" data-tip="${escapeAttr(usageDetailTip)}" aria-label="${escapeAttr(usageDetailTip)}">!</span>
+          </div>
+        `;
+      } else {
+        const emptyUsageTip = "尚无本地套牌记录；在卡组工坊新建或导入套牌后自动统计使用率";
+        inlineUsageHtml = `
+          <div class="modal-usage-inline is-empty">
+            <span class="modal-usage-lbl">本地卡组使用率</span>
+            <span class="modal-usage-empty-val">—</span>
+            <span class="ah-tip-icon is-left" tabindex="0" role="note" data-tip="${escapeAttr(emptyUsageTip)}" aria-label="${escapeAttr(emptyUsageTip)}">!</span>
+          </div>
+        `;
+      }
+    }
 
     const extModalSection =
       window.ArkhamLibraryExtensions?.strengthEnabled && window.ArkhamLibraryExtensions.renderModalSection
@@ -2319,7 +2792,10 @@
               ${card.myriad ? '<span class="badge">多重</span>' : ""}
               ${card.exile ? '<span class="badge">放逐</span>' : ""}
             </div>
-            <h2 id="modal-card-title">${card.is_unique ? '<span class="unique-star">✦</span>' : ""}${escapeHtml(cardTitle)}</h2>
+            <div class="modal-title-row">
+              <h2 id="modal-card-title">${card.is_unique ? '<span class="unique-star">✦</span>' : ""}${escapeHtml(cardTitle)}</h2>
+              ${inlineUsageHtml}
+            </div>
             <div class="ah-card-sub">
               ${escapeHtml(card.real_name || "")}${card.subname ? ` · ${escapeHtml(card.subname)}` : ""}${card.real_subname ? ` (${escapeHtml(card.real_subname)})` : ""}
             </div>
@@ -2335,18 +2811,16 @@
           <div class="ah-card-stats">${renderCardStatsSummary(card, activeTaboo)}</div>
 
           ${relatedUpgradesSection}
-          ${usageSection}
           ${extModalSection}
           ${tabooSection}
 
-          ${renderDualBlock("正面规则文本 · Front Text", frontZh, frontEn)}
+          ${renderDualBlock("正面规则文本 · Front Text", frontZh, frontEn, parallelSwitchHtml)}
           ${renderDualBlock(card.back_name ? `背面 · ${card.back_name}` : "背面文本 · Back Text", backZh, backEn)}
           ${renderDualBlock("定制选项 · Customization Options", custZh, custEn)}
           ${backLinkHtml}
           ${kwChipsHtml}
         </div>
-      </div>
-    `;
+      </div>`;
   }
 
   // ========================================================================
@@ -2446,10 +2920,412 @@
   function filterCardsByKeyword(slug) {
     closeKeywordDrawer();
     closeCardModal();
-    state.cardKeyword = slug;
+    closeGlobalSearch();
+    closeOpenMultiSelect();
+    state.cardKeywords = slug ? [slug] : [];
     state.cardPage = 1;
-    document.getElementById("filter-keyword").value = slug;
+    renderMultiSelectDropdown("keyword");
     switchTab("cards");
+  }
+
+  // ========================================================================
+  // URL Hash Deep-Linking & Global Quick Search (Ctrl+K / ⌘K)
+  // ========================================================================
+
+  const VALID_TABS = new Set(["decks", "cards", "investigators", "keywords", "rules", "taboo"]);
+
+  function syncUrlHash() {
+    if (state.suppressHashSync) return;
+    const params = new URLSearchParams();
+    if (state.activeTab && state.activeTab !== "decks") {
+      params.set("tab", state.activeTab);
+    }
+    if (state.activeTab === "rules" && state.activeRuleId) {
+      params.set("rule", state.activeRuleId);
+    }
+    if (state.modalCode && !document.getElementById("card-modal")?.hidden) {
+      params.set("card", state.modalCode);
+    }
+    const nextHash = params.toString() ? `#${params.toString()}` : "";
+    if (window.location.hash === nextHash) return;
+    try {
+      const base = window.location.pathname + window.location.search;
+      window.history.replaceState(null, "", base + nextHash);
+    } catch {
+      // Ignore security errors under restricted file:// environments
+    }
+  }
+
+  function applyUrlHashState() {
+    const raw = (window.location.hash || "").replace(/^#/, "").trim();
+    if (!raw) return false;
+    const params = new URLSearchParams(raw);
+    const tabParam = params.get("tab");
+    const ruleParam = params.get("rule");
+    const cardParam = params.get("card");
+    const kwParam = params.get("kw");
+
+    state.suppressHashSync = true;
+    try {
+      if (ruleParam) {
+        const entry = resolveRuleEntry(ruleParam);
+        if (entry) {
+          state.activeRuleId = entry.slug || entry.id;
+        }
+      }
+      if (tabParam && VALID_TABS.has(tabParam)) {
+        switchTab(tabParam);
+      } else if (ruleParam) {
+        switchTab("rules");
+      }
+      if (cardParam && store.cardByCode.has(cardParam)) {
+        openCardModal(cardParam);
+      }
+      if (kwParam) {
+        openKeywordDrawer(kwParam);
+      }
+    } finally {
+      state.suppressHashSync = false;
+    }
+    syncUrlHash();
+    return Boolean((tabParam && VALID_TABS.has(tabParam)) || ruleParam);
+  }
+
+  function openGlobalSearch(initialQuery) {
+    const modal = document.getElementById("global-search-modal");
+    const input = document.getElementById("global-search-input");
+    const clearBtn = document.getElementById("global-search-clear");
+    if (!modal || !input) return;
+
+    if (typeof initialQuery === "string") {
+      state.globalSearchQuery = initialQuery;
+      input.value = initialQuery;
+    } else {
+      input.value = state.globalSearchQuery || "";
+    }
+    if (clearBtn) clearBtn.hidden = !input.value;
+
+    state.globalSearchOpen = true;
+    state.globalSearchActiveIdx = 0;
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    renderGlobalSearchResults();
+    setTimeout(() => {
+      input.focus();
+      input.select();
+    }, 10);
+  }
+
+  function closeGlobalSearch() {
+    const modal = document.getElementById("global-search-modal");
+    if (!modal || modal.hidden) return;
+    if (document.activeElement && modal.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+    state.globalSearchOpen = false;
+    modal.hidden = true;
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  function buildGlobalSearchMatches(rawQuery) {
+    const q = String(rawQuery || "").trim().toLowerCase();
+    const cleanCodeQuery = q.replace(/^#/, "");
+    const groups = [];
+
+    if (!q) {
+      // Curated quick-access palette when empty
+      const quickRules = [
+        "Skill_Test_Timing",
+        "Phase_Sequence_Timing",
+        "Attack_of_Opportunity",
+        "Action"
+      ]
+        .map((id) => resolveRuleEntry(id))
+        .filter(Boolean);
+
+      const quickKws = ["fast", "hunter", "aloof", "retaliate", "myriad", "customizable"]
+        .map((slug) => store.kwBySlug.get(slug))
+        .filter(Boolean);
+
+      const quickInvs = store.coreInvestigators.slice(0, 4);
+
+      if (quickRules.length) {
+        groups.push({
+          title: "高频规则 · Quick Rules",
+          items: quickRules.map((r) => ({
+            kind: "rule",
+            id: r.slug || r.id,
+            title: r.title_zh || r.title_en,
+            sub: r.title_en || "",
+            badge: "规则参考",
+            hint: "跳转条文"
+          }))
+        });
+      }
+      if (quickKws.length) {
+        groups.push({
+          title: "常用关键词 · Keywords",
+          items: quickKws.map((kw) => ({
+            kind: "keyword",
+            id: kw.slug,
+            title: kw.name_zh,
+            sub: `${kw.name_en}${kw.summary_zh ? ` · ${kw.summary_zh.slice(0, 44)}` : ""}`,
+            badge: "关键词",
+            hint: "侧边抽屉"
+          }))
+        });
+      }
+      if (quickInvs.length) {
+        groups.push({
+          title: "调查员 · Investigators",
+          items: quickInvs.map((inv) => ({
+            kind: "investigator",
+            id: inv.code,
+            title: inv.name || inv.real_name,
+            sub: `${getFactionLabel(inv)} · #${inv.code}${inv.subname ? ` · ${inv.subname}` : ""}`,
+            badge: getFactionLabel(inv),
+            factionClass: getFactionClass(inv),
+            canBuild: !inv.is_encounter && !inv.encounter_code,
+            hint: "查看卡图"
+          }))
+        });
+      }
+      return groups;
+    }
+
+    const SYNONYM_MAP = {
+      "闪避": ["闪避", "躲避"],
+      "躲避": ["躲避", "闪避"],
+      "理智": ["理智", "神志", "恐惧"],
+      "神智": ["神智", "神志", "恐惧"],
+      "血量": ["血量", "生命", "伤害"],
+      "大败": ["大败", "自动失败"],
+      "触手": ["触手", "自动失败"],
+      "行动窗口": ["行动窗口", "玩家窗口"]
+    };
+    const terms = q.split(/\s+/).filter(Boolean);
+    const matchesAllTerms = (hay) =>
+      terms.every((t) => {
+        const alts = SYNONYM_MAP[t];
+        return alts ? alts.some((a) => hay.includes(a)) : hay.includes(t);
+      });
+
+    // 1. Keywords (fast table reference via drawer)
+    const kwHits = [];
+    for (const kw of store.keywords) {
+      const zh = String(kw.name_zh || "").toLowerCase();
+      const en = String(kw.name_en || "").toLowerCase();
+      const aliases = (kw.aliases_zh || []).map((a) => String(a).toLowerCase());
+      const hay = [zh, en, ...aliases, kw.slug, kw.summary_zh, kw.rules_zh].filter(Boolean).join(" ").toLowerCase();
+      if (!matchesAllTerms(hay)) continue;
+      let score = 10;
+      if (zh === q || en === q || aliases.includes(q)) score = 100;
+      else if (zh.startsWith(q) || en.startsWith(q)) score = 80;
+      else if (zh.includes(q) || en.includes(q)) score = 60;
+      kwHits.push({ kw, score });
+    }
+    kwHits.sort((a, b) => b.score - a.score);
+    if (kwHits.length) {
+      groups.push({
+        title: `关键词 (${kwHits.length})`,
+        items: kwHits.slice(0, 5).map(({ kw }) => ({
+          kind: "keyword",
+          id: kw.slug,
+          title: kw.name_zh,
+          sub: `${kw.name_en}${kw.summary_zh ? ` · ${kw.summary_zh.slice(0, 56)}` : ""}`,
+          badge: "关键词",
+          hint: "侧边抽屉"
+        }))
+      });
+    }
+
+    // 2. Investigators
+    const invHits = [];
+    for (const inv of store.allInvestigators) {
+      if (!state.spoilers && inv.is_encounter && inv.code !== cleanCodeQuery) continue;
+      if (!matchesAllTerms(inv._search)) continue;
+      const zh = String(inv.name || "").toLowerCase();
+      const en = String(inv.real_name || "").toLowerCase();
+      let score = inv.is_core_investigator ? 20 : 12;
+      if (String(inv.code).toLowerCase() === cleanCodeQuery) score += 100;
+      else if (zh === q || en === q) score += 90;
+      else if (zh.startsWith(q) || en.startsWith(q)) score += 70;
+      else if (zh.includes(q) || en.includes(q)) score += 50;
+      invHits.push({ inv, score });
+    }
+    invHits.sort((a, b) => b.score - a.score);
+    if (invHits.length) {
+      groups.push({
+        title: `调查员 (${invHits.length})`,
+        items: invHits.slice(0, 4).map(({ inv }) => ({
+          kind: "investigator",
+          id: inv.code,
+          title: inv.name || inv.real_name,
+          sub: `${inv.real_name || ""}${inv.subname ? ` · ${inv.subname}` : ""} · 意${inv.skill_willpower ?? "-"} 智${inv.skill_intellect ?? "-"} 战${inv.skill_combat ?? "-"} 敏${inv.skill_agility ?? "-"}`,
+          badge: `${getFactionLabel(inv)} #${inv.code}`,
+          factionClass: getFactionClass(inv),
+          canBuild: !inv.is_encounter && !inv.encounter_code,
+          hint: "查看档案"
+        }))
+      });
+    }
+
+    // 3. Cards (non-investigator, spoiler-safe unless exact code match)
+    const cardHits = [];
+    for (const c of store.cards) {
+      if (c.type_code === "investigator") continue;
+      const isExactCode = String(c.code).toLowerCase() === cleanCodeQuery;
+      if (!state.spoilers && c.is_encounter && !isExactCode) continue;
+      if (!isExactCode && !matchesAllTerms(c._search)) continue;
+      const zh = String(c.name || "").toLowerCase();
+      const en = String(c.real_name || "").toLowerCase();
+      let score = 10;
+      if (isExactCode) score = 120;
+      else if (zh === q || en === q) score = 95;
+      else if (zh.startsWith(q) || en.startsWith(q)) score = 75;
+      else if (zh.includes(q) || en.includes(q)) score = 55;
+      else if (String(c.traits || "").toLowerCase().includes(q)) score = 35;
+      cardHits.push({ card: c, score });
+    }
+    cardHits.sort((a, b) => b.score - a.score || String(a.card.code).localeCompare(String(b.card.code)));
+    if (cardHits.length) {
+      groups.push({
+        title: `卡牌图鉴 (${cardHits.length}${!state.spoilers ? " · 仅玩家卡" : ""})`,
+        items: cardHits.slice(0, 8).map(({ card }) => {
+          const typeShort = TYPE_META[card.type_code]?.split(" ")[0] || card.type_code;
+          const xpStr = typeof card.xp === "number" && card.xp > 0 ? ` (${card.xp} XP)` : "";
+          return {
+            kind: "card",
+            id: card.code,
+            title: `${card.name || card.real_name}${xpStr}`,
+            sub: `${card.real_name || ""} · ${getFactionLabel(card)} · ${typeShort}${card.traits ? ` · ${card.traits}` : ""}`,
+            badge: `#${card.code}`,
+            factionClass: getFactionClass(card),
+            hint: "卡牌详情"
+          };
+        })
+      });
+    }
+
+    // 4. Rules Reference
+    const ruleHits = [];
+    for (const r of store.rules) {
+      const zh = String(r.title_zh || "").toLowerCase();
+      const en = String(r.title_en || "").toLowerCase();
+      const hay = [zh, en, r.summary_zh, r.body_md_zh, r.season2_notes, r.id].filter(Boolean).join(" ").toLowerCase();
+      if (!matchesAllTerms(hay)) continue;
+      let score = 10;
+      if (zh === q || en === q) score = 95;
+      else if (zh.startsWith(q) || en.startsWith(q)) score = 75;
+      else if (zh.includes(q) || en.includes(q)) score = 55;
+      ruleHits.push({ rule: r, score });
+    }
+    ruleHits.sort((a, b) => b.score - a.score);
+    if (ruleHits.length) {
+      groups.push({
+        title: `官方规则参考 (${ruleHits.length})`,
+        items: ruleHits.slice(0, 6).map(({ rule }) => ({
+          kind: "rule",
+          id: rule.slug || rule.id,
+          title: rule.title_zh || rule.title_en,
+          sub: `${rule.title_en || ""}${rule.summary_zh ? ` · ${rule.summary_zh.slice(0, 52)}` : ""}`,
+          badge: rule.section === "appendix" ? "附录" : rule.section === "intro" ? "导论" : `规则 ${rule.letter || ""}`.trim(),
+          hint: "跳转规则"
+        }))
+      });
+    }
+
+    return groups;
+  }
+
+  function renderGlobalSearchResults() {
+    const container = document.getElementById("global-search-results");
+    const countEl = document.getElementById("global-search-count");
+    if (!container) return;
+
+    const q = state.globalSearchQuery.trim();
+    const qLower = q.toLowerCase();
+    const groups = buildGlobalSearchMatches(q);
+    const flatItems = [];
+    for (const g of groups) {
+      for (const item of g.items) flatItems.push(item);
+    }
+    state.globalSearchItems = flatItems;
+
+    if (state.globalSearchActiveIdx >= flatItems.length) {
+      state.globalSearchActiveIdx = Math.max(0, flatItems.length - 1);
+    }
+
+    if (countEl) {
+      countEl.textContent = q ? `展示前 ${flatItems.length} 项高相关结果` : "快捷入口";
+    }
+
+    if (!flatItems.length) {
+      container.innerHTML = `
+        <div class="gsearch-empty">
+          <p>未找到与 “<strong>${escapeHtml(q)}</strong>” 匹配的卡牌、关键词或规则。</p>
+          ${!state.spoilers ? '<p class="muted-meta">若在查找剧本或遭遇卡牌，可在顶栏开启「遭遇剧透开关」后再试。</p>' : ""}
+        </div>
+      `;
+      return;
+    }
+
+    let flatIdx = 0;
+    container.innerHTML = groups
+      .map((grp) => {
+        const rowsHtml = grp.items
+          .map((item) => {
+            const idx = flatIdx++;
+            const isActive = idx === state.globalSearchActiveIdx;
+            return `
+              <div
+                class="gsearch-item ${item.factionClass || ""}${isActive ? " is-active" : ""}"
+                role="option"
+                aria-selected="${isActive ? "true" : "false"}"
+                data-gsearch-idx="${idx}"
+              >
+                <div class="gsearch-item-main">
+                  <div class="gsearch-item-title-row">
+                    <span class="badge gsearch-badge">${escapeHtml(item.badge)}</span>
+                    <strong class="gsearch-item-title">${highlightQueryHtml(item.title, qLower)}</strong>
+                  </div>
+                  ${item.sub ? `<div class="gsearch-item-sub">${highlightQueryHtml(item.sub, qLower)}</div>` : ""}
+                </div>
+                <div class="gsearch-item-actions">
+                  ${
+                    item.canBuild
+                      ? `<button type="button" class="btn btn-xs btn-gold" data-gsearch-build="${escapeAttr(item.id)}" title="用此调查员新建卡组">组牌</button>`
+                      : ""
+                  }
+                  <span class="gsearch-item-hint">${escapeHtml(item.hint)} ↵</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+        return `
+          <div class="gsearch-group">
+            <div class="gsearch-group-title">${escapeHtml(grp.title)}</div>
+            ${rowsHtml}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function activateGlobalSearchItem(idx) {
+    const item = state.globalSearchItems[idx];
+    if (!item) return;
+    closeGlobalSearch();
+    if (item.kind === "keyword") {
+      openKeywordDrawer(item.id);
+    } else if (item.kind === "rule") {
+      closeKeywordDrawer();
+      closeCardModal();
+      openRuleById(item.id);
+    } else if (item.kind === "card" || item.kind === "investigator") {
+      openCardModal(item.id);
+    }
   }
 
   // ========================================================================
@@ -2491,44 +3367,95 @@
     document.getElementById("card-faction-pills").addEventListener("click", (e) => {
       const btn = e.target.closest(".faction-pill");
       if (!btn) return;
-      state.cardFaction = btn.dataset.faction;
+      const f = btn.dataset.faction || "";
+      if (!f) {
+        state.cardFactions = [];
+      } else if (state.cardFactions.includes(f)) {
+        state.cardFactions = state.cardFactions.filter((x) => x !== f);
+      } else {
+        state.cardFactions = [...state.cardFactions, f];
+      }
       state.cardPage = 1;
-      document.querySelectorAll("#card-faction-pills .faction-pill").forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
+      syncFactionPillsUI();
+      renderCardsView();
+    });
+
+    const filtersGridEl = document.getElementById("cards-filters-grid");
+    if (filtersGridEl) {
+      filtersGridEl.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-ms-toggle]");
+        if (toggleBtn) {
+          e.stopPropagation();
+          const msKey = toggleBtn.dataset.msToggle;
+          const prevKey = state.openMsKey;
+          state.openMsKey = prevKey === msKey ? "" : msKey;
+          if (prevKey && prevKey !== msKey) {
+            renderMultiSelectDropdown(prevKey);
+          }
+          renderMultiSelectDropdown(msKey);
+          if (state.openMsKey === msKey) {
+            const searchInp = document.querySelector(`#${MS_DROPDOWN_SPECS[msKey].elId} .ms-search-input`);
+            if (searchInp) searchInp.focus();
+          }
+          return;
+        }
+        const clearBtn = e.target.closest("[data-ms-clear]");
+        if (clearBtn) {
+          e.stopPropagation();
+          const msKey = clearBtn.dataset.msClear;
+          const spec = MS_DROPDOWN_SPECS[msKey];
+          if (!spec) return;
+          state[spec.stateProp] = [];
+          state.msSearchByKey[msKey] = "";
+          renderMultiSelectDropdown(msKey);
+          if (msKey === "cycle") {
+            renderMultiSelectDropdown("pack");
+            renderMultiSelectDropdown("encounter");
+          } else if (msKey === "pack") {
+            renderMultiSelectDropdown("encounter");
+          }
+          state.cardPage = 1;
+          renderCardsView();
+        }
       });
-      renderCardsView();
-    });
 
-    document.getElementById("filter-cycle").addEventListener("change", (e) => {
-      state.cardCycle = e.target.value;
-      state.cardPage = 1;
-      populatePackSelect(state.cardCycle);
-      renderCardsView();
-    });
+      filtersGridEl.addEventListener("change", (e) => {
+        const chk = e.target.closest("input.ms-checkbox[data-ms-opt]");
+        if (!chk) return;
+        const msKey = chk.dataset.msOpt;
+        const spec = MS_DROPDOWN_SPECS[msKey];
+        if (!spec) return;
+        const val = chk.value;
+        const cur = state[spec.stateProp] || [];
+        if (chk.checked) {
+          if (!cur.includes(val)) state[spec.stateProp] = [...cur, val];
+        } else {
+          state[spec.stateProp] = cur.filter((x) => x !== val);
+        }
+        chk.closest(".ms-option")?.classList.toggle("is-checked", chk.checked);
+        updateMsTriggerInPlace(msKey);
 
-    document.getElementById("filter-pack").addEventListener("change", (e) => {
-      state.cardPack = e.target.value;
-      state.cardPage = 1;
-      renderCardsView();
-    });
+        if (msKey === "cycle") {
+          renderMultiSelectDropdown("pack");
+          renderMultiSelectDropdown("encounter");
+        } else if (msKey === "pack") {
+          renderMultiSelectDropdown("encounter");
+        }
+        state.cardPage = 1;
+        renderCardsView();
+      });
 
-    document.getElementById("filter-type").addEventListener("change", (e) => {
-      state.cardType = e.target.value;
-      state.cardPage = 1;
-      renderCardsView();
-    });
-
-    document.getElementById("filter-xp").addEventListener("change", (e) => {
-      state.cardXp = e.target.value;
-      state.cardPage = 1;
-      renderCardsView();
-    });
-
-    document.getElementById("filter-keyword").addEventListener("change", (e) => {
-      state.cardKeyword = e.target.value;
-      state.cardPage = 1;
-      renderCardsView();
-    });
+      filtersGridEl.addEventListener("input", (e) => {
+        const searchInp = e.target.closest("input.ms-search-input[data-ms-search]");
+        if (!searchInp) return;
+        const msKey = searchInp.dataset.msSearch;
+        state.msSearchByKey[msKey] = searchInp.value;
+        const listEl = searchInp.closest(".ms-panel")?.querySelector(".ms-list");
+        if (listEl) {
+          listEl.innerHTML = renderMsOptionsListHtml(msKey);
+        }
+      });
+    }
 
     document.getElementById("filter-taboo").addEventListener("change", (e) => {
       state.cardTaboo = e.target.value;
@@ -2536,16 +3463,9 @@
       renderCardsView();
     });
 
-    document.getElementById("filter-slot")?.addEventListener("change", (e) => {
-      state.cardSlot = e.target.value;
-      state.cardPage = 1;
-      renderCardsView();
-    });
-
-    document.getElementById("filter-cost")?.addEventListener("change", (e) => {
-      state.cardCost = e.target.value;
-      state.cardPage = 1;
-      renderCardsView();
+    document.getElementById("cards-adv-toggle-btn")?.addEventListener("click", () => {
+      state.cardsAdvOpen = !state.cardsAdvOpen;
+      syncCardsAdvToggleUI();
     });
 
     const addCardTrait = () => {
@@ -2559,6 +3479,7 @@
       if (inp) inp.value = "";
       state.cardPage = 1;
       renderCardsTraitPills();
+      syncCardsAdvToggleUI();
       renderCardsView();
     };
     document.getElementById("cards-trait-add-btn")?.addEventListener("click", addCardTrait);
@@ -2588,6 +3509,7 @@
         }
         state.cardPage = 1;
         renderCardsTraitPills();
+        syncCardsAdvToggleUI();
         renderCardsView();
         return;
       }
@@ -2598,6 +3520,7 @@
         state.cardTraitsExclude = state.cardTraitsExclude.filter((x) => x !== t);
         state.cardPage = 1;
         renderCardsTraitPills();
+        syncCardsAdvToggleUI();
         renderCardsView();
       }
     });
@@ -2605,17 +3528,36 @@
       sel.addEventListener("change", (e) => {
         state.cardIcons[e.target.dataset.iconKey] = Number(e.target.value) || 0;
         state.cardPage = 1;
+        syncCardsAdvToggleUI();
         renderCardsView();
       });
     });
     document.getElementById("cards-wild-counts-skill")?.addEventListener("change", (e) => {
       state.cardIcons.wildCountsAsSkill = e.target.checked;
       state.cardPage = 1;
+      syncCardsAdvToggleUI();
       renderCardsView();
     });
     document.getElementById("cards-hide-return")?.addEventListener("change", (e) => {
       state.cardHideReturn = e.target.checked;
-      populatePackSelect(state.cardCycle);
+      renderMultiSelectDropdown("pack");
+      renderMultiSelectDropdown("encounter");
+      state.cardPage = 1;
+      syncCardsAdvToggleUI();
+      renderCardsView();
+    });
+    document.getElementById("cards-only-latest")?.addEventListener("change", (e) => {
+      state.cardOnlyLatest = e.target.checked;
+      state.cardPage = 1;
+      renderCardsView();
+    });
+    document.getElementById("cards-hide-curse")?.addEventListener("change", (e) => {
+      state.cardHideCurse = e.target.checked;
+      state.cardPage = 1;
+      renderCardsView();
+    });
+    document.getElementById("cards-hide-exclusive")?.addEventListener("change", (e) => {
+      state.cardHideExclusive = e.target.checked;
       state.cardPage = 1;
       renderCardsView();
     });
@@ -2628,15 +3570,21 @@
 
     document.getElementById("reset-filters-btn").addEventListener("click", () => {
       state.cardSearch = "";
-      state.cardFaction = "";
-      state.cardCycle = "";
-      state.cardPack = "";
+      state.cardFactions = [];
+      state.cardCycles = [];
+      state.cardPacks = [];
+      state.cardEncounters = [];
       state.cardHideReturn = false;
-      state.cardType = "";
-      state.cardXp = "";
-      state.cardSlot = "";
-      state.cardCost = "";
-      state.cardKeyword = "";
+      state.cardOnlyLatest = false;
+      state.cardHideCurse = false;
+      state.cardHideExclusive = false;
+      state.cardTypes = [];
+      state.cardXps = [];
+      state.cardSlots = [];
+      state.cardCosts = [];
+      state.cardKeywords = [];
+      state.openMsKey = "";
+      state.msSearchByKey = {};
       state.cardTraitsInclude = [];
       state.cardTraitsExclude = [];
       state.cardTraitsMode = "AND";
@@ -2654,13 +3602,7 @@
       state.cardPage = 1;
       cardSearchInput.value = "";
       cardClearBtn.hidden = true;
-      document.getElementById("filter-cycle").value = "";
-      populatePackSelect("");
-      document.getElementById("filter-type").value = "";
-      document.getElementById("filter-xp").value = "";
-      if (document.getElementById("filter-slot")) document.getElementById("filter-slot").value = "";
-      if (document.getElementById("filter-cost")) document.getElementById("filter-cost").value = "";
-      document.getElementById("filter-keyword").value = "";
+      renderAllMultiSelectDropdowns();
       document.getElementById("filter-taboo").value = "off";
       document.getElementById("filter-sort").value = "code_asc";
       if (document.getElementById("cards-trait-input")) document.getElementById("cards-trait-input").value = "";
@@ -2676,10 +3618,15 @@
       if (wildChk) wildChk.checked = false;
       const hideReturnChk = document.getElementById("cards-hide-return");
       if (hideReturnChk) hideReturnChk.checked = false;
+      const onlyLatestChk = document.getElementById("cards-only-latest");
+      if (onlyLatestChk) onlyLatestChk.checked = false;
+      const hideCurseChk = document.getElementById("cards-hide-curse");
+      if (hideCurseChk) hideCurseChk.checked = false;
+      const hideExclusiveChk = document.getElementById("cards-hide-exclusive");
+      if (hideExclusiveChk) hideExclusiveChk.checked = false;
       renderCardsTraitPills();
-      document.querySelectorAll("#card-faction-pills .faction-pill").forEach((b) => {
-        b.classList.toggle("is-active", b.dataset.faction === "");
-      });
+      syncFactionPillsUI();
+      syncCardsAdvToggleUI();
       renderCardsView();
     });
 
@@ -2700,7 +3647,8 @@
         if (!btn || btn.disabled) return;
         state.cardPage = Number(btn.dataset.page);
         renderCardsView();
-        document.getElementById("cards-container").scrollIntoView({ behavior: "smooth", block: "start" });
+        const toolbarEl = document.querySelector("#view-cards .results-toolbar") || document.getElementById("cards-container");
+        toolbarEl.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
 
@@ -2940,8 +3888,104 @@
       });
     }
 
+    // Global Quick Search (Ctrl+K / ⌘K) & Back-to-Top button
+    const globalSearchBtn = document.getElementById("global-search-btn");
+    if (globalSearchBtn) {
+      globalSearchBtn.addEventListener("click", () => openGlobalSearch());
+    }
+    const gsearchModal = document.getElementById("global-search-modal");
+    const gsearchInput = document.getElementById("global-search-input");
+    const gsearchClear = document.getElementById("global-search-clear");
+    if (gsearchInput) {
+      gsearchInput.addEventListener(
+        "input",
+        debounce((e) => {
+          state.globalSearchQuery = e.target.value;
+          state.globalSearchActiveIdx = 0;
+          if (gsearchClear) gsearchClear.hidden = !state.globalSearchQuery;
+          renderGlobalSearchResults();
+        }, 60)
+      );
+      gsearchInput.addEventListener("keydown", (e) => {
+        const len = state.globalSearchItems.length;
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (len > 0) {
+            state.globalSearchActiveIdx = (state.globalSearchActiveIdx + 1) % len;
+            renderGlobalSearchResults();
+            document.querySelector(".gsearch-item.is-active")?.scrollIntoView({ block: "nearest" });
+          }
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (len > 0) {
+            state.globalSearchActiveIdx = (state.globalSearchActiveIdx - 1 + len) % len;
+            renderGlobalSearchResults();
+            document.querySelector(".gsearch-item.is-active")?.scrollIntoView({ block: "nearest" });
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (len > 0) activateGlobalSearchItem(state.globalSearchActiveIdx);
+        }
+      });
+    }
+    if (gsearchClear && gsearchInput) {
+      gsearchClear.addEventListener("click", () => {
+        state.globalSearchQuery = "";
+        gsearchInput.value = "";
+        gsearchClear.hidden = true;
+        state.globalSearchActiveIdx = 0;
+        renderGlobalSearchResults();
+        gsearchInput.focus();
+      });
+    }
+    if (gsearchModal) {
+      gsearchModal.addEventListener("click", (e) => {
+        if (e.target.closest("[data-close-gsearch]")) {
+          closeGlobalSearch();
+          return;
+        }
+        const buildBtn = e.target.closest("[data-gsearch-build]");
+        if (buildBtn && window.ArkhamDeckBuilder) {
+          e.stopPropagation();
+          const invCode = buildBtn.dataset.gsearchBuild;
+          closeGlobalSearch();
+          window.ArkhamDeckBuilder.openWithInvestigator(invCode);
+          return;
+        }
+        const row = e.target.closest("[data-gsearch-idx]");
+        if (row) {
+          activateGlobalSearchItem(Number(row.dataset.gsearchIdx));
+        }
+      });
+    }
+
+    const backToTopBtn = document.getElementById("back-to-top-btn");
+    if (backToTopBtn) {
+      window.addEventListener(
+        "scroll",
+        () => {
+          backToTopBtn.hidden = window.scrollY < 420;
+        },
+        { passive: true }
+      );
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    window.addEventListener("hashchange", () => {
+      applyUrlHashState();
+    });
+
     // Global delegated clicks (keyword pills, rule links, cards, modals, drawers)
     document.addEventListener("click", (e) => {
+      if (state.openMsKey && !e.target.closest(".ms-dropdown")) {
+        closeOpenMultiSelect();
+      }
+      if (e.target.closest(".ah-tip-icon")) {
+        e.stopPropagation();
+        return;
+      }
       if (e.target.closest("[data-close-lightbox]")) {
         closeLightbox();
         return;
@@ -2981,6 +4025,27 @@
         } else if (!nowFlipped && existingPill) {
           existingPill.remove();
         }
+        return;
+      }
+
+      const invVariantBtn = e.target.closest("[data-modal-inv-variant]");
+      if (invVariantBtn) {
+        e.stopPropagation();
+        const targetCode = invVariantBtn.dataset.modalInvVariant;
+        if (!targetCode || targetCode === state.modalCode || !store.cardByCode.has(targetCode)) return;
+        const curIdx = state.modalListCodes.indexOf(state.modalCode);
+        if (curIdx >= 0 && !state.modalListCodes.includes(targetCode)) {
+          const nextList = state.modalListCodes.slice();
+          nextList[curIdx] = targetCode;
+          state.modalListCodes = nextList;
+        }
+        state.modalCode = targetCode;
+        const nextCard = store.cardByCode.get(targetCode);
+        if (nextCard && nextCard.type_code === "investigator" && !(nextCard.cycle_code === "parallel" && nextCard.alternate_of_code)) {
+          state.modalOrigInvCode = nextCard.code;
+        }
+        renderCardModal();
+        syncUrlHash();
         return;
       }
 
@@ -3066,6 +4131,44 @@
         return;
       }
 
+      const copyRuleBtn = e.target.closest("[data-copy-rule-link]");
+      if (copyRuleBtn) {
+        e.stopPropagation();
+        const ruleKey = copyRuleBtn.dataset.copyRuleLink || "";
+        const baseOrigin =
+          window.location.origin && window.location.origin !== "null" ? window.location.origin : "";
+        const shareUrl = `${baseOrigin}${window.location.pathname}#tab=rules&rule=${encodeURIComponent(ruleKey)}`;
+        const showCopied = () => {
+          copyRuleBtn.textContent = "已复制 ✓";
+          copyRuleBtn.classList.add("is-copied");
+          setTimeout(() => {
+            copyRuleBtn.textContent = "复制链接";
+            copyRuleBtn.classList.remove("is-copied");
+          }, 1500);
+        };
+        if (window.ArkhamAndroidBridge && typeof window.ArkhamAndroidBridge.copyToClipboard === "function") {
+          window.ArkhamAndroidBridge.copyToClipboard(shareUrl);
+          showCopied();
+        } else if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(shareUrl).then(showCopied).catch(showCopied);
+        } else {
+          showCopied();
+        }
+        return;
+      }
+
+      const tabooCodeBtn = e.target.closest("[data-taboo-open-code]");
+      if (tabooCodeBtn) {
+        e.stopPropagation();
+        openCardModal(tabooCodeBtn.dataset.tabooOpenCode, {
+          tabooVersion: tabooCodeBtn.dataset.tabooOpenVer,
+          listCodes: Array.from(document.querySelectorAll(".taboo-card[data-taboo-code]")).map(
+            (el) => el.dataset.tabooCode
+          )
+        });
+        return;
+      }
+
       const tabooCard = e.target.closest(".taboo-card[data-taboo-code]");
       if (tabooCard) {
         openCardModal(tabooCard.dataset.tabooCode, {
@@ -3093,27 +4196,18 @@
 
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        const lb = document.getElementById("art-lightbox");
-        const asm = document.getElementById("art-source-modal");
-        const dim = document.getElementById("deck-import-modal");
-        if (lb && !lb.hidden) {
-          closeLightbox();
-        } else if (asm && !asm.hidden) {
-          closeArtSourceModal();
-        } else if (dim && !dim.hidden) {
-          if (document.activeElement && dim.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
-            document.activeElement.blur();
-          }
-          dim.hidden = true;
-          dim.setAttribute("aria-hidden", "true");
-        } else if (!document.getElementById("kw-drawer").hidden) {
-          closeKeywordDrawer();
-        } else if (!document.getElementById("card-modal").hidden) {
-          closeCardModal();
-        } else if (window.ArkhamDeckBuilder && window.ArkhamDeckBuilder.closeHeroPicker && window.ArkhamDeckBuilder.closeHeroPicker()) {
-          return;
+      if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+        e.preventDefault();
+        const gsm = document.getElementById("global-search-modal");
+        if (gsm && !gsm.hidden) {
+          closeGlobalSearch();
+        } else {
+          openGlobalSearch();
         }
+        return;
+      }
+      if (e.key === "Escape") {
+        dismissTopOverlay();
         return;
       }
       const tag = document.activeElement?.tagName;
@@ -3215,7 +4309,62 @@
     modal.setAttribute("aria-hidden", "true");
   }
 
+  function dismissTopOverlay() {
+    if (state.openMsKey) {
+      closeOpenMultiSelect();
+      return true;
+    }
+    const lb = document.getElementById("art-lightbox");
+    const gsm = document.getElementById("global-search-modal");
+    const asm = document.getElementById("art-source-modal");
+    const dim = document.getElementById("deck-import-modal");
+    const kwDrawer = document.getElementById("kw-drawer");
+    const cardModal = document.getElementById("card-modal");
+    if (lb && !lb.hidden) {
+      closeLightbox();
+      return true;
+    }
+    if (gsm && !gsm.hidden) {
+      closeGlobalSearch();
+      return true;
+    }
+    if (asm && !asm.hidden) {
+      closeArtSourceModal();
+      return true;
+    }
+    if (dim && !dim.hidden) {
+      if (document.activeElement && dim.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      dim.hidden = true;
+      dim.setAttribute("aria-hidden", "true");
+      return true;
+    }
+    if (kwDrawer && !kwDrawer.hidden) {
+      closeKeywordDrawer();
+      return true;
+    }
+    if (cardModal && !cardModal.hidden) {
+      closeCardModal();
+      return true;
+    }
+    if (window.ArkhamDeckBuilder && window.ArkhamDeckBuilder.closeHeroPicker && window.ArkhamDeckBuilder.closeHeroPicker()) {
+      return true;
+    }
+    return false;
+  }
+
+  function updateApkDownloadLinkVisibility() {
+    const link = document.getElementById("apk-download-link");
+    if (!link) return;
+    const hideLink =
+      Boolean(window.ArkhamAndroidBridge) ||
+      window.location.protocol === "file:";
+    link.hidden = hideLink;
+  }
+
   function registerHostBridge() {
+    window.__arkhamHandleAndroidBack = dismissTopOverlay;
     window.ArkhamLibraryHost = {
       store,
       escapeHtml,
@@ -3260,9 +4409,13 @@
     populateFilterControls();
     updateArtSourceUI();
     updateSpoilerUI();
+    updateApkDownloadLinkVisibility();
     registerHostBridge();
     bindEvents();
-    if (window.ArkhamDeckBuilder) window.ArkhamDeckBuilder.render();
+    const handledByHash = applyUrlHashState();
+    if (!handledByHash && window.ArkhamDeckBuilder) {
+      window.ArkhamDeckBuilder.render();
+    }
     initDecksSubsystem();
   }
 

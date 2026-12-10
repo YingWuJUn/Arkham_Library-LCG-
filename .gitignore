@@ -14,3 +14,7 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 Thumbs.db
+
+# Android APK temporary build artifacts
+android/build/
+

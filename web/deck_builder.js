@@ -79,6 +79,9 @@
     // Collection Book / Grid filters
     onlyLegal: true,
     enforcePool: true,
+    onlyLatest: false,
+    hideCurse: false,
+    hideExclusive: false,
     browseTaboo: "off",
     search: "",
     faction: "",
@@ -144,6 +147,42 @@
 
   function escAttr(s) {
     return host().escapeAttr(s);
+  }
+
+  const SKILL_ICON_LIST = [
+    ["willpower", "skill_willpower", "assets/icons/skill_willpower.svg", "意志"],
+    ["intellect", "skill_intellect", "assets/icons/skill_intellect.svg", "智力"],
+    ["combat",    "skill_combat",    "assets/icons/skill_combat.svg",    "战力"],
+    ["agility",   "skill_agility",   "assets/icons/skill_agility.svg",   "敏捷"],
+    ["wild",      "skill_wild",      "assets/icons/skill_wild.svg",      "狂野"]
+  ];
+
+  const INSPECT_ICON_SVG =
+    '<svg class="hs-inspect-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><line x1="15.2" y1="15.2" x2="20.2" y2="20.2"/></svg>';
+
+  function renderTipIcon(tipText, extraCls) {
+    return `<span class="ah-tip-icon${extraCls ? ` ${extraCls}` : ""}" tabindex="0" role="note" data-tip="${escAttr(tipText)}" aria-label="${escAttr(tipText)}">!</span>`;
+  }
+
+  function renderSkillIcoImg(relPath, label) {
+    const h = host();
+    return `<img class="ah-skill-ico is-inline" src="${escAttr(h.assetUrl(relPath))}" alt="${escAttr(label)}" title="${escAttr(label)}">`;
+  }
+
+  function renderInlineInvStatsHtml(invCard) {
+    if (!invCard) return "";
+    const skillsHtml = SKILL_ICON_LIST.slice(0, 4)
+      .map(([, field, path, label]) => `<span class="hs-ico-pair">${renderSkillIcoImg(path, label)}${esc(invCard[field] ?? "-")}</span>`)
+      .join("");
+    return `<span class="hs-inline-stats">${skillsHtml}<span class="hs-inline-dot">·</span><span>血${esc(invCard.health ?? "-")}/脑${esc(invCard.sanity ?? "-")}</span></span>`;
+  }
+
+  function renderCardCommitIconsHtml(card) {
+    if (!card || card.type_code === "investigator") return "";
+    return SKILL_ICON_LIST
+      .filter(([, field]) => Number(card[field]) > 0)
+      .map(([, field, path, label]) => `<span class="hs-ico-pair">${renderSkillIcoImg(path, label)}${esc(card[field])}</span>`)
+      .join("");
   }
 
   function getActiveDeck() {
@@ -330,7 +369,11 @@
     const terms = q ? q.split(/\s+/).filter(Boolean) : [];
     const filterUsageInv = deckOrNull ? deckOrNull.investigator_code : null;
 
-    const list = h.store.cards.filter((card) => {
+    const exclusiveSet =
+      h.store.exclusiveCardCodes ||
+      (filters.buildExclusiveCodeSet ? filters.buildExclusiveCodeSet(h.store.cards) : new Set());
+
+    let list = h.store.cards.filter((card) => {
       if (card.is_encounter || card.type_code === "investigator") return false;
       const tabooEntry = tabooMap ? tabooMap.get(card.code) : null;
 
@@ -342,6 +385,8 @@
         return false;
       }
       if (ui.hideReturn && card._isReturn) return false;
+      if (ui.hideCurse && filters.isCurseOrWeaknessCard && filters.isCurseOrWeaknessCard(card)) return false;
+      if (ui.hideExclusive && filters.isExclusiveCard && filters.isExclusiveCard(card, exclusiveSet)) return false;
       if (ui.cycles.length > 0 && !ui.cycles.includes(card.cycle_code)) return false;
       if (ui.pack && card.pack_code !== ui.pack) return false;
       if (ui.type && card.type_code !== ui.type) return false;
@@ -388,6 +433,14 @@
         }
       })
     );
+
+    if (ui.onlyLatest && filters.deduplicateLatestCards) {
+      list = filters.deduplicateLatestCards(list, {
+        packByCode: h.store.packByCode,
+        getEffectiveXp: (c) => rules.getEffectiveCardXp(c, tabooMap?.get(c.code), metaObj)
+      });
+    }
+
     return list;
   }
 
@@ -395,10 +448,15 @@
      1. Top Slim Utility Bar (with Prominent Exit Button in Edit Mode)
      ======================================================================== */
   function renderUtilityBar(decks, env) {
+    const isAndroid = Boolean(env.isAndroidApp || (typeof window !== "undefined" && window.ArkhamAndroidBridge));
     const storageText =
+      env.mode === "server" ? "本地文件保存" : isAndroid ? "本机离线存储" : "浏览器离线缓存";
+    const storageTip =
       env.mode === "server"
-        ? `本地文件保存 (${env.decksFile || "data/user_decks.json"})`
-        : "离线浏览器缓存 (localStorage · 可随时导出备份)";
+        ? `自动保存至 ${env.decksFile || "data/user_decks.json"}`
+        : isAndroid
+          ? "牌组自动保存于本机应用内存储，可随时导出 JSON 文件备份"
+          : "离线缓存于浏览器 localStorage，可随时导出 JSON 备份";
 
     const isEdit = ui.trayMode === "edit";
     const activeDeck = getActiveDeck();
@@ -407,7 +465,8 @@
       <div class="hs-utility-bar">
         <div class="db-topbar-left">
           <span class="db-storage-pill ${env.mode === "server" ? "is-server" : "is-local"}">
-            ${esc(storageText)}
+            <span>${esc(storageText)}</span>
+            ${renderTipIcon(storageTip, "is-bottom")}
           </span>
           <div id="db-toast" class="db-toast" ${ui.toastMsg ? "" : "hidden"}>${esc(ui.toastMsg)}</div>
         </div>
@@ -488,7 +547,7 @@
               </div>
             </div>
           </div>`
-        : '<span class="hs-hp-orig-only">正反面：原版（无平行版本）</span>'
+        : ""
       : "";
 
     return `
@@ -527,7 +586,7 @@
                 ${(frontCard.img_p || frontCard.img) ? `<img class="hs-hp-preview-img" src="${escAttr(h.assetUrl(frontCard.img_p || frontCard.img))}" data-art-rel="${escAttr(frontCard.img_p || frontCard.img)}" alt="" data-open-card="${escAttr(frontCard.code)}">` : ""}
                 <div class="hs-hp-preview-text">
                   <strong>${esc(frontCard.name || frontCard.real_name)} ${frontCard.subname ? `<small>· ${esc(frontCard.subname)}</small>` : ""}</strong>
-                  <span>意${frontCard.skill_willpower ?? "-"} 智${frontCard.skill_intellect ?? "-"} 战${frontCard.skill_combat ?? "-"} 敏${frontCard.skill_agility ?? "-"} · 血${frontCard.health ?? "-"}/脑${frontCard.sanity ?? "-"} · ${esc(reqText)}</span>
+                  <span class="hs-hp-preview-meta">${renderInlineInvStatsHtml(frontCard)}<span class="hs-inline-dot">·</span><span>${esc(reqText)}</span></span>
                 </div>
               </div>`
             : "<div></div>"
@@ -571,8 +630,7 @@
       <div class="hs-hero-picker" role="dialog" aria-label="选择调查员">
         <div class="hs-hp-header">
           <div class="hs-hp-title-wrap">
-            <h3>选择一位调查员开始构筑</h3>
-            <span class="muted-meta">可按职阶与循环筛选；若支持平行版本，可在下方分别选择正反面</span>
+            <h3>选择调查员 ${renderTipIcon("可按职阶与循环筛选；含平行版本的调查员可在下方分别选择正反面", "is-bottom")}</h3>
           </div>
           <div class="hs-hp-controls">
             <input type="search" id="db-hero-search" class="hs-hp-search" value="${escAttr(ui.heroPickerSearch)}" placeholder="搜索调查员姓名 / 编号…" autocomplete="off">
@@ -666,13 +724,7 @@
       }
     }
 
-    const iconParts = [
-      card.skill_willpower ? `意${card.skill_willpower}` : "",
-      card.skill_intellect ? `智${card.skill_intellect}` : "",
-      card.skill_combat ? `战${card.skill_combat}` : "",
-      card.skill_agility ? `敏${card.skill_agility}` : "",
-      card.skill_wild ? `狂${card.skill_wild}` : ""
-    ].filter(Boolean);
+    const commitIconsHtml = renderCardCommitIconsHtml(card);
 
     const isAdded = ui.lastAddedCode === card.code;
     const isShaking = ui.shakeCode === card.code;
@@ -696,7 +748,7 @@
           ${typeof effXp === "number" && effXp > 0 ? `<span class="hs-book-xp">${effXp} XP</span>` : ""}
           ${tabooEntry ? '<span class="hs-book-taboo-tag" title="受当前禁卡表影响">禁</span>' : ""}
           ${tabooOverlayHtml}
-          <button type="button" class="hs-card-inspect-btn" data-open-card="${escAttr(card.code)}" title="查看详情与双语卡文" aria-label="查看 ${escAttr(card.name || card.code)} 详情">🔍</button>
+          <button type="button" class="hs-card-inspect-btn" data-open-card="${escAttr(card.code)}" title="查看详情与双语卡文" aria-label="查看 ${escAttr(card.name || card.code)} 详情">${INSPECT_ICON_SVG}</button>
           ${isEdit ? `<button type="button" class="hs-book-side-btn" data-db-add-side="${escAttr(card.code)}" title="加入备选副牌组">+备${sideQty ? `(${sideQty})` : ""}</button>` : ""}
           ${isMaxed ? `<span class="hs-maxed-stamp">已满</span>` : ""}
           <div class="hs-card-count-plate ${curQty > 0 ? "is-active" : ""}">
@@ -709,7 +761,7 @@
           </div>
           <div class="hs-book-card-sub">
             <span class="hs-sub-faction">${esc(h.getFactionLabel(card))}</span>
-            ${iconParts.length ? `<span class="hs-sub-icons">${esc(iconParts.join(" "))}</span>` : icons.total === 0 && typeof card.cost === "number" ? `<span class="hs-sub-cost">${card.cost === -2 ? "X费" : `${card.cost}费`}</span>` : ""}
+            ${commitIconsHtml ? `<span class="hs-sub-icons">${commitIconsHtml}</span>` : icons.total === 0 && typeof card.cost === "number" ? `<span class="hs-sub-cost">${card.cost === -2 ? "X费" : `${card.cost}费`}</span>` : ""}
             ${usage ? `<span class="badge badge-usage hs-book-usage" title="本地卡组使用率 ${usage.usedCount}/${usage.denomCount}">用 ${formatPct(usage.rate)}</span>` : ""}
           </div>
         </div>
@@ -866,6 +918,8 @@
             ).join("")}
           </div>
 
+          <span class="hs-filter-sep" aria-hidden="true"></span>
+
           <div class="hs-xp-bar" role="group" aria-label="经验快速筛选">
             ${XP_CRYSTALS.map(
               ([val, lbl, tip]) => `
@@ -878,6 +932,8 @@
               `
             ).join("")}
           </div>
+
+          <span class="hs-filter-sep" aria-hidden="true"></span>
 
           <label class="hs-taboo-picker" title="选择禁卡表 (Taboo List) 版本">
             <span>禁卡表</span>
@@ -910,11 +966,6 @@
             <option value="usage_desc"${ui.sort === "usage_desc" ? " selected" : ""}>卡组使用率</option>
           </select>
 
-          <div class="hs-preview-switch" role="group" aria-label="卡牌排列方式">
-            <button type="button" class="btn btn-xs${ui.previewMode === "book" ? " is-active" : ""}" data-db-preview-mode="book" title="炉石双页典籍翻页">大卡牌</button>
-            <button type="button" class="btn btn-xs${ui.previewMode === "compact" ? " is-active" : ""}" data-db-preview-mode="compact" title="小卡多列向下滚动浏览">小卡牌</button>
-          </div>
-
           <button type="button" id="db-adv-filter-toggle" class="btn btn-xs${ui.showAdvancedFilters || advCount > 0 ? " is-active" : ""}">
             高级筛选${advCount > 0 ? ` (${advCount})` : ""}
           </button>
@@ -925,9 +976,10 @@
           <div class="hs-cycle-bar-head">
             <span class="hs-cycle-bar-lbl">循环筛选 (可多选)</span>
             ${ui.cycles.length > 0 ? `<span class="hs-cycle-sel-badge">已选 ${ui.cycles.length}</span>` : ""}
-            <label class="hs-hide-return-chk" title="勾选后隐藏重返狂热之夜/敦威治/卡尔克萨/失落时代/万象无终等重返扩展中的卡牌">
+            <label class="hs-hide-return-chk">
               <input type="checkbox" id="db-hide-return"${ui.hideReturn ? " checked" : ""}>
               <span>隐藏重返卡牌</span>
+              ${renderTipIcon("隐藏重返狂热之夜、重返敦威治等重返扩展中的卡牌")}
             </label>
           </div>
           <div class="hs-cycle-btns">
@@ -1052,7 +1104,11 @@
       <div class="hs-book-footer">
         <div class="hs-book-footer-left">
           <span class="hs-book-total">共 <b>${total}</b> 张卡牌</span>
-          <span class="hs-book-hint">${isEdit ? "左键卡面加入牌组 · 右键查看详情" : "点击卡面查看详情 · 右侧选择或新建套牌"}</span>
+          ${renderTipIcon(isEdit ? "左键点击卡面加入牌组 · 右键或点右上放大镜查看详情" : "点击卡面查看详情 · 在右侧选择或新建套牌")}
+          <div class="hs-preview-switch" role="group" aria-label="卡牌排列方式">
+            <button type="button" class="btn btn-xs${ui.previewMode === "book" ? " is-active" : ""}" data-db-preview-mode="book" title="炉石双页典籍翻页">大卡牌</button>
+            <button type="button" class="btn btn-xs${ui.previewMode === "compact" ? " is-active" : ""}" data-db-preview-mode="compact" title="小卡多列向下滚动浏览">小卡牌</button>
+          </div>
         </div>
         <div class="hs-book-page-num">${pageCounterHtml}</div>
         <div class="hs-book-footer-right">
@@ -1061,13 +1117,30 @@
               ? `<label class="hs-parchment-chk">
                   <input type="checkbox" id="db-only-legal"${ui.onlyLegal ? " checked" : ""}>
                   <span>仅合法</span>
+                  ${renderTipIcon("仅显示当前调查员构筑规则允许携带的卡牌")}
                 </label>
                 <label class="hs-parchment-chk">
                   <input type="checkbox" id="db-enforce-pool"${ui.enforcePool ? " checked" : ""}>
                   <span>按卡池</span>
+                  ${renderTipIcon("按套牌设置中所选扩充包卡池过滤")}
                 </label>`
               : ""
           }
+          <label class="hs-parchment-chk">
+            <input type="checkbox" id="db-only-latest"${ui.onlyLatest ? " checked" : ""}>
+            <span>仅最新</span>
+            ${renderTipIcon("重复卡名且经验值一致的卡牌仅以最新版表示")}
+          </label>
+          <label class="hs-parchment-chk">
+            <input type="checkbox" id="db-hide-curse"${ui.hideCurse ? " checked" : ""}>
+            <span>隐藏诅咒</span>
+            ${renderTipIcon("隐藏弱点与诅咒类负面卡牌（含基础弱点与专属弱点）")}
+          </label>
+          <label class="hs-parchment-chk">
+            <input type="checkbox" id="db-hide-exclusive"${ui.hideExclusive ? " checked" : ""}>
+            <span>隐藏专属</span>
+            ${renderTipIcon("隐藏调查员专属卡牌（含专属支援/事件/技能与专属弱点）", "is-left")}
+          </label>
         </div>
       </div>
 
@@ -1221,11 +1294,11 @@
 
           <div class="db-econ-cycle-box">
             <div class="db-econ-cycle-main">
-              <span>预计抽光一轮牌库</span>
+              <span class="filter-lbl-with-tip">
+                <span>预计抽光一轮牌库</span>
+                ${renderTipIcon(`公式：（总牌数 ${econ.drawableSize} − 牌组抽牌数 ${econ.deckDrawTotal}）÷ 每轮抽牌量 ${econ.drawPerRound} = ${econ.roundsToCycle} 轮（扣除起手 5 张后约 ${econ.roundsToCycleAfterOpening} 轮）`)}
+              </span>
               <b class="is-gold">${econ.roundsToCycle} 轮</b>
-            </div>
-            <div class="db-econ-cycle-formula">
-              公式：（总牌数 ${econ.drawableSize} − 牌组抽牌数 ${econ.deckDrawTotal}）÷ 每轮抽牌量 ${econ.drawPerRound} = ${econ.roundsToCycle} 轮（扣除起手 5 张后约 ${econ.roundsToCycleAfterOpening} 轮）
             </div>
           </div>
 
@@ -1389,8 +1462,13 @@
       return `
         <div class="db-diag-wrap hs-parchment-panel">
           <div class="db-diag-card">
-            <h4>升级路线与版本对比</h4>
-            <p class="muted-meta">当前路线仅有 1 个版本。点击右侧底部「衍生升级」创建下一章升级草稿后，即可在此实时比对增删卡牌与精确 XP 差价。</p>
+            <div class="db-diag-head">
+              <h4 class="filter-lbl-with-tip">
+                <span>升级路线与版本对比</span>
+                ${renderTipIcon("点击右侧底部「衍生升级」创建下一章升级草稿后，可在此实时比对增删卡牌与精确 XP 差价")}
+              </h4>
+              <span class="muted-meta">当前仅 1 个版本</span>
+            </div>
             <div class="db-timeline">${timelineHtml}</div>
           </div>
         </div>
@@ -1609,8 +1687,10 @@
       : `
         <div class="hs-shelf-empty">
           <div class="hs-shelf-sigil" aria-hidden="true">✦</div>
-          <h4>我的套牌库空空如也</h4>
-          <p>点击下方「新建套牌」挑选调查员，或从《诡镇奇谈》客户端直接导入牌组 JSON。保存的牌组会自动统计全图鉴使用率。</p>
+          <h4 class="filter-lbl-with-tip">
+            <span>暂无套牌</span>
+            ${renderTipIcon("点击新建套牌挑选调查员，或导入《诡镇奇谈》客户端牌组 JSON；保存的套牌会自动计入卡牌使用率", "is-left")}
+          </h4>
           <button type="button" class="btn btn-gold hs-shelf-cta" id="db-welcome-create-btn">+ 新建套牌</button>
           <button type="button" class="btn btn-sm" id="db-welcome-import-btn">导入游戏 JSON</button>
         </div>
@@ -1629,9 +1709,13 @@
           ${bannersHtml}
         </div>
 
-        <div class="hs-tray-footer">
-          <button type="button" class="btn btn-gold hs-new-deck-btn" id="db-new-btn">+ 新建套牌</button>
-        </div>
+        ${
+          groups.length
+            ? `<div class="hs-tray-footer">
+                 <button type="button" class="btn btn-gold hs-new-deck-btn" id="db-new-btn">+ 新建套牌</button>
+               </div>`
+            : ""
+        }
       </aside>
     `;
   }
@@ -1709,7 +1793,7 @@
           ${isCust ? `<button type="button" class="hs-tile-btn is-cust" data-toggle-cust="${escAttr(card.code)}" title="展开可定制选项">定(${custXp})</button>` : ""}
           <button type="button" class="hs-tile-btn" data-qty-delta="1" data-card-code="${escAttr(card.code)}" ${qty >= maxLimit ? "disabled" : ""} title="增加 1 张">+</button>
           <button type="button" class="hs-tile-btn" data-move-zone="${escAttr(card.code)}" title="${zone === "slots" ? "移至备选副牌组" : "移回主牌组"}">${zone === "slots" ? "备" : "主"}</button>
-          <button type="button" class="hs-tile-btn" data-open-card="${escAttr(card.code)}" title="查看卡牌详情">🔍</button>
+          <button type="button" class="hs-tile-btn" data-open-card="${escAttr(card.code)}" title="查看卡牌详情" aria-label="查看 ${escAttr(card.name || card.code)} 详情">${INSPECT_ICON_SVG}</button>
         </div>
         <span class="hs-tile-qty">${esc(qtyLabel)}</span>
       </div>
@@ -2010,7 +2094,7 @@
               </div>
               ${
                 frontInv
-                  ? `<span class="hs-hero-stats">意${frontInv.skill_willpower ?? "-"} 智${frontInv.skill_intellect ?? "-"} 战${frontInv.skill_combat ?? "-"} 敏${frontInv.skill_agility ?? "-"} · 血${frontInv.health ?? "-"}/脑${frontInv.sanity ?? "-"}</span>`
+                  ? `<span class="hs-hero-stats">${renderInlineInvStatsHtml(frontInv)}</span>`
                   : ""
               }
               <button type="button" id="db-settings-toggle-btn" class="btn btn-xs${ui.showDeckSettings ? " is-active" : ""}" title="设置调查员、正反平行版、卡池预设与操作">⚙ 设置</button>
@@ -2122,6 +2206,14 @@
 
   function downloadTextFile(filename, text) {
     const content = String(text || "").endsWith("\n") ? String(text || "") : `${String(text || "")}\n`;
+    if (
+      typeof window !== "undefined" &&
+      window.ArkhamAndroidBridge &&
+      typeof window.ArkhamAndroidBridge.saveTextFile === "function"
+    ) {
+      window.ArkhamAndroidBridge.saveTextFile(filename, content);
+      return;
+    }
     const blob = new Blob([content], {
       type: "application/json;charset=utf-8"
     });
@@ -2159,7 +2251,7 @@
   function openImportModal(mode, prefillText, opts) {
     const modal = document.getElementById("deck-import-modal");
     const titleEl = document.getElementById("deck-import-title");
-    const descEl = document.getElementById("deck-import-desc");
+    const tipEl = document.getElementById("deck-import-tip");
     const ta = document.getElementById("deck-import-textarea");
     const status = document.getElementById("deck-import-status");
     const confirmBtn = document.getElementById("deck-import-confirm-btn");
@@ -2170,7 +2262,11 @@
 
     ui.modalMode = mode || "import";
     if (ui.modalMode === "export") {
-      descEl.textContent = "下面已是符合《诡镇奇谈》客户端导入格式的 JSON，可直接点击「复制 JSON」粘贴到游戏「导入牌组」框，或点击「下载 .json」保存为文件。";
+      const exportTip = "符合《诡镇奇谈》客户端导入格式的 JSON，可直接复制粘贴至游戏「导入牌组」框或下载为 .json 文件";
+      if (tipEl) {
+        tipEl.setAttribute("data-tip", exportTip);
+        tipEl.setAttribute("aria-label", exportTip);
+      }
       ta.readOnly = true;
       confirmBtn.hidden = true;
       if (fileLabel) fileLabel.hidden = true;
@@ -2189,13 +2285,17 @@
         populateExportDeckModal(exportSelect.value);
       } else {
         if (exportSelect) exportSelect.hidden = true;
-        titleEl.textContent = (opts && opts.title) || "导出牌组 JSON（可直接粘贴到游戏客户端导入）";
+        titleEl.textContent = (opts && opts.title) || "导出牌组 JSON";
         ta.value = prefillText || "";
         ui.exportFilename = (opts && opts.filename) || "arkham-deck.json";
       }
     } else {
+      const importTip = "粘贴客户端导出的单副/多副牌组 JSON，或选择本地 .json 文件导入（支持多选）";
       titleEl.textContent = "导入牌组 JSON";
-      descEl.textContent = "粘贴游戏客户端导出的单副牌组 JSON、多副备份 JSON，或选择本地 .json 文件导入（支持多选）。";
+      if (tipEl) {
+        tipEl.setAttribute("data-tip", importTip);
+        tipEl.setAttribute("aria-label", importTip);
+      }
       ta.readOnly = false;
       ta.value = "";
       confirmBtn.hidden = false;
@@ -2221,6 +2321,15 @@
   }
 
   async function copyTextSafe(text, label, fallbackOpts) {
+    if (
+      typeof window !== "undefined" &&
+      window.ArkhamAndroidBridge &&
+      typeof window.ArkhamAndroidBridge.copyToClipboard === "function"
+    ) {
+      window.ArkhamAndroidBridge.copyToClipboard(text);
+      showToast(`已复制 ${label} 到剪贴板`);
+      return;
+    }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
@@ -3003,6 +3112,24 @@
         render();
         return;
       }
+      if (t.id === "db-only-latest") {
+        ui.onlyLatest = t.checked;
+        resetPagination();
+        render();
+        return;
+      }
+      if (t.id === "db-hide-curse") {
+        ui.hideCurse = t.checked;
+        resetPagination();
+        render();
+        return;
+      }
+      if (t.id === "db-hide-exclusive") {
+        ui.hideExclusive = t.checked;
+        resetPagination();
+        render();
+        return;
+      }
       if (t.id === "db-hide-return") {
         ui.hideReturn = t.checked;
         if (ui.hideReturn && ui.pack) {
@@ -3201,13 +3328,23 @@
             ta.select();
             ta.setSelectionRange(0, ta.value.length);
             let copied = false;
-            try {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(ta.value);
-                copied = true;
+            if (
+              typeof window !== "undefined" &&
+              window.ArkhamAndroidBridge &&
+              typeof window.ArkhamAndroidBridge.copyToClipboard === "function"
+            ) {
+              window.ArkhamAndroidBridge.copyToClipboard(ta.value);
+              copied = true;
+            }
+            if (!copied) {
+              try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  await navigator.clipboard.writeText(ta.value);
+                  copied = true;
+                }
+              } catch {
+                copied = false;
               }
-            } catch {
-              copied = false;
             }
             if (!copied && typeof document.execCommand === "function") {
               try {

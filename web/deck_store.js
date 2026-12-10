@@ -456,24 +456,45 @@
   }
 
   async function detectServerEnvironment() {
+    const hasAndroidBridge =
+      typeof window !== "undefined" &&
+      typeof window.ArkhamAndroidBridge !== "undefined";
     if (typeof window === "undefined" || window.location.protocol === "file:") {
-      return { mode: "localStorage", engineAvailable: false };
+      return { mode: "localStorage", engineAvailable: false, isAndroidApp: hasAndroidBridge };
     }
     try {
       const resp = await fetch("/api/health", { cache: "no-store" });
-      if (!resp.ok) return { mode: "localStorage", engineAvailable: false };
+      if (!resp.ok) {
+        return { mode: "localStorage", engineAvailable: false, isAndroidApp: hasAndroidBridge };
+      }
       const data = await resp.json();
+      if (data && data.ok && (data.mode === "android" || hasAndroidBridge)) {
+        if (typeof data.local_art_pack === "boolean" && root.ArkhamArt?.notifyServerLocalArtPack) {
+          root.ArkhamArt.notifyServerLocalArtPack(data.local_art_pack);
+        }
+        return {
+          mode: "localStorage",
+          engineAvailable: false,
+          localArtPack: false,
+          isAndroidApp: true
+        };
+      }
       if (data && data.ok && data.mode === "server") {
+        if (typeof data.local_art_pack === "boolean" && root.ArkhamArt?.notifyServerLocalArtPack) {
+          root.ArkhamArt.notifyServerLocalArtPack(data.local_art_pack);
+        }
         return {
           mode: "server",
           engineAvailable: Boolean(data.engine_available),
-          decksFile: data.decks_file || "data/user_decks.json"
+          localArtPack: typeof data.local_art_pack === "boolean" ? data.local_art_pack : null,
+          decksFile: data.decks_file || "data/user_decks.json",
+          isAndroidApp: false
         };
       }
     } catch {
       // Static file server without API
     }
-    return { mode: "localStorage", engineAvailable: false };
+    return { mode: "localStorage", engineAvailable: false, isAndroidApp: hasAndroidBridge };
   }
 
   async function loadDecks(mode, store) {

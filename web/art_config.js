@@ -23,7 +23,7 @@
   let memPrefs = null;
   let sessionLocalConfirmed = false;
   let sessionLocalMisses = 0;
-  let sessionPreferRemote = false;
+  let sessionPreferRemote = Boolean(root && root.ArkhamAndroidBridge);
 
   function cleanBaseUrl(url) {
     return String(url || "").trim().replace(/\/+$/, "");
@@ -32,7 +32,7 @@
   function resetSessionCache() {
     sessionLocalConfirmed = false;
     sessionLocalMisses = 0;
-    sessionPreferRemote = false;
+    sessionPreferRemote = Boolean(root && root.ArkhamAndroidBridge);
   }
 
   function getDefaultMode() {
@@ -190,6 +190,12 @@
     return "自动 (本地优先)";
   }
 
+  function notifyServerLocalArtPack(hasLocalPack) {
+    if (hasLocalPack === false && getPrefs().mode === "auto" && !sessionLocalConfirmed) {
+      sessionPreferRemote = true;
+    }
+  }
+
   root.ArkhamArt = {
     normalizeRelPath,
     isRemoteArtPath,
@@ -203,6 +209,7 @@
     resolveUrl,
     handleImgLoad,
     handleImgError,
-    getModeLabel
+    getModeLabel,
+    notifyServerLocalArtPack
   };
 })(typeof window !== "undefined" ? window : globalThis);

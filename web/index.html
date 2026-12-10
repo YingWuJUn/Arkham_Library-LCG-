@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>阿卡姆图书馆 · Arkham Horror LCG 官方卡牌图鉴与规则百科</title>
+  <meta name="description" content="《诡秘镇魂曲 / 魔镇奇谈：卡牌版》(Arkham Horror: The Card Game) 官方中文卡牌图鉴、卡组工坊、调查员档案、关键词与规则参考手册。">
+  <meta property="og:title" content="阿卡姆图书馆 · Arkham Horror LCG 官方卡牌图鉴与规则百科">
+  <meta property="og:description" content="《诡秘镇魂曲 / 魔镇奇谈：卡牌版》(Arkham Horror: The Card Game) 官方中文卡牌图鉴、卡组工坊、调查员档案、关键词与规则参考手册。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+SC:wght@600;700&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -23,12 +29,16 @@
         </span>
         <div class="brand-text">
           <h1>阿卡姆图书馆 <span class="brand-en">Arkham Library</span></h1>
-          <p class="brand-sub" id="header-stats">诡秘镇魂曲 · 官方卡牌图鉴、调查员档案与规则百科</p>
         </div>
       </div>
 
       <div class="header-actions">
         <div id="strength-toggle-slot" data-strength-default="off" hidden></div>
+        <button type="button" id="global-search-btn" class="global-search-trigger" aria-label="全局速查 (Ctrl+K)" title="跨模块速查调查员、卡牌、关键词与官方规则 (Ctrl+K / ⌘K)">
+          <span class="global-search-ico" aria-hidden="true">⌕</span>
+          <span>全局速查</span>
+          <kbd class="shortcut-kbd" aria-hidden="true">Ctrl K</kbd>
+        </button>
         <button type="button" id="art-source-btn" class="art-source-toggle" title="切换卡图来源：本地图包优先 / 在线 R2 图床 / 仅本地离线">
           <span class="art-source-dot"></span>
           <span id="art-source-btn-label">图源：自动 (本地优先)</span>
@@ -54,7 +64,7 @@
         <span class="tab-en">Investigators</span>
       </button>
       <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="keywords">
-        <span class="tab-zh">关键词百科</span>
+        <span class="tab-zh">关键词</span>
         <span class="tab-en">Keywords</span>
       </button>
       <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="rules">
@@ -90,6 +100,7 @@
             <input type="search" id="card-search" placeholder="搜索卡牌编号 (如 01016)、中英文名、特性、关键词或规则文本..." autocomplete="off">
             <button type="button" id="card-search-clear" class="icon-clear-btn" title="清除搜索" hidden>×</button>
           </div>
+          <button type="button" id="cards-adv-toggle-btn" class="btn btn-ghost" aria-expanded="false" aria-controls="cards-advanced-filters">高级筛选</button>
           <button type="button" id="reset-filters-btn" class="btn btn-ghost">重置筛选</button>
         </div>
 
@@ -105,65 +116,47 @@
           <button type="button" class="faction-pill faction-mythos" data-faction="mythos">神话遭遇</button>
         </div>
 
-        <div class="filters-grid">
+        <div class="filters-grid" id="cards-filters-grid">
+          <div class="filter-field">
+            <span class="filter-lbl">循环 Cycle</span>
+            <div class="ms-dropdown" id="ms-cycle" data-ms-key="cycle"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-lbl">扩充包 Pack</span>
+            <div class="ms-dropdown" id="ms-pack" data-ms-key="pack"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-lbl">遭遇组 Encounter Set</span>
+            <div class="ms-dropdown" id="ms-encounter" data-ms-key="encounter"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-lbl">类型 Type</span>
+            <div class="ms-dropdown" id="ms-type" data-ms-key="type"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-lbl">经验 XP</span>
+            <div class="ms-dropdown" id="ms-xp" data-ms-key="xp"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-lbl">关键词 / 标识</span>
+            <div class="ms-dropdown" id="ms-keyword" data-ms-key="keyword"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-lbl">槽位 Slot</span>
+            <div class="ms-dropdown" id="ms-slot" data-ms-key="slot"></div>
+          </div>
+          <div class="filter-field">
+            <span class="filter-lbl">费用 Cost</span>
+            <div class="ms-dropdown" id="ms-cost" data-ms-key="cost"></div>
+          </div>
           <label class="filter-field">
-            <span>循环 Cycle</span>
-            <select id="filter-cycle">
-              <option value="">全部循环</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>扩充包 Pack</span>
-            <select id="filter-pack">
-              <option value="">全部扩充包</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>类型 Type</span>
-            <select id="filter-type">
-              <option value="">全部类型</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>经验 XP</span>
-            <select id="filter-xp">
-              <option value="">全部等级</option>
-              <option value="0">0 XP (基础)</option>
-              <option value="1">1 XP</option>
-              <option value="2">2 XP</option>
-              <option value="3">3 XP</option>
-              <option value="4">4 XP</option>
-              <option value="5">5 XP</option>
-              <option value="1-5">1-5 XP (升级卡)</option>
-              <option value="none">无经验值标记</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>关键词 / 标识</span>
-            <select id="filter-keyword">
-              <option value="">全部关键词</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>槽位 Slot</span>
-            <select id="filter-slot">
-              <option value="">全部槽位</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>费用 Cost</span>
-            <select id="filter-cost">
-              <option value="">全部费用</option>
-            </select>
-          </label>
-          <label class="filter-field">
-            <span>禁限表版本</span>
+            <span class="filter-lbl">禁限表版本</span>
             <select id="filter-taboo">
               <option value="off">关闭 (原版规则)</option>
             </select>
           </label>
           <label class="filter-field">
-            <span>排序方式</span>
+            <span class="filter-lbl">排序方式</span>
             <select id="filter-sort">
               <option value="code_asc">编号升序 (Code)</option>
               <option value="name_zh">中文名称</option>
@@ -182,7 +175,7 @@
           </label>
         </div>
 
-        <div class="advanced-filters-box" id="cards-advanced-filters">
+        <div class="advanced-filters-box" id="cards-advanced-filters" hidden>
           <div class="adv-filter-row">
             <span class="adv-label">特性筛选 Traits</span>
             <div class="trait-input-group">
@@ -257,13 +250,15 @@
                   <option value="5">≥ 5</option>
                 </select>
               </label>
-              <label class="wild-check-label" title="开启后，狂野图标 (?) 可替补任意基础属性图标的最低点数要求">
+              <label class="wild-check-label">
                 <input type="checkbox" id="cards-wild-counts-skill">
-                <span>狂野计入单项属性</span>
+                <span>狂野计入单项</span>
+                <span class="ah-tip-icon" tabindex="0" role="note" data-tip="开启后，狂野图标 (?) 可替补任意基础属性图标的最低点数要求" aria-label="开启后，狂野图标 (?) 可替补任意基础属性图标的最低点数要求">!</span>
               </label>
-              <label class="wild-check-label" title="勾选后隐藏重返狂热之夜、重返敦威治等重返扩展中的卡牌">
+              <label class="wild-check-label">
                 <input type="checkbox" id="cards-hide-return">
                 <span>隐藏重返卡牌</span>
+                <span class="ah-tip-icon" tabindex="0" role="note" data-tip="隐藏重返狂热之夜、重返敦威治等重返扩展卡牌" aria-label="隐藏重返狂热之夜、重返敦威治等重返扩展卡牌">!</span>
               </label>
             </div>
           </div>
@@ -276,6 +271,23 @@
           <span id="cards-spoiler-notice" class="spoiler-badge-inline" hidden></span>
         </div>
         <div class="toolbar-right">
+          <div class="toolbar-quick-checks" role="group" aria-label="快捷过滤">
+            <label class="wild-check-label">
+              <input type="checkbox" id="cards-only-latest">
+              <span>仅最新</span>
+              <span class="ah-tip-icon" tabindex="0" role="note" data-tip="重复卡名且经验值一致的卡牌仅显示最新发行版本" aria-label="重复卡名且经验值一致的卡牌仅显示最新发行版本">!</span>
+            </label>
+            <label class="wild-check-label">
+              <input type="checkbox" id="cards-hide-curse">
+              <span>隐藏诅咒</span>
+              <span class="ah-tip-icon" tabindex="0" role="note" data-tip="隐藏弱点与诅咒类负面卡牌（含基础弱点与专属弱点）" aria-label="隐藏弱点与诅咒类负面卡牌（含基础弱点与专属弱点）">!</span>
+            </label>
+            <label class="wild-check-label">
+              <input type="checkbox" id="cards-hide-exclusive">
+              <span>隐藏专属</span>
+              <span class="ah-tip-icon is-left" tabindex="0" role="note" data-tip="隐藏调查员专属卡牌（含专属支援/事件/技能与专属弱点）" aria-label="隐藏调查员专属卡牌（含专属支援/事件/技能与专属弱点）">!</span>
+            </label>
+          </div>
           <div class="view-switch" role="group" aria-label="视图切换">
             <button type="button" class="btn btn-sm is-active" id="view-mode-grid" data-mode="grid">网格</button>
             <button type="button" class="btn btn-sm" id="view-mode-gallery" data-mode="gallery">图鉴墙</button>
@@ -321,7 +333,7 @@
       <div id="investigators-container" class="investigators-container"></div>
     </section>
 
-    <!-- VIEW 3: 关键词百科 (Keywords) -->
+    <!-- VIEW 3: 关键词 (Keywords) -->
     <section id="view-keywords" class="tab-view" role="tabpanel" hidden>
       <div class="panel kw-controls">
         <div class="search-row">
@@ -407,11 +419,13 @@
     <div class="modal-backdrop" data-close-deck-modal></div>
     <div class="modal-dialog deck-import-dialog" role="dialog" aria-modal="true" aria-labelledby="deck-import-title">
       <div class="modal-topbar">
-        <strong id="deck-import-title">导入 / 导出牌组 JSON</strong>
+        <span class="modal-title-with-tip">
+          <strong id="deck-import-title">导入 / 导出牌组 JSON</strong>
+          <span id="deck-import-tip" class="ah-tip-icon is-bottom" tabindex="0" role="note" data-tip="粘贴客户端导出的单副/多副牌组 JSON，或选择本地 .json 文件（支持多选）" aria-label="粘贴客户端导出的单副/多副牌组 JSON，或选择本地 .json 文件（支持多选）">!</span>
+        </span>
         <button type="button" id="deck-import-close-btn" class="close-x" aria-label="关闭弹窗" data-close-deck-modal>×</button>
       </div>
       <div class="modal-body deck-import-body">
-        <p class="muted-meta" id="deck-import-desc">粘贴游戏客户端导出的单副牌组 JSON、多副备份 JSON，或选择本地 .json 文件导入（支持多选）。</p>
         <div class="deck-import-actions-top">
           <label id="deck-import-file-label" class="btn btn-sm">
             <span>选择 .json 文件…</span>
@@ -436,38 +450,43 @@
     <div class="modal-backdrop" data-close-art-modal></div>
     <div class="modal-dialog art-source-dialog" role="dialog" aria-modal="true" aria-labelledby="art-source-modal-title">
       <div class="modal-topbar">
-        <strong id="art-source-modal-title">卡图图源设置 · 本地图包 / Cloudflare R2 图床</strong>
+        <span class="modal-title-with-tip">
+          <strong id="art-source-modal-title">卡图图源设置</strong>
+          <span class="ah-tip-icon is-bottom" tabindex="0" role="note" data-tip="将卡图包解压至根目录 assets/ 可零延迟离线读取；未放本地图包时自动由在线图床加载" aria-label="将卡图包解压至根目录 assets/ 可零延迟离线读取；未放本地图包时自动由在线图床加载">!</span>
+        </span>
         <button type="button" id="art-source-close-btn" class="close-x" aria-label="关闭弹窗" data-close-art-modal>×</button>
       </div>
       <div class="modal-body art-source-body">
-        <p class="muted-meta">可按网络与本地环境切换卡图来源。将网盘下载的卡图包解压到根目录 <code>assets/</code> 即可零延迟离线读取；未放本地图包时可由在线图床加载。</p>
         <div class="art-mode-list" role="radiogroup" aria-label="卡图来源模式">
           <label class="art-mode-option">
             <input type="radio" name="art-source-mode" value="auto" checked>
-            <div>
-              <strong>自动：本地优先，缺失自动回退图床（推荐）</strong>
-              <p class="muted-meta">优先读取本地 <code>assets/</code> 图包；检测到缺失时自动改用在线图床加载。</p>
+            <div class="art-mode-title-row">
+              <strong>自动：本地优先，缺失回退图床（推荐）</strong>
+              <span class="ah-tip-icon" tabindex="0" role="note" data-tip="优先读取本地 assets/ 图包，缺失时自动从在线图床加载" aria-label="优先读取本地 assets/ 图包，缺失时自动从在线图床加载">!</span>
             </div>
           </label>
           <label class="art-mode-option">
             <input type="radio" name="art-source-mode" value="remote">
-            <div>
-              <strong>仅在线图床（无需下载本地图包）</strong>
-              <p class="muted-meta">直接从下方配置的图床地址加载全部卡图，适合克隆轻量仓库或在线预览。</p>
+            <div class="art-mode-title-row">
+              <strong>仅在线图床</strong>
+              <span class="ah-tip-icon" tabindex="0" role="note" data-tip="直接从在线图床加载全部卡图，无需下载本地图包" aria-label="直接从在线图床加载全部卡图，无需下载本地图包">!</span>
             </div>
           </label>
           <label class="art-mode-option">
             <input type="radio" name="art-source-mode" value="local">
-            <div>
-              <strong>仅本地图包（纯离线，不发网络请求）</strong>
-              <p class="muted-meta">只读取本地 <code>assets/cards/</code>、<code>assets/portraits/</code> 与 <code>assets/portraits-wide/</code>。</p>
+            <div class="art-mode-title-row">
+              <strong>仅本地图包（纯离线）</strong>
+              <span class="ah-tip-icon" tabindex="0" role="note" data-tip="仅读取本地 assets/ 目录，不发起外部图床请求" aria-label="仅读取本地 assets/ 目录，不发起外部图床请求">!</span>
             </div>
           </label>
         </div>
-        <label class="filter-field art-base-field">
-          <span>图床 Base URL（留空使用内置 Cloudflare R2 地址，日后绑自定义域名可直接填在这里）</span>
-          <input type="url" id="art-remote-base-input" class="art-base-input" placeholder="https://pub-511485efd8b44d58ab9f9ba06ebfa38a.r2.dev" autocomplete="off">
-        </label>
+        <div class="filter-field art-base-field">
+          <span class="filter-lbl-with-tip">
+            <span>图床 Base URL</span>
+            <span class="ah-tip-icon" tabindex="0" role="note" data-tip="留空使用内置 Cloudflare R2 地址，也可填入自定义域名" aria-label="留空使用内置 Cloudflare R2 地址，也可填入自定义域名">!</span>
+          </span>
+          <input type="url" id="art-remote-base-input" class="art-base-input" aria-label="图床 Base URL" placeholder="https://pub-511485efd8b44d58ab9f9ba06ebfa38a.r2.dev" autocomplete="off">
+        </div>
         <div class="art-source-hint muted-meta" id="art-source-modal-status"></div>
         <div class="deck-import-footer">
           <button type="button" id="art-source-reset-btn" class="btn btn-sm">恢复默认</button>
@@ -513,7 +532,7 @@
       <div class="drawer-body" id="drawer-kw-body"></div>
       <div class="drawer-footer">
         <button type="button" id="drawer-filter-cards" class="btn btn-gold">在图鉴中筛选此关键词卡牌</button>
-        <button type="button" id="drawer-open-encyclopedia" class="btn btn-ghost">在关键词百科中打开</button>
+        <button type="button" id="drawer-open-encyclopedia" class="btn btn-ghost">在关键词中打开</button>
       </div>
     </aside>
   </div>
@@ -528,9 +547,46 @@
     </figure>
   </div>
 
+  <!-- Global Quick Search / Command Palette Modal (Ctrl+K / ⌘K) -->
+  <div id="global-search-modal" class="modal-overlay gsearch-overlay" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close-gsearch></div>
+    <div class="modal-dialog gsearch-dialog" role="dialog" aria-modal="true" aria-labelledby="gsearch-dialog-label">
+      <div class="gsearch-input-bar">
+        <span class="gsearch-lead-ico" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          id="global-search-input"
+          aria-label="全局搜索调查员、卡牌、关键词或官方规则"
+          placeholder="输入卡牌名 / 编号 (如 01016) / 调查员 / 关键词 / 规则条文..."
+          autocomplete="off"
+        >
+        <button type="button" id="global-search-clear" class="icon-clear-btn gsearch-clear-btn" aria-label="清空输入" hidden>×</button>
+        <button type="button" class="close-x gsearch-close-btn" aria-label="关闭全局速查" data-close-gsearch>×</button>
+      </div>
+      <div id="gsearch-dialog-label" class="gsearch-subbar">
+        <span id="global-search-count" class="muted-meta"></span>
+        <span class="ah-tip-icon is-left" tabindex="0" role="note" data-tip="输入精确 #编号 可检索隐藏遭遇卡；选择关键词直接呼出侧边抽屉，不打断当前组牌" aria-label="输入精确 #编号 可检索隐藏遭遇卡；选择关键词直接呼出侧边抽屉，不打断当前组牌">!</span>
+      </div>
+      <div id="global-search-results" class="gsearch-results" role="listbox" aria-label="全局速查结果"></div>
+      <div class="gsearch-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 打开</span>
+        <span><kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" id="back-to-top-btn" class="back-to-top-btn" aria-label="回到顶部" title="回到页面顶部" hidden>
+    <span aria-hidden="true">↑</span>
+    <span>顶部</span>
+  </button>
+
   <footer class="site-footer">
-    <p>阿卡姆图书馆 (Arkham Library) · 离线零依赖单页图鉴与卡组工坊 · 仅收录官方卡牌、关键词、Rules Reference &amp; FAQ / 第二季更新说明</p>
-    <p class="footer-legal">开源代码本体采用 MIT License；卡牌插画、立绘、符号图标及官方游戏文本版权均归 Fantasy Flight Games 及各原作者所有，仅供个人非商业查阅使用。</p>
+    <div class="footer-row">
+      <p class="footer-legal">MIT License · 卡牌插画、图标及游戏文本版权归 Fantasy Flight Games 所有，仅供个人非商业查阅。</p>
+      <a id="apk-download-link" class="footer-apk-link" href="/api/apk/download" download="arkham-library-v1.0.0.apk">下载 Android APK</a>
+    </div>
   </footer>
 
   <script src="./data-bundle.js"></script>
