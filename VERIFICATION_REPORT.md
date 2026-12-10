@@ -1,5 +1,7 @@
 # ArkhamLibrary Independent Verification Report
 
+> **Scope note**: this is the record of the full local verification run on 2026-12-05, on a machine with the read-only game client (`ArkhamUI-New-win64`) and the unpacked art pack. On a plain git clone, gates that need those resources report `SKIP`; run `python -X utf8 tools/verify_library.py --strict` on a fully provisioned machine to reproduce the result below. The web front-end, `server.ts` and the Android shell were added after this report.
+
 - **Verification Script**: `tools/verify_library.py`
 - **Command Verified**:
   `python -X utf8 E:\AI\ArkhamOnline\ArkhamLibrary\tools\verify_library.py && node --check E:\AI\ArkhamOnline\ArkhamLibrary\web\app.js`

@@ -104,21 +104,45 @@ python -X utf8 tools/arkham_cli.py taboo
 python -X utf8 tools/arkham_cli.py taboo 2.5 --format json
 ```
 
+### 给 AI 玩家用的接口 (`tools/arkham_agent.py`)
+
+面向大模型的紧凑 JSON 查询接口，可作为 Python 模块、命令行或 MCP 服务使用，提供查卡、查规则、查关键词、牌组校验和升级经验计算。遭遇卡默认不可见，由对局裁判程序按进度逐张放开。详见 [tools/AGENT_API.md](tools/AGENT_API.md)。
+
+```bash
+python -X utf8 tools/arkham_agent.py card 闪躲
+python -X utf8 tools/arkham_agent.py search --investigator 罗兰 --pool phase1 --trait 武器 --xp-max 0
+python -X utf8 tools/arkham_agent.py mcp        # 以 MCP 服务方式运行（标准输入输出）
+```
+
 ---
 
-## 五、离线 Web 图鉴使用指南 (`web/` 与 `tools/serve.py`)
+## 五、离线 Web 图鉴使用指南 (`web/`、`server.ts` 与 `tools/serve.py`)
 
 ### 方式一：直接离线打开（无需启动服务）
 
 直接双击打开 `web/index.html`（通过 `file://` 协议加载打包好的 `web/data-bundle.js` 离线数据包）。
 
-### 方式二：启动本地轻量 HTTP 服务
+### 方式二：启动 Node 服务（`server.ts`，推荐）
 
 ```bash
-python -X utf8 tools/serve.py
+npm install        # 或 bun install
+npm run dev        # 等价于 tsx server.ts
 ```
 
-默认监听 `http://127.0.0.1:8765` 并自动在浏览器打开 `/web/index.html`（访问 `/` 也会自动重定向至 `/web/index.html`，同时提供 `/data/` 与 `/docs/` 静态目录）。可用参数：
+默认监听 `http://0.0.0.0:3000`（可用环境变量 `PORT` 修改，见 [.env.example](.env.example)）。除静态文件外还提供：
+
+- `/api/decks`：卡组工坊自动保存到 `data/user_decks.json`（已被 `.gitignore` 排除）。
+- `/api/decks/validate`、`/api/decks/upgrade`、`/api/decks/access`：通过 `tools/deck_validator.mjs` 调用游戏客户端自带的牌组引擎做权威校验。需要本机有客户端，默认查找 `../ArkhamUI-New-win64/game/assets`，也可用环境变量 `ARKHAM_CLIENT_ASSETS` 指定；找不到时这三个接口不可用，其余功能不受影响。
+- 未解压本地卡图包时，`/assets/cards/` 等路径会 302 跳转到 `ARKHAM_REMOTE_ART_BASE` 指向的图床。
+- `/api/apk/download`：下载已构建的 Android APK（见下文「Android APK」）。
+
+### 方式三：启动 Python 轻量 HTTP 服务（零依赖）
+
+```bash
+python -X utf8 tools/serve.py      # Windows 下也可直接双击 StartLibrary.cmd
+```
+
+只用 Python 标准库，提供与 Node 服务相同的 `/api/health`、`/api/decks*` 与 `/api/apk/download` 接口（不含图床跳转与 Gzip）。默认监听 `http://127.0.0.1:8765` 并自动在浏览器打开 `/web/index.html`（访问 `/` 也会自动重定向至 `/web/index.html`，同时提供 `/data/` 与 `/docs/` 静态目录）。可用参数：
 
 - `--port <端口>`：指定监听端口（默认 `8765`）
 - `--host <地址>`：指定绑定地址（默认 `127.0.0.1`）
@@ -133,6 +157,7 @@ python -X utf8 tools/serve.py
 - **双语切换详情弹窗**：每张卡牌详情弹窗支持中文、English 原文与双语对照模式，以及禁限表文本/XP 对比。
 - **本地 / Cloudflare R2 图床双版本**：
   - 默认采用**「自动（本地优先）」**：如果将本地卡图包（如从百度网盘下载的 `assets/`）解压到仓库根目录 `assets/` 下，网页优先零延迟离线读取本地图包；若未下载本地图包（例如直接克隆轻量 GitHub 仓库），卡片图片缺失时自动无缝回退至 Cloudflare R2 图床加载。
+  - 本地卡图包下载（百度网盘）：`ArkhamLibrary-assets-2026.12.10.zip`，链接 <https://pan.baidu.com/s/1VfEaej4xK_tfL2Qj6Qn3_w?pwd=grdc>，提取码 `grdc`。解压后确认仓库根目录下是 `assets/cards/`、`assets/portraits/`、`assets/portraits-wide/` 三个目录。
   - 点击网页右上角 **「图源」** 按钮可随时切换 **`自动 (本地优先)` / `仅在线图床` / `仅本地`**，并可填写自定义图床 Base URL（默认配置也可直接在 [web/art_config.js](web/art_config.js) 修改）。
   - 维护者同步全部官方卡图至 R2 的命令（需在环境变量 `Cloudflare_API` 中提供 Token，支持断点续传与并发校对）：
     ```bash
@@ -176,11 +201,35 @@ ArkhamLibrary/
 ├── web/                         # 零依赖离线 Web 单页应用
 │   ├── index.html
 │   ├── styles.css
-│   ├── app.js
+│   ├── app.js                   # 图鉴、调查员、关键词、规则、禁限表
+│   ├── filters.js               # 卡牌筛选逻辑（浏览器与 Node 测试共用）
+│   ├── deck_builder.js          # 卡组工坊界面
+│   ├── deck_rules.js            # 离线构筑规则校验
+│   ├── deck_store.js            # 卡组存取与客户端 decks.json 导入导出
 │   ├── art_config.js            # 本地图包 / R2 图床双图源解析器与默认地址配置
+│   ├── package.json             # 仅声明 CommonJS，供 Node 测试 require
 │   └── data-bundle.js
+├── server.ts                    # Express 服务（静态文件 + 卡组 API + 图床回退 + APK 下载）
+├── tests/library.test.ts        # Node 端到端测试（npm test）
+├── android/                     # Android WebView 外壳（清单、资源、MainActivity.java）
+├── desktop/                     # Windows / macOS 桌面外壳（Electron 主进程与打包配置）
+├── ios/                         # iOS 外壳（SwiftUI + WKWebView，XcodeGen 工程描述）
+├── scripts/
+│   ├── build-apk.sh             # 不依赖 Gradle 的 APK 构建与签名脚本
+│   ├── build-ios.sh             # iOS 模拟器包与未签名 ipa 的构建脚本（需要 Mac）
+│   ├── bundle-desktop-server.mjs # 把 server.ts 打成桌面版内置服务
+│   ├── smoke-test-*.sh          # 各平台的启动测试（桌面 / 安卓模拟器 / iOS 模拟器）
+│   └── generate-android-icons.py # 应用图标生成（安卓各尺寸、桌面与 iOS 的 1024 图标）
 ├── sources/                     # 源数据探测与解析缓存
 └── tools/
+    ├── arkham_agent.py          # 给 AI 玩家用的查询接口（Python 模块 / 命令行 / MCP 服务）
+    ├── AGENT_API.md             # 上述接口的说明
+    ├── test_arkham_agent.py     # 上述接口的测试
+    ├── deck_rules_cli.mjs       # 离线牌组规则桥（复用 web/deck_rules.js，不需要客户端）
+    ├── deck_validator.mjs       # 只读调用客户端 build-engine/engine.js 的牌组校验器
+    ├── test_deck_builder.py     # 卡组工坊单元测试 + serve.py 接口测试（--browser 追加浏览器测试）
+    ├── bootstrap_sources.py     # 解析 ArkhamDB 规则 HTML 与客户端卡牌信号
+    ├── build_skill_icons.py     # 从客户端字体导出技能图标 SVG
     ├── markdown_markup.py       # HTML 清洗、图标徽章规范化与双语关键词标记引擎
     ├── build_card_art.py        # 官方卡图导出与索引器（artstore 硬链接 + .pck 解包）
     ├── upload_art_r2.py         # Cloudflare R2 卡图增量同步与公网地址验证脚本
@@ -195,7 +244,7 @@ ArkhamLibrary/
 
 ## 七、重新构建与全量验收
 
-修改 `data/keywords_spec.json` 或 `data/rules_parts/*.json` 后，按以下顺序重新生成数据、Web 离线包并运行全量检查（源目录 `E:\AI\ArkhamOnline\ArkhamUI-New-win64` 始终保持只读不修改）：
+修改 `data/keywords_spec.json` 或 `data/rules_parts/*.json` 后，按以下顺序重新生成数据、Web 离线包并运行全量检查。源数据来自游戏客户端目录，默认是 `E:\AI\ArkhamOnline\ArkhamUI-New-win64`，可用环境变量 `ARKHAM_CLIENT_ROOT` 指向别处；该目录始终保持只读不修改：
 
 ```bash
 # 1. 重建 assets/ 卡图（可选 --skip-art 复用已有卡图，--copy-art 改用独立拷贝）、data/、SQLite 与 docs/
@@ -205,12 +254,88 @@ python -X utf8 tools/build_library.py
 python -X utf8 tools/build_web_bundle.py
 
 # 3. 运行 8 项独立自动化验收门禁（完整性、死链、HTML 清洗、关键词审计、规则、CLI、Web、卡图）
-python -X utf8 tools/verify_library.py
+python -X utf8 tools/verify_library.py --strict
+
+# 4. 卡组工坊与服务端测试
+python -X utf8 tools/test_deck_builder.py
+python -X utf8 tools/test_arkham_agent.py
+npm test
 ```
+
+关于验收结果的读法：
+
+- 门禁 1、4 需要客户端源数据，门禁 8 与门禁 2 的图片链接检查需要本地卡图包。只克隆了轻量仓库、缺少这些资源时，对应门禁显示 `SKIP`，不算通过也不算失败；加 `--strict` 时 `SKIP` 按失败处理，发布前的完整验收请在资源齐全的机器上带 `--strict` 运行。
+- `tools/test_deck_builder.py` 和 `npm test` 中依赖客户端牌组引擎或已构建 APK 的部分，在资源缺失时同样会明确打印跳过。
 
 ---
 
-## 八、开源协议与版权声明 (License & Copyright)
+## 八、Android APK
+
+`android/` 是一个把 `web/` 打包进 WebView 的轻量外壳，卡图在 App 内直接走图床。构建不依赖 Gradle：
+
+```bash
+# 需要 JDK 11+、Python 3、Android SDK（build-tools 与任一 platforms/android-NN）
+export ANDROID_SDK_ROOT=/path/to/android-sdk     # 也认 ANDROID_HOME；都没有时用 /opt/android-sdk
+bash scripts/build-apk.sh --check                # 只检查会用到哪些 SDK 工具，不构建
+npm run build:apk                                # 产物：dist/arkham-library-v1.0.0.apk
+```
+
+脚本优先使用 build-tools 34.0.0 和 android-34，没有时自动选已安装的最新版本（可用 `ANDROID_BUILD_TOOLS_VERSION`、`ANDROID_PLATFORM` 指定），在 Windows 的 Git Bash 下也能识别 `.exe` / `.bat` 形式的 SDK 工具。服务端只有在 `dist/` 里确实有 APK 时，网页底部才显示下载链接。
+
+每次 PR，GitHub Actions（`.github/workflows/ci.yml`）都会跑测试、构建 APK，并在安卓模拟器里装上启动一遍（`scripts/smoke-test-android.sh`，确认页面真的渲染出来了），产物在该次运行的 Artifacts 里。仓库没有配置签名密钥时，CI 用当次临时生成的密钥签名，只适合试装；要让 CI 产出可覆盖升级的安装包，请在仓库 Secrets 里设置 `ARKHAM_KEYSTORE_B64`（密钥文件的 base64）和 `ARKHAM_KEYSTORE_PASS`。
+
+**签名密钥不进仓库。** 首次构建时脚本会在本机生成 `android/arkham-release.keystore` 和随机密码文件 `android/arkham-release.keystore.pass`（两者都已被 `.gitignore` 排除），之后的构建自动复用。也可以用环境变量 `ARKHAM_KEYSTORE`、`ARKHAM_KEYSTORE_PASS` 指定自己的密钥。请自行备份这两个文件：换了签名密钥的 APK 无法覆盖安装旧版本，需要先卸载。
+
+> 注意：2026-12-10 之前仓库里曾提交过一份签名密钥及其明文密码，该密钥已作废，请勿信任用它签名的安装包。
+
+---
+
+## 九、Windows 与 macOS 桌面版
+
+`desktop/` 是一个 Electron 外壳：启动时在本机随机端口起内置服务（就是 `server.ts`，打包成 `desktop/build/server.cjs`），窗口里打开的是同一套 `web/` 页面。牌组保存在系统的用户数据目录（Windows 是 `%APPDATA%\Arkham Library\user_decks.json`），卸载重装不会丢。卡图同样走图床，需要联网。
+
+```bash
+npm install
+npm run desktop          # 开发模式直接运行
+npm run build:desktop    # 打包当前系统的安装包，产物在 dist/desktop/
+bash scripts/smoke-test-desktop.sh   # 启动打包好的程序，确认页面渲染成功
+```
+
+- Windows 产物：`arkham-library-v1.0.0-win-x64.exe`（安装版）和 `arkham-library-v1.0.0-win-x64-portable.exe`（免安装）。
+- macOS 产物：`arkham-library-v1.0.0-mac-arm64.dmg`（Apple 芯片）和 `arkham-library-v1.0.0-mac-x64.dmg`（Intel）。macOS 安装包只能在 Mac 上打。
+- 想用客户端自带的牌组引擎校验牌组，在菜单「文件 → 选择游戏客户端目录…」里选 `ArkhamUI-New-win64/game/assets`；不选就用内置的离线规则。
+
+**安装包没有付费的代码签名**，第一次打开会被系统拦一下：
+
+- Windows：SmartScreen 提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。
+- macOS：提示无法验证开发者。到「系统设置 → 隐私与安全性」底部点「仍要打开」；或在终端执行 `xattr -dr com.apple.quarantine "/Applications/Arkham Library.app"`。
+
+---
+
+## 十、iOS 版
+
+`ios/` 是一个 SwiftUI + WKWebView 外壳（`ios/App/ArkhamLibraryApp.swift`），和安卓版一样把 `web/` 打进 App，牌组存在本机，卡图走图床。Xcode 工程由 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 按 `ios/project.yml` 生成，不进仓库。
+
+```bash
+# 需要 macOS + Xcode，以及 brew install xcodegen
+bash scripts/build-ios.sh        # 产物在 dist/
+bash scripts/smoke-test-ios.sh   # 装进 iOS 模拟器启动一遍，确认页面渲染成功
+```
+
+- `arkham-library-v1.0.0-ios-unsigned.ipa`：真机用，**未签名**。苹果不允许直接安装未签名的 App，需要用 AltStore、Sideloadly 这类工具拿自己的 Apple ID 重新签名后安装（免费账号签的 App 每 7 天要重签一次），或者用付费开发者账号签名。
+- `arkham-library-v1.0.0-ios-simulator.zip`：模拟器用。解压后 `xcrun simctl install booted ArkhamLibrary.app`。
+
+没有 Mac 也没关系：每次 PR，GitHub Actions 会在它的 Mac 机器上编译并在 iOS 模拟器里跑启动测试。
+
+---
+
+## 十一、发布 (GitHub Release)
+
+在 GitHub 上发布一个 Release（例如标签 `v1.0.0`）后，`.github/workflows/ci.yml` 会重新跑测试、构建四个平台的安装包、在安卓模拟器和 iOS 模拟器里各启动一遍，全部通过后把安装包挂到这个 Release 上：安卓 APK、Windows 安装版与免安装版、macOS 两种芯片的 dmg、iOS 未签名 ipa 和模拟器包。发布时如果没写说明，工作流会用 `.github/release-notes/<标签>.md` 的内容补上。
+
+---
+
+## 十二、开源协议与版权声明 (License & Copyright)
 
 ### 1. 开源代码本体（MIT License）
 

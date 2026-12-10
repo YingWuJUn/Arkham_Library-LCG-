@@ -1,7 +1,7 @@
 /* ==========================================================================
    Arkham Library — Personal Deck Repository, Import/Export & Usage Rate
    Dual persistence:
-     - HTTP serve.py mode -> /api/decks (data/user_decks.json)
+     - HTTP server mode (server.ts or tools/serve.py) -> /api/decks (data/user_decks.json)
      - file:// offline mode -> localStorage ("arkham_library_user_decks_v1")
    Compatible with classic <script> (file://) and CommonJS (Node tests).
    ========================================================================== */

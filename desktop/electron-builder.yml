@@ -1,0 +1,59 @@
+# electron-builder configuration for the Windows and macOS apps.
+# Build with: npm run build:desktop   (output in dist/desktop/)
+appId: com.arkhamlibrary.app
+productName: Arkham Library
+copyright: "Code (c) 2026 YingWuJUn, MIT License. Card art, icons and game text belong to Fantasy Flight Games / Asmodee."
+artifactName: "arkham-library-v${version}-${os}-${arch}.${ext}"
+
+# Plain files instead of an asar archive: the deck validator is run as a child process.
+asar: false
+directories:
+  output: dist/desktop
+  buildResources: desktop
+
+# The server is bundled into desktop/build/server.cjs, so no node_modules are shipped.
+files:
+  - package.json
+  - desktop/main.cjs
+  - desktop/icon.png
+  - desktop/build/server.cjs
+  - web/**
+  - assets/icons/**
+  - tools/deck_validator.mjs
+  - "!**/node_modules/**"
+
+afterPack: desktop/after-pack.cjs
+
+win:
+  icon: desktop/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: 阿卡姆图书馆
+
+portable:
+  artifactName: "arkham-library-v${version}-${os}-${arch}-portable.${ext}"
+
+mac:
+  icon: desktop/icon.png
+  category: public.app-category.reference
+  # No Apple Developer ID here; after-pack.cjs applies an ad-hoc signature instead,
+  # which Apple Silicon needs before it will run an app at all.
+  identity: null
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+
+linux:
+  icon: desktop/icon.png
+  category: Utility
+  target:
+    - target: AppImage
+      arch: [x64]

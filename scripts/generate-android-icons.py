@@ -240,7 +240,52 @@ def render_icon_png(size: int, is_round: bool) -> bytes:
     return encode_png(size, size, rows)
 
 
+def flatten_png_rows(size: int, is_round: bool, background: tuple[int, int, int]) -> bytes:
+    """Icon composited onto an opaque background (iOS rejects icons with transparency)."""
+    png = render_icon_png(size, is_round)
+    # Decode our own PNG (filter type 0 rows, 8-bit RGBA) and blend each pixel.
+    pos, idat = 8, b""
+    while pos < len(png):
+        length = struct.unpack(">I", png[pos:pos + 4])[0]
+        tag = png[pos + 4:pos + 8]
+        if tag == b"IDAT":
+            idat += png[pos + 8:pos + 8 + length]
+        pos += 12 + length
+    raw = zlib.decompress(idat)
+    stride = size * 4 + 1
+    rows = []
+    for y in range(size):
+        src = raw[y * stride + 1:(y + 1) * stride]
+        row = bytearray(size * 4)
+        for x in range(size):
+            i = x * 4
+            a = src[i + 3] / 255.0
+            row[i] = int(src[i] * a + background[0] * (1 - a) + 0.5)
+            row[i + 1] = int(src[i + 1] * a + background[1] * (1 - a) + 0.5)
+            row[i + 2] = int(src[i + 2] * a + background[2] * (1 - a) + 0.5)
+            row[i + 3] = 255
+        rows.append(bytes(row))
+    return encode_png(size, size, rows)
+
+
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", help="Write one icon to this path instead of the Android mipmaps")
+    parser.add_argument("--size", type=int, default=1024, help="Pixel size for --out (default 1024)")
+    parser.add_argument("--opaque", action="store_true", help="Flatten --out onto the dark background (iOS)")
+    args = parser.parse_args()
+    if args.out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        data = (
+            flatten_png_rows(args.size, False, BG_EDGE) if args.opaque else render_icon_png(args.size, is_round=False)
+        )
+        with open(args.out, "wb") as f:
+            f.write(data)
+        print(f"Generated {args.size}px icon at {args.out}")
+        return
+
     for folder, size in DENSITIES.items():
         out_dir = os.path.join(RES_DIR, folder)
         os.makedirs(out_dir, exist_ok=True)
