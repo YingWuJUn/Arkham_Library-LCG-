@@ -71,6 +71,7 @@
     deckSortMode: "cost",   // "cost" | "type"
     showDeckSettings: false,
     showAdvancedFilters: false,
+    cyclesOpen: false,      // phone layout: cycle chips are folded until asked for
 
     activeZone: "slots",    // "slots" | "sideSlots"
     showPackCustom: false,
@@ -972,8 +973,9 @@
           <button type="button" id="db-picker-reset" class="btn btn-xs btn-ghost">重置</button>
         </div>
 
-        <div class="hs-cycle-bar" role="group" aria-label="多选循环筛选">
+        <div class="hs-cycle-bar${ui.cyclesOpen ? " is-open" : ""}" role="group" aria-label="多选循环筛选">
           <div class="hs-cycle-bar-head">
+            <button type="button" id="db-cycle-fold-btn" class="hs-cycle-fold-btn" aria-expanded="${ui.cyclesOpen ? "true" : "false"}" title="展开或收起循环筛选">${ui.cyclesOpen ? "▴" : "▾"}</button>
             <span class="hs-cycle-bar-lbl">循环筛选 (可多选)</span>
             ${ui.cycles.length > 0 ? `<span class="hs-cycle-sel-badge">已选 ${ui.cycles.length}</span>` : ""}
             <label class="hs-hide-return-chk">
@@ -2533,6 +2535,12 @@
 
         if (btn.id === "db-settings-toggle-btn") {
           ui.showDeckSettings = !ui.showDeckSettings;
+          render();
+          return;
+        }
+
+        if (btn.id === "db-cycle-fold-btn") {
+          ui.cyclesOpen = !ui.cyclesOpen;
           render();
           return;
         }

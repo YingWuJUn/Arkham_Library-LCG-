@@ -268,10 +268,15 @@ npm test
 `android/` 是一个把 `web/` 打包进 WebView 的轻量外壳，卡图在 App 内直接走图床。构建不依赖 Gradle：
 
 ```bash
-# 需要 JDK 11+、Python 3、Android SDK（build-tools 34.0.0 与 platforms/android-34）
-export ANDROID_SDK_ROOT=/path/to/android-sdk     # 默认 /opt/android-sdk
+# 需要 JDK 11+、Python 3、Android SDK（build-tools 与任一 platforms/android-NN）
+export ANDROID_SDK_ROOT=/path/to/android-sdk     # 也认 ANDROID_HOME；都没有时用 /opt/android-sdk
+bash scripts/build-apk.sh --check                # 只检查会用到哪些 SDK 工具，不构建
 npm run build:apk                                # 产物：dist/arkham-library-v1.0.0.apk
 ```
+
+脚本优先使用 build-tools 34.0.0 和 android-34，没有时自动选已安装的最新版本（可用 `ANDROID_BUILD_TOOLS_VERSION`、`ANDROID_PLATFORM` 指定），在 Windows 的 Git Bash 下也能识别 `.exe` / `.bat` 形式的 SDK 工具。服务端只有在 `dist/` 里确实有 APK 时，网页底部才显示下载链接。
+
+每次推送和 PR，GitHub Actions（`.github/workflows/ci.yml`）都会跑测试并构建 APK，产物在该次运行的 Artifacts 里。仓库没有配置签名密钥时，CI 用当次临时生成的密钥签名，只适合试装；要让 CI 产出可覆盖升级的安装包，请在仓库 Secrets 里设置 `ARKHAM_KEYSTORE_B64`（密钥文件的 base64）和 `ARKHAM_KEYSTORE_PASS`。
 
 **签名密钥不进仓库。** 首次构建时脚本会在本机生成 `android/arkham-release.keystore` 和随机密码文件 `android/arkham-release.keystore.pass`（两者都已被 `.gitignore` 排除），之后的构建自动复用。也可以用环境变量 `ARKHAM_KEYSTORE`、`ARKHAM_KEYSTORE_PASS` 指定自己的密钥。请自行备份这两个文件：换了签名密钥的 APK 无法覆盖安装旧版本，需要先卸载。
 

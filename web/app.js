@@ -158,6 +158,7 @@
     openMsKey: "",
     msSearchByKey: {},
     cardsAdvOpen: false,
+    cardsFiltersOpen: false,
     cardTraitsInclude: [],
     cardTraitsExclude: [],
     cardTraitsMode: "AND",
@@ -1180,6 +1181,28 @@
     return cnt;
   }
 
+  // Phone layout only (see .filters-collapse-btn in styles.css): the dropdown grid is
+  // folded away until asked for, and the button says how many of its filters are set.
+  function syncCardsFilterToggleUI() {
+    const btn = document.getElementById("cards-filters-toggle-btn");
+    const panel = btn ? btn.closest(".filter-panel") : null;
+    if (!btn || !panel) return;
+    const cnt =
+      state.cardCycles.length +
+      state.cardPacks.length +
+      state.cardEncounters.length +
+      state.cardTypes.length +
+      state.cardXps.length +
+      state.cardSlots.length +
+      state.cardCosts.length +
+      state.cardKeywords.length +
+      (state.cardTaboo && state.cardTaboo !== "off" ? 1 : 0);
+    panel.classList.toggle("is-filters-open", Boolean(state.cardsFiltersOpen));
+    btn.setAttribute("aria-expanded", state.cardsFiltersOpen ? "true" : "false");
+    btn.classList.toggle("is-active", Boolean(state.cardsFiltersOpen) || cnt > 0);
+    btn.textContent = `${cnt > 0 ? `筛选条件 (${cnt})` : "筛选条件"} ${state.cardsFiltersOpen ? "▴" : "▾"}`;
+  }
+
   function syncCardsAdvToggleUI() {
     const box = document.getElementById("cards-advanced-filters");
     const btn = document.getElementById("cards-adv-toggle-btn");
@@ -1717,6 +1740,7 @@
   }
 
   function renderCardsView() {
+    syncCardsFilterToggleUI();
     const filtered = filterAndSortCards();
     const total = filtered.length;
     const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -3463,6 +3487,11 @@
       renderCardsView();
     });
 
+    document.getElementById("cards-filters-toggle-btn")?.addEventListener("click", () => {
+      state.cardsFiltersOpen = !state.cardsFiltersOpen;
+      syncCardsFilterToggleUI();
+    });
+
     document.getElementById("cards-adv-toggle-btn")?.addEventListener("click", () => {
       state.cardsAdvOpen = !state.cardsAdvOpen;
       syncCardsAdvToggleUI();
@@ -4357,10 +4386,20 @@
   function updateApkDownloadLinkVisibility() {
     const link = document.getElementById("apk-download-link");
     if (!link) return;
-    const hideLink =
-      Boolean(window.ArkhamAndroidBridge) ||
-      window.location.protocol === "file:";
-    link.hidden = hideLink;
+    // Offer the download only where it can work: not inside the app itself, not from
+    // file://, and only once the server reports that an APK has actually been built.
+    link.hidden = true;
+    if (window.ArkhamAndroidBridge || window.location.protocol === "file:" || typeof fetch !== "function") {
+      return;
+    }
+    fetch("/api/health", { cache: "no-store" })
+      .then((resp) => (resp.ok ? resp.json() : null))
+      .then((data) => {
+        link.hidden = !(data && data.apk_available === true);
+      })
+      .catch(() => {
+        link.hidden = true;
+      });
   }
 
   function registerHostBridge() {

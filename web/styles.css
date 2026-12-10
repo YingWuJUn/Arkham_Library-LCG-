@@ -6187,3 +6187,58 @@ mark.search-hl {
 .rules-content.is-wide-entry .rule-body-md > p {
   max-width: 76ch;
 }
+
+/* ==========================================================================
+   Phone layout: fold the tall filter blocks so cards are on the first screen.
+   The fold buttons exist only below 760px; wider layouts are unchanged.
+   ========================================================================== */
+.filters-collapse-btn,
+.hs-cycle-fold-btn {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .filters-collapse-btn {
+    display: inline-flex;
+  }
+  .filter-panel:not(.is-filters-open) .filters-grid {
+    display: none;
+  }
+  .filter-panel .search-row {
+    flex-wrap: wrap;
+  }
+  .filter-panel .search-row .search-input-wrap {
+    flex: 1 1 100%;
+  }
+
+  .hs-cycle-bar-head {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .hs-cycle-sel-badge,
+  .hs-hide-return-chk {
+    white-space: nowrap;
+  }
+  .hs-cycle-bar:not(.is-open) .hs-cycle-bar-head {
+    margin-bottom: 0;
+  }
+
+  .hs-cycle-fold-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    min-height: 26px;
+    padding: 0 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(200, 162, 83, 0.34);
+    background: linear-gradient(180deg, #271e17, #18120d);
+    color: var(--gold-bright);
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .hs-cycle-bar:not(.is-open) .hs-cycle-btns {
+    display: none;
+  }
+}
