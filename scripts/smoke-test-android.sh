@@ -12,28 +12,46 @@ MARKER='\[ArkhamLibrary\] ready'
 mkdir -p dist/smoke
 
 adb install -r "$APK" || { echo "FAIL: adb install" >&2; exit 1; }
+
+# wait_ready <label>: waits for the page's ready line in logcat and checks its numbers.
+wait_ready() {
+  local label="$1" line="" cards tiles
+  for _ in $(seq 1 40); do
+    line="$(adb logcat -d -s ArkhamLibrary:I | grep "$MARKER" | tail -n 1 || true)"
+    [ -n "$line" ] && break
+    sleep 3
+  done
+  adb exec-out screencap -p > "dist/smoke/android-$label.png" 2>/dev/null || true
+  if [ -z "$line" ]; then
+    echo "FAIL ($label): the app never reported that it rendered. App and WebView log:" >&2
+    local pid
+    pid="$(adb shell pidof "$PKG" | tr -d '\r')"
+    if [ -n "$pid" ]; then adb logcat -d --pid="$pid" | tail -n 60 >&2; fi
+    adb logcat -d | grep -E "chromium|AndroidRuntime|ActivityTaskManager.*$PKG|relaunch" | tail -n 40 >&2
+    return 1
+  fi
+  echo "$line"
+  cards="$(printf '%s' "$line" | sed -n 's/.*cards=\([0-9]*\).*/\1/p')"
+  tiles="$(printf '%s' "$line" | sed -n 's/.*tiles=\([0-9]*\).*/\1/p')"
+  if [ "${cards:-0}" -gt 1000 ] && [ "${tiles:-0}" -gt 0 ]; then
+    echo "PASS ($label): rendered $cards cards, $tiles tiles on screen"
+  else
+    echo "FAIL ($label): unexpected render report (cards=${cards:-?} tiles=${tiles:-?})" >&2
+    return 1
+  fi
+}
+
+# 1. Cold start.
 adb logcat -c
 adb shell am start -W -n "$PKG/.MainActivity" || { echo "FAIL: could not start the activity" >&2; exit 1; }
+wait_ready launch || exit 1
 
-LINE=""
-for _ in $(seq 1 40); do
-  LINE="$(adb logcat -d -s ArkhamLibrary:I | grep -m1 "$MARKER" || true)"
-  [ -n "$LINE" ] && break
-  sleep 3
-done
-adb exec-out screencap -p > dist/smoke/android.png 2>/dev/null || true
-
-if [ -z "$LINE" ]; then
-  echo "FAIL: the app never reported that it rendered. Recent WebView/app log:" >&2
-  adb logcat -d | grep -iE "chromium|arkham|AndroidRuntime" | tail -n 40 >&2
-  exit 1
-fi
-echo "$LINE"
-CARDS="$(printf '%s' "$LINE" | sed -n 's/.*cards=\([0-9]*\).*/\1/p')"
-TILES="$(printf '%s' "$LINE" | sed -n 's/.*tiles=\([0-9]*\).*/\1/p')"
-if [ "${CARDS:-0}" -gt 1000 ] && [ "${TILES:-0}" -gt 0 ]; then
-  echo "PASS: Android app launched and rendered ($CARDS cards, $TILES tiles on screen)"
-else
-  echo "FAIL: unexpected render report (cards=${CARDS:-?} tiles=${TILES:-?})" >&2
-  exit 1
-fi
+# 2. Android recreates the activity on a font-size change; the page has to come back
+#    rather than leave a blank screen.
+adb logcat -c
+adb shell settings put system font_scale 1.15
+wait_ready recreate
+RESULT=$?
+adb shell settings put system font_scale 1.0
+[ "$RESULT" -eq 0 ] || exit 1
+echo "PASS: Android app launched, rendered, and survived being recreated"

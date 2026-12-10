@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
+import android.webkit.WebBackForwardList;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
 import android.webkit.WebChromeClient;
@@ -130,9 +131,14 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (savedInstanceState != null) {
-            webView.restoreState(savedInstanceState);
-        } else {
+        // If the activity is recreated before the first page has loaded (a configuration
+        // change right after launch, for example), the saved WebView state is empty and
+        // restoreState() loads nothing, which would leave a blank screen. Fall back to a
+        // normal load in that case.
+        WebBackForwardList restored = savedInstanceState != null
+                ? webView.restoreState(savedInstanceState)
+                : null;
+        if (restored == null || restored.getSize() == 0) {
             webView.loadUrl(START_URL);
         }
     }
