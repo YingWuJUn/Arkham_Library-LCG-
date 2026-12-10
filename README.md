@@ -104,6 +104,16 @@ python -X utf8 tools/arkham_cli.py taboo
 python -X utf8 tools/arkham_cli.py taboo 2.5 --format json
 ```
 
+### 给 AI 玩家用的接口 (`tools/arkham_agent.py`)
+
+面向大模型的紧凑 JSON 查询接口，可作为 Python 模块、命令行或 MCP 服务使用，提供查卡、查规则、查关键词、牌组校验和升级经验计算。遭遇卡默认不可见，由对局裁判程序按进度逐张放开。详见 [tools/AGENT_API.md](tools/AGENT_API.md)。
+
+```bash
+python -X utf8 tools/arkham_agent.py card 闪躲
+python -X utf8 tools/arkham_agent.py search --investigator 罗兰 --pool phase1 --trait 武器 --xp-max 0
+python -X utf8 tools/arkham_agent.py mcp        # 以 MCP 服务方式运行（标准输入输出）
+```
+
 ---
 
 ## 五、离线 Web 图鉴使用指南 (`web/`、`server.ts` 与 `tools/serve.py`)
@@ -206,6 +216,10 @@ ArkhamLibrary/
 │   └── generate-android-icons.py
 ├── sources/                     # 源数据探测与解析缓存
 └── tools/
+    ├── arkham_agent.py          # 给 AI 玩家用的查询接口（Python 模块 / 命令行 / MCP 服务）
+    ├── AGENT_API.md             # 上述接口的说明
+    ├── test_arkham_agent.py     # 上述接口的测试
+    ├── deck_rules_cli.mjs       # 离线牌组规则桥（复用 web/deck_rules.js，不需要客户端）
     ├── deck_validator.mjs       # 只读调用客户端 build-engine/engine.js 的牌组校验器
     ├── test_deck_builder.py     # 卡组工坊单元测试 + serve.py 接口测试（--browser 追加浏览器测试）
     ├── bootstrap_sources.py     # 解析 ArkhamDB 规则 HTML 与客户端卡牌信号
@@ -238,6 +252,7 @@ python -X utf8 tools/verify_library.py --strict
 
 # 4. 卡组工坊与服务端测试
 python -X utf8 tools/test_deck_builder.py
+python -X utf8 tools/test_arkham_agent.py
 npm test
 ```
 
