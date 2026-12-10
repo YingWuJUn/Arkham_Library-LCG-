@@ -10,9 +10,32 @@ ANDROID_JAR="${ANDROID_SDK_ROOT}/platforms/android-34/android.jar"
 
 APP_VERSION="1.0.0"
 OUT_APK="dist/arkham-library-v${APP_VERSION}.apk"
-KEYSTORE="android/arkham-release.keystore"
-KEY_ALIAS="arkhamlibrary"
-KEY_PASS="arkhamlib"
+# Signing key: never commit the keystore or its password (both are git-ignored).
+#   ARKHAM_KEYSTORE       path to the PKCS12 keystore (default: android/arkham-release.keystore)
+#   ARKHAM_KEYSTORE_PASS  its password (default: read from "<keystore>.pass")
+# If neither a keystore nor a password exists, a new key with a random password is
+# generated locally on first build. Back both files up: an APK signed with a different
+# key cannot be installed over an existing install.
+KEYSTORE="${ARKHAM_KEYSTORE:-android/arkham-release.keystore}"
+KEY_ALIAS="${ARKHAM_KEY_ALIAS:-arkhamlibrary}"
+KEY_PASS_FILE="${KEYSTORE}.pass"
+KEY_PASS="${ARKHAM_KEYSTORE_PASS:-}"
+if [ -z "$KEY_PASS" ] && [ -f "$KEY_PASS_FILE" ]; then
+  KEY_PASS="$(tr -d '\r\n' < "$KEY_PASS_FILE")"
+fi
+if [ -z "$KEY_PASS" ]; then
+  if [ -f "$KEYSTORE" ]; then
+    echo "ERROR: $KEYSTORE exists but no password was given." >&2
+    echo "       Set ARKHAM_KEYSTORE_PASS or put the password in $KEY_PASS_FILE" >&2
+    exit 1
+  fi
+  KEY_PASS="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
+  mkdir -p "$(dirname "$KEY_PASS_FILE")"
+  (umask 077 && printf '%s\n' "$KEY_PASS" > "$KEY_PASS_FILE")
+  echo "NOTE: Generated a new signing password in $KEY_PASS_FILE (git-ignored). Keep a backup."
+fi
+# Passed to keytool/apksigner through the environment so it never shows up in process lists.
+export ARKHAM_SIGNING_PASS="$KEY_PASS"
 
 for tool in "$BUILD_TOOLS/aapt2" "$BUILD_TOOLS/d8" "$BUILD_TOOLS/zipalign" "$BUILD_TOOLS/apksigner"; do
   if [ ! -x "$tool" ]; then
@@ -98,11 +121,12 @@ PY
 "$BUILD_TOOLS/zipalign" -f -p 4 "$BUILD_DIR/unsigned.apk" "$BUILD_DIR/aligned.apk"
 
 if [ ! -f "$KEYSTORE" ]; then
+  echo "NOTE: Creating new signing keystore at $KEYSTORE (git-ignored). Keep a backup."
   keytool -genkeypair \
     -keystore "$KEYSTORE" \
     -storetype PKCS12 \
-    -storepass "$KEY_PASS" \
-    -keypass "$KEY_PASS" \
+    -storepass:env ARKHAM_SIGNING_PASS \
+    -keypass:env ARKHAM_SIGNING_PASS \
     -alias "$KEY_ALIAS" \
     -keyalg RSA \
     -keysize 2048 \
@@ -114,8 +138,8 @@ fi
 "$BUILD_TOOLS/apksigner" sign \
   --ks "$KEYSTORE" \
   --ks-key-alias "$KEY_ALIAS" \
-  --ks-pass "pass:${KEY_PASS}" \
-  --key-pass "pass:${KEY_PASS}" \
+  --ks-pass env:ARKHAM_SIGNING_PASS \
+  --key-pass env:ARKHAM_SIGNING_PASS \
   --v1-signing-enabled true \
   --v2-signing-enabled true \
   --v4-signing-enabled false \

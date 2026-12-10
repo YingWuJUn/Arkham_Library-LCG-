@@ -18,3 +18,14 @@ Thumbs.db
 # Android APK temporary build artifacts
 android/build/
 
+# Android signing key material (generated locally by scripts/build-apk.sh; never commit)
+android/*.keystore
+android/*.keystore.pass
+android/*.jks
+*.keystore
+*.keystore.pass
+
+# Node / build outputs
+node_modules/
+dist/
+package-lock.json
