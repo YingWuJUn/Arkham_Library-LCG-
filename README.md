@@ -331,7 +331,7 @@ bash scripts/smoke-test-ios.sh   # 装进 iOS 模拟器启动一遍，确认页�
 
 ## 十一、发布 (GitHub Release)
 
-在 GitHub 上发布一个 Release（例如标签 `v1.0.0`）后，`.github/workflows/ci.yml` 会重新跑测试、构建四个平台的安装包、在安卓模拟器和 iOS 模拟器里各启动一遍，全部通过后把安装包挂到这个 Release 上：安卓 APK、Windows 安装版与免安装版、macOS 两种芯片的 dmg、iOS 未签名 ipa 和模拟器包。
+在 GitHub 上发布一个 Release（例如标签 `v1.0.0`）后，`.github/workflows/ci.yml` 会重新跑测试、构建四个平台的安装包、在安卓模拟器和 iOS 模拟器里各启动一遍，全部通过后把安装包挂到这个 Release 上：安卓 APK、Windows 安装版与免安装版、macOS 两种芯片的 dmg、iOS 未签名 ipa 和模拟器包。发布时如果没写说明，工作流会用 `.github/release-notes/<标签>.md` 的内容补上。
 
 ---
 

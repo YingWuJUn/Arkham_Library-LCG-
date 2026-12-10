@@ -163,6 +163,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v6
         with:
           pattern: app-*
@@ -175,3 +176,17 @@ jobs:
         run: |
           ls -lh release-assets
           gh release upload "$TAG" release-assets/* --clobber --repo "$GITHUB_REPOSITORY"
+      # Notes live in the repo (.github/release-notes/<tag>.md) and are only used when the
+      # person publishing the release left the description empty.
+      - name: Fill in empty release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+        run: |
+          NOTES=".github/release-notes/$TAG.md"
+          if [ -z "$RELEASE_BODY" ] && [ -f "$NOTES" ]; then
+            gh release edit "$TAG" --notes-file "$NOTES" --repo "$GITHUB_REPOSITORY"
+          else
+            echo "Release notes left as written."
+          fi
