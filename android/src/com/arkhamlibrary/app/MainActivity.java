@@ -14,6 +14,8 @@ import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
+import android.util.Log;
+import android.webkit.ConsoleMessage;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -87,6 +89,18 @@ public class MainActivity extends Activity {
         webView.addJavascriptInterface(new ArkhamAndroidBridge(), "ArkhamAndroidBridge");
         webView.setWebViewClient(new LocalAssetWebViewClient());
         webView.setWebChromeClient(new WebChromeClient() {
+            // The page's own "[ArkhamLibrary] ..." status lines go to logcat under a fixed
+            // tag, which is what scripts/smoke-test-android.sh waits for.
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+                String text = message == null ? null : message.message();
+                if (text != null && text.startsWith("[ArkhamLibrary]")) {
+                    Log.i("ArkhamLibrary", text);
+                    return true;
+                }
+                return false;
+            }
+
             @Override
             public boolean onShowFileChooser(
                     WebView view,

@@ -4456,6 +4456,12 @@
       window.ArkhamDeckBuilder.render();
     }
     initDecksSubsystem();
+
+    // One line that the native shells' launch tests wait for (see .github/workflows/ci.yml).
+    setTimeout(() => {
+      const tiles = document.querySelectorAll("#view-decks .hs-book-card").length;
+      console.info(`[ArkhamLibrary] ready cards=${window.ARKHAM_DATA.cards.length} tiles=${tiles}`);
+    }, 1500);
   }
 
   if (document.readyState === "loading") {

@@ -211,9 +211,14 @@ ArkhamLibrary/
 ├── server.ts                    # Express 服务（静态文件 + 卡组 API + 图床回退 + APK 下载）
 ├── tests/library.test.ts        # Node 端到端测试（npm test）
 ├── android/                     # Android WebView 外壳（清单、资源、MainActivity.java）
+├── desktop/                     # Windows / macOS 桌面外壳（Electron 主进程与打包配置）
+├── ios/                         # iOS 外壳（SwiftUI + WKWebView，XcodeGen 工程描述）
 ├── scripts/
 │   ├── build-apk.sh             # 不依赖 Gradle 的 APK 构建与签名脚本
-│   └── generate-android-icons.py
+│   ├── build-ios.sh             # iOS 模拟器包与未签名 ipa 的构建脚本（需要 Mac）
+│   ├── bundle-desktop-server.mjs # 把 server.ts 打成桌面版内置服务
+│   ├── smoke-test-*.sh          # 各平台的启动测试（桌面 / 安卓模拟器 / iOS 模拟器）
+│   └── generate-android-icons.py # 应用图标生成（安卓各尺寸、桌面与 iOS 的 1024 图标）
 ├── sources/                     # 源数据探测与解析缓存
 └── tools/
     ├── arkham_agent.py          # 给 AI 玩家用的查询接口（Python 模块 / 命令行 / MCP 服务）
@@ -276,7 +281,7 @@ npm run build:apk                                # 产物：dist/arkham-library-
 
 脚本优先使用 build-tools 34.0.0 和 android-34，没有时自动选已安装的最新版本（可用 `ANDROID_BUILD_TOOLS_VERSION`、`ANDROID_PLATFORM` 指定），在 Windows 的 Git Bash 下也能识别 `.exe` / `.bat` 形式的 SDK 工具。服务端只有在 `dist/` 里确实有 APK 时，网页底部才显示下载链接。
 
-每次推送和 PR，GitHub Actions（`.github/workflows/ci.yml`）都会跑测试并构建 APK，产物在该次运行的 Artifacts 里。仓库没有配置签名密钥时，CI 用当次临时生成的密钥签名，只适合试装；要让 CI 产出可覆盖升级的安装包，请在仓库 Secrets 里设置 `ARKHAM_KEYSTORE_B64`（密钥文件的 base64）和 `ARKHAM_KEYSTORE_PASS`。
+每次 PR，GitHub Actions（`.github/workflows/ci.yml`）都会跑测试、构建 APK，并在安卓模拟器里装上启动一遍（`scripts/smoke-test-android.sh`，确认页面真的渲染出来了），产物在该次运行的 Artifacts 里。仓库没有配置签名密钥时，CI 用当次临时生成的密钥签名，只适合试装；要让 CI 产出可覆盖升级的安装包，请在仓库 Secrets 里设置 `ARKHAM_KEYSTORE_B64`（密钥文件的 base64）和 `ARKHAM_KEYSTORE_PASS`。
 
 **签名密钥不进仓库。** 首次构建时脚本会在本机生成 `android/arkham-release.keystore` 和随机密码文件 `android/arkham-release.keystore.pass`（两者都已被 `.gitignore` 排除），之后的构建自动复用。也可以用环境变量 `ARKHAM_KEYSTORE`、`ARKHAM_KEYSTORE_PASS` 指定自己的密钥。请自行备份这两个文件：换了签名密钥的 APK 无法覆盖安装旧版本，需要先卸载。
 
@@ -284,7 +289,52 @@ npm run build:apk                                # 产物：dist/arkham-library-
 
 ---
 
-## 九、开源协议与版权声明 (License & Copyright)
+## 九、Windows 与 macOS 桌面版
+
+`desktop/` 是一个 Electron 外壳：启动时在本机随机端口起内置服务（就是 `server.ts`，打包成 `desktop/build/server.cjs`），窗口里打开的是同一套 `web/` 页面。牌组保存在系统的用户数据目录（Windows 是 `%APPDATA%\Arkham Library\user_decks.json`），卸载重装不会丢。卡图同样走图床，需要联网。
+
+```bash
+npm install
+npm run desktop          # 开发模式直接运行
+npm run build:desktop    # 打包当前系统的安装包，产物在 dist/desktop/
+bash scripts/smoke-test-desktop.sh   # 启动打包好的程序，确认页面渲染成功
+```
+
+- Windows 产物：`arkham-library-v1.0.0-win-x64.exe`（安装版）和 `arkham-library-v1.0.0-win-x64-portable.exe`（免安装）。
+- macOS 产物：`arkham-library-v1.0.0-mac-arm64.dmg`（Apple 芯片）和 `arkham-library-v1.0.0-mac-x64.dmg`（Intel）。macOS 安装包只能在 Mac 上打。
+- 想用客户端自带的牌组引擎校验牌组，在菜单「文件 → 选择游戏客户端目录…」里选 `ArkhamUI-New-win64/game/assets`；不选就用内置的离线规则。
+
+**安装包没有付费的代码签名**，第一次打开会被系统拦一下：
+
+- Windows：SmartScreen 提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。
+- macOS：提示无法验证开发者。到「系统设置 → 隐私与安全性」底部点「仍要打开」；或在终端执行 `xattr -dr com.apple.quarantine "/Applications/Arkham Library.app"`。
+
+---
+
+## 十、iOS 版
+
+`ios/` 是一个 SwiftUI + WKWebView 外壳（`ios/App/ArkhamLibraryApp.swift`），和安卓版一样把 `web/` 打进 App，牌组存在本机，卡图走图床。Xcode 工程由 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 按 `ios/project.yml` 生成，不进仓库。
+
+```bash
+# 需要 macOS + Xcode，以及 brew install xcodegen
+bash scripts/build-ios.sh        # 产物在 dist/
+bash scripts/smoke-test-ios.sh   # 装进 iOS 模拟器启动一遍，确认页面渲染成功
+```
+
+- `arkham-library-v1.0.0-ios-unsigned.ipa`：真机用，**未签名**。苹果不允许直接安装未签名的 App，需要用 AltStore、Sideloadly 这类工具拿自己的 Apple ID 重新签名后安装（免费账号签的 App 每 7 天要重签一次），或者用付费开发者账号签名。
+- `arkham-library-v1.0.0-ios-simulator.zip`：模拟器用。解压后 `xcrun simctl install booted ArkhamLibrary.app`。
+
+没有 Mac 也没关系：每次 PR，GitHub Actions 会在它的 Mac 机器上编译并在 iOS 模拟器里跑启动测试。
+
+---
+
+## 十一、发布 (GitHub Release)
+
+在 GitHub 上发布一个 Release（例如标签 `v1.0.0`）后，`.github/workflows/ci.yml` 会重新跑测试、构建四个平台的安装包、在安卓模拟器和 iOS 模拟器里各启动一遍，全部通过后把安装包挂到这个 Release 上：安卓 APK、Windows 安装版与免安装版、macOS 两种芯片的 dmg、iOS 未签名 ipa 和模拟器包。
+
+---
+
+## 十二、开源协议与版权声明 (License & Copyright)
 
 ### 1. 开源代码本体（MIT License）
 

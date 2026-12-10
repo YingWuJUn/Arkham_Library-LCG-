@@ -9,7 +9,8 @@ import zlib from "node:zlib";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export const ROOT_DIR = __dirname;
+// The desktop app bundles this file, so the library root is passed in rather than derived.
+export const ROOT_DIR = process.env.ARKHAM_LIBRARY_ROOT ? path.resolve(process.env.ARKHAM_LIBRARY_ROOT) : __dirname;
 const DEFAULT_USER_DECKS_PATH = path.join(ROOT_DIR, "data", "user_decks.json");
 const VALIDATOR_SCRIPT = path.join(ROOT_DIR, "tools", "deck_validator.mjs");
 const DEFAULT_REMOTE_ART_BASE = "https://pub-511485efd8b44d58ab9f9ba06ebfa38a.r2.dev";
@@ -48,6 +49,11 @@ interface GzipCacheEntry {
   gzipped: Buffer;
 }
 
+// Inside Electron, process.execPath is the app binary; this makes it behave as plain Node.
+function nodeChildEnv(): NodeJS.ProcessEnv {
+  return process.versions.electron ? { ...process.env, ELECTRON_RUN_AS_NODE: "1" } : process.env;
+}
+
 let engineStatusCache: EngineStatus | null = null;
 const staticGzipCache = new Map<string, GzipCacheEntry>();
 const MAX_GZIP_CACHE_FILES = 32;
@@ -84,6 +90,7 @@ export function checkEngineAvailable(force = false): EngineStatus {
       cwd: ROOT_DIR,
       encoding: "utf-8",
       timeout: 10_000,
+      env: nodeChildEnv(),
     });
     if (proc.status === 0 && proc.stdout && proc.stdout.trim()) {
       const lines = proc.stdout.trim().split(/\r?\n/);
@@ -121,6 +128,7 @@ function runValidator(
     const child = spawn(process.execPath, [VALIDATOR_SCRIPT, cmd], {
       cwd: ROOT_DIR,
       stdio: ["pipe", "pipe", "pipe"],
+      env: nodeChildEnv(),
     });
 
     let stdout = "";

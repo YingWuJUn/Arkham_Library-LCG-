@@ -1,16 +1,20 @@
 name: CI
 
+# Pull requests and pushes to main: run the tests and build every platform's app.
+# Publishing a GitHub Release: do the same, then attach the apps to that release.
 on:
   pull_request:
   push:
     branches: [main]
+  release:
+    types: [published]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'release' }}
 
 jobs:
   test:
@@ -38,7 +42,7 @@ jobs:
       - name: Library verification gates
         run: python -X utf8 tools/verify_library.py
 
-  apk:
+  android:
     name: Android APK
     runs-on: ubuntu-latest
     steps:
@@ -64,6 +68,110 @@ jobs:
         run: bash scripts/build-apk.sh
       - uses: actions/upload-artifact@v5
         with:
-          name: arkham-library-apk
+          name: app-android
           path: dist/*.apk
           if-no-files-found: error
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Launch test on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash scripts/smoke-test-android.sh
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: launch-test-android
+          path: dist/smoke/
+          if-no-files-found: ignore
+
+  desktop:
+    name: Desktop app (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+            artifact: app-windows
+            files: dist/desktop/*.exe
+          - os: macos-latest
+            label: macOS
+            artifact: app-macos
+            files: dist/desktop/*.dmg
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Build installers
+        run: npm run build:desktop
+      - name: Launch test
+        shell: bash
+        run: bash scripts/smoke-test-desktop.sh
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: launch-test-${{ matrix.artifact }}
+          path: dist/smoke/
+          if-no-files-found: ignore
+
+  ios:
+    name: iOS app
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install XcodeGen
+        run: command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - name: Build simulator app and unsigned ipa
+        run: bash scripts/build-ios.sh
+      - uses: actions/upload-artifact@v5
+        with:
+          name: app-ios
+          path: |
+            dist/*.ipa
+            dist/*-ios-simulator.zip
+          if-no-files-found: error
+      - name: Launch test in the iOS Simulator
+        run: bash scripts/smoke-test-ios.sh
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: launch-test-ios
+          path: dist/smoke/
+          if-no-files-found: ignore
+
+  publish:
+    name: Attach apps to the release
+    if: github.event_name == 'release'
+    needs: [test, android, desktop, ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: app-*
+          path: release-assets
+          merge-multiple: true
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          ls -lh release-assets
+          gh release upload "$TAG" release-assets/* --clobber --repo "$GITHUB_REPOSITORY"
