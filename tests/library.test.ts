@@ -185,7 +185,7 @@ test("filters, deck_rules, and deck_store core logic pass against data-bundle.js
   assert.equal(d.cards.length, 6047);
 });
 
-test("deck payload validation and Express HTTP endpoints work end-to-end", async () => {
+test("deck payload validation and Express HTTP endpoints work end-to-end", async (t) => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "arkham-test-"));
   const decksPath = path.join(tmpDir, "user_decks.json");
 
@@ -337,8 +337,15 @@ test("deck payload validation and Express HTTP endpoints work end-to-end", async
         "../assets/icons/skill_willpower.svg"
       );
 
-      // Signed Android APK download endpoint check
-      assert.equal(healthBody.apk_available, true);
+      // Signed Android APK download endpoint check (dist/ is a local build output, not in git)
+      const apkBuilt = fs.existsSync(path.join(ROOT_DIR, "dist", "arkham-library-v1.0.0.apk"));
+      assert.equal(healthBody.apk_available, apkBuilt);
+      if (!apkBuilt) {
+        const missingApkRes = await fetch(`${base}/api/apk/download`);
+        assert.equal(missingApkRes.status, 404);
+        t.diagnostic("APK not built (run `npm run build:apk`); skipped signed-APK download checks");
+        return;
+      }
       const apkHeadRes = await fetch(`${base}/api/apk/download`, { method: "HEAD" });
       assert.equal(apkHeadRes.status, 200);
       assert.equal(apkHeadRes.headers.get("content-type"), "application/vnd.android.package-archive");

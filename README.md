@@ -106,19 +106,33 @@ python -X utf8 tools/arkham_cli.py taboo 2.5 --format json
 
 ---
 
-## 五、离线 Web 图鉴使用指南 (`web/` 与 `tools/serve.py`)
+## 五、离线 Web 图鉴使用指南 (`web/`、`server.ts` 与 `tools/serve.py`)
 
 ### 方式一：直接离线打开（无需启动服务）
 
 直接双击打开 `web/index.html`（通过 `file://` 协议加载打包好的 `web/data-bundle.js` 离线数据包）。
 
-### 方式二：启动本地轻量 HTTP 服务
+### 方式二：启动 Node 服务（`server.ts`，推荐）
 
 ```bash
-python -X utf8 tools/serve.py
+npm install        # 或 bun install
+npm run dev        # 等价于 tsx server.ts
 ```
 
-默认监听 `http://127.0.0.1:8765` 并自动在浏览器打开 `/web/index.html`（访问 `/` 也会自动重定向至 `/web/index.html`，同时提供 `/data/` 与 `/docs/` 静态目录）。可用参数：
+默认监听 `http://0.0.0.0:3000`（可用环境变量 `PORT` 修改，见 [.env.example](.env.example)）。除静态文件外还提供：
+
+- `/api/decks`：卡组工坊自动保存到 `data/user_decks.json`（已被 `.gitignore` 排除）。
+- `/api/decks/validate`、`/api/decks/upgrade`、`/api/decks/access`：通过 `tools/deck_validator.mjs` 调用游戏客户端自带的牌组引擎做权威校验。需要本机有客户端，默认查找 `../ArkhamUI-New-win64/game/assets`，也可用环境变量 `ARKHAM_CLIENT_ASSETS` 指定；找不到时这三个接口不可用，其余功能不受影响。
+- 未解压本地卡图包时，`/assets/cards/` 等路径会 302 跳转到 `ARKHAM_REMOTE_ART_BASE` 指向的图床。
+- `/api/apk/download`：下载已构建的 Android APK（见下文「Android APK」）。
+
+### 方式三：启动 Python 轻量 HTTP 服务（零依赖）
+
+```bash
+python -X utf8 tools/serve.py      # Windows 下也可直接双击 StartLibrary.cmd
+```
+
+只用 Python 标准库，提供与 Node 服务相同的 `/api/health`、`/api/decks*` 与 `/api/apk/download` 接口（不含图床跳转与 Gzip）。默认监听 `http://127.0.0.1:8765` 并自动在浏览器打开 `/web/index.html`（访问 `/` 也会自动重定向至 `/web/index.html`，同时提供 `/data/` 与 `/docs/` 静态目录）。可用参数：
 
 - `--port <端口>`：指定监听端口（默认 `8765`）
 - `--host <地址>`：指定绑定地址（默认 `127.0.0.1`）
@@ -176,11 +190,26 @@ ArkhamLibrary/
 ├── web/                         # 零依赖离线 Web 单页应用
 │   ├── index.html
 │   ├── styles.css
-│   ├── app.js
+│   ├── app.js                   # 图鉴、调查员、关键词、规则、禁限表
+│   ├── filters.js               # 卡牌筛选逻辑（浏览器与 Node 测试共用）
+│   ├── deck_builder.js          # 卡组工坊界面
+│   ├── deck_rules.js            # 离线构筑规则校验
+│   ├── deck_store.js            # 卡组存取与客户端 decks.json 导入导出
 │   ├── art_config.js            # 本地图包 / R2 图床双图源解析器与默认地址配置
+│   ├── package.json             # 仅声明 CommonJS，供 Node 测试 require
 │   └── data-bundle.js
+├── server.ts                    # Express 服务（静态文件 + 卡组 API + 图床回退 + APK 下载）
+├── tests/library.test.ts        # Node 端到端测试（npm test）
+├── android/                     # Android WebView 外壳（清单、资源、MainActivity.java）
+├── scripts/
+│   ├── build-apk.sh             # 不依赖 Gradle 的 APK 构建与签名脚本
+│   └── generate-android-icons.py
 ├── sources/                     # 源数据探测与解析缓存
 └── tools/
+    ├── deck_validator.mjs       # 只读调用客户端 build-engine/engine.js 的牌组校验器
+    ├── test_deck_builder.py     # 卡组工坊单元测试 + serve.py 接口测试（--browser 追加浏览器测试）
+    ├── bootstrap_sources.py     # 解析 ArkhamDB 规则 HTML 与客户端卡牌信号
+    ├── build_skill_icons.py     # 从客户端字体导出技能图标 SVG
     ├── markdown_markup.py       # HTML 清洗、图标徽章规范化与双语关键词标记引擎
     ├── build_card_art.py        # 官方卡图导出与索引器（artstore 硬链接 + .pck 解包）
     ├── upload_art_r2.py         # Cloudflare R2 卡图增量同步与公网地址验证脚本
@@ -195,7 +224,7 @@ ArkhamLibrary/
 
 ## 七、重新构建与全量验收
 
-修改 `data/keywords_spec.json` 或 `data/rules_parts/*.json` 后，按以下顺序重新生成数据、Web 离线包并运行全量检查（源目录 `E:\AI\ArkhamOnline\ArkhamUI-New-win64` 始终保持只读不修改）：
+修改 `data/keywords_spec.json` 或 `data/rules_parts/*.json` 后，按以下顺序重新生成数据、Web 离线包并运行全量检查。源数据来自游戏客户端目录，默认是 `E:\AI\ArkhamOnline\ArkhamUI-New-win64`，可用环境变量 `ARKHAM_CLIENT_ROOT` 指向别处；该目录始终保持只读不修改：
 
 ```bash
 # 1. 重建 assets/ 卡图（可选 --skip-art 复用已有卡图，--copy-art 改用独立拷贝）、data/、SQLite 与 docs/
@@ -205,12 +234,37 @@ python -X utf8 tools/build_library.py
 python -X utf8 tools/build_web_bundle.py
 
 # 3. 运行 8 项独立自动化验收门禁（完整性、死链、HTML 清洗、关键词审计、规则、CLI、Web、卡图）
-python -X utf8 tools/verify_library.py
+python -X utf8 tools/verify_library.py --strict
+
+# 4. 卡组工坊与服务端测试
+python -X utf8 tools/test_deck_builder.py
+npm test
 ```
+
+关于验收结果的读法：
+
+- 门禁 1、4 需要客户端源数据，门禁 8 与门禁 2 的图片链接检查需要本地卡图包。只克隆了轻量仓库、缺少这些资源时，对应门禁显示 `SKIP`，不算通过也不算失败；加 `--strict` 时 `SKIP` 按失败处理，发布前的完整验收请在资源齐全的机器上带 `--strict` 运行。
+- `tools/test_deck_builder.py` 和 `npm test` 中依赖客户端牌组引擎或已构建 APK 的部分，在资源缺失时同样会明确打印跳过。
 
 ---
 
-## 八、开源协议与版权声明 (License & Copyright)
+## 八、Android APK
+
+`android/` 是一个把 `web/` 打包进 WebView 的轻量外壳，卡图在 App 内直接走图床。构建不依赖 Gradle：
+
+```bash
+# 需要 JDK 11+、Python 3、Android SDK（build-tools 34.0.0 与 platforms/android-34）
+export ANDROID_SDK_ROOT=/path/to/android-sdk     # 默认 /opt/android-sdk
+npm run build:apk                                # 产物：dist/arkham-library-v1.0.0.apk
+```
+
+**签名密钥不进仓库。** 首次构建时脚本会在本机生成 `android/arkham-release.keystore` 和随机密码文件 `android/arkham-release.keystore.pass`（两者都已被 `.gitignore` 排除），之后的构建自动复用。也可以用环境变量 `ARKHAM_KEYSTORE`、`ARKHAM_KEYSTORE_PASS` 指定自己的密钥。请自行备份这两个文件：换了签名密钥的 APK 无法覆盖安装旧版本，需要先卸载。
+
+> 注意：2026-12-10 之前仓库里曾提交过一份签名密钥及其明文密码，该密钥已作废，请勿信任用它签名的安装包。
+
+---
+
+## 九、开源协议与版权声明 (License & Copyright)
 
 ### 1. 开源代码本体（MIT License）
 
