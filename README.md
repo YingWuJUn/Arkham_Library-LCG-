@@ -157,6 +157,7 @@ python -X utf8 tools/serve.py      # Windows 下也可直接双击 StartLibrary.
 - **双语切换详情弹窗**：每张卡牌详情弹窗支持中文、English 原文与双语对照模式，以及禁限表文本/XP 对比。
 - **本地 / Cloudflare R2 图床双版本**：
   - 默认采用**「自动（本地优先）」**：如果将本地卡图包（如从百度网盘下载的 `assets/`）解压到仓库根目录 `assets/` 下，网页优先零延迟离线读取本地图包；若未下载本地图包（例如直接克隆轻量 GitHub 仓库），卡片图片缺失时自动无缝回退至 Cloudflare R2 图床加载。
+  - 本地卡图包下载（百度网盘）：`ArkhamLibrary-assets-2026.12.10.zip`，链接 <https://pan.baidu.com/s/1VfEaej4xK_tfL2Qj6Qn3_w?pwd=grdc>，提取码 `grdc`。解压后确认仓库根目录下是 `assets/cards/`、`assets/portraits/`、`assets/portraits-wide/` 三个目录。
   - 点击网页右上角 **「图源」** 按钮可随时切换 **`自动 (本地优先)` / `仅在线图床` / `仅本地`**，并可填写自定义图床 Base URL（默认配置也可直接在 [web/art_config.js](web/art_config.js) 修改）。
   - 维护者同步全部官方卡图至 R2 的命令（需在环境变量 `Cloudflare_API` 中提供 Token，支持断点续传与并发校对）：
     ```bash
