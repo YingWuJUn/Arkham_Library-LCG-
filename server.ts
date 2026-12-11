@@ -40,6 +40,31 @@ export interface ServerOptions {
   rootDir?: string;
   decksFilePath?: string;
   remoteArtBase?: string;
+  /** Folder holding an unpacked art pack (cards/, portraits/, portraits-wide/). Defaults to ARKHAM_ART_DIR. */
+  artDir?: string;
+}
+
+/** The app version, read from package.json so it is written down in one place only. */
+export function readAppVersion(rootDir: string = ROOT_DIR): string {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, "package.json"), "utf-8"));
+    if (pkg && typeof pkg.version === "string" && pkg.version) return pkg.version;
+  } catch {
+    // fall through
+  }
+  return "0.0.0";
+}
+
+/**
+ * An art pack lives outside the app (it is several GB and not in git). Accepts the folder
+ * that contains cards/ directly, or one level up (the unzipped pack's assets/ parent).
+ */
+export function resolveArtDir(dir: string | undefined | null): string {
+  if (!dir) return "";
+  for (const candidate of [dir, path.join(dir, "assets")]) {
+    if (fs.existsSync(path.join(candidate, "cards"))) return path.resolve(candidate);
+  }
+  return "";
 }
 
 interface GzipCacheEntry {
@@ -378,13 +403,25 @@ export function createApp(options: ServerOptions = {}) {
   });
 
   // Health & Deck Persistence API
-  const apkFileName = "arkham-library-v1.0.0.apk";
+  const apkFileName = `arkham-library-v${readAppVersion(rootDir)}.apk`;
   const apkFilePath = path.join(rootDir, "dist", apkFileName);
+
+  // Read on every request: the desktop app changes ARKHAM_ART_DIR from its menu at runtime.
+  let artDirInput: string | undefined;
+  let artDirResolved = "";
+  const currentArtDir = (): string => {
+    const input = options.artDir ?? process.env.ARKHAM_ART_DIR ?? "";
+    if (input !== artDirInput) {
+      artDirInput = input;
+      artDirResolved = resolveArtDir(input);
+    }
+    return artDirResolved;
+  };
 
   app.get("/api/health", (_req: Request, res: Response) => {
     const eng = checkEngineAvailable();
     const localCardsDir = path.join(rootDir, "assets", "cards");
-    const hasLocalArtPack = fs.existsSync(localCardsDir);
+    const hasLocalArtPack = fs.existsSync(localCardsDir) || Boolean(currentArtDir());
     res.json({
       ok: true,
       mode: "server",
@@ -506,6 +543,25 @@ export function createApp(options: ServerOptions = {}) {
     },
   };
 
+  const ART_PATH = /^\/assets\/(cards|portraits|portraits-wide)\/([a-zA-Z0-9._/-]+)$/;
+
+  // An art pack kept outside the app folder is served first; anything it lacks falls
+  // through to the bundled assets and then to the remote image host.
+  app.get(ART_PATH, (req: Request, res: Response, next: NextFunction) => {
+    const artDir = currentArtDir();
+    if (!artDir || req.path.includes("..")) {
+      next();
+      return;
+    }
+    res.sendFile(
+      req.path.slice("/assets/".length),
+      { root: artDir, dotfiles: "deny", maxAge: 3600_000 },
+      (err) => {
+        if (err && !res.headersSent) next();
+      }
+    );
+  });
+
   for (const mountDir of ["web", "assets", "data", "docs"]) {
     const fullDir = path.join(rootDir, mountDir);
     app.use(`/${mountDir}`, createCompressedStaticMiddleware(fullDir), express.static(fullDir, staticOptions));
@@ -513,7 +569,7 @@ export function createApp(options: ServerOptions = {}) {
 
   // Seamless fallback to configured remote artwork CDN when local card/portrait pack is not unpacked
   if (remoteArtBase) {
-    app.get(/^\/assets\/(cards|portraits|portraits-wide)\/([a-zA-Z0-9._/-]+)$/, (req: Request, res: Response, next: NextFunction) => {
+    app.get(ART_PATH, (req: Request, res: Response, next: NextFunction) => {
       if (req.path.includes("..")) {
         next();
         return;

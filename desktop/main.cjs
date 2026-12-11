@@ -7,11 +7,16 @@
 
 const { app, BrowserWindow, Menu, dialog, shell } = require("electron");
 const fs = require("node:fs");
+const http = require("node:http");
 const path = require("node:path");
 
 const APP_ROOT = path.resolve(__dirname, "..");
 const SMOKE_TEST = process.env.ARKHAM_SMOKE_TEST === "1";
 const READY_MARKER = "[ArkhamLibrary] ready";
+// The page keeps its settings in localStorage, which the browser engine files under the
+// page's address including the port. So the port has to be the same on every start;
+// a random one would silently reset those settings each time.
+const PREFERRED_PORT = Number(process.env.ARKHAM_DESKTOP_PORT) || 38917;
 
 let mainWindow = null;
 let serverOrigin = "";
@@ -58,6 +63,24 @@ function applyClientAssets(dir) {
   }
 }
 
+// The art pack is an unzipped folder with cards/, portraits/ and portraits-wide/ in it;
+// accept that folder or the one above it (the zip unpacks to assets/...).
+function resolveArtDir(dir) {
+  if (!dir) return "";
+  for (const cand of [dir, path.join(dir, "assets")]) {
+    if (fs.existsSync(path.join(cand, "cards"))) return cand;
+  }
+  return "";
+}
+
+function applyArtDir(dir) {
+  if (dir) {
+    process.env.ARKHAM_ART_DIR = dir;
+  } else {
+    delete process.env.ARKHAM_ART_DIR;
+  }
+}
+
 // ------------------------------------------------------------------------------- server
 
 function startServer() {
@@ -67,18 +90,26 @@ function startServer() {
     const resolved = resolveClientAssets(settings.clientAssets);
     if (resolved) process.env.ARKHAM_CLIENT_ASSETS = resolved;
   }
+  if (!process.env.ARKHAM_ART_DIR && settings.artDir) {
+    applyArtDir(resolveArtDir(settings.artDir));
+  }
 
   serverModule = require(path.join(__dirname, "build", "server.cjs"));
   const expressApp = serverModule.createApp({
     rootDir: APP_ROOT,
     decksFilePath: path.join(app.getPath("userData"), "user_decks.json"),
   });
-  return new Promise((resolve, reject) => {
-    const server = expressApp.listen(0, "127.0.0.1", () => {
-      const address = server.address();
-      resolve(`http://127.0.0.1:${address.port}`);
+  const listen = (port) =>
+    new Promise((resolve, reject) => {
+      const server = http.createServer(expressApp);
+      server.once("error", reject);
+      server.listen(port, "127.0.0.1", () => resolve(`http://127.0.0.1:${server.address().port}`));
     });
-    server.on("error", reject);
+  // Fall back to any free port if another program holds the usual one; the app still
+  // works, only the page's own settings start from their defaults for that run.
+  return listen(PREFERRED_PORT).catch((err) => {
+    if (err && err.code === "EADDRINUSE") return listen(0);
+    throw err;
   });
 }
 
@@ -148,10 +179,14 @@ function wireSmokeTest(win) {
     clearTimeout(timer);
     const cards = Number((message.match(/cards=(\d+)/) || [])[1] || 0);
     const tiles = Number((message.match(/tiles=(\d+)/) || [])[1] || 0);
-    const ok = cards > 1000 && tiles > 0;
+    const ok = cards > 1000 && tiles > 0 && /\bstorage=ok\b/.test(message);
     smokeReport(`${ok ? "SMOKE_TEST_OK" : "SMOKE_TEST_FAIL"} ${message}`);
     const shot = process.env.ARKHAM_SMOKE_SCREENSHOT;
-    const finish = () => app.exit(ok ? 0 : 1);
+    const finish = () => {
+      // app.exit() skips the normal shutdown, so write localStorage out first.
+      win.webContents.session.flushStorageData();
+      setTimeout(() => app.exit(ok ? 0 : 1), 500);
+    };
     if (!shot) return finish();
     win.webContents
       .capturePage()
@@ -196,6 +231,34 @@ function clearClientFolder() {
   if (mainWindow) mainWindow.reload();
 }
 
+async function chooseArtFolder() {
+  const result = await dialog.showOpenDialog(mainWindow, {
+    title: "选择本地卡图包目录（解压后的 assets 文件夹）",
+    properties: ["openDirectory"],
+  });
+  if (result.canceled || !result.filePaths.length) return;
+  const resolved = resolveArtDir(result.filePaths[0]);
+  if (!resolved) {
+    dialog.showMessageBox(mainWindow, {
+      type: "warning",
+      message: "这个目录里没有找到卡图",
+      detail: "请选择解压后的卡图包目录，里面应该有 cards、portraits、portraits-wide 这几个文件夹。",
+    });
+    return;
+  }
+  writeSettings({ ...readSettings(), artDir: resolved });
+  applyArtDir(resolved);
+  if (mainWindow) mainWindow.reload();
+}
+
+function clearArtFolder() {
+  const settings = readSettings();
+  delete settings.artDir;
+  writeSettings(settings);
+  applyArtDir("");
+  if (mainWindow) mainWindow.reload();
+}
+
 function buildMenu() {
   const isMac = process.platform === "darwin";
   const template = [
@@ -205,6 +268,9 @@ function buildMenu() {
       submenu: [
         { label: "选择游戏客户端目录…", click: chooseClientFolder },
         { label: "不使用游戏客户端校验", click: clearClientFolder },
+        { type: "separator" },
+        { label: "选择本地卡图包目录…", click: chooseArtFolder },
+        { label: "不使用本地卡图包（联网加载）", click: clearArtFolder },
         { type: "separator" },
         { label: "打开存档文件夹", click: () => shell.openPath(app.getPath("userData")) },
         { type: "separator" },

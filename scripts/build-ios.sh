@@ -12,7 +12,11 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-APP_VERSION="1.0.0"
+# The version is written down in package.json only.
+APP_VERSION="$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' package.json | head -n 1)"
+[ -n "$APP_VERSION" ] || { echo "ERROR: could not read the version from package.json" >&2; exit 1; }
+# Build number for the stores: 1.2.3 -> 10203.
+VERSION_CODE="$(printf '%s' "$APP_VERSION" | awk -F. '{ printf "%d", $1 * 10000 + $2 * 100 + $3 }')"
 WHAT="${1:-all}"
 IOS_DIR="ios"
 STAGE="$IOS_DIR/build/www"
@@ -40,6 +44,7 @@ build() {  # build <sdk> : prints nothing, leaves the .app under $DERIVED
     -configuration Release \
     -sdk "$1" \
     -derivedDataPath "$DERIVED" \
+    MARKETING_VERSION="$APP_VERSION" CURRENT_PROJECT_VERSION="$VERSION_CODE" \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
     build | tail -n 25
 }

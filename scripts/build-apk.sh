@@ -11,7 +11,11 @@ if [ "${1:-}" = "--check" ]; then
   CHECK_ONLY=1
 fi
 
-APP_VERSION="1.0.0"
+# The version is written down in package.json only.
+APP_VERSION="$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' package.json | head -n 1)"
+[ -n "$APP_VERSION" ] || { echo "ERROR: could not read the version from package.json" >&2; exit 1; }
+# Build number for the stores: 1.2.3 -> 10203.
+VERSION_CODE="$(printf '%s' "$APP_VERSION" | awk -F. '{ printf "%d", $1 * 10000 + $2 * 100 + $3 }')"
 OUT_APK="dist/arkham-library-v${APP_VERSION}.apk"
 
 # --- Android SDK -------------------------------------------------------------
@@ -147,6 +151,8 @@ echo "[3/7] Compiling Android resources with aapt2..."
   -o "$BUILD_DIR/unsigned.apk" \
   -I "$ANDROID_JAR" \
   --manifest android/AndroidManifest.xml \
+  --version-name "$APP_VERSION" \
+  --version-code "$VERSION_CODE" \
   --java "$BUILD_DIR/gen" \
   -A "$BUILD_DIR/assets_stage" \
   "$BUILD_DIR/res.zip" \
@@ -214,6 +220,10 @@ echo "[7/7] Verifying signed APK..."
 "$APKSIGNER" verify --verbose "$OUT_APK"
 BADGING="$("$AAPT2" dump badging "$OUT_APK")"
 printf '%s\n' "$BADGING" | head -n 14
+printf '%s\n' "$BADGING" | grep -q "versionCode='$VERSION_CODE' versionName='$APP_VERSION'" || {
+  echo "ERROR: the APK does not carry version $APP_VERSION ($VERSION_CODE)" >&2
+  exit 1
+}
 
 rm -rf "$BUILD_DIR"
 ls -lh "$OUT_APK"

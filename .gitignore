@@ -28,7 +28,6 @@ android/*.jks
 # Node / build outputs
 node_modules/
 dist/
-package-lock.json
 
 # Desktop app build outputs
 desktop/build/
