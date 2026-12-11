@@ -21,7 +21,17 @@ from urllib.parse import urlsplit
 ROOT_DIR = Path(__file__).resolve().parent.parent
 USER_DECKS_PATH = ROOT_DIR / "data" / "user_decks.json"
 VALIDATOR_SCRIPT = ROOT_DIR / "tools" / "deck_validator.mjs"
-APK_PATH = ROOT_DIR / "dist" / "arkham-library-v1.0.0.apk"
+
+
+def _read_app_version() -> str:
+    """The app version lives in package.json only."""
+    try:
+        return str(json.loads((ROOT_DIR / "package.json").read_text(encoding="utf-8"))["version"])
+    except (OSError, ValueError, KeyError):
+        return "0.0.0"
+
+
+APK_PATH = ROOT_DIR / "dist" / f"arkham-library-v{_read_app_version()}.apk"
 MAX_DECKS_BODY_BYTES = 20 * 1024 * 1024
 MAX_VALIDATE_BODY_BYTES = 5 * 1024 * 1024
 

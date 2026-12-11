@@ -33,7 +33,17 @@ CLIENT_VALIDATOR = LIB_ROOT / "tools" / "deck_validator.mjs"
 OFFLINE_RULES = LIB_ROOT / "tools" / "deck_rules_cli.mjs"
 
 SERVER_NAME = "arkham-library"
-SERVER_VERSION = "1.0.0"
+
+
+def _read_version() -> str:
+    """The version lives in package.json only."""
+    try:
+        return str(json.loads((LIB_ROOT / "package.json").read_text(encoding="utf-8"))["version"])
+    except (OSError, ValueError, KeyError):
+        return "0.0.0"
+
+
+SERVER_VERSION = _read_version()
 MCP_PROTOCOL_VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 
 FACTION_ZH = {

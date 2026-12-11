@@ -6,7 +6,15 @@ import path from "node:path";
 import vm from "node:vm";
 import { createRequire } from "node:module";
 import type { AddressInfo } from "node:net";
-import { createApp, ROOT_DIR, validateDecksPayload, readUserDecks, writeUserDecks } from "../server";
+import {
+  createApp,
+  ROOT_DIR,
+  readAppVersion,
+  resolveArtDir,
+  validateDecksPayload,
+  readUserDecks,
+  writeUserDecks,
+} from "../server";
 
 const require = createRequire(import.meta.url);
 const filters = require(path.join(ROOT_DIR, "web", "filters.js"));
@@ -338,7 +346,7 @@ test("deck payload validation and Express HTTP endpoints work end-to-end", async
       );
 
       // Signed Android APK download endpoint check (dist/ is a local build output, not in git)
-      const apkBuilt = fs.existsSync(path.join(ROOT_DIR, "dist", "arkham-library-v1.0.0.apk"));
+      const apkBuilt = fs.existsSync(path.join(ROOT_DIR, "dist", `arkham-library-v${readAppVersion()}.apk`));
       assert.equal(healthBody.apk_available, apkBuilt);
       if (!apkBuilt) {
         const missingApkRes = await fetch(`${base}/api/apk/download`);
@@ -359,5 +367,75 @@ test("deck payload validation and Express HTTP endpoints work end-to-end", async
     }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("an art pack kept outside the app folder is served before the remote fallback", async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "arkham-art-"));
+  try {
+    // The unzipped pack: <tmp>/assets/cards/..., which is what a user would pick.
+    const cardsDir = path.join(tmpDir, "assets", "cards");
+    fs.mkdirSync(cardsDir, { recursive: true });
+    fs.writeFileSync(path.join(cardsDir, "99999.webp"), "local-art");
+
+    assert.equal(resolveArtDir(tmpDir), path.join(tmpDir, "assets"));
+    assert.equal(resolveArtDir(path.join(tmpDir, "assets")), path.join(tmpDir, "assets"));
+    assert.equal(resolveArtDir(path.join(tmpDir, "nope")), "");
+    assert.equal(resolveArtDir(""), "");
+
+    const app = createApp({
+      decksFilePath: path.join(tmpDir, "user_decks.json"),
+      artDir: tmpDir,
+      remoteArtBase: "https://art.example.invalid",
+    });
+    const server = await new Promise<ReturnType<typeof app.listen>>((resolve) => {
+      const srv = app.listen(0, "127.0.0.1", () => resolve(srv));
+    });
+    try {
+      const { port } = server.address() as AddressInfo;
+      const base = `http://127.0.0.1:${port}`;
+
+      const health = (await (await fetch(`${base}/api/health`)).json()) as { local_art_pack: boolean };
+      assert.equal(health.local_art_pack, true);
+
+      const local = await fetch(`${base}/assets/cards/99999.webp`, { redirect: "manual" });
+      assert.equal(local.status, 200);
+      assert.equal(await local.text(), "local-art");
+
+      // Not in the pack: falls through to the remote image host.
+      const missing = await fetch(`${base}/assets/cards/00000.webp`, { redirect: "manual" });
+      assert.equal(missing.status, 302);
+      assert.equal(missing.headers.get("location"), "https://art.example.invalid/assets/cards/00000.webp");
+
+      // Never serves files outside the pack.
+      const escape = await fetch(`${base}/assets/cards/..%2F..%2Fuser_decks.json`, { redirect: "manual" });
+      assert.notEqual(escape.status, 200);
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("the app version is written down only in package.json", () => {
+  const version = readAppVersion();
+  assert.match(version, /^\d+\.\d+\.\d+$/);
+  const read = (rel: string) => fs.readFileSync(path.join(ROOT_DIR, rel), "utf8");
+
+  // These derive the version at build or run time; a literal copy would go stale.
+  const derived = [
+    "scripts/build-apk.sh",
+    "scripts/build-ios.sh",
+    "scripts/smoke-test-android.sh",
+    "android/AndroidManifest.xml",
+    "ios/project.yml",
+    "server.ts",
+    "tools/serve.py",
+    "tools/arkham_agent.py",
+    "web/index.html",
+  ];
+  for (const rel of derived) {
+    assert.equal(read(rel).includes(version), false, `${rel} hardcodes the version ${version}`);
   }
 });

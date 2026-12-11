@@ -34,31 +34,64 @@ if best:
 xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b >/dev/null
 xcrun simctl install "$UDID" "$APP" || { echo "FAIL: simctl install" >&2; exit 1; }
-xcrun simctl launch "$UDID" "$BUNDLE_ID" || { echo "FAIL: simctl launch" >&2; exit 1; }
 
-LINE=""
-for _ in $(seq 1 40); do
-  DATA="$(xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data 2>/dev/null || true)"
-  LOG="$DATA/Library/Caches/arkham-launch.log"
-  if [ -n "$DATA" ] && [ -f "$LOG" ]; then
-    LINE="$(grep -m1 '\[ArkhamLibrary\] ready' "$LOG" || true)"
-    [ -n "$LINE" ] && break
+READY='\[ArkhamLibrary\] ready'
+log_path() {  # the app's own launch log inside its sandbox (empty until the app has run)
+  local data
+  data="$(xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data 2>/dev/null || true)"
+  [ -n "$data" ] && printf '%s' "$data/Library/Caches/arkham-launch.log"
+}
+ready_count() {  # how many ready lines the app has logged so far
+  local log
+  log="$(log_path)"
+  if [ -n "$log" ] && [ -f "$log" ]; then grep -c "$READY" "$log" || true; else echo 0; fi
+}
+
+# launch_and_wait <label>: starts the app, waits for a new ready line, checks it, and
+# leaves the page's launch counter in LAUNCHES.
+LAUNCHES=0
+launch_and_wait() {
+  local label="$1" before line="" cards tiles log
+  before="$(ready_count)"
+  xcrun simctl launch "$UDID" "$BUNDLE_ID" || { echo "FAIL ($label): simctl launch" >&2; return 1; }
+  for _ in $(seq 1 40); do
+    if [ "$(ready_count)" -gt "$before" ]; then
+      line="$(grep "$READY" "$(log_path)" | tail -n 1)"
+      break
+    fi
+    sleep 3
+  done
+  xcrun simctl io "$UDID" screenshot "dist/smoke/ios-$label.png" >/dev/null 2>&1 || true
+  if [ -z "$line" ]; then
+    echo "FAIL ($label): the app never reported that it rendered" >&2
+    log="$(log_path)"
+    if [ -n "$log" ] && [ -f "$log" ]; then cat "$log" >&2; fi
+    return 1
   fi
-  sleep 3
-done
-xcrun simctl io "$UDID" screenshot dist/smoke/ios.png >/dev/null 2>&1 || true
-[ -f "${LOG:-/nonexistent}" ] && cat "$LOG"
-xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
+  echo "$line"
+  cards="$(printf '%s' "$line" | sed -n 's/.*cards=\([0-9]*\).*/\1/p')"
+  tiles="$(printf '%s' "$line" | sed -n 's/.*tiles=\([0-9]*\).*/\1/p')"
+  LAUNCHES="$(printf '%s' "$line" | sed -n 's/.*launches=\([0-9]*\).*/\1/p')"
+  if [ "${cards:-0}" -gt 1000 ] && [ "${tiles:-0}" -gt 0 ] && printf '%s' "$line" | grep -q "storage=ok"; then
+    echo "PASS ($label): rendered $cards cards, $tiles tiles on screen, storage ok"
+  else
+    echo "FAIL ($label): unexpected render report (cards=${cards:-?} tiles=${tiles:-?}, storage must be ok)" >&2
+    return 1
+  fi
+}
 
-if [ -z "$LINE" ]; then
-  echo "FAIL: the app never reported that it rendered" >&2
+launch_and_wait launch || exit 1
+FIRST="${LAUNCHES:-0}"
+
+# Quit and start again: what the page stored (decks, settings) has to still be there.
+xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
+sleep 2
+launch_and_wait restart
+RESULT=$?
+xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
+[ "$RESULT" -eq 0 ] || exit 1
+if [ "${LAUNCHES:-0}" -le "$FIRST" ]; then
+  echo "FAIL: storage did not survive a restart (launch counter $FIRST then ${LAUNCHES:-?})" >&2
   exit 1
 fi
-CARDS="$(printf '%s' "$LINE" | sed -n 's/.*cards=\([0-9]*\).*/\1/p')"
-TILES="$(printf '%s' "$LINE" | sed -n 's/.*tiles=\([0-9]*\).*/\1/p')"
-if [ "${CARDS:-0}" -gt 1000 ] && [ "${TILES:-0}" -gt 0 ]; then
-  echo "PASS: iOS app launched and rendered ($CARDS cards, $TILES tiles on screen)"
-else
-  echo "FAIL: unexpected render report (cards=${CARDS:-?} tiles=${TILES:-?})" >&2
-  exit 1
-fi
+echo "PASS: iOS app launched, rendered, and kept its data across a restart"

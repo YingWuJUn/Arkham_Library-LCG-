@@ -4458,9 +4458,23 @@
     initDecksSubsystem();
 
     // One line that the native shells' launch tests wait for (see .github/workflows/ci.yml).
+    // "storage" says whether on-device storage (where decks and settings live) works, and
+    // "launches" counts starts on this device, so a test can see that data survives a restart.
     setTimeout(() => {
       const tiles = document.querySelectorAll("#view-decks .hs-book-card").length;
-      console.info(`[ArkhamLibrary] ready cards=${window.ARKHAM_DATA.cards.length} tiles=${tiles}`);
+      let storage = "ok";
+      let launches = 0;
+      try {
+        const key = "arkham_library_launch_count";
+        launches = (Number(window.localStorage.getItem(key)) || 0) + 1;
+        window.localStorage.setItem(key, String(launches));
+        if (window.localStorage.getItem(key) !== String(launches)) storage = "fail";
+      } catch {
+        storage = "fail";
+      }
+      console.info(
+        `[ArkhamLibrary] ready cards=${window.ARKHAM_DATA.cards.length} tiles=${tiles} storage=${storage} launches=${launches}`
+      );
     }, 1500);
   }
 

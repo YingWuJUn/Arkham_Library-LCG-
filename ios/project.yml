@@ -7,8 +7,9 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
+    # Placeholders: scripts/build-ios.sh passes the real values from package.json.
+    MARKETING_VERSION: "0.0.0"
+    CURRENT_PROJECT_VERSION: "0"
     SWIFT_VERSION: "5.0"
 targets:
   ArkhamLibrary:

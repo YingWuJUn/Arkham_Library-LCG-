@@ -104,6 +104,12 @@ python -X utf8 tools/arkham_cli.py taboo
 python -X utf8 tools/arkham_cli.py taboo 2.5 --format json
 ```
 
+### 直接写 SQL 查询时的注意事项
+
+数据库里的 `cards_fts`、`keywords_fts`、`rules_fts` 是 FTS5 全文索引，用的是默认分词。它适合按卡牌编号和英文单词查（`MATCH '01016'`），**不适合中文**：中文没有空格，整段文字被当成一个词，`MATCH '手枪'` 一条也查不到。查中文请对 `cards` 等原表用 `LIKE '%手枪%'`，6,047 张卡全表扫描只要几毫秒；命令行工具和 `tools/arkham_agent.py` 本来就是这么做的。
+
+换成 trigram 分词也解决不了：它要求查询词至少 3 个字，而大量卡名和特性只有 2 个字，同时数据库会从 50 MB 涨到约 68 MB。
+
 ### 给 AI 玩家用的接口 (`tools/arkham_agent.py`)
 
 面向大模型的紧凑 JSON 查询接口，可作为 Python 模块、命令行或 MCP 服务使用，提供查卡、查规则、查关键词、牌组校验和升级经验计算。遭遇卡默认不可见，由对局裁判程序按进度逐张放开。详见 [tools/AGENT_API.md](tools/AGENT_API.md)。
@@ -178,7 +184,7 @@ ArkhamLibrary/
 ├── data/
 │   ├── manifest.json            # 构建版本、计数与分区清单
 │   ├── card_images.json         # 卡牌代码与正反卡图/立绘尺寸索引
-│   ├── arkham_library.sqlite    # SQLite 数据库（含 FTS5 全文检索表）
+│   ├── arkham_library.sqlite    # SQLite 数据库（含 FTS5 全文检索表；中文请用 LIKE，见下方说明）
 │   ├── cycles.json              # 19 个官方循环元数据
 │   ├── packs.json               # 114 个官方扩充包元数据
 │   ├── encounter_sets.json      # 387 个官方遭遇组元数据
@@ -257,10 +263,13 @@ python -X utf8 tools/build_web_bundle.py
 python -X utf8 tools/verify_library.py --strict
 
 # 4. 卡组工坊与服务端测试
-python -X utf8 tools/test_deck_builder.py
+python -X utf8 tools/test_deck_builder.py            # 单元测试 + 服务端接口
+python -X utf8 tools/test_deck_builder.py --browser  # 再加一遍无头浏览器走查（需 pip install playwright）
 python -X utf8 tools/test_arkham_agent.py
 npm test
 ```
+
+浏览器走查会用本机的 Chrome 或 Edge；都没有时用 `ARKHAM_TEST_CHROMIUM` 指定一个 Chromium，或先执行 `playwright install chromium`。连不上图床的环境设 `ARKHAM_TEST_OFFLINE=1`，只跳过「卡图确实加载出来」这几项检查。
 
 关于验收结果的读法：
 
@@ -286,13 +295,21 @@ npm run build:apk                                # 产物：dist/arkham-library-
 
 **签名密钥不进仓库。** 首次构建时脚本会在本机生成 `android/arkham-release.keystore` 和随机密码文件 `android/arkham-release.keystore.pass`（两者都已被 `.gitignore` 排除），之后的构建自动复用。也可以用环境变量 `ARKHAM_KEYSTORE`、`ARKHAM_KEYSTORE_PASS` 指定自己的密钥。请自行备份这两个文件：换了签名密钥的 APK 无法覆盖安装旧版本，需要先卸载。
 
+**给 CI 配固定密钥（建议做一次）。** 在自己的电脑上执行：
+
+```bash
+bash scripts/setup-android-signing.sh --repo YingWuJUn/Arkham_Library-LCG-
+```
+
+它会在 `~/arkham-library-signing/` 生成密钥和随机密码（已有就复用，密码不会显示在屏幕上），再用 `gh` 把两者存成仓库的 Secrets。之后每次发布的 APK 都用同一把密钥签名，可以直接覆盖安装。请备份那个文件夹，密钥丢了就没法再给已安装的版本推送升级。只想在本机用、不上传时加 `--no-upload`。
+
 > 注意：2026-12-10 之前仓库里曾提交过一份签名密钥及其明文密码，该密钥已作废，请勿信任用它签名的安装包。
 
 ---
 
 ## 九、Windows 与 macOS 桌面版
 
-`desktop/` 是一个 Electron 外壳：启动时在本机随机端口起内置服务（就是 `server.ts`，打包成 `desktop/build/server.cjs`），窗口里打开的是同一套 `web/` 页面。牌组保存在系统的用户数据目录（Windows 是 `%APPDATA%\Arkham Library\user_decks.json`），卸载重装不会丢。卡图同样走图床，需要联网。
+`desktop/` 是一个 Electron 外壳：启动时在本机固定端口 38917 起内置服务（就是 `server.ts`，打包成 `desktop/build/server.cjs`；端口被占用时才改用随机端口），窗口里打开的是同一套 `web/` 页面。牌组保存在系统的用户数据目录（Windows 是 `%APPDATA%\arkham-library\user_decks.json`，macOS 是 `~/Library/Application Support/arkham-library/user_decks.json`，菜单里的「打开存档文件夹」可以直接打开），卸载重装不会丢。卡图同样走图床，需要联网。
 
 ```bash
 npm install
@@ -303,6 +320,7 @@ bash scripts/smoke-test-desktop.sh   # 启动打包好的程序，确认页面�
 
 - Windows 产物：`arkham-library-v1.0.0-win-x64.exe`（安装版）和 `arkham-library-v1.0.0-win-x64-portable.exe`（免安装）。
 - macOS 产物：`arkham-library-v1.0.0-mac-arm64.dmg`（Apple 芯片）和 `arkham-library-v1.0.0-mac-x64.dmg`（Intel）。macOS 安装包只能在 Mac 上打。
+- 想离线看卡图：把卡图包解压到任意位置，在菜单「文件 → 选择本地卡图包目录…」里选它（里面应有 `cards`、`portraits`、`portraits-wide`），之后卡图优先从本机读，缺的才联网。用 Node 服务（`npm run dev`）时对应的是环境变量 `ARKHAM_ART_DIR`。
 - 想用客户端自带的牌组引擎校验牌组，在菜单「文件 → 选择游戏客户端目录…」里选 `ArkhamUI-New-win64/game/assets`；不选就用内置的离线规则。
 
 **安装包没有付费的代码签名**，第一次打开会被系统拦一下：
@@ -330,6 +348,8 @@ bash scripts/smoke-test-ios.sh   # 装进 iOS 模拟器启动一遍，确认页�
 ---
 
 ## 十一、发布 (GitHub Release)
+
+版本号只写在 `package.json` 的 `version` 里，安卓、iOS、桌面版的安装包名字和包内版本号都从这里读。发新版时改这一处，再发布对应标签的 Release。
 
 在 GitHub 上发布一个 Release（例如标签 `v1.0.0`）后，`.github/workflows/ci.yml` 会重新跑测试、构建四个平台的安装包、在安卓模拟器和 iOS 模拟器里各启动一遍，全部通过后把安装包挂到这个 Release 上：安卓 APK、Windows 安装版与免安装版、macOS 两种芯片的 dmg、iOS 未签名 ipa 和模拟器包。发布时如果没写说明，工作流会用 `.github/release-notes/<标签>.md` 的内容补上。
 
