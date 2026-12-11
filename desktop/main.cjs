@@ -298,7 +298,13 @@ function buildMenu() {
 // ---------------------------------------------------------------------------------- app
 
 if (!app.requestSingleInstanceLock()) {
-  app.quit();
+  // Another copy is already running. A launch test must not mistake that for a pass.
+  if (SMOKE_TEST) {
+    smokeReport("SMOKE_TEST_FAIL another copy of the app is already running");
+    app.exit(1);
+  } else {
+    app.quit();
+  }
 } else {
   app.on("second-instance", () => {
     if (!mainWindow) return;

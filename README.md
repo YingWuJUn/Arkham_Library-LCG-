@@ -309,7 +309,7 @@ bash scripts/setup-android-signing.sh --repo YingWuJUn/Arkham_Library-LCG-
 
 ## 九、Windows 与 macOS 桌面版
 
-`desktop/` 是一个 Electron 外壳：启动时在本机随机端口起内置服务（就是 `server.ts`，打包成 `desktop/build/server.cjs`），窗口里打开的是同一套 `web/` 页面。牌组保存在系统的用户数据目录（Windows 是 `%APPDATA%\Arkham Library\user_decks.json`），卸载重装不会丢。卡图同样走图床，需要联网。
+`desktop/` 是一个 Electron 外壳：启动时在本机固定端口 38917 起内置服务（就是 `server.ts`，打包成 `desktop/build/server.cjs`；端口被占用时才改用随机端口），窗口里打开的是同一套 `web/` 页面。牌组保存在系统的用户数据目录（Windows 是 `%APPDATA%\arkham-library\user_decks.json`，macOS 是 `~/Library/Application Support/arkham-library/user_decks.json`，菜单里的「打开存档文件夹」可以直接打开），卸载重装不会丢。卡图同样走图床，需要联网。
 
 ```bash
 npm install
