@@ -714,9 +714,14 @@ def run_browser_qa() -> None:
                 page.click("#art-source-btn")
                 page.wait_for_selector("#art-source-modal:not([hidden])")
                 page.click("#art-source-reset-btn")
-                page.click("#art-source-save-btn")
+                # Save and read the sources in one script task. Without the art pack (as in CI) the
+                # local files 404 and auto mode then correctly falls back to the image host, so a
+                # read in a later task races those error events and sees a mix of both.
+                local_srcs = page.evaluate("""() => {
+                  document.getElementById('art-source-save-btn').click();
+                  return Array.from(document.querySelectorAll('.hs-book-card-img')).map(i => i.getAttribute('src') || '');
+                }""")
                 assert page.locator("#art-source-btn-label").inner_text().strip() == "图源：自动 (本地优先)"
-                local_srcs = page.evaluate("""() => Array.from(document.querySelectorAll('.hs-book-card-img')).map(i => i.getAttribute('src') || '')""")
                 assert len(local_srcs) == 8 and all(s.startswith("../assets/cards/") for s in local_srcs), local_srcs
                 wait_images_loaded(page, 30000)
 
