@@ -157,10 +157,29 @@ def main() -> int:
                 assert after[0]["slots"] == saved[0]["slots"], after[0]
                 assert "deck=" not in friend.url, friend.url
 
+                # Decks live only in this browser: say so once, until the visitor dismisses it.
+                assert page.locator(".hs-save-hint").is_visible()
+                page.click("[data-dismiss-save-hint]")
+                assert page.locator(".hs-save-hint").count() == 0
+                page.reload(wait_until="domcontentloaded")
+                page.wait_for_selector("#view-decks .hs-builder", timeout=30000)
+                assert page.locator(".hs-save-hint").count() == 0
+
+                # With spoilers hidden, a shared link to a scenario card asks before showing it.
+                page.goto(f"{base}/web/index.html#tab=cards&card=01104", wait_until="domcontentloaded")
+                page.wait_for_selector("#card-modal:not([hidden]) .modal-spoiler-veil", timeout=30000)
+                page.click("#modal-spoiler-reveal")
+                page.wait_for_selector("#card-modal .modal-spoiler-veil", state="detached")
+                assert "01104" in page.locator("#card-modal-body").inner_text()
+                page.click("#modal-close-btn")
+
                 # On a phone the card dialog and its close button stay inside the screen.
                 phone = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
                 mp = phone.new_page()
                 mp.on("pageerror", lambda e: errors.append(str(e)))
+                mp.goto(f"{base}/web/index.html", wait_until="domcontentloaded")
+                mp.wait_for_selector('.hs-mpane-bar [data-db-new-deck]', timeout=30000)
+                assert mp.locator('.hs-mpane-bar [data-db-new-deck]').is_visible()
                 mp.goto(f"{base}/web/index.html#tab=cards&card=01016", wait_until="domcontentloaded")
                 mp.wait_for_selector("#card-modal:not([hidden])", timeout=30000)
                 box = mp.evaluate(

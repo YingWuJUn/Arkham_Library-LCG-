@@ -973,8 +973,12 @@ def run_browser_qa() -> None:
                 page.wait_for_selector('#cards-container .ah-card[data-code="01016"] .badge-usage')
                 page.click('#cards-container .ah-card[data-code="01016"]')
                 page.wait_for_selector(".modal-usage-inline")
-                assert "本地卡组使用率" in page.locator(".modal-usage-inline").inner_text()
+                assert "我的牌组采用率" in page.locator(".modal-usage-inline").inner_text()
                 page.click("#modal-close-btn")
+
+                # Chinese names match without their middle dot: 「罗兰班克斯」 finds 「罗兰·班克斯」.
+                page.fill("#card-search", "罗兰班克斯")
+                page.wait_for_selector('#cards-container .ah-card[data-code="01001"]')
 
                 # Exercise Cards advanced filters (traits AND/OR/NOT, skill icons, wild-as-skill, usage_desc sort, reset)
                 cards_icons = page.evaluate("""() => Array.from(document.querySelectorAll('#cards-advanced-filters .ic-tag')).map(tag => { const img = tag.querySelector('img.ah-skill-ico'); return { text: tag.innerText.trim(), hasImg: Boolean(img), imgOk: img ? (img.complete && img.naturalWidth > 0) : true, h: tag.getBoundingClientRect().height }; })""")

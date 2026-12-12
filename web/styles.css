@@ -6288,6 +6288,41 @@ mark.search-hl {
   display: none;
 }
 
+.modal-spoiler-veil {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 20px;
+  text-align: center;
+}
+.modal-spoiler-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--ink-parchment);
+}
+
+.hs-save-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 4px 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 162, 83, 0.4);
+  background: rgba(200, 162, 83, 0.1);
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.hs-save-hint b {
+  color: var(--gold-bright);
+}
+.hs-save-hint .btn {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
 @media (max-width: 760px) {
   .ah-tip-icon[data-tip]::after {
     max-width: min(260px, 78vw);

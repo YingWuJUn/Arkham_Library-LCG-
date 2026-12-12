@@ -6,6 +6,9 @@
 (function () {
   "use strict";
 
+  // Middle dots, spaces and dashes that Chinese names put between given and family names.
+  const NAME_SEPARATORS_RE = /[\s·・•‧．.\-—]+/g;
+
   const FACTION_META = {
     guardian: { zh: "守护者", en: "Guardian", order: 1 },
     seeker:   { zh: "探求者", en: "Seeker",   order: 2 },
@@ -206,6 +209,7 @@
 
     // Modal & Drawer state
     modalCode: "",
+    modalSpoilerOkCode: "",
     modalOrigInvCode: "",
     modalLang: "zh",
     modalSide: "front",
@@ -761,9 +765,12 @@
       // Pre-compute searchable text (strips {{KW:slug|display}} markup to plain display)
       const plainText = (card.text_md_tpl || "").replace(/\{\{KW:[^|}]+\|([^}]+)\}\}/g, "$1");
       const plainBack = (card.back_text_md_tpl || "").replace(/\{\{KW:[^|}]+\|([^}]+)\}\}/g, "$1");
+      // Names also go in without separators and spaces, so 「罗兰班克斯」 finds 「罗兰·班克斯」.
+      const compactName = String(card.name || "").replace(NAME_SEPARATORS_RE, "");
       card._search = [
         card.code,
         card.name,
+        compactName !== card.name ? compactName : "",
         card.real_name,
         card.subname,
         card.real_subname,
@@ -1557,7 +1564,7 @@
     const cardTitle = card.name || card.real_name || card.code;
     const usage = !card.is_encounter && card.type_code !== "investigator" ? getCardUsage(card.code, null) : null;
     const usageBadge = usage
-      ? `<span class="badge badge-usage" title="在可用该卡的本地牌组中出现率（按升级路线去重）">使用率 ${(usage.rate * 100).toFixed(1)}% (${usage.usedCount}/${usage.denomCount})</span>`
+      ? `<span class="badge badge-usage" title="在你自己的、可用该卡的牌组中出现的比例（按升级路线去重），不是全体玩家的统计">我的采用率 ${(usage.rate * 100).toFixed(1)}% (${usage.usedCount}/${usage.denomCount})</span>`
       : "";
     const extBadge =
       window.ArkhamLibraryExtensions?.strengthEnabled && window.ArkhamLibraryExtensions.renderCardBadges
@@ -1698,7 +1705,7 @@
               <th>类型</th>
               <th>费用</th>
               <th>经验</th>
-              <th>使用率</th>
+              <th>我的采用率</th>
               <th>特性</th>
               <th>扩充包</th>
             </tr>
@@ -2542,6 +2549,7 @@
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
     state.modalCode = "";
+    state.modalSpoilerOkCode = "";
     syncUrlHash();
   }
 
@@ -2589,6 +2597,20 @@
     document.querySelectorAll("[data-modal-lang]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.modalLang === state.modalLang);
     });
+
+    // Spoiler guard: with spoilers hidden, an encounter or scenario card reached by a shared
+    // link or an exact code search asks once before showing its text and art.
+    if (card.is_encounter && !state.spoilers && state.modalSpoilerOkCode !== card.code) {
+      const pk = store.packByCode.get(card.pack_code);
+      document.getElementById("card-modal-body").innerHTML = `
+        <div class="modal-spoiler-veil">
+          <p class="modal-spoiler-title">这是一张剧本 / 遭遇卡（#${escapeHtml(card.code)}${pk ? ` · ${escapeHtml(pk.name || pk.real_name || "")}` : ""}）</p>
+          <p class="muted-meta">遭遇剧透目前是隐藏的。查看它可能会提前知道剧情或遭遇内容。</p>
+          <button type="button" class="btn btn-gold" id="modal-spoiler-reveal">仍然查看这张卡</button>
+        </div>
+      `;
+      return;
+    }
 
     const pack = store.packByCode.get(card.pack_code);
     const cycle = store.cycleByCode.get(card.cycle_code);
@@ -2746,7 +2768,7 @@
         const usageDetailTip = `去重 ${usage.global.totalLineages} 条构筑路线 · 全局占比 ${(usage.global.globalRate * 100).toFixed(1)}% · 平均带入 ${usage.avgCopies > 0 ? usage.avgCopies.toFixed(2) : "0"} 张/副${topInvStr}`;
         inlineUsageHtml = `
           <div class="modal-usage-inline">
-            <span class="modal-usage-lbl">本地卡组使用率</span>
+            <span class="modal-usage-lbl">我的牌组采用率</span>
             <span class="badge badge-usage">${(usage.rate * 100).toFixed(1)}% (${usage.usedCount}/${usage.denomCount})</span>
             <span class="ah-tip-icon is-left" tabindex="0" role="note" data-tip="${escapeAttr(usageDetailTip)}" aria-label="${escapeAttr(usageDetailTip)}">!</span>
           </div>
@@ -2755,7 +2777,7 @@
         const emptyUsageTip = "尚无本地套牌记录；在卡组工坊新建或导入套牌后自动统计使用率";
         inlineUsageHtml = `
           <div class="modal-usage-inline is-empty">
-            <span class="modal-usage-lbl">本地卡组使用率</span>
+            <span class="modal-usage-lbl">我的牌组采用率</span>
             <span class="modal-usage-empty-val">—</span>
             <span class="ah-tip-icon is-left" tabindex="0" role="note" data-tip="${escapeAttr(emptyUsageTip)}" aria-label="${escapeAttr(emptyUsageTip)}">!</span>
           </div>
@@ -3220,7 +3242,7 @@
     cardHits.sort((a, b) => b.score - a.score || String(a.card.code).localeCompare(String(b.card.code)));
     if (cardHits.length) {
       groups.push({
-        title: `卡牌图鉴 (${cardHits.length}${!state.spoilers ? " · 仅玩家卡" : ""})`,
+        title: `卡牌图鉴 (${cardHits.length}${!state.spoilers ? (cardHits.some((h) => h.card && h.card.is_encounter) ? " · 含按编号精确匹配的剧本卡" : " · 仅玩家卡") : ""})`,
         items: cardHits.slice(0, 8).map(({ card }) => {
           const typeShort = TYPE_META[card.type_code]?.split(" ")[0] || card.type_code;
           const xpStr = typeof card.xp === "number" && card.xp > 0 ? ` (${card.xp} XP)` : "";
@@ -3873,6 +3895,13 @@
       },
       true
     );
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("#modal-spoiler-reveal") && state.modalCode) {
+        state.modalSpoilerOkCode = state.modalCode;
+        renderCardModal();
+      }
+    });
 
     const artSourceBtn = document.getElementById("art-source-btn");
     if (artSourceBtn) {
