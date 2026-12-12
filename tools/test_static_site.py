@@ -300,6 +300,67 @@ def main() -> int:
                 mp.evaluate("() => window.scrollTo(0, 450)")
                 mp.wait_for_timeout(400)
                 assert mp.evaluate(header_bottom) > 40, mp.evaluate(header_bottom)
+
+                # Slow connections: the page shows download progress, starts before the
+                # encounter cards arrive, and offers a retry when a download fails.
+                bundle_bytes = (site / "web" / "data-bundle.js").stat().st_size
+                assert bundle_bytes < 4_500_000, f"first download is {bundle_bytes} bytes"
+                assert "is_encounter\":true" not in (site / "web" / "data-bundle.js").read_text(encoding="utf-8")
+
+                slow = context.new_page()
+                slow.on("pageerror", lambda e: errors.append(str(e)))
+                held: list = []
+
+                def hold_encounter(route) -> None:
+                    held.append(route)
+
+                slow.route("**/data-encounter.js*", hold_encounter)
+                slow.goto(f"{base}/web/index.html#tab=cards&card=01104", wait_until="domcontentloaded")
+                slow.wait_for_function("() => window.ARKHAM_DATA && !document.getElementById('boot-loading')", timeout=30000)
+                slow.wait_for_selector("#view-cards .card-tile, #view-cards [data-card-code], #view-cards .ah-card", timeout=30000)
+                progress = slow.evaluate("() => window.ArkhamBoot.progressText")
+                assert re.search(r"100%", progress), progress
+                slow.wait_for_function("() => window.ARKHAM_DATA.meta.encounter_deferred", timeout=5000)
+                assert slow.evaluate("() => window.ARKHAM_DATA.cards.length") < 6047
+                assert slow.locator("#card-modal:not([hidden])").count() == 0
+                slow.wait_for_timeout(300)
+                assert held, "data-encounter.js was never requested"
+                held[0].continue_()
+                # The encounter card asked for in the link opens once its data is in.
+                slow.wait_for_selector("#card-modal:not([hidden])", timeout=30000)
+                assert "card=01104" in slow.evaluate("location.hash")
+                assert slow.evaluate("() => window.ARKHAM_DATA.cards.length") == 6047
+                assert slow.evaluate("() => window.ARKHAM_DATA.cards.map(c => c.code).join()") == page.evaluate(
+                    "() => window.ARKHAM_DATA.cards.map(c => c.code).join()"
+                ), "deferred cards came back in a different order"
+                slow.close()
+
+                broken = context.new_page()
+                broken.on("pageerror", lambda e: errors.append(str(e)))
+                attempts: list[str] = []
+
+                def fail_encounter_once(route) -> None:
+                    attempts.append(route.request.url)
+                    if len(attempts) == 1:
+                        route.abort()
+                    else:
+                        route.continue_()
+
+                broken.route("**/data-encounter.js*", fail_encounter_once)
+                broken.goto(f"{base}/web/index.html", wait_until="domcontentloaded")
+                broken.wait_for_selector("#encounter-load-banner button", timeout=30000)
+                assert broken.locator(".hs-book-card").count() > 0
+                broken.click("#encounter-load-banner button")
+                broken.wait_for_function("() => window.ARKHAM_DATA.cards.length === 6047", timeout=30000)
+                assert broken.locator("#encounter-load-banner").count() == 0
+                broken.close()
+
+                nodata = context.new_page()
+                nodata.route("**/data-bundle.js*", lambda route: route.abort())
+                nodata.goto(f"{base}/web/index.html", wait_until="domcontentloaded")
+                nodata.wait_for_selector("#boot-loading-error:not([hidden])", timeout=30000)
+                assert nodata.locator("#boot-loading-retry").is_visible()
+                nodata.close()
                 browser.close()
         finally:
             server.shutdown()
@@ -310,7 +371,8 @@ def main() -> int:
         assert not errors, f"script errors: {errors}"
 
     print(f"PASS: static site renders 6047 cards, keeps {len(deck_ids)} deck(s) in the browser across a reload, "
-          "shares a deck by code and #deck= link, never writes to the server, and loads card art from the image host.")
+          "shares a deck by code and #deck= link, never writes to the server, loads card art from the image host, "
+          "and starts before the encounter cards arrive, with progress and retry on slow or failed downloads.")
     return 0
 
 

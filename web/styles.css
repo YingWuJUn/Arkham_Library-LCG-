@@ -6624,3 +6624,45 @@ mark.search-hl {
   margin-bottom: 4px;
   color: #d8c48a;
 }
+
+/* Loading screen shown until the card data has arrived (index.html, #boot-loading). */
+.boot-loading {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--text-muted, #b9b2a0);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.boot-loading-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.boot-loading-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #c9a24a;
+  transition: width 0.3s ease;
+}
+.boot-loading-hint { font-size: 13px; opacity: 0.8; }
+.boot-loading-error { color: #e0a07a; }
+.encounter-load-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: calc(100vw - 24px);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(20, 18, 14, 0.95);
+  border: 1px solid rgba(201, 162, 74, 0.5);
+  color: #e8dcc0;
+  font-size: 13px;
+}
+.encounter-load-banner .btn { margin-left: 8px; }

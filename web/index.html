@@ -86,6 +86,14 @@
       <pre><code>python -X utf8 tools/build_web_bundle.py</code></pre>
     </section>
 
+    <!-- Shown until the card data has loaded; a slow connection can take a minute. -->
+    <section id="boot-loading" class="boot-loading" role="status" aria-live="polite">
+      <div class="boot-loading-bar"><i id="boot-loading-fill"></i></div>
+      <p id="boot-loading-text">正在载入卡牌数据……</p>
+      <p id="boot-loading-hint" class="boot-loading-hint" hidden>网络较慢时首次打开可能需要一分钟左右，请不要关闭页面。之后再打开会快很多。</p>
+      <p id="boot-loading-error" class="boot-loading-error" hidden>卡牌数据没有载入成功（网络中断或太慢）。<button type="button" id="boot-loading-retry" class="btn btn-xs btn-gold">重新载入</button></p>
+    </section>
+
     <!-- VIEW 1: 卡组工坊 (Deck Builder) -->
     <section id="view-decks" class="tab-view is-active" role="tabpanel">
       <div id="deck-builder-root" class="deck-builder-root"></div>
@@ -586,11 +594,48 @@
   <footer class="site-footer">
     <div class="footer-row">
       <p class="footer-legal">MIT License · 卡牌插画、图标及游戏文本版权归 Fantasy Flight Games 所有，仅供个人非商业查阅。</p>
-      <a id="apk-download-link" class="footer-apk-link" href="/api/apk/download" download>下载 Android APK</a>
+      <a id="apk-download-link" class="footer-apk-link" href="/api/apk/download" download hidden>下载 Android APK</a>
     </div>
   </footer>
 
-  <script src="./data-bundle.js"></script>
+  <script>
+    // Loading screen: elapsed time, a hint when it is slow, and a retry button on failure.
+    // tools/build_static_site.py swaps the plain data-bundle.js tag below for a loader
+    // that also shows the download progress.
+    (function () {
+      var start = Date.now();
+      var el = function (id) { return document.getElementById(id); };
+      var timer = setInterval(function () {
+        var s = Math.round((Date.now() - start) / 1000);
+        if (s >= 8 && el("boot-loading-hint")) el("boot-loading-hint").hidden = false;
+        var text = el("boot-loading-text");
+        if (text && !window.ArkhamBoot.progressText) text.textContent = "正在载入卡牌数据……（已等待 " + s + " 秒）";
+      }, 1000);
+      window.ArkhamBoot = {
+        progressText: "",
+        progress: function (loaded, total) {
+          var pct = total ? Math.min(100, Math.floor((loaded / total) * 100)) : 0;
+          var s = Math.round((Date.now() - start) / 1000);
+          this.progressText = "正在载入卡牌数据…… " + pct + "%（" + (loaded / 1048576).toFixed(1) + " / " + (total / 1048576).toFixed(1) + " MB，已等待 " + s + " 秒）";
+          if (el("boot-loading-text")) el("boot-loading-text").textContent = this.progressText;
+          if (el("boot-loading-fill")) el("boot-loading-fill").style.width = pct + "%";
+        },
+        done: function () {
+          clearInterval(timer);
+          var box = el("boot-loading");
+          if (box) box.remove();
+        },
+        fail: function () {
+          clearInterval(timer);
+          if (el("boot-loading-hint")) el("boot-loading-hint").hidden = true;
+          if (el("boot-loading-error")) el("boot-loading-error").hidden = false;
+          var btn = el("boot-loading-retry");
+          if (btn) btn.onclick = function () { location.reload(); };
+        }
+      };
+    })();
+  </script>
+  <script src="./data-bundle.js" onerror="window.ArkhamBoot.fail()"></script>
   <script src="./art_config.js"></script>
   <script src="./filters.js"></script>
   <script src="./deck_rules.js"></script>
