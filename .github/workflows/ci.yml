@@ -215,6 +215,10 @@ jobs:
             dist/*-ios-simulator.zip
           if-no-files-found: error
       - name: Launch test in the iOS Simulator
+        # Normally 11-13 minutes, most of it booting the simulator. A simctl call that hangs
+        # would otherwise hold the job for GitHub's 6-hour default, and with it the next push
+        # to main (one run per branch at a time) and the website deploy.
+        timeout-minutes: 30
         run: bash scripts/smoke-test-ios.sh
       - uses: actions/upload-artifact@v5
         if: always()
