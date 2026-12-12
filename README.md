@@ -150,7 +150,7 @@ python -X utf8 tools/serve.py      # Windows 下也可直接双击 StartLibrary.
 
 只用 Python 标准库，提供与 Node 服务相同的 `/api/health`、`/api/decks*` 与 `/api/apk/download` 接口（不含图床跳转与 Gzip）。默认监听 `http://127.0.0.1:8765` 并自动在浏览器打开 `/web/index.html`（访问 `/` 也会自动重定向至 `/web/index.html`，同时提供 `/data/` 与 `/docs/` 静态目录）。可用参数：
 
-- `--port <端口>`：指定监听端口（默认 `8765`）
+- `--port <端口>`：指定监听端口（默认 `8765`）。端口已被别的程序占用时会自动改用后面第一个空闲端口，并在窗口里提示，浏览器打开的就是实际端口
 - `--host <地址>`：指定绑定地址（默认 `127.0.0.1`）
 - `--no-open`：仅启动服务，不自动弹出浏览器
 
@@ -243,6 +243,7 @@ ArkhamLibrary/
     ├── build_web_bundle.py      # 打包 web/data-bundle.js
     ├── arkham_cli.py            # 离线命令行查询工具
     ├── serve.py                 # 本地静态 HTTP 服务
+    ├── test_serve_port.py       # serve.py 端口被占用时的行为测试
     └── verify_library.py        # 8 项硬门槛自动化验收测试脚本
 ```
 
