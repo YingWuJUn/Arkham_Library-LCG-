@@ -246,6 +246,66 @@ const cigDiag = rules.computeDeckDiagnostics({
 }, store);
 assert.strictEqual(cigDiag.slotCounts.accessory, 2);
 
+// Short deck codes (AL1:...): round trip, size, import paths, damage detection.
+{
+  const deck = {
+    name: '罗兰 · 速攻',
+    investigator_code: '01001',
+    slots: { '01006': 1, '01007': 1, '01016': 2, '01017': 1, '01018': 2, '01020': 2, '01021': 2,
+             '01022': 2, '01023': 2, '01025': 2, '01086': 2, '01088': 2, '01089': 2, '01091': 2,
+             '01093': 2, '01101': 1, '60106': 1, '60110': 1, '60111': 1, '60115': 2 },
+    sideSlots: { '01030': 1 },
+    ignoreDeckLimitSlots: { '01088': 1 },
+    taboo_id: d.taboo.versions[0].id,
+    xp_spent: 5,
+    xp_adjustment: -2,
+    meta: { card_pool: 'core,rcore' }
+  };
+  const code = storeLib.toDeckCode(deck, store);
+  assert(code.startsWith('AL1:') && /^AL1:[A-Za-z0-9_-]+$/.test(code), code);
+  const back = storeLib.fromDeckCode(code);
+  assert.deepStrictEqual(back.slots, deck.slots);
+  assert.deepStrictEqual(back.sideSlots, deck.sideSlots);
+  assert.deepStrictEqual(back.ignoreDeckLimitSlots, deck.ignoreDeckLimitSlots);
+  assert.strictEqual(back.name, deck.name);
+  assert.strictEqual(back.taboo_id, deck.taboo_id);
+  assert.strictEqual(back.xp_spent, 5);
+  assert.strictEqual(back.xp_adjustment, -2);
+  assert.deepStrictEqual(JSON.parse(back.meta), deck.meta);
+
+  // Default name and no extras: a full 30-card deck stays short.
+  const plain = storeLib.toDeckCode({ investigator_code: '01001', name: `${cardByCode.get('01001').name} · 构筑`, slots: deck.slots }, store);
+  assert(plain.length <= 60, `deck code too long: ${plain.length} ${plain}`);
+  assert.strictEqual(storeLib.fromDeckCode(plain).name, undefined);
+
+  // Codes with letters and odd quantities survive too.
+  const odd = storeLib.fromDeckCode(storeLib.toDeckCode({ investigator_code: '01001', slots: { '03009b': 1, '01000': 5 } }, store));
+  assert.deepStrictEqual(odd.slots, { '01000': 5, '03009b': 1 });
+
+  // Truncated or altered codes are refused instead of importing a wrong deck.
+  assert.throws(() => storeLib.fromDeckCode(code.slice(0, -2)), /校验失败|不完整|太短/);
+  const flipped = code.slice(0, 8) + (code[8] === 'A' ? 'B' : 'A') + code.slice(9);
+  assert.throws(() => storeLib.fromDeckCode(flipped), /校验失败|不完整/);
+
+  // Import accepts codes inside chat text, several at once, and share links.
+  const other = storeLib.toDeckCode({ investigator_code: '01002', slots: { '01008': 1, '01009': 1, '01000': 1, '01030': 2 } }, store);
+  const pasted = `来试试这副：${code}\n还有一副 https://example.org/web/index.html#deck=${encodeURIComponent(other)}`;
+  const imported = storeLib.parseImportedDecks(pasted, store);
+  assert.strictEqual(imported.decks.length, 2);
+  assert.strictEqual(imported.decks[0].name, deck.name);
+  assert.strictEqual(imported.decks[0].taboo_version, d.taboo.versions[0].name);
+  assert.deepStrictEqual(imported.decks[0].meta, deck.meta);
+  assert.strictEqual(imported.decks[1].investigator_code, '01002');
+  assert(/黛西|构筑/.test(imported.decks[1].name));
+
+  // Exported client JSON round-trips through a code unchanged.
+  const norm = storeLib.normalizeDeckRecord(deck, store);
+  const viaCode = storeLib.parseImportedDecks(storeLib.toDeckCode(norm, store), store).decks[0];
+  assert.deepStrictEqual(storeLib.toClientDeckJson(viaCode, store, false), storeLib.toClientDeckJson(norm, store, false));
+
+  assert.throws(() => storeLib.parseImportedDecks('hello', store), /卡组代码/);
+}
+
 console.log('PASS: All Node unit tests (filters, deck_rules, deck_store) passed.');
 """
     proc = subprocess.run(
@@ -463,6 +523,12 @@ def run_browser_qa() -> None:
                 arrow_box = file_page.locator(".hs-page-arrow.is-next").bounding_box()
                 assert arrow_box and arrow_box["width"] >= 50, f"Expected wide page arrow >=50px, got {arrow_box}"
 
+                # The cycle chips are hidden until the 循环筛选 button opens them.
+                assert file_page.locator("#db-cycle-bar").count() == 0
+                assert file_page.locator('[data-db-cycle="core"]').count() == 0
+                file_page.click("#db-cycle-toggle")
+                file_page.wait_for_selector("#db-cycle-bar")
+                assert file_page.locator("#db-cycle-toggle").get_attribute("aria-expanded") == "true"
                 assert file_page.locator('[data-db-cycle="core_ch2"]').inner_text().strip() == "基础游戏(第二季)"
                 assert file_page.locator('[data-db-cycle="investigator"]').inner_text().strip() == "调查员包"
                 assert file_page.locator('[data-db-cycle="investigator_decks_ch2"]').inner_text().strip() == "调查员包（第二季）"
@@ -487,6 +553,12 @@ def run_browser_qa() -> None:
                 assert "is-active" in (file_page.locator('[data-db-cycle="core"]').get_attribute("class") or "")
                 assert "is-active" in (file_page.locator('[data-db-cycle="investigator"]').get_attribute("class") or "")
                 assert file_page.locator(".hs-book-card").count() >= 1
+                # Folding the chips keeps the chosen cycles and shows how many are on.
+                file_page.click("#db-cycle-toggle")
+                assert file_page.locator("#db-cycle-bar").count() == 0
+                assert "(2)" in file_page.locator("#db-cycle-toggle").inner_text()
+                file_page.click("#db-cycle-toggle")
+                assert "is-active" in (file_page.locator('[data-db-cycle="core"]').get_attribute("class") or "")
                 file_page.click('[data-db-cycle=""]')
 
                 assert file_page.locator('[data-db-preview-mode="book"]').inner_text().strip() == "大卡牌"

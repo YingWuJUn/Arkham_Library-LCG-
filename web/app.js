@@ -2988,6 +2988,7 @@
     const ruleParam = params.get("rule");
     const cardParam = params.get("card");
     const kwParam = params.get("kw");
+    const deckParam = params.get("deck");
 
     state.suppressHashSync = true;
     try {
@@ -3008,11 +3009,16 @@
       if (kwParam) {
         openKeywordDrawer(kwParam);
       }
+      if (deckParam && window.ArkhamDeckBuilder && window.ArkhamDeckBuilder.openImportWithText) {
+        // A shared link (#deck=AL1:...): show the import box filled in; nothing is saved until confirmed.
+        switchTab("decks");
+        window.ArkhamDeckBuilder.openImportWithText(deckParam);
+      }
     } finally {
       state.suppressHashSync = false;
     }
     syncUrlHash();
-    return Boolean((tabParam && VALID_TABS.has(tabParam)) || ruleParam);
+    return Boolean((tabParam && VALID_TABS.has(tabParam)) || ruleParam || deckParam);
   }
 
   function openGlobalSearch(initialQuery) {

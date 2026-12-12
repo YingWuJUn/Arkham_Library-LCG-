@@ -237,10 +237,28 @@
 
   function parseImportedDecks(rawInput, store) {
     let parsed = rawInput;
+    const codeWarnings = [];
     if (typeof rawInput === "string") {
       const txt = rawInput.trim().replace(/^\uFEFF/, "");
       if (!txt) throw new Error("输入内容为空");
-      parsed = JSON.parse(txt);
+      const codes = /^[[{]/.test(txt) ? [] : extractDeckCodes(txt);
+      if (codes.length) {
+        parsed = [];
+        codes.forEach((code, idx) => {
+          try {
+            parsed.push(fromDeckCode(code));
+          } catch (err) {
+            codeWarnings.push(`第 ${idx + 1} 个卡组代码无法读取：${err.message}`);
+          }
+        });
+        if (!parsed.length) throw new Error(codeWarnings[0]);
+      } else {
+        try {
+          parsed = JSON.parse(txt);
+        } catch {
+          throw new Error(`无法识别：请粘贴以 ${DECK_CODE_PREFIX} 开头的卡组代码、分享链接或牌组 JSON`);
+        }
+      }
     }
 
     const candidates = [];
@@ -283,12 +301,18 @@
     }
 
     const validDecks = [];
-    const warnings = [];
+    const warnings = codeWarnings.slice();
     for (const { raw, hint } of candidates) {
       const norm = normalizeDeckRecord(raw, store, hint);
       if (store?.cardByCode && !store.cardByCode.has(norm.investigator_code)) {
         warnings.push(`跳过未知调查员 ${norm.investigator_code} 的牌组「${norm.name}」`);
         continue;
+      }
+      if (store?.cardByCode) {
+        const unknown = Object.keys({ ...norm.slots, ...norm.sideSlots }).filter((c) => !store.cardByCode.has(c));
+        if (unknown.length) {
+          warnings.push(`「${norm.name}」含 ${unknown.length} 张本地图鉴没有的卡（${unknown.slice(0, 3).join("、")}）`);
+        }
       }
       validDecks.push(norm);
     }
@@ -567,6 +591,290 @@
     return await resp.json();
   }
 
+  /* ------------------------------------------------------------------------
+     Short deck code ("AL1:...")
+     A compact, copy-pasteable form of one deck. Binary layout (version 1):
+       flags byte | investigator | slots | [name] [taboo_id] [xp_spent]
+       [xp_adjustment] [meta JSON] [sideSlots] [ignoreDeckLimitSlots] | check
+     Five-digit numeric card codes are sorted and delta-encoded together with
+     their quantity; any other code is stored as text. Everything is varints,
+     then base64url. A 30-card deck without a name is about 60 characters.
+     ------------------------------------------------------------------------ */
+  const DECK_CODE_PREFIX = "AL1:";
+  const DECK_CODE_RE = /AL1:[A-Za-z0-9_-]{6,}/g;
+  const B64URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const CODE_FLAG = {
+    name: 1,
+    taboo: 2,
+    xpSpent: 4,
+    xpAdjust: 8,
+    meta: 16,
+    side: 32,
+    ignore: 64
+  };
+
+  function utf8Encode(str) {
+    return Array.from(new TextEncoder().encode(String(str)));
+  }
+
+  function utf8Decode(bytes) {
+    return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bytes));
+  }
+
+  function pushVarint(out, value) {
+    let v = Math.floor(Number(value));
+    if (!Number.isFinite(v) || v < 0) throw new Error("卡组代码只能编码非负整数");
+    while (v >= 0x80) {
+      out.push((v % 0x80) | 0x80);
+      v = Math.floor(v / 0x80);
+    }
+    out.push(v);
+  }
+
+  function zigzag(n) {
+    const v = Math.trunc(Number(n) || 0);
+    return v >= 0 ? v * 2 : -v * 2 - 1;
+  }
+
+  function unzigzag(v) {
+    return v % 2 === 0 ? v / 2 : -(v + 1) / 2;
+  }
+
+  function pushText(out, text) {
+    const bytes = utf8Encode(text);
+    pushVarint(out, bytes.length);
+    for (const b of bytes) out.push(b);
+  }
+
+  function isNumericCode(code) {
+    return /^\d{5}$/.test(code);
+  }
+
+  function pushCardCode(out, code) {
+    const c = String(code);
+    if (isNumericCode(c)) {
+      pushVarint(out, Number(c) * 2);
+    } else {
+      const bytes = utf8Encode(c);
+      pushVarint(out, bytes.length * 2 + 1);
+      for (const b of bytes) out.push(b);
+    }
+  }
+
+  function pushSlots(out, slots) {
+    const clean = cleanSlots(slots);
+    const numeric = [];
+    const other = [];
+    for (const [code, qty] of Object.entries(clean)) {
+      if (isNumericCode(code)) numeric.push([Number(code), qty]);
+      else other.push([code, qty]);
+    }
+    numeric.sort((a, b) => a[0] - b[0]);
+    other.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    pushVarint(out, numeric.length);
+    let prev = 0;
+    for (const [num, qty] of numeric) {
+      const delta = num - prev;
+      prev = num;
+      if (qty >= 1 && qty <= 3) {
+        pushVarint(out, delta * 4 + qty);
+      } else {
+        pushVarint(out, delta * 4);
+        pushVarint(out, qty);
+      }
+    }
+    pushVarint(out, other.length);
+    for (const [code, qty] of other) {
+      pushText(out, code);
+      pushVarint(out, qty);
+    }
+  }
+
+  function checkByte(bytes) {
+    // FNV-1a, folded to one byte: catches truncated or mistyped codes.
+    let h = 0x811c9dc5;
+    for (const b of bytes) {
+      h ^= b;
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return (h ^ (h >>> 8) ^ (h >>> 16) ^ (h >>> 24)) & 0xff;
+  }
+
+  function base64UrlEncode(bytes) {
+    let out = "";
+    for (let i = 0; i < bytes.length; i += 3) {
+      const b0 = bytes[i];
+      const b1 = i + 1 < bytes.length ? bytes[i + 1] : 0;
+      const b2 = i + 2 < bytes.length ? bytes[i + 2] : 0;
+      const n = (b0 << 16) | (b1 << 8) | b2;
+      out += B64URL[(n >> 18) & 63] + B64URL[(n >> 12) & 63];
+      if (i + 1 < bytes.length) out += B64URL[(n >> 6) & 63];
+      if (i + 2 < bytes.length) out += B64URL[n & 63];
+    }
+    return out;
+  }
+
+  function base64UrlDecode(text) {
+    const bytes = [];
+    let buffer = 0;
+    let bits = 0;
+    for (const ch of text) {
+      const v = B64URL.indexOf(ch);
+      if (v < 0) throw new Error(`卡组代码含有无效字符「${ch}」`);
+      buffer = (buffer << 6) | v;
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        bytes.push((buffer >> bits) & 0xff);
+      }
+    }
+    return bytes;
+  }
+
+  function defaultDeckName(invCard) {
+    return invCard ? `${invCard.name || invCard.real_name} · 构筑` : "";
+  }
+
+  function toDeckCode(deck, store) {
+    const rules = getRules();
+    const src = deck && typeof deck === "object" ? deck : {};
+    const invCode = String(src.investigator_code || "").trim();
+    if (!invCode) throw new Error("牌组缺少调查员，无法生成卡组代码");
+    const invCard = store?.cardByCode?.get(invCode);
+
+    let tabooId = src.taboo_id != null && src.taboo_id !== "" ? Number(src.taboo_id) : null;
+    if (tabooId == null && src.taboo_version && src.taboo_version !== "off" && store?.tabooVersions) {
+      const found = store.tabooVersions.find((v) => String(v.name) === String(src.taboo_version));
+      if (found) tabooId = Number(found.id);
+    }
+
+    const metaObj = rules.parseMeta(src.meta);
+    const cleanedMeta = {};
+    for (const [k, v] of Object.entries(metaObj || {})) {
+      if (v !== undefined && v !== null && v !== "") cleanedMeta[k] = v;
+    }
+    const metaText = Object.keys(cleanedMeta).length ? JSON.stringify(cleanedMeta) : "";
+    const name = String(src.name || "").trim();
+    const side = cleanSlots(src.sideSlots);
+    const ignore = cleanSlots(src.ignoreDeckLimitSlots);
+    const xpSpent = Math.trunc(Number(src.xp_spent) || 0);
+    const xpAdjust = Math.trunc(Number(src.xp_adjustment) || 0);
+
+    let flags = 0;
+    if (name && name !== defaultDeckName(invCard)) flags |= CODE_FLAG.name;
+    if (tabooId != null && Number.isFinite(tabooId) && tabooId >= 0) flags |= CODE_FLAG.taboo;
+    if (xpSpent) flags |= CODE_FLAG.xpSpent;
+    if (xpAdjust) flags |= CODE_FLAG.xpAdjust;
+    if (metaText) flags |= CODE_FLAG.meta;
+    if (Object.keys(side).length) flags |= CODE_FLAG.side;
+    if (Object.keys(ignore).length) flags |= CODE_FLAG.ignore;
+
+    const out = [flags];
+    pushCardCode(out, invCode);
+    pushSlots(out, src.slots);
+    if (flags & CODE_FLAG.name) pushText(out, name);
+    if (flags & CODE_FLAG.taboo) pushVarint(out, tabooId);
+    if (flags & CODE_FLAG.xpSpent) pushVarint(out, zigzag(xpSpent));
+    if (flags & CODE_FLAG.xpAdjust) pushVarint(out, zigzag(xpAdjust));
+    if (flags & CODE_FLAG.meta) pushText(out, metaText);
+    if (flags & CODE_FLAG.side) pushSlots(out, side);
+    if (flags & CODE_FLAG.ignore) pushSlots(out, ignore);
+    out.push(checkByte(out));
+    return DECK_CODE_PREFIX + base64UrlEncode(out);
+  }
+
+  function fromDeckCode(code) {
+    const text = String(code || "").trim();
+    if (!text.startsWith(DECK_CODE_PREFIX)) {
+      throw new Error(`卡组代码应以 ${DECK_CODE_PREFIX} 开头`);
+    }
+    const bytes = base64UrlDecode(text.slice(DECK_CODE_PREFIX.length));
+    if (bytes.length < 4) throw new Error("卡组代码太短，可能没有复制完整");
+    const body = bytes.slice(0, -1);
+    if (checkByte(body) !== bytes[bytes.length - 1]) {
+      throw new Error("卡组代码校验失败，可能复制不完整或被改动");
+    }
+
+    let pos = 0;
+    const fail = () => {
+      throw new Error("卡组代码内容不完整");
+    };
+    const readByte = () => {
+      if (pos >= body.length) fail();
+      return body[pos++];
+    };
+    const readVarint = () => {
+      let result = 0;
+      let mul = 1;
+      for (let i = 0; i < 8; i += 1) {
+        const b = readByte();
+        result += (b & 0x7f) * mul;
+        if (!(b & 0x80)) return result;
+        mul *= 0x80;
+      }
+      return fail();
+    };
+    const readBytes = (len) => {
+      if (pos + len > body.length) fail();
+      const chunk = body.slice(pos, pos + len);
+      pos += len;
+      return chunk;
+    };
+    const readText = () => utf8Decode(readBytes(readVarint()));
+    const pad5 = (n) => String(n).padStart(5, "0");
+    const readCardCode = () => {
+      const v = readVarint();
+      if (v % 2 === 0) return pad5(v / 2);
+      return utf8Decode(readBytes((v - 1) / 2));
+    };
+    const readSlots = () => {
+      const slots = {};
+      const count = readVarint();
+      let prev = 0;
+      for (let i = 0; i < count; i += 1) {
+        const v = readVarint();
+        const q = v % 4;
+        prev += (v - q) / 4;
+        const code = pad5(prev);
+        if (code.length !== 5) fail();
+        slots[code] = q === 0 ? readVarint() : q;
+      }
+      const otherCount = readVarint();
+      for (let i = 0; i < otherCount; i += 1) {
+        const code = readText();
+        slots[code] = readVarint();
+      }
+      return slots;
+    };
+
+    const flags = readByte();
+    if (flags & 0x80) throw new Error("这个卡组代码来自更新的版本，请先更新阿卡姆图书馆");
+    const deck = {
+      investigator_code: readCardCode(),
+      slots: readSlots()
+    };
+    if (flags & CODE_FLAG.name) deck.name = readText();
+    if (flags & CODE_FLAG.taboo) deck.taboo_id = readVarint();
+    if (flags & CODE_FLAG.xpSpent) deck.xp_spent = unzigzag(readVarint());
+    if (flags & CODE_FLAG.xpAdjust) deck.xp_adjustment = unzigzag(readVarint());
+    if (flags & CODE_FLAG.meta) deck.meta = readText();
+    if (flags & CODE_FLAG.side) deck.sideSlots = readSlots();
+    if (flags & CODE_FLAG.ignore) deck.ignoreDeckLimitSlots = readSlots();
+    if (pos !== body.length) fail();
+    return deck;
+  }
+
+  function extractDeckCodes(text) {
+    const src = String(text || "");
+    const found = [];
+    // A share link carries the code URL-encoded in its #deck= parameter.
+    const decoded = src.replace(/AL1%3A/gi, "AL1:");
+    for (const m of decoded.matchAll(DECK_CODE_RE)) {
+      if (!found.includes(m[0])) found.push(m[0]);
+    }
+    return found;
+  }
+
   const api = {
     STORAGE_KEY,
     makeId,
@@ -577,6 +885,10 @@
     toClientDeckJson,
     toMultiDeckBackupJson,
     parseImportedDecks,
+    DECK_CODE_PREFIX,
+    toDeckCode,
+    fromDeckCode,
+    extractDeckCodes,
     computeCardUsageStats,
     getCardUsageView,
     detectServerEnvironment,

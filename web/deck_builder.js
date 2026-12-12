@@ -71,7 +71,7 @@
     deckSortMode: "cost",   // "cost" | "type"
     showDeckSettings: false,
     showAdvancedFilters: false,
-    cyclesOpen: false,      // phone layout: cycle chips are folded until asked for
+    cyclesOpen: false,      // the cycle chips stay hidden until the 循环筛选 button opens them
 
     activeZone: "slots",    // "slots" | "sideSlots"
     showPackCustom: false,
@@ -132,6 +132,7 @@
     // Modal, IME & toast
     isComposing: false,
     modalMode: "import",
+    exportKind: "json",
     exportFilename: "arkham-deck.json",
     toastMsg: "",
     toastTimer: null,
@@ -473,7 +474,8 @@
         </div>
         <div class="hs-utility-right">
           ${isEdit ? '<button type="button" class="btn btn-sm hs-exit-btn" id="db-exit-edit-btn" title="退出当前牌组构筑并返回我的套牌架">← 退出构筑</button>' : ""}
-          <button type="button" class="btn btn-sm hs-brass-btn" id="db-import-btn">导入 JSON</button>
+          <button type="button" class="btn btn-sm hs-brass-btn" id="db-import-btn" title="粘贴卡组代码、分享链接或牌组 JSON">导入</button>
+          <button type="button" class="btn btn-sm hs-brass-btn" id="db-copy-code-btn" ${activeDeck ? "" : "disabled"} title="${activeDeck ? escAttr(`把「${activeDeck.name}」压成一串短代码，发给别人粘贴到「导入」即可`) : "暂无可分享的牌组"}">复制卡组代码</button>
           <button type="button" class="btn btn-sm hs-brass-btn" id="db-export-json-btn" ${activeDeck ? "" : "disabled"} title="${activeDeck ? escAttr(`查看、复制或下载「${activeDeck.name}」的客户端 JSON`) : "暂无可导出的牌组"}">导出 JSON</button>
           <button type="button" class="btn btn-sm" id="db-export-all-btn" ${decks.length ? "" : "disabled"}>导出整库 (${decks.length})</button>
         </div>
@@ -967,15 +969,18 @@
             <option value="usage_desc"${ui.sort === "usage_desc" ? " selected" : ""}>卡组使用率</option>
           </select>
 
+          <button type="button" id="db-cycle-toggle" class="btn btn-xs${ui.cyclesOpen || ui.cycles.length > 0 ? " is-active" : ""}" aria-expanded="${ui.cyclesOpen ? "true" : "false"}" title="展开或收起循环筛选">
+            循环筛选${ui.cycles.length > 0 ? ` (${ui.cycles.length})` : ""}
+          </button>
           <button type="button" id="db-adv-filter-toggle" class="btn btn-xs${ui.showAdvancedFilters || advCount > 0 ? " is-active" : ""}">
             高级筛选${advCount > 0 ? ` (${advCount})` : ""}
           </button>
           <button type="button" id="db-picker-reset" class="btn btn-xs btn-ghost">重置</button>
         </div>
 
-        <div class="hs-cycle-bar${ui.cyclesOpen ? " is-open" : ""}" role="group" aria-label="多选循环筛选">
+        ${ui.cyclesOpen ? `
+        <div class="hs-cycle-bar" id="db-cycle-bar" role="group" aria-label="多选循环筛选">
           <div class="hs-cycle-bar-head">
-            <button type="button" id="db-cycle-fold-btn" class="hs-cycle-fold-btn" aria-expanded="${ui.cyclesOpen ? "true" : "false"}" title="展开或收起循环筛选">${ui.cyclesOpen ? "▴" : "▾"}</button>
             <span class="hs-cycle-bar-lbl">循环筛选 (可多选)</span>
             ${ui.cycles.length > 0 ? `<span class="hs-cycle-sel-badge">已选 ${ui.cycles.length}</span>` : ""}
             <label class="hs-hide-return-chk">
@@ -998,7 +1003,7 @@
               )
               .join("")}
           </div>
-        </div>
+        </div>` : ""}
 
         ${ui.showAdvancedFilters ? renderAdvancedFilterDrawer() : ""}
       </div>
@@ -2156,6 +2161,8 @@
         <div class="hs-tray-footer">
           <button type="button" class="btn btn-gold hs-done-btn" id="db-done-btn">完成</button>
           <button type="button" class="btn btn-xs" id="db-derive-btn" title="基于当前牌组衍生一条升级版本">衍生升级</button>
+          <button type="button" class="btn btn-xs" id="db-tray-code-btn" title="复制一串短代码，别人粘贴到「导入」即可还原这副牌">复制代码</button>
+          ${canShareLink() ? '<button type="button" class="btn btn-xs" id="db-share-link-btn" title="复制一个链接，对方打开就能导入这副牌">分享链接</button>' : ""}
           <button type="button" class="btn btn-xs" id="db-copy-json-btn">复制 JSON</button>
           <button type="button" class="btn btn-xs" id="db-download-json-btn">下载</button>
         </div>
@@ -2291,9 +2298,12 @@
         ta.value = prefillText || "";
         ui.exportFilename = (opts && opts.filename) || "arkham-deck.json";
       }
+      ui.exportKind = opts && opts.kind === "code" ? "code" : "json";
+      copyBtn.textContent = ui.exportKind === "code" ? "复制" : "复制 JSON";
+      if (downloadBtn) downloadBtn.textContent = ui.exportKind === "code" ? "下载 .txt" : "下载 .json";
     } else {
-      const importTip = "粘贴客户端导出的单副/多副牌组 JSON，或选择本地 .json 文件导入（支持多选）";
-      titleEl.textContent = "导入牌组 JSON";
+      const importTip = "粘贴卡组代码（AL1: 开头，可一次贴多个）、分享链接，或客户端导出的牌组 JSON；也可选择本地 .json 文件（支持多选）";
+      titleEl.textContent = "导入牌组";
       if (tipEl) {
         tipEl.setAttribute("data-tip", importTip);
         tipEl.setAttribute("aria-label", importTip);
@@ -2320,6 +2330,46 @@
     }
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
+  }
+
+  function canShareLink() {
+    // A link only helps when the page is public (GitHub Pages and the like),
+    // not inside the desktop app or a local server.
+    return typeof location !== "undefined" && location.protocol === "https:";
+  }
+
+  function deckShareLink(code) {
+    return `${location.origin}${location.pathname}#deck=${code}`;
+  }
+
+  function codeFilename(deck) {
+    return makeDeckFilename(deck).replace(/\.json$/i, "") + "-卡组代码.txt";
+  }
+
+  async function copyDeckCode(deck, asLink) {
+    const h = host();
+    let code;
+    try {
+      code = root.ArkhamDeckStore.toDeckCode(deck, h.store);
+    } catch (err) {
+      showToast(err.message || String(err));
+      return;
+    }
+    const text = asLink ? deckShareLink(code) : code;
+    const label = asLink ? "分享链接" : `卡组代码（${code.length} 字符）`;
+    await copyTextSafe(text, label, {
+      title: `${asLink ? "分享链接" : "卡组代码"} · ${deck.name || deck.investigator_code}`,
+      filename: codeFilename(deck),
+      kind: "code"
+    });
+  }
+
+  function openImportWithText(text) {
+    openImportModal("import");
+    const ta = document.getElementById("deck-import-textarea");
+    const status = document.getElementById("deck-import-status");
+    if (ta) ta.value = String(text || "");
+    if (status) status.textContent = "收到一副分享的牌组，点「确认导入」加入我的套牌";
   }
 
   async function copyTextSafe(text, label, fallbackOpts) {
@@ -2539,7 +2589,7 @@
           return;
         }
 
-        if (btn.id === "db-cycle-fold-btn") {
+        if (btn.id === "db-cycle-toggle") {
           ui.cyclesOpen = !ui.cyclesOpen;
           render();
           return;
@@ -2691,6 +2741,17 @@
           const target = getActiveDeck();
           if (!target) return;
           openImportModal("export", "", { deckId: target.id });
+          return;
+        }
+
+        if (btn.id === "db-copy-code-btn") {
+          const target = getActiveDeck();
+          if (target) await copyDeckCode(target, false);
+          return;
+        }
+
+        if ((btn.id === "db-tray-code-btn" || btn.id === "db-share-link-btn") && deck) {
+          await copyDeckCode(deck, btn.id === "db-share-link-btn");
           return;
         }
 
@@ -3361,12 +3422,21 @@
                 copied = false;
               }
             }
+            const isCode = ui.exportKind === "code";
             if (status) {
               status.textContent = copied
-                ? "已复制 JSON 到剪贴板（可直接粘贴到游戏客户端导入）"
+                ? isCode
+                  ? "已复制到剪贴板，对方粘贴到「导入」即可"
+                  : "已复制 JSON 到剪贴板（可直接粘贴到游戏客户端导入）"
                 : "已全选，请按 Ctrl+C 复制";
             }
-            showToast(copied ? "已复制单副牌组 JSON 到剪贴板" : "已全选 JSON 文本，请按 Ctrl+C 复制");
+            showToast(
+              copied
+                ? isCode
+                  ? "已复制卡组代码到剪贴板"
+                  : "已复制单副牌组 JSON 到剪贴板"
+                : "已全选文本，请按 Ctrl+C 复制"
+            );
           }
           return;
         }
@@ -3477,7 +3547,8 @@
     openWithInvestigator,
     getActiveDeck,
     getActiveTabooVersion,
-    closeHeroPicker
+    closeHeroPicker,
+    openImportWithText
   };
 
   root.ArkhamDeckBuilder = api;
