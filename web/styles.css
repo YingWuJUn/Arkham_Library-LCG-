@@ -880,6 +880,8 @@ input:focus, select:focus {
   background: rgba(255, 255, 255, 0.07);
   color: var(--ink-parchment);
   white-space: nowrap;
+  /* inline-flex 默认按第一项（图标图片）的基线对齐，徽标会比正文高一两像素；按文字底边对齐后中线和正文一致 */
+  vertical-align: text-bottom;
 }
 
 .ah-icon-action, .ah-icon-free, .ah-icon-reaction, .ah-icon-fast {
@@ -1551,7 +1553,8 @@ input:focus, select:focus {
 
 .modal-dialog {
   position: relative;
-  width: min(1080px, 96vw);
+  /* 100% = the overlay's padded box, so the dialog never pokes past a phone screen */
+  width: min(1080px, 96vw, 100%);
   max-height: 91vh;
   display: flex;
   flex-direction: column;
@@ -6198,6 +6201,26 @@ mark.search-hl {
 }
 
 @media (max-width: 760px) {
+  .modal-overlay {
+    padding: 8px;
+  }
+  /* Card modal top bar: prev/next and the close button on one row, languages below. */
+  #card-modal .modal-topbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  #card-modal .modal-nav-group {
+    order: 1;
+  }
+  #card-modal .close-x {
+    order: 2;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  #card-modal .modal-lang-group {
+    order: 3;
+    flex-basis: 100%;
+  }
   .filters-collapse-btn {
     display: inline-flex;
   }
