@@ -62,8 +62,8 @@ FAQ 2.30 补充：钥匙卡依当前持有者动态改变类别——附属给�
 | `09659a` | [法罗斯之光](../cards/encounter/tsk/dogs_of_war.md#card-09659a) | The Light of Pharos | key | 战争疮痍 | 猩红钥匙剧本扩充 |
 | `09659b` | [法罗斯之光](../cards/encounter/tsk/dogs_of_war.md#card-09659b) | The Light of Pharos | key | 战争疮痍 | 猩红钥匙剧本扩充 |
 | `09678` | [魂灵收割](../cards/encounter/tsk/shades_of_suffering.md#card-09678) | Spirit Harvest | treachery | 苦痛之影 | 猩红钥匙剧本扩充 |
-| `09680a` | [影穑](../cards/encounter/tsk/shades_of_suffering.md#card-09680a) | The Shade Reaper | key | 苦痛之影 | 猩红钥匙剧本扩充 |
-| `09680b` | [影穑](../cards/encounter/tsk/shades_of_suffering.md#card-09680b) | The Shade Reaper | key | 苦痛之影 | 猩红钥匙剧本扩充 |
+| `09680a` | [影刈](../cards/encounter/tsk/shades_of_suffering.md#card-09680a) | The Shade Reaper | key | 苦痛之影 | 猩红钥匙剧本扩充 |
+| `09680b` | [影刈](../cards/encounter/tsk/shades_of_suffering.md#card-09680b) | The Shade Reaper | key | 苦痛之影 | 猩红钥匙剧本扩充 |
 | `09695` | [因果汇流](../cards/encounter/tsk/congress_of_the_keys.md#card-09695) | Conflux of Consequence | agenda | 钥匙议会 | 猩红钥匙剧本扩充 |
 | `09709` | [同志会藏书室](../cards/encounter/tsk/congress_of_the_keys.md#card-09709) | Coterie Library | location | 钥匙议会 | 猩红钥匙剧本扩充 |
 | `09710` | [藏钥馆](../cards/encounter/tsk/congress_of_the_keys.md#card-09710) | The Key Reliquary | location | 钥匙议会 | 猩红钥匙剧本扩充 |

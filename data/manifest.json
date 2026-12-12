@@ -1,7 +1,21 @@
 {
   "version": "2026.12",
-  "built_at": "2026-12-05T15:51:46Z",
+  "built_at": "2026-12-12T02:11:46Z",
   "source_root": "E:\\AI\\ArkhamOnline\\ArkhamUI-New-win64",
+  "source_files": {
+    "game/assets/build-data/cards-zh-cn.json": {
+      "sha256": "54c014f30b9fe0a48b07098a9d89c2218bfdcd8bdcc8c2085a81e19f4eeb9e7a",
+      "bytes": 8638824
+    },
+    "game/assets/build-data/metadata-zh-cn.json": {
+      "sha256": "71d34d7491eddb1380fe563157045c2bb3cf682a8f66ee09e976f296d1ab7e90",
+      "bytes": 128592
+    },
+    "game/assets/data/campaigns-catalog.json": {
+      "sha256": "b97591dfba662ac98c66205d8b1c34b1c8bd0e5157cfb8c39d04d2cce68d1037",
+      "bytes": 89195
+    }
+  },
   "counts": {
     "official_base_cards": 6047,
     "player_cards": 1983,

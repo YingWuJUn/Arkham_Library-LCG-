@@ -79,7 +79,7 @@
 | `11068b` | [失魂的人造人](#card-11068b) | mystic | investigator | - |
 | `11069` | [卡塔琳娜·索伊卡](#card-11069) | mystic | asset | 0 XP |
 | `11070` | [泽洛塔夫之印](#card-11070) | mystic | asset | 0 XP |
-| `11071` | [幽灵护盾](#card-11071) | mystic | event | 0 XP |
+| `11071` | [灵体护盾](#card-11071) | mystic | event | 0 XP |
 | `11072` | [毁灭低语](#card-11072) | mystic | event | 0 XP |
 | `11073` | [加塔诺托亚之眼](#card-11073) | mystic | asset | 2 XP |
 | `11074` | [剑杖](#card-11074) | mystic | asset | 2 XP |
@@ -2251,7 +2251,7 @@ Myriad. Seal ([skull], [cultist], [tablet], or [elder_thing]). Uses (3 charges).
 ---
 
 <a id="card-11071"></a>
-### `11071` · 幽灵护盾 (*Spectral Shield*)
+### `11071` · 灵体护盾 (*Spectral Shield*)
 
 - **类型**：事件 (Event) ｜ **职阶**：潜修者 (Mystic) ｜ **扩充包**：淹灭之城调查员扩充 (`tdcp`) ｜ **特性**：法术. 勇气 (*Spell. Spirit.*)
 - **费用**：1 ｜ **经验值**：0 XP ｜ **构筑上限**：2 ｜ **投入图标**：`[狂野]`×1
@@ -2260,12 +2260,12 @@ Myriad. Seal ([skull], [cultist], [tablet], or [elder_thing]). Uses (3 charges).
 <details>
 <summary>🖼️ 卡图预览（正面）</summary>
 
-![幽灵护盾 正面](../../../../assets/cards/11071.webp)
+![灵体护盾 正面](../../../../assets/cards/11071.webp)
 
 </details>
 
 [**快速**](../../../keywords/fast.md)。只能在你的回合期间打出。附属到你所在地点一张有生命值和/或神智值的玩家卡牌。
-[**强制**](../../../keywords/forced.md) - 在附属的卡牌受到伤害/恐惧时：取消1点该伤害/恐惧。幽灵护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉幽灵护盾。
+[**强制**](../../../keywords/forced.md) - 在附属的卡牌受到伤害/恐惧时：取消1点该伤害/恐惧。灵体护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉灵体护盾。
 
 - **禁限表记录**：[v2.5](../../../taboo/v2.5.md)（最新：`v2.5` · [mutated](../../../taboo/v2.5.md)）
 

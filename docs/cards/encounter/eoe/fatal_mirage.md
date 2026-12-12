@@ -2369,7 +2369,7 @@ In order to flip attached location over, investigators at attached location must
 
 [**险境**](../../../keywords/peril.md)。
 [**显现**](../../../keywords/revelation.md) - 你必须(选择以下一项)：
-- 受到2点伤害。
+- 受到2点恐惧。
 - 在当前密谋上放置1个毁灭标记。本效果能导致当前密谋推进。
 
 <details>

@@ -247,7 +247,7 @@
 | `11054` | [“你见过更糟的……”](../cards/player/tdc/tdcp.md#card-11054) | "You've had worse..." | rogue | event | 0 XP | 淹灭之城调查员扩充 |
 | `11058` | [二重身](../cards/player/tdc/tdcp.md#card-11058) | Doppelgänger | rogue | event | 1 XP | 淹灭之城调查员扩充 |
 | `11063` | [“你见过更糟的……”](../cards/player/tdc/tdcp.md#card-11063) | "You've had worse..." | rogue | event | 4 XP | 淹灭之城调查员扩充 |
-| `11071` | [幽灵护盾](../cards/player/tdc/tdcp.md#card-11071) | Spectral Shield | mystic | event | 0 XP | 淹灭之城调查员扩充 |
+| `11071` | [灵体护盾](../cards/player/tdc/tdcp.md#card-11071) | Spectral Shield | mystic | event | 0 XP | 淹灭之城调查员扩充 |
 | `11074` | [剑杖](../cards/player/tdc/tdcp.md#card-11074) | Sword Cane | mystic | asset | 2 XP | 淹灭之城调查员扩充 |
 | `11079` | [解脱](../cards/player/tdc/tdcp.md#card-11079) | Deliverance | mystic | event | 3 XP | 淹灭之城调查员扩充 |
 | `11091` | [好天气](../cards/player/tdc/tdcp.md#card-11091) | Good Weather | survivor | event | 2 XP | 淹灭之城调查员扩充 |

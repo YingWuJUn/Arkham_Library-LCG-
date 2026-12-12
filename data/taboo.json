@@ -12627,7 +12627,7 @@
           "code": "11071",
           "taboo_set_id": 10,
           "taboo_version": "2.5",
-          "name": "幽灵护盾",
+          "name": "灵体护盾",
           "real_name": "Spectral Shield",
           "faction_code": "mystic",
           "type_code": "event",
@@ -12642,9 +12642,9 @@
           "exceptional": false,
           "taboo_text_change": "这张牌的**强制**能力改为“在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时……”",
           "real_taboo_text_change": "This card’s **Forced** effect now reads “The first time attached card takes 1 or more damage/horror each round...”",
-          "text": "变异。快速。只能在你的回合期间打出。附属到你所在地点一张有生命值和/或神智值的玩家卡牌。\n<b>强制</b> - 在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时：取消1点该伤害/恐惧。幽灵护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉幽灵护盾。",
+          "text": "变异。快速。只能在你的回合期间打出。附属到你所在地点一张有生命值和/或神智值的玩家卡牌。\n<b>强制</b> - 在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时：取消1点该伤害/恐惧。灵体护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉灵体护盾。",
           "real_text": "Mutated. Fast. Play only during your turn. Attach to a player card with health and/or sanity at your location.\n**Forced** - The first time attached card takes 1 or more damage/horror each round: Cancel 1 of that damage/horror. The owner of Spectral Shield must remove 1 charge from an asset they control. If they cannot, discard Spectral Shield.",
-          "text_md_tpl": "变异。快速。只能在你的回合期间打出。附属到你所在地点一张有生命值和/或神智值的玩家卡牌。\n{{KW:forced|强制}} - 在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时：取消1点该伤害/恐惧。幽灵护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉幽灵护盾。"
+          "text_md_tpl": "变异。快速。只能在你的回合期间打出。附属到你所在地点一张有生命值和/或神智值的玩家卡牌。\n{{KW:forced|强制}} - 在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时：取消1点该伤害/恐惧。灵体护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉灵体护盾。"
         },
         {
           "code": "11075",
@@ -25560,7 +25560,7 @@
       "code": "11071",
       "taboo_set_id": 10,
       "taboo_version": "2.5",
-      "name": "幽灵护盾",
+      "name": "灵体护盾",
       "real_name": "Spectral Shield",
       "faction_code": "mystic",
       "type_code": "event",
@@ -25575,9 +25575,9 @@
       "exceptional": false,
       "taboo_text_change": "这张牌的**强制**能力改为“在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时……”",
       "real_taboo_text_change": "This card’s **Forced** effect now reads “The first time attached card takes 1 or more damage/horror each round...”",
-      "text": "变异。快速。只能在你的回合期间打出。附属到你所在地点一张有生命值和/或神智值的玩家卡牌。\n<b>强制</b> - 在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时：取消1点该伤害/恐惧。幽灵护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉幽灵护盾。",
+      "text": "变异。快速。只能在你的回合期间打出。附属到你所在地点一张有生命值和/或神智值的玩家卡牌。\n<b>强制</b> - 在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时：取消1点该伤害/恐惧。灵体护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉灵体护盾。",
       "real_text": "Mutated. Fast. Play only during your turn. Attach to a player card with health and/or sanity at your location.\n**Forced** - The first time attached card takes 1 or more damage/horror each round: Cancel 1 of that damage/horror. The owner of Spectral Shield must remove 1 charge from an asset they control. If they cannot, discard Spectral Shield.",
-      "text_md_tpl": "变异。快速。只能在你的回合期间打出。附属到你所在地点一张有生命值和/或神智值的玩家卡牌。\n{{KW:forced|强制}} - 在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时：取消1点该伤害/恐惧。幽灵护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉幽灵护盾。"
+      "text_md_tpl": "变异。快速。只能在你的回合期间打出。附属到你所在地点一张有生命值和/或神智值的玩家卡牌。\n{{KW:forced|强制}} - 在附属的卡牌每轮第一次受到1点或更多伤害/恐惧时：取消1点该伤害/恐惧。灵体护盾的所有者必须移除其控制的支援上1充能。如果其不能这么做，弃掉灵体护盾。"
     },
     {
       "code": "11075",

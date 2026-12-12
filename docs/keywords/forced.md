@@ -164,7 +164,7 @@
 | `11046` | [远古表盘](../cards/player/tdc/tdcp.md#card-11046) | Dial of Ancients | seeker | asset | 4 XP | 淹灭之城调查员扩充 |
 | `11068b` | [失魂的人造人](../cards/player/tdc/tdcp.md#card-11068b) | Lost Homunculus | mystic | investigator | - | 淹灭之城调查员扩充 |
 | `11070` | [泽洛塔夫之印](../cards/player/tdc/tdcp.md#card-11070) | Sign of Xelotaph | mystic | asset | 0 XP | 淹灭之城调查员扩充 |
-| `11071` | [幽灵护盾](../cards/player/tdc/tdcp.md#card-11071) | Spectral Shield | mystic | event | 0 XP | 淹灭之城调查员扩充 |
+| `11071` | [灵体护盾](../cards/player/tdc/tdcp.md#card-11071) | Spectral Shield | mystic | event | 0 XP | 淹灭之城调查员扩充 |
 | `11085` | [亵渎偶像](../cards/player/tdc/tdcp.md#card-11085) | Profane Idol | survivor | asset | 0 XP | 淹灭之城调查员扩充 |
 | `11091` | [好天气](../cards/player/tdc/tdcp.md#card-11091) | Good Weather | survivor | event | 2 XP | 淹灭之城调查员扩充 |
 | `11099` | [借书证](../cards/player/tdc/tdcp.md#card-11099) | Library Pass | neutral | asset | 1 XP | 淹灭之城调查员扩充 |
