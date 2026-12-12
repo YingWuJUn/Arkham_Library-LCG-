@@ -501,7 +501,7 @@
         return false;
       }
       if (q) {
-        const hay = `${inv.name || ""} ${inv.real_name || ""} ${inv.subname || ""} ${inv.code}`.toLowerCase();
+        const hay = `${inv.name || ""} ${String(inv.name || "").replace(/[\s·・•‧．.\-—]+/g, "")} ${inv.real_name || ""} ${inv.subname || ""} ${inv.code}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -767,7 +767,7 @@
           <div class="hs-book-card-sub">
             <span class="hs-sub-faction">${esc(h.getFactionLabel(card))}</span>
             ${commitIconsHtml ? `<span class="hs-sub-icons">${commitIconsHtml}</span>` : icons.total === 0 && typeof card.cost === "number" ? `<span class="hs-sub-cost">${card.cost === -2 ? "X费" : `${card.cost}费`}</span>` : ""}
-            ${usage ? `<span class="badge badge-usage hs-book-usage" title="本地卡组使用率 ${usage.usedCount}/${usage.denomCount}">用 ${formatPct(usage.rate)}</span>` : ""}
+            ${usage ? `<span class="badge badge-usage hs-book-usage" title="我的牌组采用率 ${usage.usedCount}/${usage.denomCount}（只统计你自己的牌组）">用 ${formatPct(usage.rate)}</span>` : ""}
           </div>
         </div>
       </div>
@@ -968,7 +968,7 @@
             <option value="icon_combat_desc"${ui.sort === "icon_combat_desc" ? " selected" : ""}>战力点数</option>
             <option value="icon_agility_desc"${ui.sort === "icon_agility_desc" ? " selected" : ""}>敏捷点数</option>
             <option value="icon_wild_desc"${ui.sort === "icon_wild_desc" ? " selected" : ""}>狂野点数</option>
-            <option value="usage_desc"${ui.sort === "usage_desc" ? " selected" : ""}>卡组使用率</option>
+            <option value="usage_desc"${ui.sort === "usage_desc" ? " selected" : ""}>我的牌组采用率</option>
           </select>
 
           <button type="button" id="db-cycle-toggle" class="btn btn-xs${ui.cyclesOpen || ui.cycles.length > 0 ? " is-active" : ""}" aria-expanded="${ui.cyclesOpen ? "true" : "false"}" title="展开或收起循环筛选">
@@ -1698,7 +1698,7 @@
           <div class="hs-shelf-sigil" aria-hidden="true">✦</div>
           <h4 class="filter-lbl-with-tip">
             <span>暂无套牌</span>
-            ${renderTipIcon("点击新建套牌挑选调查员，或导入《诡镇奇谈》客户端牌组 JSON；保存的套牌会自动计入卡牌使用率", "is-left")}
+            ${renderTipIcon("点击新建套牌挑选调查员，或导入《诡镇奇谈》客户端牌组 JSON；保存的套牌会计入「我的牌组采用率」", "is-left")}
           </h4>
           <button type="button" class="btn btn-gold hs-shelf-cta" id="db-welcome-create-btn">+ 新建套牌</button>
           <button type="button" class="btn btn-sm" id="db-welcome-import-btn">导入游戏 JSON</button>
@@ -2203,11 +2203,31 @@
     container.innerHTML = `
       <div class="hs-builder">
         ${renderUtilityBar(decks, env)}
+        ${renderSaveHint(activeDeck, env)}
         <div class="hs-stage" data-mobile-pane="${ui.mobilePane === "tray" ? "tray" : "tome"}">
           ${leftHtml}
           ${rightHtml}
         </div>
         ${renderMobilePaneBar(activeDeck, decks)}
+      </div>
+    `;
+  }
+
+  // Shown once a deck exists, until dismissed: decks live only in this browser.
+  const SAVE_HINT_KEY = "arkham_library_save_hint_dismissed_v1";
+  function saveHintDismissed() {
+    try {
+      return root.localStorage ? root.localStorage.getItem(SAVE_HINT_KEY) === "1" : true;
+    } catch {
+      return true;
+    }
+  }
+  function renderSaveHint(activeDeck, env) {
+    if (!activeDeck || !env || env.mode !== "localStorage" || saveHintDismissed()) return "";
+    return `
+      <div class="hs-save-hint" role="note">
+        <span>牌组只保存在<b>当前浏览器</b>里：清理浏览器数据、换手机电脑或换浏览器后都会看不到。记得用「复制卡组代码」或「导出 JSON」备份。</span>
+        <button type="button" class="btn btn-xs" data-dismiss-save-hint="1">知道了</button>
       </div>
     `;
   }
@@ -2223,6 +2243,13 @@
       const v = root.ArkhamDeckRules.validateDeckLocal(activeDeck, host().store);
       trayLabel = `我的牌组 <b>${v.stats.countedSize}/${v.stats.requiredSize}</b>${v.valid ? " ✓" : " · 待修正"}`;
       trayState = v.valid ? " is-valid" : " is-invalid";
+    }
+    if (!editing && !ui.heroPickerOpen && decks.length === 0) {
+      return `
+        <nav class="hs-mpane-bar" aria-label="开始组牌">
+          <button type="button" class="hs-mpane-btn is-active" data-db-new-deck="1">＋ 新建套牌</button>
+        </nav>
+      `;
     }
     const btn = (key, label, extra = "") =>
       `<button type="button" data-mobile-pane-go="${key}" class="hs-mpane-btn${pane === key ? " is-active" : ""}${extra}" aria-pressed="${pane === key}">${label}</button>`;
@@ -2486,7 +2513,17 @@
           return;
         }
 
-        if (btn.id === "db-new-btn" || btn.id === "db-welcome-create-btn") {
+        if (btn.dataset.dismissSaveHint) {
+          try {
+            root.localStorage.setItem(SAVE_HINT_KEY, "1");
+          } catch {
+            // Storage blocked: the hint simply comes back next time.
+          }
+          render();
+          return;
+        }
+
+        if (btn.id === "db-new-btn" || btn.id === "db-welcome-create-btn" || btn.dataset.dbNewDeck) {
           openHeroPicker();
           return;
         }
