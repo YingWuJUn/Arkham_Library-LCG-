@@ -6293,9 +6293,14 @@ mark.search-hl {
     max-width: min(260px, 78vw);
   }
 
-  /* Header: one short brand row that scrolls away; the tab row stays pinned. */
+  /* Header: one short brand row plus the tabs; it slides away while scrolling down
+     and comes back on scroll up (app.js toggles .is-scrolled-away). */
   .site-header {
-    top: -50px;
+    transition: transform 200ms ease;
+  }
+  .site-header.is-scrolled-away {
+    transform: translateY(-100%);
+    box-shadow: none;
   }
   .header-top {
     height: 50px;

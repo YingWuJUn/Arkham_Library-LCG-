@@ -197,6 +197,16 @@ def main() -> int:
                 assert mp.evaluate("document.documentElement.scrollWidth") <= 390
                 mp.click('[data-mobile-pane-go="tome"]')
                 assert mp.locator(".hs-book-card >> nth=0").is_visible()
+                # The header gets out of the way while scrolling down and returns on scroll up.
+                header_bottom = "() => document.querySelector('.site-header').getBoundingClientRect().bottom"
+                for y in (200, 600):
+                    mp.evaluate("y => window.scrollTo(0, y)", y)
+                    mp.wait_for_timeout(150)
+                mp.wait_for_timeout(300)
+                assert mp.evaluate(header_bottom) <= 1, mp.evaluate(header_bottom)
+                mp.evaluate("() => window.scrollTo(0, 450)")
+                mp.wait_for_timeout(400)
+                assert mp.evaluate(header_bottom) > 40, mp.evaluate(header_bottom)
                 browser.close()
         finally:
             server.shutdown()
