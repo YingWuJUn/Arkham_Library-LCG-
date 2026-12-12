@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import http.server
 import json
+import queue
 import re
 import socket
+import socketserver
 import subprocess
 import sys
 import threading
@@ -36,6 +38,16 @@ class OtherProgram(http.server.BaseHTTPRequestHandler):
         pass
 
 
+class OtherServer(http.server.HTTPServer):
+    def server_bind(self) -> None:
+        # Skip HTTPServer's host name lookup, which is slow on some machines.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = "127.0.0.1", self.server_address[1]
+
+
+STARTUP_SECONDS = 15
+
+
 def fetch(url: str) -> tuple[int, bytes]:
     try:
         with urllib.request.urlopen(url, timeout=5) as resp:
@@ -46,7 +58,7 @@ def fetch(url: str) -> tuple[int, bytes]:
 
 def main() -> int:
     # http.server.HTTPServer sets SO_REUSEADDR, like the program in the report did.
-    other = http.server.HTTPServer(("127.0.0.1", 0), OtherProgram)
+    other = OtherServer(("127.0.0.1", 0), OtherProgram)
     port = other.server_address[1]
     threading.Thread(target=other.serve_forever, daemon=True).start()
 
@@ -62,10 +74,24 @@ def main() -> int:
     url = None
     try:
         assert proc.stdout is not None
-        deadline = time.monotonic() + 20
-        while time.monotonic() < deadline:
-            line = proc.stdout.readline()
-            if not line:
+        # Read on a thread so that a server that hangs while starting fails the test
+        # after STARTUP_SECONDS instead of blocking it.
+        output: queue.Queue[str | None] = queue.Queue()
+
+        def pump() -> None:
+            for text in proc.stdout:
+                output.put(text)
+            output.put(None)
+
+        threading.Thread(target=pump, daemon=True).start()
+        started = time.monotonic()
+        deadline = started + STARTUP_SECONDS
+        while True:
+            try:
+                line = output.get(timeout=max(0.0, deadline - time.monotonic()))
+            except queue.Empty:
+                break
+            if line is None:
                 break
             lines.append(line.rstrip())
             match = re.search(r"Open in browser: (http://\S+)", line)
@@ -75,8 +101,9 @@ def main() -> int:
                 break
         if url is None:
             print("\n".join(lines))
-            print("FAIL: serve.py did not report where it is listening")
+            print(f"FAIL: serve.py did not report where it is listening within {STARTUP_SECONDS} s")
             return 1
+        print(f"serve.py was ready after {time.monotonic() - started:.1f} s")
         served_port = int(re.search(r":(\d+)/", url).group(1))
         if served_port == port:
             print("\n".join(lines))

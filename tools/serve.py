@@ -11,6 +11,7 @@ import json
 import os
 import shutil
 import socket
+import socketserver
 import subprocess
 import sys
 import threading
@@ -342,7 +343,13 @@ class ArkhamHTTPServer(http.server.ThreadingHTTPServer):
         exclusive = getattr(socket, "SO_EXCLUSIVEADDRUSE", None)
         if os.name == "nt" and exclusive is not None:
             self.socket.setsockopt(socket.SOL_SOCKET, exclusive, 1)
-        super().server_bind()
+        # Not HTTPServer.server_bind: it looks the host name up with socket.getfqdn(),
+        # which can take half a minute on machines whose reverse DNS is slow (seen on
+        # macOS), and the name is not used for anything here.
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = str(host)
+        self.server_port = port
 
 
 PORT_FALLBACK_TRIES = 20
