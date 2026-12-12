@@ -421,8 +421,8 @@
     <div class="modal-dialog deck-import-dialog" role="dialog" aria-modal="true" aria-labelledby="deck-import-title">
       <div class="modal-topbar">
         <span class="modal-title-with-tip">
-          <strong id="deck-import-title">导入 / 导出牌组 JSON</strong>
-          <span id="deck-import-tip" class="ah-tip-icon is-bottom" tabindex="0" role="note" data-tip="粘贴客户端导出的单副/多副牌组 JSON，或选择本地 .json 文件（支持多选）" aria-label="粘贴客户端导出的单副/多副牌组 JSON，或选择本地 .json 文件（支持多选）">!</span>
+          <strong id="deck-import-title">导入 / 导出牌组</strong>
+          <span id="deck-import-tip" class="ah-tip-icon is-bottom" tabindex="0" role="note" data-tip="粘贴卡组代码（AL1: 开头）、分享链接，或客户端导出的牌组 JSON；也可选择本地 .json 文件（支持多选）" aria-label="粘贴卡组代码（AL1: 开头）、分享链接，或客户端导出的牌组 JSON；也可选择本地 .json 文件（支持多选）">!</span>
         </span>
         <button type="button" id="deck-import-close-btn" class="close-x" aria-label="关闭弹窗" data-close-deck-modal>×</button>
       </div>
@@ -434,7 +434,7 @@
           </label>
           <select id="deck-export-deck-select" class="input-select deck-export-select" hidden aria-label="选择要导出的牌组"></select>
         </div>
-        <textarea id="deck-import-textarea" class="deck-json-textarea" rows="12" placeholder='{"name":"罗兰·班克斯","investigator_code":"01001","slots":{"01016":2,...}}'></textarea>
+        <textarea id="deck-import-textarea" class="deck-json-textarea" rows="12" placeholder='粘贴卡组代码，例如 AL1:ANIPFLkfBSYF…&#10;或分享链接、牌组 JSON：{"investigator_code":"01001","slots":{"01016":2,...}}'></textarea>
         <div id="deck-import-status" class="muted-meta"></div>
         <div class="deck-import-footer">
           <button type="button" class="btn btn-ghost" data-close-deck-modal>关闭</button>

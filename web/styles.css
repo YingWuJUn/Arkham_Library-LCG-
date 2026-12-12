@@ -5984,8 +5984,8 @@ mark.search-hl {
 }
 
 .hs-search-box {
-  flex: 1 1 118px;
-  min-width: 108px;
+  flex: 1 1 90px;
+  min-width: 90px;
 }
 
 .hs-taboo-select,
@@ -6191,9 +6191,9 @@ mark.search-hl {
 /* ==========================================================================
    Phone layout: fold the tall filter blocks so cards are on the first screen.
    The fold buttons exist only below 760px; wider layouts are unchanged.
+   (The deck builder's cycle chips are behind their own 循环筛选 button everywhere.)
    ========================================================================== */
-.filters-collapse-btn,
-.hs-cycle-fold-btn {
+.filters-collapse-btn {
   display: none;
 }
 
@@ -6218,27 +6218,5 @@ mark.search-hl {
   .hs-cycle-sel-badge,
   .hs-hide-return-chk {
     white-space: nowrap;
-  }
-  .hs-cycle-bar:not(.is-open) .hs-cycle-bar-head {
-    margin-bottom: 0;
-  }
-
-  .hs-cycle-fold-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 30px;
-    min-height: 26px;
-    padding: 0 6px;
-    border-radius: 6px;
-    border: 1px solid rgba(200, 162, 83, 0.34);
-    background: linear-gradient(180deg, #271e17, #18120d);
-    color: var(--gold-bright);
-    font-family: inherit;
-    font-size: 0.8rem;
-    cursor: pointer;
-  }
-  .hs-cycle-bar:not(.is-open) .hs-cycle-btns {
-    display: none;
   }
 }

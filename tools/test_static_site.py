@@ -68,7 +68,9 @@ def main() -> int:
         try:
             with sync_playwright() as p:
                 browser = launch_test_browser(p)
-                page = browser.new_page()
+                context = browser.new_context()
+                context.grant_permissions(["clipboard-read", "clipboard-write"], origin=base)
+                page = context.new_page()
                 art_requests: list[str] = []
 
                 def block_art(route) -> None:
@@ -125,12 +127,34 @@ def main() -> int:
                 saved = page.evaluate("() => JSON.parse(localStorage.getItem('arkham_library_user_decks_v1')).decks")
                 deck_ids = sorted(d.get("id") for d in saved)
 
+                # Share it as a short deck code. Over plain http there is no share-link button.
+                assert page.locator("#db-share-link-btn").count() == 0
+                page.click("#db-tray-code-btn")
+                page.wait_for_timeout(300)
+                code = page.evaluate("() => navigator.clipboard.readText()")
+                assert code.startswith("AL1:") and len(code) < 80, code
+                shared_slots = page.evaluate("c => window.ArkhamDeckStore.fromDeckCode(c).slots", code)
+                assert shared_slots == saved[0]["slots"], (shared_slots, saved[0]["slots"])
+
                 page.reload(wait_until="domcontentloaded")
                 page.wait_for_function("() => window.ARKHAM_DATA && window.ArkhamDeckStore", timeout=30000)
                 reloaded = page.evaluate(
                     "async () => (await window.ArkhamDeckStore.loadDecks('localStorage', window.ARKHAM_DATA)).map(d => d.id)"
                 )
                 assert sorted(reloaded) == deck_ids, (reloaded, deck_ids)
+
+                # A friend opens a #deck= link: the import box comes up filled in, and confirming adds the deck.
+                friend = context.new_page()
+                friend.on("pageerror", lambda e: errors.append(str(e)))
+                friend.goto(f"{base}/web/index.html#deck={code}", wait_until="domcontentloaded")
+                friend.wait_for_selector("#deck-import-modal:not([hidden])", timeout=30000)
+                assert friend.locator("#deck-import-textarea").input_value() == code
+                friend.click("#deck-import-confirm-btn")
+                friend.wait_for_selector("#deck-import-modal", state="hidden")
+                after = friend.evaluate("() => JSON.parse(localStorage.getItem('arkham_library_user_decks_v1')).decks")
+                assert len(after) == len(deck_ids) + 1, after
+                assert after[0]["slots"] == saved[0]["slots"], after[0]
+                assert "deck=" not in friend.url, friend.url
                 browser.close()
         finally:
             server.shutdown()
@@ -141,7 +165,7 @@ def main() -> int:
         assert not errors, f"script errors: {errors}"
 
     print(f"PASS: static site renders 6047 cards, keeps {len(deck_ids)} deck(s) in the browser across a reload, "
-          "never writes to the server, and loads card art from the image host.")
+          "shares a deck by code and #deck= link, never writes to the server, and loads card art from the image host.")
     return 0
 
 
