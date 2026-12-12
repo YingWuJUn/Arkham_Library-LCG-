@@ -223,7 +223,9 @@
     globalSearchQuery: "",
     globalSearchActiveIdx: 0,
     globalSearchItems: [],
-    suppressHashSync: false
+    suppressHashSync: false,
+    pendingHashCard: "",
+    encounterLoading: false
   };
 
   const store = {
@@ -638,6 +640,11 @@
   function buildDataIndex() {
     const d = window.ARKHAM_DATA;
     store.data = d;
+    // Runs again when the deferred encounter cards arrive (see loadDeferredEncounterCards),
+    // so every index starts empty.
+    for (const key of Object.keys(store)) {
+      if (store[key] instanceof Map || store[key] instanceof Set) store[key].clear();
+    }
     store.packs = (Array.isArray(d.packs) ? d.packs : []).map((p) => {
       const isReturn = p.cycle_code === "return" || p.type === "return_to" || Boolean(RETURN_PACK_TO_CYCLE[p.code]);
       const mappedCycle = RETURN_PACK_TO_CYCLE[p.code] || p.cycle_code;
@@ -1234,6 +1241,26 @@
     }
   }
 
+  // Controls whose contents come from the card list; refreshed when deferred cards arrive.
+  function refreshCardDerivedControls() {
+    // Trait autocomplete in Cards view
+    if (window.ArkhamFilters) {
+      const traitDatalist = document.getElementById("cards-trait-datalist");
+      if (traitDatalist) {
+        const traitIdx = window.ArkhamFilters.buildTraitIndex(store.cards);
+        traitDatalist.innerHTML = traitIdx
+          .map((t) => `<option value="${escapeAttr(t.trait)}">${escapeHtml(t.trait)} (${t.count})</option>`)
+          .join("");
+      }
+    }
+
+    // Investigator scope labels
+    const invCore = document.getElementById("inv-scope-core");
+    if (invCore) invCore.textContent = `核心调查员 (${store.coreInvestigators.length})`;
+    const invAll = document.getElementById("inv-scope-all");
+    if (invAll) invAll.textContent = `全部调查员卡 (${store.allInvestigators.length} · 含平行/异画/剧情)`;
+  }
+
   function populateFilterControls() {
     renderAllMultiSelectDropdowns();
 
@@ -1247,25 +1274,10 @@
       tabooSelect.appendChild(opt);
     }
 
-    // Trait autocomplete in Cards view
-    if (window.ArkhamFilters) {
-      const traitDatalist = document.getElementById("cards-trait-datalist");
-      if (traitDatalist) {
-        const traitIdx = window.ArkhamFilters.buildTraitIndex(store.cards);
-        traitDatalist.innerHTML = traitIdx
-          .map((t) => `<option value="${escapeAttr(t.trait)}">${escapeHtml(t.trait)} (${t.count})</option>`)
-          .join("");
-      }
-    }
+    refreshCardDerivedControls();
     renderCardsTraitPills();
     syncFactionPillsUI();
     syncCardsAdvToggleUI();
-
-    // Investigator scope labels
-    document.getElementById("inv-scope-core").textContent =
-      `核心调查员 (${store.coreInvestigators.length})`;
-    document.getElementById("inv-scope-all").textContent =
-      `全部调查员卡 (${store.allInvestigators.length} · 含平行/异画/剧情)`;
 
     // Keyword category pills
     const catBar = document.getElementById("kw-category-pills");
@@ -3201,6 +3213,9 @@
       }
       if (cardParam && store.cardByCode.has(cardParam)) {
         openCardModal(cardParam);
+      } else if (cardParam && store.data?.meta?.encounter_deferred) {
+        // An encounter card whose data is still on its way: open it when it arrives.
+        state.pendingHashCard = cardParam;
       }
       if (kwParam) {
         openKeywordDrawer(kwParam);
@@ -4678,7 +4693,104 @@
     else if (state.activeTab === "decks" && window.ArkhamDeckBuilder) window.ArkhamDeckBuilder.render();
   }
 
+  // ========================================================================
+  // Deferred encounter cards (public website only)
+  // ========================================================================
+  // tools/build_static_site.py moves the encounter cards (about half the data) out of
+  // data-bundle.js into data-encounter.js, so the page can start on a slow connection
+  // before they arrive. They are hidden behind the spoiler switch by default anyway.
+
+  function rerenderActiveView() {
+    const tab = state.activeTab;
+    if (tab === "cards") renderCardsView();
+    else if (tab === "investigators") renderInvestigatorsView();
+    else if (tab === "keywords") renderKeywordsView();
+    else if (tab === "rules") renderRulesView();
+    else if (tab === "taboo") renderTabooView();
+    // The deck builder never lists encounter cards, so it is left alone (and keeps focus).
+  }
+
+  function mergeDeferredEncounterCards() {
+    const d = window.ARKHAM_DATA;
+    const extra = window.ARKHAM_ENCOUNTER_CARDS;
+    window.ARKHAM_ENCOUNTER_CARDS = null;
+    if (!d || !Array.isArray(extra)) return false;
+    // Each entry is [index in the full card list, card]; inserting in index order rebuilds it.
+    const cards = d.cards.slice();
+    extra.sort((a, b) => a[0] - b[0]);
+    for (const [idx, card] of extra) cards.splice(idx, 0, card);
+    d.cards = cards;
+    if (d.meta) delete d.meta.encounter_deferred;
+
+    const tabooVersion = state.tabooVersion;
+    buildDataIndex();
+    state.tabooVersion = tabooVersion;
+    refreshCardDerivedControls();
+    rerenderActiveView();
+    if (state.globalSearchOpen) renderGlobalSearchResults();
+    const pending = state.pendingHashCard;
+    state.pendingHashCard = "";
+    if (pending && store.cardByCode.has(pending) && !state.modalCode) openCardModal(pending);
+    return true;
+  }
+
+  function setEncounterBanner(mode, retry) {
+    let el = document.getElementById("encounter-load-banner");
+    if (mode === "hide") {
+      if (el) el.remove();
+      return;
+    }
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "encounter-load-banner";
+      el.className = "encounter-load-banner";
+      el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.innerHTML = `剧本卡数据没有载入成功（网络较慢或中断）。玩家卡不受影响。<button type="button" class="btn btn-xs btn-gold">重试</button>`;
+    el.querySelector("button").addEventListener("click", () => {
+      setEncounterBanner("hide");
+      retry();
+    });
+  }
+
+  function loadDeferredEncounterCards() {
+    const info = window.ARKHAM_DATA?.meta?.encounter_deferred;
+    if (!info || !info.src) return Promise.resolve();
+    state.encounterLoading = true;
+    return new Promise((resolve) => {
+      const attempt = () => {
+        const script = document.createElement("script");
+        script.src = info.src;
+        script.async = true;
+        script.onload = () => {
+          state.encounterLoading = false;
+          if (!mergeDeferredEncounterCards()) setEncounterBanner("show", attempt);
+          resolve();
+        };
+        script.onerror = () => {
+          script.remove();
+          setEncounterBanner("show", attempt);
+        };
+        document.head.appendChild(script);
+      };
+      attempt();
+    });
+  }
+
   function init() {
+    // On the website, data-bundle.js is fetched with a progress bar (see index.html) and
+    // window.ARKHAM_DATA_READY settles once it has run.
+    const ready = window.ARKHAM_DATA_READY;
+    if (!window.ARKHAM_DATA && ready && typeof ready.then === "function") {
+      ready.then(startApp, () => {});
+      return;
+    }
+    startApp();
+  }
+
+  function startApp() {
+    if (window.ArkhamBoot && typeof window.ArkhamBoot.done === "function") window.ArkhamBoot.done();
     if (!window.ARKHAM_DATA || !Array.isArray(window.ARKHAM_DATA.cards)) {
       const banner = document.getElementById("missing-bundle-banner");
       if (banner) banner.hidden = false;
@@ -4700,11 +4812,13 @@
       window.ArkhamDeckBuilder.render();
     }
     initDecksSubsystem();
+    const encounterCards = loadDeferredEncounterCards();
 
     // One line that the native shells' launch tests wait for (see .github/workflows/ci.yml).
     // "storage" says whether on-device storage (where decks and settings live) works, and
     // "launches" counts starts on this device, so a test can see that data survives a restart.
-    setTimeout(() => {
+    // On the website it waits for the deferred encounter cards, so the count is complete.
+    encounterCards.then(() => setTimeout(() => {
       const tiles = document.querySelectorAll("#view-decks .hs-book-card").length;
       let storage = "ok";
       let launches = 0;
@@ -4719,7 +4833,7 @@
       console.info(
         `[ArkhamLibrary] ready cards=${window.ARKHAM_DATA.cards.length} tiles=${tiles} storage=${storage} launches=${launches}`
       );
-    }, 1500);
+    }, 1500));
   }
 
   if (document.readyState === "loading") {
