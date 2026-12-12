@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""The public static site (tools/build_static_site.py) works without any server API.
+
+Builds the site into a temporary folder, serves it with a plain static file server,
+and walks through it in a headless browser:
+  - the site root forwards to web/index.html and the page renders all cards;
+  - decks are stored in the browser, and survive a reload;
+  - nothing is ever written to the server (no PUT/POST to /api/...);
+  - card art points at the https image host, never at a local art pack;
+  - the fan-content notice is on the page.
+
+Needs Playwright (pip install playwright). Card art itself is not loaded here, so the
+test also passes where the image host is unreachable.
+"""
+
+from __future__ import annotations
+
+import functools
+import http.server
+import socketserver
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+TOOLS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS_DIR))
+import build_static_site  # noqa: E402
+from test_deck_builder import launch_test_browser  # noqa: E402
+
+ART_BASE = "https://art.example.invalid"
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args: object) -> None:
+        pass
+
+
+class StaticServer(http.server.ThreadingHTTPServer):
+    daemon_threads = True
+
+    def server_bind(self) -> None:
+        # Skip HTTPServer's host name lookup, which is slow on some machines.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = "127.0.0.1", self.server_address[1]
+
+
+def main() -> int:
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("FAIL: Playwright is not installed (pip install playwright)")
+        return 1
+
+    with tempfile.TemporaryDirectory() as tmp:
+        site = build_static_site.build(Path(tmp) / "site", ART_BASE)
+        assert not (site / "data").exists() and not (site / "assets" / "cards").exists()
+
+        handler = functools.partial(QuietHandler, directory=str(site))
+        server = StaticServer(("127.0.0.1", 0), handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{server.server_address[1]}"
+
+        writes: list[str] = []
+        failed: list[str] = []
+        ready: list[str] = []
+        errors: list[str] = []
+        try:
+            with sync_playwright() as p:
+                browser = launch_test_browser(p)
+                page = browser.new_page()
+                art_requests: list[str] = []
+
+                def block_art(route) -> None:
+                    art_requests.append(route.request.url)
+                    route.abort()
+
+                # Card art goes to the image host; it is not fetched here, only counted.
+                page.route(f"{ART_BASE}/**", block_art)
+                page.on("request", lambda r: writes.append(f"{r.method} {r.url}") if r.method not in ("GET", "HEAD") else None)
+                page.on("console", lambda m: ready.append(m.text) if "[ArkhamLibrary] ready" in m.text else None)
+                page.on("pageerror", lambda e: errors.append(str(e)))
+
+                def on_response(resp) -> None:
+                    url = resp.url
+                    if resp.status >= 400 and url.startswith(base) and not url.endswith("/api/health"):
+                        failed.append(f"{resp.status} {url}")
+
+                page.on("response", on_response)
+                page.on(
+                    "requestfailed",
+                    lambda r: failed.append(f"failed {r.url}") if r.url.startswith(base) else None,
+                )
+
+                page.goto(f"{base}/", wait_until="domcontentloaded")
+                page.wait_for_url("**/web/index.html", timeout=15000)
+                page.wait_for_function("() => window.ARKHAM_DATA && window.ARKHAM_DATA.cards.length > 0", timeout=30000)
+                page.wait_for_timeout(2500)
+                assert ready and "cards=6047" in ready[-1] and "storage=ok" in ready[-1], ready
+
+                env = page.evaluate("() => window.ArkhamDeckStore.detectServerEnvironment()")
+                assert env["mode"] == "localStorage", env
+                art = page.evaluate("() => window.ArkhamArt.resolveUrl('assets/cards/01001.webp')")
+                assert art == f"{ART_BASE}/assets/cards/01001.webp", art
+                icon = page.evaluate("() => window.ArkhamArt.resolveUrl('assets/icons/skill_combat.svg')")
+                assert icon == "../assets/icons/skill_combat.svg", icon
+                assert "非官方粉丝作品" in page.locator(".site-notice").inner_text()
+                assert art_requests, "the page asked the image host for no card art"
+
+                # Build a deck through the page, the way a visitor would.
+                page.click("#db-new-btn, #db-welcome-create-btn")
+                page.wait_for_selector(".hs-hero-picker")
+                page.click('.hs-hp-cycles [data-hero-cycle="core"]')
+                page.wait_for_selector('[data-hero-pick="01001"]')
+                page.click('[data-hero-pick="01001"]')
+                page.click("#db-hero-confirm-btn")
+                page.wait_for_selector("#db-hero-banner")
+                page.click(".hs-book-card >> nth=0")
+                page.wait_for_function(
+                    "key => { try { const d = JSON.parse(localStorage.getItem(key) || 'null');"
+                    " return d && Array.isArray(d.decks) && d.decks.length > 0; } catch { return false; } }",
+                    arg="arkham_library_user_decks_v1",
+                    timeout=10000,
+                )
+                saved = page.evaluate("() => JSON.parse(localStorage.getItem('arkham_library_user_decks_v1')).decks")
+                deck_ids = sorted(d.get("id") for d in saved)
+
+                page.reload(wait_until="domcontentloaded")
+                page.wait_for_function("() => window.ARKHAM_DATA && window.ArkhamDeckStore", timeout=30000)
+                reloaded = page.evaluate(
+                    "async () => (await window.ArkhamDeckStore.loadDecks('localStorage', window.ARKHAM_DATA)).map(d => d.id)"
+                )
+                assert sorted(reloaded) == deck_ids, (reloaded, deck_ids)
+                browser.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+
+        assert not writes, f"the page tried to write to the server: {writes}"
+        assert not failed, f"requests to the site failed: {failed}"
+        assert not errors, f"script errors: {errors}"
+
+    print(f"PASS: static site renders 6047 cards, keeps {len(deck_ids)} deck(s) in the browser across a reload, "
+          "never writes to the server, and loads card art from the image host.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

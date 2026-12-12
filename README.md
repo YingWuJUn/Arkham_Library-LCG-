@@ -244,6 +244,8 @@ ArkhamLibrary/
     ├── arkham_cli.py            # 离线命令行查询工具
     ├── serve.py                 # 本地静态 HTTP 服务
     ├── test_serve_port.py       # serve.py 端口被占用时的行为测试
+    ├── build_static_site.py     # 生成公开静态网站（dist/site/）
+    ├── test_static_site.py      # 静态网站的浏览器测试
     ├── source_fingerprint.py    # 客户端源文件指纹（构建时记录、验收时比对）
     ├── test_source_fingerprint.py # 指纹比对的测试
     └── verify_library.py        # 8 项硬门槛自动化验收测试脚本
@@ -360,6 +362,17 @@ bash scripts/smoke-test-ios.sh   # 装进 iOS 模拟器启动一遍，确认页�
 某个平台没构建出来时（比如 GitHub 的 Mac 机器排不上队），其余平台的安装包照常挂上去，这次运行显示为失败；等机器空出来后点「Re-run failed jobs」补齐。也可以在 Actions 页面手动运行 CI 工作流并填入标签（如 `v1.0.0`），对已有的 Release 重新构建并上传。
 
 ---
+
+## 十一（附）、公开网站 (GitHub Pages)
+
+网址：<https://yingwujun.github.io/Arkham_Library-LCG-/>。每次合并进 `main` 后由 CI 的 `pages` 任务自动重建发布（首次需要在仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**）。
+
+- 只发布静态网页（`web/` 与技能图标，约 8.5 MB），不带任何服务端接口：卡组保存在每位访客自己的浏览器里，互不影响；卡图一律从图床加载。
+- 本地生成同样的网站：`python -X utf8 tools/build_static_site.py`（输出到 `dist/site/`，可放到任何静态托管）。图床换成自己的地址：加 `--art-base https://你的图床` 或设环境变量 `ARKHAM_SITE_ART_BASE`。
+- 不要把 `server.ts` 或 `tools/serve.py` 直接开到公网：它们的 `/api/decks` 没有账号，所有访客共用一份存档，任何人都能整体覆盖。
+- 页面底部带有「非官方粉丝作品」声明。
+- github.io 在中国大陆可以访问但不稳定；卡图能否显示取决于图床在当地是否可达。要在大陆稳定访问，需要境内服务器与 ICP 备案。
+- 测试：`python -X utf8 tools/test_static_site.py`（用普通静态文件服务器起站，在无头浏览器里检查渲染、建卡组、刷新后卡组仍在、从不向服务器写入）。
 
 ## 十二、开源协议与版权声明 (License & Copyright)
 

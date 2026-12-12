@@ -53,12 +53,47 @@ jobs:
         run: python -X utf8 tools/test_serve_port.py
       - name: Client fingerprint check
         run: python -X utf8 tools/test_source_fingerprint.py
+      # The public website: web/ served by a plain static file server, no API.
+      - name: Static website test
+        run: python -X utf8 tools/test_static_site.py
       - name: Agent interface tests
         run: python -X utf8 tools/test_arkham_agent.py
       # The game client and the art pack are not in the repo, so the gates that need
       # them report SKIP here; run with --strict on a fully provisioned machine.
       - name: Library verification gates
         run: python -X utf8 tools/verify_library.py
+
+  # Public website on GitHub Pages (https://yingwujun.github.io/Arkham_Library-LCG-/),
+  # rebuilt on every push to main. Static only: decks stay in each visitor's browser
+  # and card art comes from the image host. Needs Settings > Pages > Source: GitHub Actions.
+  pages:
+    name: Website (GitHub Pages)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build the site
+        run: python -X utf8 tools/build_static_site.py --out dist/site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/site
+      - id: deployment
+        uses: actions/deploy-pages@v4
 
   android:
     name: Android APK
