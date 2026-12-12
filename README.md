@@ -244,6 +244,8 @@ ArkhamLibrary/
     ├── arkham_cli.py            # 离线命令行查询工具
     ├── serve.py                 # 本地静态 HTTP 服务
     ├── test_serve_port.py       # serve.py 端口被占用时的行为测试
+    ├── source_fingerprint.py    # 客户端源文件指纹（构建时记录、验收时比对）
+    ├── test_source_fingerprint.py # 指纹比对的测试
     └── verify_library.py        # 8 项硬门槛自动化验收测试脚本
 ```
 
@@ -275,6 +277,7 @@ npm test
 关于验收结果的读法：
 
 - 门禁 1、4 需要客户端源数据，门禁 8 与门禁 2 的图片链接检查需要本地卡图包。只克隆了轻量仓库、缺少这些资源时，对应门禁显示 `SKIP`，不算通过也不算失败；加 `--strict` 时 `SKIP` 按失败处理，发布前的完整验收请在资源齐全的机器上带 `--strict` 运行。
+- 门禁 1 还会核对客户端的卡牌数据有没有变：构建时 `tools/build_library.py` 把所用客户端文件（`cards-zh-cn.json`、`metadata-zh-cn.json`、`campaigns-catalog.json`）的 SHA-256 记进 `data/manifest.json` 的 `source_files`，验收时重新计算比对。只比内容不看文件时间，所以客户端自己升级但卡牌没变时不会误报；内容变了就会提示重新构建。
 - `tools/test_deck_builder.py` 和 `npm test` 中依赖客户端牌组引擎或已构建 APK 的部分，在资源缺失时同样会明确打印跳过。
 
 ---

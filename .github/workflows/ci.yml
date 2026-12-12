@@ -51,6 +51,8 @@ jobs:
           python -X utf8 tools/test_deck_builder.py --browser
       - name: Python server keeps its own port
         run: python -X utf8 tools/test_serve_port.py
+      - name: Client fingerprint check
+        run: python -X utf8 tools/test_source_fingerprint.py
       - name: Agent interface tests
         run: python -X utf8 tools/test_arkham_agent.py
       # The game client and the art pack are not in the repo, so the gates that need
