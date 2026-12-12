@@ -1,14 +1,41 @@
-# 阿卡姆图书馆 · Arkham Horror LCG 官方中文图鉴与规则百科
+# 阿卡姆图书馆 · 《诡镇奇谈：卡牌版》中文卡牌图鉴与卡组工坊
 
-**ArkhamLibrary** 是一套完全离线、零第三方依赖的《诡秘镇魂曲 / 魔镇奇谈：卡牌版》（*Arkham Horror: The Card Game*）官方资料库，整合了中文（含简繁/第二季）官方卡牌、调查员档案、关键词百科、ArkhamDB 规则参考（含 FAQ v2.5 与第二季补充）以及全部 10 版官方禁限表。
+**阿卡姆图书馆（Arkham Library）** 是《诡镇奇谈：卡牌版》（*Arkham Horror: The Card Game*）的中文资料库和组牌工具：收录全部 6,047 张官方中文卡牌（含第二季已发布卡池）、调查员档案、关键词百科、规则参考（含 FAQ v2.5 与第二季补充）和全部 10 版禁限表，并带一个能检查构筑合法性、诊断牌组、规划升级的卡组工坊。
 
-> **收录边界声明**：本库**仅收录官方正式卡牌与官方规则资料**，**不包含**任何自制/同人（Homebrew）内容，**不包含**预设玩家牌组（Decklists）。**遭遇与剧本卡牌在 CLI、Web 界面及 Markdown 百科中默认开启剧透保护**。
+网页版打开即用；也有 Windows、macOS、Android、iOS 安装包，以及给开发者和 AI 用的命令行、SQLite 数据库和查询接口。
+
+> **非官方粉丝作品**：与 Fantasy Flight Games、Asmodee 无关。只收录官方正式卡牌与规则资料，不含同人卡，也不含预设牌组。遭遇卡和剧本卡默认隐藏，防止剧透。
 >
-> **协议与版权声明**：本项目的程序源码与工具脚本以 [MIT License](LICENSE) 开源；《诡镇奇谈：卡牌版》相关卡图、立绘、符号图标及官方卡牌/规则内容的版权均归原版权方（Fantasy Flight Games / Asmodee）及各插画、美术原作者所有，详见文末「开源协议与版权声明」。
+> **协议与版权**：程序代码以 [MIT License](LICENSE) 开源；卡图、立绘、图标和官方卡牌、规则文本的版权归 Fantasy Flight Games / Asmodee 及各位原作者所有，仅供个人学习和非商业的同好交流，详见文末「开源协议与版权声明」。
 
 ---
 
-## 一、核心数据概览
+## 一、快速开始
+
+| 用法 | 怎么做 |
+| --- | --- |
+| **在线使用（推荐）** | 打开 <https://yingwujun.github.io/Arkham_Library-LCG-/>，电脑、手机都能用。卡组保存在你自己的浏览器里。 |
+| **安装到电脑或手机** | 到 [Releases](https://github.com/YingWuJUn/Arkham_Library-LCG-/releases/latest) 下载：Windows（安装版 / 免安装版）、macOS（Apple 芯片 / Intel）、Android APK、iOS（未签名 ipa）。安装包没有付费签名，首次打开的提示见「[八、各平台安装包](#八各平台安装包)」。 |
+| **完全离线** | 克隆仓库后双击 `web/index.html`（装了 Python 的 Windows 也可双击 `StartLibrary.cmd`），再按「[卡图从哪里来](#卡图从哪里来)」下载本地卡图包。 |
+
+> github.io 在中国大陆可以打开但不稳定，卡图能否显示取决于图床在当地能否访问。打不开时请用安装包或离线方式。
+
+---
+
+## 二、主要功能
+
+- **卡组工坊**：挑调查员开新牌组，按职阶、费用、经验、循环、特性、关键词筛卡；实时检查张数、专属卡、弱点、职阶与等级限制是否合法，可切换禁卡表；桌面版和本地服务在指定游戏客户端后，还能用客户端自带的组牌引擎复核。附「构筑诊断 & 起手」（资源、线索、伤害来源统计，起手抽牌模拟与摸到率）、「升级路线」（衍生升级版本并计算经验）、卡牌在本地牌组中的使用率。
+- **卡组代码与分享**：「复制卡组代码」把一副牌压成一串以 `AL1:` 开头的短代码（30 张的牌约 45–55 个字符，自定义名称、禁卡表、经验和卡池设置会一起带上），发给别人粘贴到「导入」即可还原；一次可以贴多个代码，夹在聊天文字里也能认出来。在线网站上还有「分享链接」，对方点开会直接弹出导入框，确认后才保存。代码带校验位，复制不完整会提示，不会导入错牌。这是阿卡姆图书馆自己的格式，arkham.build、ArkhamDB 和游戏客户端不认，和它们交换请用「导出 JSON」（与游戏客户端的牌组 JSON 互通）。
+- **卡牌图鉴**：网格、图鉴墙、列表三种视图；详情弹窗左图右文，双面卡可切换正面、背面或并排（快捷键 `F`），点图看大图；中文、英文原文、双语对照三种文本，以及各版禁卡表的文字与经验变化。
+- **调查员库**：79 位核心调查员、111 种形态（平行、异画、重印、剧本形态），附立绘横幅、构筑要求、专属卡与专属弱点。
+- **关键词与规则**：卡牌文本里的关键词可点开，在右侧抽屉看规则详情、历代译名和第二季补充，还能一键筛出带这个关键词的所有卡；规则参考 285 条，带目录、A–Z 跳转、附录 I–IV、全文检索和条目内链。
+- **禁限表**：`v1.5`–`v2.5` 共 10 版，可切换版本并预览卡图。
+- **剧透保护**：默认隐藏全部遭遇与剧本卡，顶部状态栏一键切换。
+- **全局速查**：`Ctrl K`（Mac 为 `⌘K`）随时搜卡、搜规则、搜关键词。
+
+---
+
+## 三、收录数据
 
 | 项目 | 数量 | 说明 |
 | --- | ---: | --- |
@@ -22,11 +49,7 @@
 | 官方禁限表记录 | 559 | 覆盖 `v1.5` 至 `v2.5` 全部 10 个版本 |
 | 归档维度 | 19 循环 / 114 扩充包 / 387 遭遇组 | 涵盖第一季全部周期及第二季已发布卡池 |
 
----
-
-## 二、图书馆导航 (Documentation & Web)
-
-### Markdown 百科索引 (`docs/`)
+Markdown 版的百科也在仓库里，适合直接在 GitHub 上浏览：
 
 - [🔑 关键词与标识百科 (`docs/keywords/README.md`)](docs/keywords/README.md) — 61 个官方关键词、行动标识与触发标识的权威中文规则、历代译名对照、第二季差异与关联卡牌列表（遭遇卡默认 `<details>` 折叠）
 - [📖 规则参考手册 (`docs/rules/README.md`)](docs/rules/README.md) — ArkhamDB Rules Reference 285 条中文完整译本与交叉引用（[词汇表 A–Z 总目](docs/rules/glossary-index.md)）
@@ -35,30 +58,55 @@
 - [⚠️ 遭遇与剧本卡牌图鉴 (`docs/cards/encounter/README.md`)](docs/cards/encounter/README.md) — **剧透警告**：按循环与遭遇组归档的全部 4,064 张遭遇、地点、敌人、场景与密谋卡
 - [⚖️ 官方禁限表档案 (`docs/taboo/README.md`)](docs/taboo/README.md) — `v1.5` 至 `v2.5` 共 10 版禁限表变更详情与文本勘误对照
 
-### 离线单页 Web 图鉴 (`web/`)
+---
 
-- [🌐 打开离线 Web 图鉴 (`web/index.html`)](web/index.html) — 深色哥特洛夫克拉夫特风格单页应用，支持**直接双击以 `file://` 打开**或通过本地 HTTP 服务访问。
+## 四、本地运行网页与服务
+
+### 方式一：直接打开网页文件（无需启动服务）
+
+克隆或下载仓库后，直接双击 `web/index.html`。数据都在打包好的 `web/data-bundle.js` 里，不需要联网（卡图除外）；卡组保存在浏览器的 localStorage。
+
+### 方式二：启动 Node 服务（`server.ts`）
+
+```bash
+npm install        # 或 bun install
+npm run dev        # 等价于 tsx server.ts
+```
+
+默认监听 `http://0.0.0.0:3000`（可用环境变量 `PORT` 修改，见 [.env.example](.env.example)）。除静态文件外还提供：
+
+- `/api/decks`：卡组工坊自动保存到 `data/user_decks.json`（已被 `.gitignore` 排除）。
+- `/api/decks/validate`、`/api/decks/upgrade`、`/api/decks/access`：通过 `tools/deck_validator.mjs` 调用游戏客户端自带的牌组引擎做权威校验。需要本机有客户端，默认查找 `../ArkhamUI-New-win64/game/assets`，也可用环境变量 `ARKHAM_CLIENT_ASSETS` 指定；找不到时这三个接口不可用，其余功能不受影响。
+- 未解压本地卡图包时，`/assets/cards/` 等路径会 302 跳转到 `ARKHAM_REMOTE_ART_BASE` 指向的图床。
+- `/api/apk/download`：下载已构建的 Android APK（见下文「Android APK」）。
+
+### 方式三：启动 Python 轻量 HTTP 服务（零依赖）
+
+```bash
+python -X utf8 tools/serve.py      # Windows 下也可直接双击 StartLibrary.cmd
+```
+
+只用 Python 标准库，提供与 Node 服务相同的 `/api/health`、`/api/decks*` 与 `/api/apk/download` 接口（不含图床跳转与 Gzip）。默认监听 `http://127.0.0.1:8765` 并自动在浏览器打开 `/web/index.html`（访问 `/` 也会自动重定向至 `/web/index.html`，同时提供 `/data/` 与 `/docs/` 静态目录）。可用参数：
+
+- `--port <端口>`：指定监听端口（默认 `8765`）。端口已被别的程序占用时会自动改用后面第一个空闲端口，并在窗口里提示，浏览器打开的就是实际端口
+- `--host <地址>`：指定绑定地址（默认 `127.0.0.1`）
+- `--no-open`：仅启动服务，不自动弹出浏览器
+
+### 卡图从哪里来
+
+安装包和仓库都不含卡图（体积太大）。在线网站和各平台安装包直接从图床加载，需要联网；本地打开网页时按下面的规则取图：
+
+- 默认采用**「自动（本地优先）」**：如果将本地卡图包（如从百度网盘下载的 `assets/`）解压到仓库根目录 `assets/` 下，网页优先零延迟离线读取本地图包；若未下载本地图包（例如直接克隆轻量 GitHub 仓库），卡片图片缺失时自动无缝回退至 Cloudflare R2 图床加载。
+- 本地卡图包下载（百度网盘）：`ArkhamLibrary-assets-2026.12.10.zip`，链接 <https://pan.baidu.com/s/1VfEaej4xK_tfL2Qj6Qn3_w?pwd=grdc>，提取码 `grdc`。解压后确认仓库根目录下是 `assets/cards/`、`assets/portraits/`、`assets/portraits-wide/` 三个目录。
+- 点击网页右上角 **「图源」** 按钮可随时切换 **`自动 (本地优先)` / `仅在线图床` / `仅本地`**，并可填写自定义图床 Base URL（默认配置也可直接在 [web/art_config.js](web/art_config.js) 修改）。
+- 维护者同步全部官方卡图至 R2 的命令（需在环境变量 `Cloudflare_API` 中提供 Token，支持断点续传与并发校对）：
+  ```bash
+  python -X utf8 tools/upload_art_r2.py
+  ```
 
 ---
 
-## 三、Markdown 关键词标注规范 (`[**词条**](...)`)
-
-为确保阅读任意卡牌或规则页时能够一键跳转查阅对应机制，`build_library.py` 与 `markdown_markup.py` 在渲染所有 Markdown 页面时遵循统一标注规范：
-
-1. **关键词与标识加粗超链接**：卡牌文本中的真实关键词、声明式行动标识（如粗体 `<b>攻击</b>`）及触发结构标识（如 `<b>强制</b>`、`<b>显现</b>`）均渲染为 `[**词条**](...)` 相对路径链接：
-   - 关键词示例：[**猎手**](docs/keywords/hunter.md)、[**快速**](docs/keywords/fast.md)、[**使用**](docs/keywords/uses.md)、[**封印**](docs/keywords/seal.md)
-   - 行动标识示例：[**攻击**](docs/keywords/fight.md)、[**躲避**](docs/keywords/evade.md)、[**调查**](docs/keywords/investigate.md)
-   - 触发标识示例：[**强制**](docs/keywords/forced.md)、[**显现**](docs/keywords/revelation.md)
-2. **语义消歧与零误标**：
-   - 仅标注真正的关键词语句、带点号/括号的关键词或粗体行动/触发标识；叙事性描述（例如“该敌人攻击你”）**不会**误标为行动标识。
-   - **“隐匿 / 隐藏 / 掩藏”严格消歧**：《卡尔克萨之路》与《幻梦追凶》中的 *Hidden* 归入 [**隐藏 / 隐私**](docs/keywords/hidden.md)；《幻梦追凶》`06xxx` 地点上的 *Veiled*（旧指南亦称“隐匿”）归入 [**掩藏**](docs/keywords/veiled.md)；《猩红钥匙》`09xxx` 敌人上的 *Concealed X*（“隐匿 X”）归入 [**隐匿 X**](docs/keywords/concealed.md)，互不混同。
-3. **统一图标徽章与特性格式**：
-   - 特性标记 `[[...]]` 转换为斜体 `*特性*`。
-   - 卡牌与规则图标统一规范为中文内联代码徽章，例如 `` `[行动]` ``、`` `[反应]` ``、`` `[免费]` ``、`` `[意志]` ``、`` `[智力]` ``、`` `[战力]` ``、`` `[敏捷]` ``、`` `[狂野]` ``、`` `[旧印]` ``、`` `[自动失败]` ``、`` `[每位调查员]` `` 等，并已修正上游源文本中的拼写错字。
-
----
-
-## 四、命令行工具使用指南 (`tools/arkham_cli.py`)
+## 五、命令行、数据库与 AI 接口
 
 `tools/arkham_cli.py` 完全使用 Python 标准库（`sqlite3`、`json`、`argparse`），直接查询本地 `data/arkham_library.sqlite` 与 `data/manifest.json`，不依赖网络或外部包。所有子命令均支持 `--format table|md|json`。
 
@@ -122,59 +170,24 @@ python -X utf8 tools/arkham_agent.py mcp        # 以 MCP 服务方式运行（�
 
 ---
 
-## 五、离线 Web 图鉴使用指南 (`web/`、`server.ts` 与 `tools/serve.py`)
+## 六、Markdown 关键词标注规范
 
-### 方式一：直接离线打开（无需启动服务）
+为确保阅读任意卡牌或规则页时能够一键跳转查阅对应机制，`build_library.py` 与 `markdown_markup.py` 在渲染所有 Markdown 页面时遵循统一标注规范：
 
-直接双击打开 `web/index.html`（通过 `file://` 协议加载打包好的 `web/data-bundle.js` 离线数据包）。
-
-### 方式二：启动 Node 服务（`server.ts`，推荐）
-
-```bash
-npm install        # 或 bun install
-npm run dev        # 等价于 tsx server.ts
-```
-
-默认监听 `http://0.0.0.0:3000`（可用环境变量 `PORT` 修改，见 [.env.example](.env.example)）。除静态文件外还提供：
-
-- `/api/decks`：卡组工坊自动保存到 `data/user_decks.json`（已被 `.gitignore` 排除）。
-- `/api/decks/validate`、`/api/decks/upgrade`、`/api/decks/access`：通过 `tools/deck_validator.mjs` 调用游戏客户端自带的牌组引擎做权威校验。需要本机有客户端，默认查找 `../ArkhamUI-New-win64/game/assets`，也可用环境变量 `ARKHAM_CLIENT_ASSETS` 指定；找不到时这三个接口不可用，其余功能不受影响。
-- 未解压本地卡图包时，`/assets/cards/` 等路径会 302 跳转到 `ARKHAM_REMOTE_ART_BASE` 指向的图床。
-- `/api/apk/download`：下载已构建的 Android APK（见下文「Android APK」）。
-
-### 方式三：启动 Python 轻量 HTTP 服务（零依赖）
-
-```bash
-python -X utf8 tools/serve.py      # Windows 下也可直接双击 StartLibrary.cmd
-```
-
-只用 Python 标准库，提供与 Node 服务相同的 `/api/health`、`/api/decks*` 与 `/api/apk/download` 接口（不含图床跳转与 Gzip）。默认监听 `http://127.0.0.1:8765` 并自动在浏览器打开 `/web/index.html`（访问 `/` 也会自动重定向至 `/web/index.html`，同时提供 `/data/` 与 `/docs/` 静态目录）。可用参数：
-
-- `--port <端口>`：指定监听端口（默认 `8765`）。端口已被别的程序占用时会自动改用后面第一个空闲端口，并在窗口里提示，浏览器打开的就是实际端口
-- `--host <地址>`：指定绑定地址（默认 `127.0.0.1`）
-- `--no-open`：仅启动服务，不自动弹出浏览器
-
-### Web 界面功能亮点
-
-- **五大导航页签**：**卡牌图鉴**（支持**网格**缩略图、**图鉴墙**纯卡图翻面浏览、**列表**三种视图）、**调查员库**（支持 `79` 位核心调查员与 `111` 张全部形态切换，并附调查员立绘横幅）、**关键词百科**、**规则参考**（左侧目录 + A–Z 字母跳转 + 附录 I–IV + 全文检索 + 条目内链跳转）、**禁限表**（支持 `v1.5`–`v2.5` 切换与卡图预览）。
-- **卡图正反翻面与高清放大**：卡牌详情弹窗采用左图右文双栏布局，支持双面卡一键切换**正面 / 背面 / 并排对比**（快捷键 `F`），点击卡图可弹出高清大图预览。
-- **右侧关键词速查抽屉**：卡牌文本中的关键词会渲染为可点击胶囊标签；点击任意词条即可在右侧滑出对应规则详情、简繁历代译名与第二季补充说明，并可一键筛出所有携带该关键词的卡牌。
-- **卡组代码**：卡组工坊的「复制卡组代码」把一副牌压成一串以 `AL1:` 开头的短代码（30 张的牌约 45–55 个字符，自定义名称、禁卡表、经验和卡池设置会一起带上），发给别人粘贴到「导入」即可还原；一次可以贴多个代码，夹在聊天文字里也能认出来。公开网站上还有「分享链接」，对方打开链接会直接弹出导入框，确认后才保存。代码带校验位，复制不完整或被改动会提示而不会导入错牌。格式说明在 [web/deck_store.js](web/deck_store.js) 的 `toDeckCode`。这是阿卡姆图书馆自己的格式，arkham.build、ArkhamDB 和游戏客户端不认，和它们交换请用「导出 JSON」。
-- **循环筛选**：卡组工坊的循环筛选默认收起，点筛选栏的「循环筛选」按钮展开；已选循环的数量会显示在按钮上。
-- **全局剧透开关**：默认隐藏全部遭遇与剧本卡牌，点击顶部状态栏可随时切换显示或隐藏。
-- **双语切换详情弹窗**：每张卡牌详情弹窗支持中文、English 原文与双语对照模式，以及禁限表文本/XP 对比。
-- **本地 / Cloudflare R2 图床双版本**：
-  - 默认采用**「自动（本地优先）」**：如果将本地卡图包（如从百度网盘下载的 `assets/`）解压到仓库根目录 `assets/` 下，网页优先零延迟离线读取本地图包；若未下载本地图包（例如直接克隆轻量 GitHub 仓库），卡片图片缺失时自动无缝回退至 Cloudflare R2 图床加载。
-  - 本地卡图包下载（百度网盘）：`ArkhamLibrary-assets-2026.12.10.zip`，链接 <https://pan.baidu.com/s/1VfEaej4xK_tfL2Qj6Qn3_w?pwd=grdc>，提取码 `grdc`。解压后确认仓库根目录下是 `assets/cards/`、`assets/portraits/`、`assets/portraits-wide/` 三个目录。
-  - 点击网页右上角 **「图源」** 按钮可随时切换 **`自动 (本地优先)` / `仅在线图床` / `仅本地`**，并可填写自定义图床 Base URL（默认配置也可直接在 [web/art_config.js](web/art_config.js) 修改）。
-  - 维护者同步全部官方卡图至 R2 的命令（需在环境变量 `Cloudflare_API` 中提供 Token，支持断点续传与并发校对）：
-    ```bash
-    python -X utf8 tools/upload_art_r2.py
-    ```
+1. **关键词与标识加粗超链接**：卡牌文本中的真实关键词、声明式行动标识（如粗体 `<b>攻击</b>`）及触发结构标识（如 `<b>强制</b>`、`<b>显现</b>`）均渲染为 `[**词条**](...)` 相对路径链接：
+   - 关键词示例：[**猎手**](docs/keywords/hunter.md)、[**快速**](docs/keywords/fast.md)、[**使用**](docs/keywords/uses.md)、[**封印**](docs/keywords/seal.md)
+   - 行动标识示例：[**攻击**](docs/keywords/fight.md)、[**躲避**](docs/keywords/evade.md)、[**调查**](docs/keywords/investigate.md)
+   - 触发标识示例：[**强制**](docs/keywords/forced.md)、[**显现**](docs/keywords/revelation.md)
+2. **语义消歧与零误标**：
+   - 仅标注真正的关键词语句、带点号/括号的关键词或粗体行动/触发标识；叙事性描述（例如“该敌人攻击你”）**不会**误标为行动标识。
+   - **“隐匿 / 隐藏 / 掩藏”严格消歧**：《卡尔克萨之路》与《幻梦追凶》中的 *Hidden* 归入 [**隐藏 / 隐私**](docs/keywords/hidden.md)；《幻梦追凶》`06xxx` 地点上的 *Veiled*（旧指南亦称“隐匿”）归入 [**掩藏**](docs/keywords/veiled.md)；《猩红钥匙》`09xxx` 敌人上的 *Concealed X*（“隐匿 X”）归入 [**隐匿 X**](docs/keywords/concealed.md)，互不混同。
+3. **统一图标徽章与特性格式**：
+   - 特性标记 `[[...]]` 转换为斜体 `*特性*`。
+   - 卡牌与规则图标统一规范为中文内联代码徽章，例如 `` `[行动]` ``、`` `[反应]` ``、`` `[免费]` ``、`` `[意志]` ``、`` `[智力]` ``、`` `[战力]` ``、`` `[敏捷]` ``、`` `[狂野]` ``、`` `[旧印]` ``、`` `[自动失败]` ``、`` `[每位调查员]` `` 等，并已修正上游源文本中的拼写错字。
 
 ---
 
-## 六、目录结构
+## 七、目录结构
 
 ```text
 ArkhamLibrary/
@@ -255,9 +268,97 @@ ArkhamLibrary/
 
 ---
 
-## 七、重新构建与全量验收
+## 八、各平台安装包
 
-修改 `data/keywords_spec.json` 或 `data/rules_parts/*.json` 后，按以下顺序重新生成数据、Web 离线包并运行全量检查。源数据来自游戏客户端目录，默认是 `E:\AI\ArkhamOnline\ArkhamUI-New-win64`，可用环境变量 `ARKHAM_CLIENT_ROOT` 指向别处；该目录始终保持只读不修改：
+### Android APK
+
+`android/` 是一个把 `web/` 打包进 WebView 的轻量外壳，卡图在 App 内直接走图床。构建不依赖 Gradle：
+
+```bash
+# 需要 JDK 11+、Python 3、Android SDK（build-tools 与任一 platforms/android-NN）
+export ANDROID_SDK_ROOT=/path/to/android-sdk     # 也认 ANDROID_HOME；都没有时用 /opt/android-sdk
+bash scripts/build-apk.sh --check                # 只检查会用到哪些 SDK 工具，不构建
+npm run build:apk                                # 产物：dist/arkham-library-v1.0.0.apk
+```
+
+脚本优先使用 build-tools 34.0.0 和 android-34，没有时自动选已安装的最新版本（可用 `ANDROID_BUILD_TOOLS_VERSION`、`ANDROID_PLATFORM` 指定），在 Windows 的 Git Bash 下也能识别 `.exe` / `.bat` 形式的 SDK 工具。服务端只有在 `dist/` 里确实有 APK 时，网页底部才显示下载链接。
+
+每次 PR，GitHub Actions（`.github/workflows/ci.yml`）都会跑测试、构建 APK，并在安卓模拟器里装上启动一遍（`scripts/smoke-test-android.sh`，确认页面真的渲染出来了），产物在该次运行的 Artifacts 里。仓库没有配置签名密钥时，CI 用当次临时生成的密钥签名，只适合试装；要让 CI 产出可覆盖升级的安装包，请在仓库 Secrets 里设置 `ARKHAM_KEYSTORE_B64`（密钥文件的 base64）和 `ARKHAM_KEYSTORE_PASS`。
+
+**签名密钥不进仓库。** 首次构建时脚本会在本机生成 `android/arkham-release.keystore` 和随机密码文件 `android/arkham-release.keystore.pass`（两者都已被 `.gitignore` 排除），之后的构建自动复用。也可以用环境变量 `ARKHAM_KEYSTORE`、`ARKHAM_KEYSTORE_PASS` 指定自己的密钥。请自行备份这两个文件：换了签名密钥的 APK 无法覆盖安装旧版本，需要先卸载。
+
+**给 CI 配固定密钥（建议做一次）。** 在自己的电脑上执行：
+
+```bash
+bash scripts/setup-android-signing.sh --repo YingWuJUn/Arkham_Library-LCG-
+```
+
+它会在 `~/arkham-library-signing/` 生成密钥和随机密码（已有就复用，密码不会显示在屏幕上），再用 `gh` 把两者存成仓库的 Secrets。之后每次发布的 APK 都用同一把密钥签名，可以直接覆盖安装。请备份那个文件夹，密钥丢了就没法再给已安装的版本推送升级。只想在本机用、不上传时加 `--no-upload`。
+
+> 注意：2026-12-10 之前仓库里曾提交过一份签名密钥及其明文密码，该密钥已作废，请勿信任用它签名的安装包。
+
+### Windows 与 macOS 桌面版
+
+`desktop/` 是一个 Electron 外壳：启动时在本机固定端口 38917 起内置服务（就是 `server.ts`，打包成 `desktop/build/server.cjs`；端口被占用时才改用随机端口），窗口里打开的是同一套 `web/` 页面。牌组保存在系统的用户数据目录（Windows 是 `%APPDATA%\arkham-library\user_decks.json`，macOS 是 `~/Library/Application Support/arkham-library/user_decks.json`，菜单里的「打开存档文件夹」可以直接打开），卸载重装不会丢。卡图同样走图床，需要联网。
+
+```bash
+npm install
+npm run desktop          # 开发模式直接运行
+npm run build:desktop    # 打包当前系统的安装包，产物在 dist/desktop/
+bash scripts/smoke-test-desktop.sh   # 启动打包好的程序，确认页面渲染成功
+```
+
+- Windows 产物：`arkham-library-v1.0.0-win-x64.exe`（安装版）和 `arkham-library-v1.0.0-win-x64-portable.exe`（免安装）。
+- macOS 产物：`arkham-library-v1.0.0-mac-arm64.dmg`（Apple 芯片）和 `arkham-library-v1.0.0-mac-x64.dmg`（Intel）。macOS 安装包只能在 Mac 上打。
+- 想离线看卡图：把卡图包解压到任意位置，在菜单「文件 → 选择本地卡图包目录…」里选它（里面应有 `cards`、`portraits`、`portraits-wide`），之后卡图优先从本机读，缺的才联网。用 Node 服务（`npm run dev`）时对应的是环境变量 `ARKHAM_ART_DIR`。
+- 想用客户端自带的牌组引擎校验牌组，在菜单「文件 → 选择游戏客户端目录…」里选 `ArkhamUI-New-win64/game/assets`；不选就用内置的离线规则。
+
+**安装包没有付费的代码签名**，第一次打开会被系统拦一下：
+
+- Windows：SmartScreen 提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。
+- macOS：提示无法验证开发者。到「系统设置 → 隐私与安全性」底部点「仍要打开」；或在终端执行 `xattr -dr com.apple.quarantine "/Applications/Arkham Library.app"`。
+
+### iOS 版
+
+`ios/` 是一个 SwiftUI + WKWebView 外壳（`ios/App/ArkhamLibraryApp.swift`），和安卓版一样把 `web/` 打进 App，牌组存在本机，卡图走图床。Xcode 工程由 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 按 `ios/project.yml` 生成，不进仓库。
+
+```bash
+# 需要 macOS + Xcode，以及 brew install xcodegen
+bash scripts/build-ios.sh        # 产物在 dist/
+bash scripts/smoke-test-ios.sh   # 装进 iOS 模拟器启动一遍，确认页面渲染成功
+```
+
+- `arkham-library-v1.0.0-ios-unsigned.ipa`：真机用，**未签名**。苹果不允许直接安装未签名的 App，需要用 AltStore、Sideloadly 这类工具拿自己的 Apple ID 重新签名后安装（免费账号签的 App 每 7 天要重签一次），或者用付费开发者账号签名。
+- `arkham-library-v1.0.0-ios-simulator.zip`：模拟器用。解压后 `xcrun simctl install booted ArkhamLibrary.app`。
+
+没有 Mac 也没关系：每次 PR，GitHub Actions 会在它的 Mac 机器上编译并在 iOS 模拟器里跑启动测试。
+
+### 发布新版本 (GitHub Release)
+
+版本号只写在 `package.json` 的 `version` 里，安卓、iOS、桌面版的安装包名字和包内版本号都从这里读。发新版时改这一处，再发布对应标签的 Release。
+
+在 GitHub 上发布一个 Release（例如标签 `v1.0.0`）后，`.github/workflows/ci.yml` 会重新跑测试、构建四个平台的安装包、在安卓模拟器和 iOS 模拟器里各启动一遍，全部通过后把安装包挂到这个 Release 上：安卓 APK、Windows 安装版与免安装版、macOS 两种芯片的 dmg、iOS 未签名 ipa 和模拟器包。发布时如果没写说明，工作流会用 `.github/release-notes/<标签>.md` 的内容补上。
+
+某个平台没构建出来时（比如 GitHub 的 Mac 机器排不上队），其余平台的安装包照常挂上去，这次运行显示为失败；等机器空出来后点「Re-run failed jobs」补齐。也可以在 Actions 页面手动运行 CI 工作流并填入标签（如 `v1.0.0`），对已有的 Release 重新构建并上传。
+
+---
+
+## 九、公开网站 (GitHub Pages)
+
+网址：<https://yingwujun.github.io/Arkham_Library-LCG-/>。每次合并进 `main` 后由 CI 的 `pages` 任务自动重建发布（首次需要在仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**）。
+
+- 只发布静态网页（`web/` 与技能图标，约 8.5 MB），不带任何服务端接口：卡组保存在每位访客自己的浏览器里，互不影响；卡图一律从图床加载。
+- 本地生成同样的网站：`python -X utf8 tools/build_static_site.py`（输出到 `dist/site/`，可放到任何静态托管）。图床换成自己的地址：加 `--art-base https://你的图床` 或设环境变量 `ARKHAM_SITE_ART_BASE`。
+- 不要把 `server.ts` 或 `tools/serve.py` 直接开到公网：它们的 `/api/decks` 没有账号，所有访客共用一份存档，任何人都能整体覆盖。
+- 页面底部带有「非官方粉丝作品」声明。
+- github.io 在中国大陆可以访问但不稳定；卡图能否显示取决于图床在当地是否可达。要在大陆稳定访问，需要境内服务器与 ICP 备案。
+- 测试：`python -X utf8 tools/test_static_site.py`（用普通静态文件服务器起站，在无头浏览器里检查渲染、建卡组、刷新后卡组仍在、从不向服务器写入）。
+
+---
+
+## 十、重新构建与全量验收
+
+修改 `data/keywords_spec.json` 或 `data/rules_parts/*.json` 后，按以下顺序重新生成数据、Web 离线包并运行全量检查。源数据来自《诡镇奇谈》游戏客户端目录。脚本里的默认路径是维护者电脑上的 `E:\AI\ArkhamOnline\ArkhamUI-New-win64`，请用环境变量 `ARKHAM_CLIENT_ROOT` 指向你自己的客户端；构建过程只读，不会修改客户端：
 
 ```bash
 # 1. 重建 assets/ 卡图（可选 --skip-art 复用已有卡图，--copy-art 改用独立拷贝）、data/、SQLite 与 docs/
@@ -286,97 +387,7 @@ npm test
 
 ---
 
-## 八、Android APK
-
-`android/` 是一个把 `web/` 打包进 WebView 的轻量外壳，卡图在 App 内直接走图床。构建不依赖 Gradle：
-
-```bash
-# 需要 JDK 11+、Python 3、Android SDK（build-tools 与任一 platforms/android-NN）
-export ANDROID_SDK_ROOT=/path/to/android-sdk     # 也认 ANDROID_HOME；都没有时用 /opt/android-sdk
-bash scripts/build-apk.sh --check                # 只检查会用到哪些 SDK 工具，不构建
-npm run build:apk                                # 产物：dist/arkham-library-v1.0.0.apk
-```
-
-脚本优先使用 build-tools 34.0.0 和 android-34，没有时自动选已安装的最新版本（可用 `ANDROID_BUILD_TOOLS_VERSION`、`ANDROID_PLATFORM` 指定），在 Windows 的 Git Bash 下也能识别 `.exe` / `.bat` 形式的 SDK 工具。服务端只有在 `dist/` 里确实有 APK 时，网页底部才显示下载链接。
-
-每次 PR，GitHub Actions（`.github/workflows/ci.yml`）都会跑测试、构建 APK，并在安卓模拟器里装上启动一遍（`scripts/smoke-test-android.sh`，确认页面真的渲染出来了），产物在该次运行的 Artifacts 里。仓库没有配置签名密钥时，CI 用当次临时生成的密钥签名，只适合试装；要让 CI 产出可覆盖升级的安装包，请在仓库 Secrets 里设置 `ARKHAM_KEYSTORE_B64`（密钥文件的 base64）和 `ARKHAM_KEYSTORE_PASS`。
-
-**签名密钥不进仓库。** 首次构建时脚本会在本机生成 `android/arkham-release.keystore` 和随机密码文件 `android/arkham-release.keystore.pass`（两者都已被 `.gitignore` 排除），之后的构建自动复用。也可以用环境变量 `ARKHAM_KEYSTORE`、`ARKHAM_KEYSTORE_PASS` 指定自己的密钥。请自行备份这两个文件：换了签名密钥的 APK 无法覆盖安装旧版本，需要先卸载。
-
-**给 CI 配固定密钥（建议做一次）。** 在自己的电脑上执行：
-
-```bash
-bash scripts/setup-android-signing.sh --repo YingWuJUn/Arkham_Library-LCG-
-```
-
-它会在 `~/arkham-library-signing/` 生成密钥和随机密码（已有就复用，密码不会显示在屏幕上），再用 `gh` 把两者存成仓库的 Secrets。之后每次发布的 APK 都用同一把密钥签名，可以直接覆盖安装。请备份那个文件夹，密钥丢了就没法再给已安装的版本推送升级。只想在本机用、不上传时加 `--no-upload`。
-
-> 注意：2026-12-10 之前仓库里曾提交过一份签名密钥及其明文密码，该密钥已作废，请勿信任用它签名的安装包。
-
----
-
-## 九、Windows 与 macOS 桌面版
-
-`desktop/` 是一个 Electron 外壳：启动时在本机固定端口 38917 起内置服务（就是 `server.ts`，打包成 `desktop/build/server.cjs`；端口被占用时才改用随机端口），窗口里打开的是同一套 `web/` 页面。牌组保存在系统的用户数据目录（Windows 是 `%APPDATA%\arkham-library\user_decks.json`，macOS 是 `~/Library/Application Support/arkham-library/user_decks.json`，菜单里的「打开存档文件夹」可以直接打开），卸载重装不会丢。卡图同样走图床，需要联网。
-
-```bash
-npm install
-npm run desktop          # 开发模式直接运行
-npm run build:desktop    # 打包当前系统的安装包，产物在 dist/desktop/
-bash scripts/smoke-test-desktop.sh   # 启动打包好的程序，确认页面渲染成功
-```
-
-- Windows 产物：`arkham-library-v1.0.0-win-x64.exe`（安装版）和 `arkham-library-v1.0.0-win-x64-portable.exe`（免安装）。
-- macOS 产物：`arkham-library-v1.0.0-mac-arm64.dmg`（Apple 芯片）和 `arkham-library-v1.0.0-mac-x64.dmg`（Intel）。macOS 安装包只能在 Mac 上打。
-- 想离线看卡图：把卡图包解压到任意位置，在菜单「文件 → 选择本地卡图包目录…」里选它（里面应有 `cards`、`portraits`、`portraits-wide`），之后卡图优先从本机读，缺的才联网。用 Node 服务（`npm run dev`）时对应的是环境变量 `ARKHAM_ART_DIR`。
-- 想用客户端自带的牌组引擎校验牌组，在菜单「文件 → 选择游戏客户端目录…」里选 `ArkhamUI-New-win64/game/assets`；不选就用内置的离线规则。
-
-**安装包没有付费的代码签名**，第一次打开会被系统拦一下：
-
-- Windows：SmartScreen 提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。
-- macOS：提示无法验证开发者。到「系统设置 → 隐私与安全性」底部点「仍要打开」；或在终端执行 `xattr -dr com.apple.quarantine "/Applications/Arkham Library.app"`。
-
----
-
-## 十、iOS 版
-
-`ios/` 是一个 SwiftUI + WKWebView 外壳（`ios/App/ArkhamLibraryApp.swift`），和安卓版一样把 `web/` 打进 App，牌组存在本机，卡图走图床。Xcode 工程由 [XcodeGen](https://github.com/yonaskolb/XcodeGen) 按 `ios/project.yml` 生成，不进仓库。
-
-```bash
-# 需要 macOS + Xcode，以及 brew install xcodegen
-bash scripts/build-ios.sh        # 产物在 dist/
-bash scripts/smoke-test-ios.sh   # 装进 iOS 模拟器启动一遍，确认页面渲染成功
-```
-
-- `arkham-library-v1.0.0-ios-unsigned.ipa`：真机用，**未签名**。苹果不允许直接安装未签名的 App，需要用 AltStore、Sideloadly 这类工具拿自己的 Apple ID 重新签名后安装（免费账号签的 App 每 7 天要重签一次），或者用付费开发者账号签名。
-- `arkham-library-v1.0.0-ios-simulator.zip`：模拟器用。解压后 `xcrun simctl install booted ArkhamLibrary.app`。
-
-没有 Mac 也没关系：每次 PR，GitHub Actions 会在它的 Mac 机器上编译并在 iOS 模拟器里跑启动测试。
-
----
-
-## 十一、发布 (GitHub Release)
-
-版本号只写在 `package.json` 的 `version` 里，安卓、iOS、桌面版的安装包名字和包内版本号都从这里读。发新版时改这一处，再发布对应标签的 Release。
-
-在 GitHub 上发布一个 Release（例如标签 `v1.0.0`）后，`.github/workflows/ci.yml` 会重新跑测试、构建四个平台的安装包、在安卓模拟器和 iOS 模拟器里各启动一遍，全部通过后把安装包挂到这个 Release 上：安卓 APK、Windows 安装版与免安装版、macOS 两种芯片的 dmg、iOS 未签名 ipa 和模拟器包。发布时如果没写说明，工作流会用 `.github/release-notes/<标签>.md` 的内容补上。
-
-某个平台没构建出来时（比如 GitHub 的 Mac 机器排不上队），其余平台的安装包照常挂上去，这次运行显示为失败；等机器空出来后点「Re-run failed jobs」补齐。也可以在 Actions 页面手动运行 CI 工作流并填入标签（如 `v1.0.0`），对已有的 Release 重新构建并上传。
-
----
-
-## 十一（附）、公开网站 (GitHub Pages)
-
-网址：<https://yingwujun.github.io/Arkham_Library-LCG-/>。每次合并进 `main` 后由 CI 的 `pages` 任务自动重建发布（首次需要在仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**）。
-
-- 只发布静态网页（`web/` 与技能图标，约 8.5 MB），不带任何服务端接口：卡组保存在每位访客自己的浏览器里，互不影响；卡图一律从图床加载。
-- 本地生成同样的网站：`python -X utf8 tools/build_static_site.py`（输出到 `dist/site/`，可放到任何静态托管）。图床换成自己的地址：加 `--art-base https://你的图床` 或设环境变量 `ARKHAM_SITE_ART_BASE`。
-- 不要把 `server.ts` 或 `tools/serve.py` 直接开到公网：它们的 `/api/decks` 没有账号，所有访客共用一份存档，任何人都能整体覆盖。
-- 页面底部带有「非官方粉丝作品」声明。
-- github.io 在中国大陆可以访问但不稳定；卡图能否显示取决于图床在当地是否可达。要在大陆稳定访问，需要境内服务器与 ICP 备案。
-- 测试：`python -X utf8 tools/test_static_site.py`（用普通静态文件服务器起站，在无头浏览器里检查渲染、建卡组、刷新后卡组仍在、从不向服务器写入）。
-
-## 十二、开源协议与版权声明 (License & Copyright)
+## 十一、开源协议与版权声明 (License & Copyright)
 
 ### 1. 开源代码本体（MIT License）
 

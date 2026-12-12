@@ -155,6 +155,20 @@ def main() -> int:
                 assert len(after) == len(deck_ids) + 1, after
                 assert after[0]["slots"] == saved[0]["slots"], after[0]
                 assert "deck=" not in friend.url, friend.url
+
+                # On a phone the card dialog and its close button stay inside the screen.
+                phone = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+                mp = phone.new_page()
+                mp.on("pageerror", lambda e: errors.append(str(e)))
+                mp.goto(f"{base}/web/index.html#tab=cards&card=01016", wait_until="domcontentloaded")
+                mp.wait_for_selector("#card-modal:not([hidden])", timeout=30000)
+                box = mp.evaluate(
+                    "() => { const d = document.querySelector('#card-modal .modal-dialog').getBoundingClientRect();"
+                    " const x = document.getElementById('modal-close-btn').getBoundingClientRect();"
+                    " return { vw: innerWidth, left: d.left, right: d.right, closeRight: x.right }; }"
+                )
+                assert box["left"] >= 0 and box["right"] <= box["vw"], box
+                assert box["closeRight"] <= box["right"], box
                 browser.close()
         finally:
             server.shutdown()
