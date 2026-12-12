@@ -345,7 +345,7 @@ bash scripts/smoke-test-ios.sh   # 装进 iOS 模拟器启动一遍，确认页�
 
 ## 九、公开网站 (GitHub Pages)
 
-网址：<https://yingwujun.github.io/Arkham_Library-LCG-/>。每次合并进 `main` 后由 CI 的 `pages` 任务自动重建发布（首次需要在仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**）。
+网址：<https://yingwujun.github.io/Arkham_Library-LCG-/>。每次合并进 `main` 后由单独的工作流 `.github/workflows/pages.yml` 跑完测试即重建发布，不等各平台安装包构建（首次需要在仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**）。
 
 - 只发布静态网页（`web/` 与技能图标，约 8.5 MB），不带任何服务端接口：卡组保存在每位访客自己的浏览器里，互不影响；卡图一律从图床加载。
 - 本地生成同样的网站：`python -X utf8 tools/build_static_site.py`（输出到 `dist/site/`，可放到任何静态托管）。图床换成自己的地址：加 `--art-base https://你的图床` 或设环境变量 `ARKHAM_SITE_ART_BASE`。
