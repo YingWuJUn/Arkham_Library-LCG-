@@ -31,6 +31,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+import source_fingerprint  # noqa: E402
 from markdown_markup import (  # noqa: E402
     ICON_EN_TO_ZH,
     ICON_ZH_ALIASES,
@@ -2479,6 +2480,9 @@ def build_all(*, skip_art: bool = False, copy_art: bool = False) -> dict[str, An
         "version": "2026.12",
         "built_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_root": str(SOURCE_ROOT),
+        # What the library was built from: tools/verify_library.py compares the client
+        # against these to tell whether a rebuild is due.
+        "source_files": source_fingerprint.compute(SOURCE_ROOT),
         "counts": {
             "official_base_cards": len(processed_cards),
             "player_cards": len(player_cards),

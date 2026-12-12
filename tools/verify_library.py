@@ -3,7 +3,7 @@
 
 Enforces all 7 hard gates required before final delivery:
 1. Card completeness & purity (6,047 official base cards, 559 taboo rows across
-   10 versions, zero homebrew, source directory untouched).
+   10 versions, zero homebrew, client data unchanged since the build).
 2. Markdown link & anchor integrity across README.md and docs/**/*.md, plus
    zero unresolved {{KW:...}} / {{RULE:...}} placeholders.
 3. Markdown cleanliness (zero leftover HTML tags outside allowed <details>,
@@ -29,13 +29,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+TOOLS_DIR_FOR_IMPORT = Path(__file__).resolve().parent
+if str(TOOLS_DIR_FOR_IMPORT) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR_FOR_IMPORT))
+
+import source_fingerprint  # noqa: E402
+
 LIB_ROOT = Path(__file__).resolve().parent.parent
 SOURCE_ROOT = Path(os.environ.get("ARKHAM_CLIENT_ROOT") or r"E:\AI\ArkhamOnline\ArkhamUI-New-win64")
 SOURCE_CARDS_PATH = SOURCE_ROOT / "game" / "assets" / "build-data" / "cards-zh-cn.json"
 SOURCE_META_PATH = SOURCE_ROOT / "game" / "assets" / "build-data" / "metadata-zh-cn.json"
 SOURCE_HOMEBREW_PATH = SOURCE_ROOT / "game" / "assets" / "data" / "homebrew-cards.json"
 PARSED_RULES_PATH = LIB_ROOT / "sources" / "arkhamdb_rules_parsed.json"
-CARD_SIGNALS_PATH = LIB_ROOT / "sources" / "card_signals.json"
 
 DATA_DIR = LIB_ROOT / "data"
 DOCS_DIR = LIB_ROOT / "docs"
@@ -199,7 +204,7 @@ def collect_source_homebrew_codes() -> set[str]:
 
 
 def verify_gate_1_completeness_and_purity() -> GateResult:
-    """Gate 1: Verify card completeness, taboo count, zero homebrew, untouched source."""
+    """Gate 1: Verify card completeness, taboo count, zero homebrew, and that the client data is what the library was built from."""
     errors: list[str] = []
     details: list[str] = []
 
@@ -269,22 +274,13 @@ def verify_gate_1_completeness_and_purity() -> GateResult:
     if bad_codes:
         errors.append(f"Homebrew or malformed card codes present: {bad_codes[:10]}")
 
-    # Source directory untouched check (compare against card_signals.json mtime)
-    if CARD_SIGNALS_PATH.exists():
-        baseline_mtime = CARD_SIGNALS_PATH.stat().st_mtime
-        modified_source_files: list[str] = []
-        for root, _, files in os.walk(SOURCE_ROOT):
-            for fname in files:
-                fpath = Path(root) / fname
-                if fpath.stat().st_mtime > baseline_mtime:
-                    modified_source_files.append(str(fpath))
-        if modified_source_files:
-            errors.append(
-                f"Source directory files modified after baseline ({len(modified_source_files)}): "
-                f"{modified_source_files[:5]}"
-            )
-        else:
-            details.append("Source directory ArkhamUI-New-win64 verified untouched since baseline.")
+    # Does the library still match the client? Compared by content: the client updates
+    # itself, so its file times cannot say whether anything that matters changed.
+    manifest_path = DATA_DIR / "manifest.json"
+    recorded = load_json(manifest_path).get("source_files") if manifest_path.exists() else None
+    fp_errors, fp_details = source_fingerprint.compare(recorded, SOURCE_ROOT)
+    errors.extend(fp_errors)
+    details.extend(fp_details)
 
     passed = not errors
     summary = "PASS" if passed else f"FAIL ({len(errors)} error(s))"

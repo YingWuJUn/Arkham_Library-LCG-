@@ -13,7 +13,7 @@
 
 | Gate | Name | Status | Key Verified Metrics |
 | --- | --- | --- | --- |
-| Gate 1 | Card Completeness & Purity | **PASS** | `6,047` base cards (`1,983` player + `4,064` encounter), `559` taboo entries (`10` versions), `0` homebrew, source untouched |
+| Gate 1 | Card Completeness & Purity | **PASS** | `6,047` base cards (`1,983` player + `4,064` encounter), `559` taboo entries (`10` versions), `0` homebrew, client data matches the build |
 | Gate 2 | Markdown Link & Anchor Integrity | **PASS** | `865` Markdown files, `36,897` relative links, `9,162` Markdown image links, `0` broken links/anchors/images, `0` unresolved `{{KW:...}}` / `{{RULE:...}}` |
 | Gate 3 | Markdown Cleanliness | **PASS** | `587` card/investigator pages & `864` total `docs/` pages, `0` uncleaned HTML tags, `0` source icon typos |
 | Gate 4 | Keyword Markup Precision & Recall Audit | **PASS** | All `6,047` cards + sentinels verified (`kw_recall_misses=0`, `action_fp=0`, narrative-attack sample=`66` with `0` FP) |
@@ -30,7 +30,7 @@
 - Verified `data/cards/player/*.jsonl` (`1,983` cards) and `data/cards/encounter/*.jsonl` (`4,064` cards) total exactly **`6,047`** unique official base cards matching `ArkhamUI-New-win64/game/assets/build-data/cards-zh-cn.json` (`taboo_set_id is None`), with **0 duplicates**, **0 missing codes**, and **0 overlap** between partitions.
 - Verified `data/taboo.json` contains exactly **`559`** taboo entries across all **`10`** official versions (`1.5`, `1.6`, `1.8`, `1.9`, `2.0`, `2.1`, `2.2`, `2.3`, `2.4`, `2.5`).
 - Verified **0 homebrew cards** (`homebrew-cards.json` codes, `:`, `zdm_`, `c:` prefixes absent across cards and taboo entries).
-- Verified `E:\AI\ArkhamOnline\ArkhamUI-New-win64` timestamps remain completely unmodified relative to `sources/card_signals.json`.
+- Compares the SHA-256 of the client files the build read (`cards-zh-cn.json`, `metadata-zh-cn.json`, `campaigns-catalog.json`) with the fingerprints recorded in `data/manifest.json`. (Earlier versions compared file times against `sources/card_signals.json`, which failed whenever the client updated itself and passed on any fresh clone without checking anything.)
 
 ### Gate 2 — Markdown Link & Anchor Integrity
 - Scanned **`865`** `.md` files (`README.md` + `docs/**/*.md`) and validated **`36,897`** relative Markdown links, `#anchor` targets, and **`9,162`** Markdown image links (`![...](...)`).

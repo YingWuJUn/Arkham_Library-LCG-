@@ -449,13 +449,13 @@
 | `09674c` | [诡怪的阴影](../cards/encounter/tsk/shades_of_suffering.md#card-09674c) | Uncanny Shadow | enemy | 苦痛之影 | 猩红钥匙剧本扩充 |
 | `09674d` | [羞怯的阴影](../cards/encounter/tsk/shades_of_suffering.md#card-09674d) | Timorous Shadows | story | 苦痛之影 | 猩红钥匙剧本扩充 |
 | `09675a` | [被掩埋的矿工](../cards/encounter/tsk/shades_of_suffering.md#card-09675a) | Buried Miner | enemy | 苦痛之影 | 猩红钥匙剧本扩充 |
-| `09675b` | [发掘遗骨](../cards/encounter/tsk/shades_of_suffering.md#card-09675b) | A Lost Memento | story | 苦痛之影 | 猩红钥匙剧本扩充 |
+| `09675b` | [遗失的纪念品](../cards/encounter/tsk/shades_of_suffering.md#card-09675b) | A Lost Memento | story | 苦痛之影 | 猩红钥匙剧本扩充 |
 | `09675c` | [被掩埋的矿工](../cards/encounter/tsk/shades_of_suffering.md#card-09675c) | Buried Miner | enemy | 苦痛之影 | 猩红钥匙剧本扩充 |
-| `09675d` | [遗失的纪念品](../cards/encounter/tsk/shades_of_suffering.md#card-09675d) | Exhume the Bones | story | 苦痛之影 | 猩红钥匙剧本扩充 |
+| `09675d` | [发掘遗骨](../cards/encounter/tsk/shades_of_suffering.md#card-09675d) | Exhume the Bones | story | 苦痛之影 | 猩红钥匙剧本扩充 |
 | `09676a` | [被杀害的工头](../cards/encounter/tsk/shades_of_suffering.md#card-09676a) | Slain Foreman | enemy | 苦痛之影 | 猩红钥匙剧本扩充 |
-| `09676b` | [家庭分离之痛](../cards/encounter/tsk/shades_of_suffering.md#card-09676b) | Sympathy Pain | story | 苦痛之影 | 猩红钥匙剧本扩充 |
+| `09676b` | [怜悯同情之痛](../cards/encounter/tsk/shades_of_suffering.md#card-09676b) | Sympathy Pain | story | 苦痛之影 | 猩红钥匙剧本扩充 |
 | `09676c` | [被杀害的工头](../cards/encounter/tsk/shades_of_suffering.md#card-09676c) | Slain Foreman | enemy | 苦痛之影 | 猩红钥匙剧本扩充 |
-| `09676d` | [怜悯同情之痛](../cards/encounter/tsk/shades_of_suffering.md#card-09676d) | Familial Pain | story | 苦痛之影 | 猩红钥匙剧本扩充 |
+| `09676d` | [家庭分离之痛](../cards/encounter/tsk/shades_of_suffering.md#card-09676d) | Familial Pain | story | 苦痛之影 | 猩红钥匙剧本扩充 |
 | `09679b` | [朱三娘](../cards/encounter/tsk/shades_of_suffering.md#card-09679b) | Tzu San Niang | enemy | 苦痛之影 | 猩红钥匙剧本扩充 |
 | `09689` | [域外来客之巢](../cards/encounter/tsk/without_a_trace.md#card-09689) | Outsiders' Lair | location | 不留痕迹 | 猩红钥匙剧本扩充 |
 | `09691` | [原生质重组者](../cards/encounter/tsk/without_a_trace.md#card-09691) | Protoplasmic Reassembler | enemy | 不留痕迹 | 猩红钥匙剧本扩充 |

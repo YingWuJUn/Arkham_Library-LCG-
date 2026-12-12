@@ -119,8 +119,8 @@ You cannot commit cards to skill tests with an odd number of total skill icons o
 
 [**险境**](../../../keywords/peril.md)。[**隐私**](../../../keywords/hidden.md)。
 [**显现**](../../../keywords/revelation.md) - 秘密地将本卡牌加入你的手牌。
-你不能打出右下角编号为奇数的卡牌，也不能将右下角编号为奇数的卡牌投入技能检定。
-`[行动]`弃掉你手牌中的一张右下角编号为偶数的玩家卡牌：从你手牌中弃掉本卡牌。
+你不能打出英文卡名单词数为奇数的卡牌，也不能将英文卡名单词数为奇数的卡牌投入技能检定。（以英文卡名中用空格隔开的部分计为一个单词。）
+`[行动]`弃掉你手牌中的一张英文卡名单词数为偶数的玩家卡牌：从你的手牌中弃掉此卡牌。
 
 <details>
 <summary>英文原文 (English Original)</summary>
