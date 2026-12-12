@@ -72,6 +72,7 @@
     showDeckSettings: false,
     showAdvancedFilters: false,
     cyclesOpen: false,      // the cycle chips stay hidden until the 循环筛选 button opens them
+    mobilePane: "tome",     // phones show one column at a time: "tome" (pick cards) | "tray" (the deck)
 
     activeZone: "slots",    // "slots" | "sideSlots"
     showPackCustom: false,
@@ -321,6 +322,7 @@
     const h = host();
     ui.heroPickerOpen = true;
     ui.bookTab = "collection";
+    ui.mobilePane = "tome";
     if (!ui.heroPickerSelected || !h.store.cardByCode.get(ui.heroPickerSelected)) {
       const defCode = h.store.coreInvestigators[0]?.code || "01001";
       ui.heroPickerSelected = defCode;
@@ -2158,13 +2160,17 @@
           ${tilesHtml || '<div class="muted-meta" style="padding:20px 10px;text-align:center;">当前区域为空，请在左侧书页点击卡牌加入。</div>'}
         </div>
 
-        <div class="hs-tray-footer">
-          <button type="button" class="btn btn-gold hs-done-btn" id="db-done-btn">完成</button>
-          <button type="button" class="btn btn-xs" id="db-derive-btn" title="基于当前牌组衍生一条升级版本">衍生升级</button>
-          <button type="button" class="btn btn-xs" id="db-tray-code-btn" title="复制一串短代码，别人粘贴到「导入」即可还原这副牌">复制代码</button>
-          ${canShareLink() ? '<button type="button" class="btn btn-xs" id="db-share-link-btn" title="复制一个链接，对方打开就能导入这副牌">分享链接</button>' : ""}
-          <button type="button" class="btn btn-xs" id="db-copy-json-btn">复制 JSON</button>
-          <button type="button" class="btn btn-xs" id="db-download-json-btn">下载</button>
+        <div class="hs-tray-footer hs-tray-footer-edit">
+          <div class="hs-tray-footer-main">
+            <button type="button" class="btn btn-gold hs-done-btn" id="db-done-btn">完成</button>
+            <button type="button" class="btn btn-xs" id="db-derive-btn" title="基于当前牌组衍生一条升级版本">衍生升级</button>
+          </div>
+          <div class="hs-tray-footer-share" role="group" aria-label="分享与导出">
+            <button type="button" class="btn btn-xs" id="db-tray-code-btn" title="复制一串短代码，别人粘贴到「导入」即可还原这副牌">复制代码</button>
+            ${canShareLink() ? '<button type="button" class="btn btn-xs" id="db-share-link-btn" title="复制一个链接，对方打开就能导入这副牌">分享链接</button>' : ""}
+            <button type="button" class="btn btn-xs" id="db-copy-json-btn">复制 JSON</button>
+            <button type="button" class="btn btn-xs" id="db-download-json-btn" title="下载牌组 JSON 文件">下载 JSON</button>
+          </div>
         </div>
       </aside>
     `;
@@ -2197,11 +2203,34 @@
     container.innerHTML = `
       <div class="hs-builder">
         ${renderUtilityBar(decks, env)}
-        <div class="hs-stage">
+        <div class="hs-stage" data-mobile-pane="${ui.mobilePane === "tray" ? "tray" : "tome"}">
           ${leftHtml}
           ${rightHtml}
         </div>
+        ${renderMobilePaneBar(activeDeck, decks)}
       </div>
+    `;
+  }
+
+  // Phones only (hidden by CSS above 760px): a bottom bar that switches between the card
+  // book and the deck, so picking cards and checking the deck are one tap apart.
+  function renderMobilePaneBar(activeDeck, decks) {
+    const editing = ui.trayMode === "edit" && Boolean(activeDeck);
+    const pane = ui.mobilePane === "tray" ? "tray" : "tome";
+    let trayLabel = `我的套牌 (${decks.length})`;
+    let trayState = "";
+    if (editing) {
+      const v = root.ArkhamDeckRules.validateDeckLocal(activeDeck, host().store);
+      trayLabel = `我的牌组 <b>${v.stats.countedSize}/${v.stats.requiredSize}</b>${v.valid ? " ✓" : " · 待修正"}`;
+      trayState = v.valid ? " is-valid" : " is-invalid";
+    }
+    const btn = (key, label, extra = "") =>
+      `<button type="button" data-mobile-pane-go="${key}" class="hs-mpane-btn${pane === key ? " is-active" : ""}${extra}" aria-pressed="${pane === key}">${label}</button>`;
+    return `
+      <nav class="hs-mpane-bar" aria-label="切换选卡与牌组">
+        ${btn("tome", ui.heroPickerOpen ? "选调查员" : editing ? "选卡" : "卡牌书页")}
+        ${btn("tray", trayLabel, trayState)}
+      </nav>
     `;
   }
 
@@ -2445,6 +2474,18 @@
 
       const btn = e.target.closest("button");
       if (btn) {
+        if (btn.dataset.mobilePaneGo) {
+          ui.mobilePane = btn.dataset.mobilePaneGo === "tray" ? "tray" : "tome";
+          render();
+          const stage = rootEl.querySelector(".hs-stage");
+          const header = document.querySelector(".site-header");
+          if (stage) {
+            const top = stage.getBoundingClientRect().top + window.scrollY - (header ? header.getBoundingClientRect().height : 0) - 8;
+            if (window.scrollY > top) window.scrollTo({ top, behavior: "auto" });
+          }
+          return;
+        }
+
         if (btn.id === "db-new-btn" || btn.id === "db-welcome-create-btn") {
           openHeroPicker();
           return;

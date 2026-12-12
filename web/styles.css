@@ -4366,6 +4366,31 @@ img.is-art-broken {
   white-space: nowrap;
   flex-shrink: 0;
 }
+/* Edit tray: 完成 + 衍生升级 on the first row, the share/export buttons share the second row evenly. */
+.hs-tray-footer-edit {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.hs-tray-footer-main {
+  display: flex;
+  gap: 6px;
+}
+.hs-tray-footer-main .hs-done-btn {
+  flex: 1 1 auto;
+}
+.hs-tray-footer-share {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 6px;
+}
+.hs-tray-footer-share .btn {
+  justify-content: center;
+  min-width: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
 .hs-done-btn {
   flex: 1;
   font-weight: 700;
@@ -6241,5 +6266,213 @@ mark.search-hl {
   .hs-cycle-sel-badge,
   .hs-hide-return-chk {
     white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   Phone layout (≤ 760px)
+   A hidden tooltip takes no box at all; before, the invisible bubbles of tips near
+   the right edge widened the page and made the whole layout drag sideways on phones.
+   ========================================================================== */
+
+.ah-tip-icon[data-tip]::after {
+  display: none;
+}
+
+.ah-tip-icon[data-tip]:hover::after,
+.ah-tip-icon[data-tip]:focus-visible::after {
+  display: block;
+}
+
+.hs-mpane-bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .ah-tip-icon[data-tip]::after {
+    max-width: min(260px, 78vw);
+  }
+
+  /* Header: one short brand row plus the tabs; it slides away while scrolling down
+     and comes back on scroll up (app.js toggles .is-scrolled-away). */
+  .site-header {
+    transition: transform 200ms ease;
+  }
+  .site-header.is-scrolled-away {
+    transform: translateY(-100%);
+    box-shadow: none;
+  }
+  .header-top {
+    height: 50px;
+    padding: 6px 12px;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand-sigil svg {
+    width: 26px;
+    height: 26px;
+  }
+  .brand-text h1 {
+    font-size: 1.06rem;
+    white-space: nowrap;
+  }
+  .brand-en {
+    display: none;
+  }
+  .header-actions {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .header-actions > button {
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  #global-search-btn > span:not(.global-search-ico),
+  #art-source-btn-label,
+  #spoiler-toggle-label {
+    display: none;
+  }
+  #global-search-btn .global-search-ico {
+    font-size: 1.05rem;
+  }
+  #art-source-btn::after {
+    content: "图源";
+  }
+  #spoiler-toggle-btn::after {
+    content: "剧透";
+  }
+  .main-nav {
+    padding: 0 4px;
+    gap: 0;
+    scrollbar-width: none;
+  }
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-tab {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding: 11px 6px;
+    font-size: 0.86rem;
+  }
+  .nav-tab .tab-en {
+    display: none;
+  }
+
+  /* Deck workshop: one column at a time, switched from a bar at the bottom. */
+  .hs-builder {
+    padding-bottom: 68px;
+  }
+  .hs-stage[data-mobile-pane="tome"] > .hs-tray,
+  .hs-stage[data-mobile-pane="tray"] > .hs-tome-col {
+    display: none;
+  }
+  .hs-mpane-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    gap: 8px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 15, 18, 0.96);
+    border-top: 1px solid var(--gold-border);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+  }
+  .hs-mpane-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--gold-border);
+    background: rgba(22, 31, 38, 0.92);
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .hs-mpane-btn.is-active {
+    background: linear-gradient(180deg, #3b2e18, #261e10);
+    border-color: var(--gold-border-strong);
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+  .hs-mpane-btn.is-valid b {
+    color: #8fd6a6;
+  }
+  .hs-mpane-btn.is-invalid b {
+    color: #ff9a9a;
+  }
+  body:has(#view-decks.is-active) .back-to-top-btn {
+    bottom: 76px;
+  }
+
+  /* Button rows become single rows that slide sideways instead of piling up. */
+  .db-storage-pill {
+    display: none;
+  }
+  .hs-utility-right {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .hs-utility-right,
+  .hs-faction-bookmarks,
+  .hs-book-tabs,
+  .hs-filter-bar,
+  .faction-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hs-utility-right::-webkit-scrollbar,
+  .hs-faction-bookmarks::-webkit-scrollbar,
+  .hs-book-tabs::-webkit-scrollbar,
+  .hs-filter-bar::-webkit-scrollbar,
+  .faction-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .hs-utility-right > *,
+  .hs-faction-bookmarks > *,
+  .hs-book-tabs > *,
+  .hs-filter-bar > *,
+  .faction-pills > * {
+    flex-shrink: 0;
+  }
+  .hs-utility-right .btn,
+  .hs-tray-footer .btn {
+    min-height: 36px;
+  }
+  .hs-filter-bar .hs-search-box {
+    order: -1;
+    flex: 0 0 150px;
+    min-width: 150px;
+  }
+  .hs-mana-gem {
+    width: 34px;
+    height: 38px;
+    font-size: 0.82rem;
+  }
+  .hs-xp-gem {
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+  .hs-spread-shell {
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+  }
+  .hs-tray-footer {
+    flex-wrap: wrap;
   }
 }

@@ -1,0 +1,49 @@
+name: Website
+
+# Public website on GitHub Pages (https://yingwujun.github.io/Arkham_Library-LCG-/),
+# rebuilt on every push to main. Kept apart from ci.yml so that a slow or stuck app build
+# (iOS simulator, macOS runners) never holds back the website: this workflow only runs the
+# tests and then deploys. Static only: decks stay in each visitor's browser and card art
+# comes from the image host. Needs Settings > Pages > Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push replaces a deploy that is still waiting to start.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/tests.yml
+
+  deploy:
+    name: Website (GitHub Pages)
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build the site
+        run: python -X utf8 tools/build_static_site.py --out dist/site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

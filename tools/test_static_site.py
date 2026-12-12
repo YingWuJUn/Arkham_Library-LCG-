@@ -15,6 +15,7 @@ test also passes where the image host is unreachable.
 
 from __future__ import annotations
 
+import re
 import functools
 import http.server
 import socketserver
@@ -169,6 +170,43 @@ def main() -> int:
                 )
                 assert box["left"] >= 0 and box["right"] <= box["vw"], box
                 assert box["closeRight"] <= box["right"], box
+
+                # Editing a deck on a phone: nothing drags the page sideways, the header leaves
+                # room for content, and the bottom bar switches between the card book and the deck.
+                mp.close()
+                mp = phone.new_page()
+                mp.on("pageerror", lambda e: errors.append(str(e)))
+                mp.goto(f"{base}/web/index.html#deck={code}", wait_until="domcontentloaded")
+                mp.wait_for_selector("#deck-import-modal:not([hidden])", timeout=30000)
+                mp.click("#deck-import-confirm-btn")
+                mp.wait_for_selector(".hs-mpane-bar", timeout=10000)
+                mp.wait_for_timeout(500)
+                layout = mp.evaluate(
+                    "() => ({ width: document.documentElement.scrollWidth,"
+                    " header: document.querySelector('.site-header').getBoundingClientRect().height,"
+                    " tome: !!document.querySelector('.hs-tome-col').offsetParent,"
+                    " tray: !!document.querySelector('.hs-tray').offsetParent })"
+                )
+                assert layout["width"] <= 390, layout
+                assert layout["header"] <= 110, layout
+                assert layout["tome"] and not layout["tray"], layout
+                assert re.search(r"\d+/\d+", mp.locator('[data-mobile-pane-go="tray"]').inner_text())
+                mp.click('[data-mobile-pane-go="tray"]')
+                assert mp.locator("#db-hero-banner").is_visible()
+                assert mp.locator(".hs-tome-col").is_hidden()
+                assert mp.evaluate("document.documentElement.scrollWidth") <= 390
+                mp.click('[data-mobile-pane-go="tome"]')
+                assert mp.locator(".hs-book-card >> nth=0").is_visible()
+                # The header gets out of the way while scrolling down and returns on scroll up.
+                header_bottom = "() => document.querySelector('.site-header').getBoundingClientRect().bottom"
+                for y in (200, 600):
+                    mp.evaluate("y => window.scrollTo(0, y)", y)
+                    mp.wait_for_timeout(150)
+                mp.wait_for_timeout(300)
+                assert mp.evaluate(header_bottom) <= 1, mp.evaluate(header_bottom)
+                mp.evaluate("() => window.scrollTo(0, 450)")
+                mp.wait_for_timeout(400)
+                assert mp.evaluate(header_bottom) > 40, mp.evaluate(header_bottom)
                 browser.close()
         finally:
             server.shutdown()

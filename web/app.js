@@ -4008,6 +4008,41 @@
       });
     }
 
+    // Phones: the header slides out of view while scrolling down and returns on any
+    // scroll up, so it does not keep a band of the small screen covered.
+    const siteHeader = document.querySelector(".site-header");
+    if (siteHeader && window.matchMedia) {
+      const phoneMq = window.matchMedia("(max-width: 760px)");
+      let lastScrollY = window.scrollY;
+      let headerTick = false;
+      const updateHeader = () => {
+        headerTick = false;
+        const y = window.scrollY;
+        if (!phoneMq.matches || y <= siteHeader.offsetHeight) {
+          siteHeader.classList.remove("is-scrolled-away");
+          lastScrollY = y;
+          return;
+        }
+        if (y > lastScrollY + 8) {
+          siteHeader.classList.add("is-scrolled-away");
+          lastScrollY = y;
+        } else if (y < lastScrollY - 8) {
+          siteHeader.classList.remove("is-scrolled-away");
+          lastScrollY = y;
+        }
+      };
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!headerTick) {
+            headerTick = true;
+            requestAnimationFrame(updateHeader);
+          }
+        },
+        { passive: true }
+      );
+    }
+
     window.addEventListener("hashchange", () => {
       applyUrlHashState();
     });
