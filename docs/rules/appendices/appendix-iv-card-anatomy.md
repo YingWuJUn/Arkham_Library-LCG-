@@ -14,9 +14,7 @@
 
 **玩家卡牌**包括：调查员卡（Investigator cards）、调查员小卡（Investigator mini cards）、支援卡（Asset cards）、事件卡（Event cards）以及技能卡（Skill cards）。
 
-## 第二季 / FAQ 补充说明
-
-第一季与第二季（Chapter 2）卡面基本构造一致；第二季新卡亦保留全部核心字段并可能附带法典索引（Codex）等扩展标识。
+*出处：《阿卡姆魔典》v1.1 “Card Anatomy”*
 
 ## 本附录章节
 

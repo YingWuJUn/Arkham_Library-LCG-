@@ -10,6 +10,8 @@
 
 一名玩家的“调查员牌库”（investigator deck）是指包含该玩家支援、事件、技能和弱点卡牌的牌库。任何提及“你的牌库”（your deck）的描述，均指位于你控制下的调查员牌库。
 
+*出处：《阿卡姆魔典》v1.1 “Investigator Deck”（第 8 页）*
+
 ---
 
 <a id="Scenario_Effects_on_Investigator_Decks"></a>
@@ -22,4 +24,4 @@
 
 一场冒险可能会指示一名调查员将一张卡牌加入其牌库。除非该指示包含“可以”（may）一词，否则该调查员**必须**将该卡牌加入其牌库；该效果不能被取消或忽略，且不受该调查员[牌库构建选项](deckbuilding.md#Deckbuilding_Options)的限制。
 
-**第二季 / FAQ 补充**：FAQ v2.x–v2.5 既有裁定（Game Play 1.36）。
+**补充说明**：FAQ v2.x–v2.5 既有裁定（Game Play 1.36）。

@@ -1,6 +1,6 @@
 # 阿卡姆图书馆 · 《诡镇奇谈：卡牌版》中文卡牌图鉴与卡组工坊
 
-**阿卡姆图书馆（Arkham Library）** 是《诡镇奇谈：卡牌版》（*Arkham Horror: The Card Game*）的中文资料库和组牌工具：收录 6,047 张卡牌的中文资料（含第二季已发布卡池；少数剧本卡正文暂为英文）、调查员档案、关键词百科、规则参考（含 FAQ v2.5 与第二季补充）和全部 10 版禁限表，并带一个能检查构筑合法性、诊断牌组、规划升级的卡组工坊。
+**阿卡姆图书馆（Arkham Library）** 是《诡镇奇谈：卡牌版》（*Arkham Horror: The Card Game*）的中文资料库和组牌工具：收录 6,047 张卡牌的中文资料（含第二季已发布卡池；少数剧本卡正文暂为英文）、调查员档案、关键词百科、规则参考（以《阿卡姆魔典》v1.1 为准，附旧版与 FAQ v2.5 勘误）和全部 10 版禁限表，并带一个能检查构筑合法性、诊断牌组、规划升级的卡组工坊。
 
 网页版打开即用；也有 Windows、macOS、Android、iOS 安装包，以及给开发者和 AI 用的命令行、SQLite 数据库和查询接口。
 
@@ -28,7 +28,8 @@
 - **卡组代码与分享**：「复制卡组代码」把一副牌压成一串以 `AL1:` 开头的短代码（30 张的牌约 45–55 个字符，自定义名称、禁卡表、经验和卡池设置会一起带上），发给别人粘贴到「导入」即可还原；一次可以贴多个代码，夹在聊天文字里也能认出来。在线网站上还有「分享链接」，对方点开会直接弹出导入框，确认后才保存。代码带校验位，复制不完整会提示，不会导入错牌。这是阿卡姆图书馆自己的格式，arkham.build、ArkhamDB 和游戏客户端不认，和它们交换请用「导出 JSON」（与游戏客户端的牌组 JSON 互通）。
 - **卡牌图鉴**：网格、图鉴墙、列表三种视图；详情弹窗左图右文，双面卡可切换正面、背面或并排（快捷键 `F`），点图看大图；中文、英文原文、双语对照三种文本，以及各版禁卡表的文字与经验变化。
 - **调查员库**：79 位核心调查员、111 种形态（平行、异画、重印、剧本形态），附立绘横幅、构筑要求、专属卡与专属弱点。
-- **关键词与规则**：卡牌文本里的关键词可点开，在右侧抽屉看规则详情、历代译名和第二季补充，还能一键筛出带这个关键词的所有卡；规则参考 285 条，带目录、A–Z 跳转、附录 I–IV、全文检索和条目内链。
+- **关键词与规则**：卡牌文本里的关键词可点开，在右侧抽屉看规则详情、历代译名和第二季补充，还能一键筛出带这个关键词的所有卡；规则参考 319 条（ArkhamDB 规则参考 285 条 + 《阿卡姆魔典》新增 34 条），带目录、A–Z 跳转、附录 I–V、全文检索和条目内链。规则冲突时以官方《阿卡姆魔典》（Arkham Grimoire）最新版为准：正文按魔典写，原来《规则参考》的写法（「旧版：」）和 FAQ v2.5 的说法（「FAQ：」）收在词条下方默认收起的「规则勘误」里。
+- **卡牌 FAQ**：有官方 FAQ、勘误或设计师裁定的卡牌（约 950 张，重印版共用原卡的条目），详情弹窗底部多一栏「FAQ 与裁定」，标明出处（官方 FAQ 版本 / 官方裁定 / 社区整理）和更新日期，文中提到的卡牌可以直接点开。条目取自 ArkhamDB 的卡牌 FAQ；《阿卡姆魔典》里的卡牌问答和卡牌勘误排在最前，规则冲突时以魔典为准。中文是本站翻译，非官方译文，可切换英文原文或双语对照。
 - **禁限表**：`v1.5`–`v2.5` 共 10 版，可切换版本并预览卡图。
 - **剧透保护**：默认隐藏全部遭遇与剧本卡，顶部状态栏一键切换。
 - **全局速查**：`Ctrl K`（Mac 为 `⌘K`）随时搜卡、搜规则、搜关键词。
@@ -45,14 +46,15 @@
 | 调查员卡牌 | 111 | 含 **79** 位核心调查员 + 平行 / 异画 / 重印 / 剧本形态 |
 | 卡图 | 6,047 正面 / 2,344 背面引用 | 100% 覆盖全部基础卡牌，含 **107** 头像与 **87** 张横幅立绘 |
 | 官方关键词与标识 | 61 | 核心 / 构筑 / 循环扩展 / 第二季 / 行动标识 / 触发标识 |
-| Rules Reference 条目 | 285 | 完整覆盖 ArkhamDB 导论、A–Z 词汇表与附录 I–IV |
+| 规则条目 | 319 | ArkhamDB 规则参考 285 条（导论、A–Z 词汇表、附录 I–IV）+ 《阿卡姆魔典》v1.1 新增 34 条（8 个词汇表词条与附录 V）；与魔典冲突的 27 条和魔典补充了规则点的 49 条已按魔典改写 |
+| 卡牌 FAQ | 952 条 / 949 张卡 + 魔典 12 条 | 取自 [ArkhamDB 卡牌 FAQ](https://arkhamdb.com/faqs)，存于 `data/card_faq.json`；《阿卡姆魔典》卡牌问答与勘误存于 `data/grimoire_card_rulings.json`；网页按需加载 `web/card-faq.js` |
 | 官方禁限表记录 | 559 | 覆盖 `v1.5` 至 `v2.5` 全部 10 个版本 |
 | 归档维度 | 19 循环 / 114 扩充包 / 387 遭遇组 | 涵盖第一季全部周期及第二季已发布卡池 |
 
 Markdown 版的百科也在仓库里，适合直接在 GitHub 上浏览：
 
 - [🔑 关键词与标识百科 (`docs/keywords/README.md`)](docs/keywords/README.md) — 61 个官方关键词、行动标识与触发标识的权威中文规则、历代译名对照、第二季差异与关联卡牌列表（遭遇卡默认 `<details>` 折叠）
-- [📖 规则参考手册 (`docs/rules/README.md`)](docs/rules/README.md) — ArkhamDB Rules Reference 285 条中文完整译本与交叉引用（[词汇表 A–Z 总目](docs/rules/glossary-index.md)）
+- [📖 规则参考手册 (`docs/rules/README.md`)](docs/rules/README.md) — ArkhamDB Rules Reference 285 条中文译本（冲突处按《阿卡姆魔典》改写）+ 魔典新增 34 条，含交叉引用（[词汇表 A–Z 总目](docs/rules/glossary-index.md)）
 - [🕵️ 调查员档案库 (`docs/investigators/README.md`)](docs/investigators/README.md) — 111 张官方调查员面板、背面构筑规则、专属卡与专属弱点、禁限表历史
 - [🃏 玩家卡牌图鉴 (`docs/cards/player/README.md`)](docs/cards/player/README.md) — 按循环与扩充包归档的全部 1,983 张官方玩家卡牌
 - [⚠️ 遭遇与剧本卡牌图鉴 (`docs/cards/encounter/README.md`)](docs/cards/encounter/README.md) — **剧透警告**：按循环与遭遇组归档的全部 4,064 张遭遇、地点、敌人、场景与密谋卡
@@ -206,8 +208,8 @@ ArkhamLibrary/
 │   ├── campaigns.json           # 官方战役与独立冒险目录
 │   ├── keywords_spec.json       # 61 个关键词与标识的权威定义及检测规则
 │   ├── keywords.json            # 富化后的关键词数据与关联卡牌代码列表
-│   ├── rules_parts/             # 分卷整理的 285 条规则参考中文源数据
-│   ├── rules_reference.json     # 合并后的完整 285 条规则参考 JSON
+│   ├── rules_parts/             # 分卷整理的规则中文源数据（285 条规则参考 + 34 条魔典新增）
+│   ├── rules_reference.json     # 合并后的完整规则 JSON（319 条）
 │   ├── taboo.json               # 全部 10 版禁限表（559 条记录）
 │   └── cards/
 │       ├── player/*.jsonl       # 1,983 张玩家卡（按循环分文件）
@@ -255,7 +257,8 @@ ArkhamLibrary/
     ├── build_card_art.py        # 官方卡图导出与索引器（artstore 硬链接 + .pck 解包）
     ├── upload_art_r2.py         # Cloudflare R2 卡图增量同步与公网地址验证脚本
     ├── build_library.py         # 主构建脚本（生成 assets/、data/*、SQLite 与 docs/**）
-    ├── build_web_bundle.py      # 打包 web/data-bundle.js
+    ├── build_web_bundle.py      # 打包 web/data-bundle.js 与 web/card-faq.js
+    ├── card_faq.py              # 卡牌 FAQ：从 ArkhamDB 同步、导入中文翻译、写入 SQLite
     ├── arkham_cli.py            # 离线命令行查询工具
     ├── serve.py                 # 本地静态 HTTP 服务
     ├── test_serve_port.py       # serve.py 端口被占用时的行为测试
@@ -364,7 +367,7 @@ bash scripts/smoke-test-ios.sh   # 装进 iOS 模拟器启动一遍，确认页�
 # 1. 重建 assets/ 卡图（可选 --skip-art 复用已有卡图，--copy-art 改用独立拷贝）、data/、SQLite 与 docs/
 python -X utf8 tools/build_library.py
 
-# 2. 重新打包离线 Web 数据包 (web/data-bundle.js)
+# 2. 重新打包离线 Web 数据包 (web/data-bundle.js、web/card-faq.js)
 python -X utf8 tools/build_web_bundle.py
 
 # 3. 运行 8 项独立自动化验收门禁（完整性、死链、HTML 清洗、关键词审计、规则、CLI、Web、卡图）
@@ -375,6 +378,21 @@ python -X utf8 tools/test_deck_builder.py            # 单元测试 + 服务端�
 python -X utf8 tools/test_deck_builder.py --browser  # 再加一遍无头浏览器走查（需 pip install playwright）
 python -X utf8 tools/test_arkham_agent.py
 npm test
+```
+
+卡牌 FAQ 不来自客户端，单独更新：
+
+```bash
+python -X utf8 tools/card_faq.py sync            # 重新抓取 arkhamdb.com/faqs；英文没变的条目保留中文翻译
+python -X utf8 tools/card_faq.py untranslated    # 列出新增或改动、还没有中文的条目（网页上先显示英文原文）
+python -X utf8 tools/card_faq.py import-zh 目录  # 导入翻译文件：每个 JSON 数组的元素是 {"id": 条目号, "md_zh": "译文"}
+python -X utf8 tools/card_faq.py sqlite          # 只刷新 SQLite 里的 card_faq 表（build_library.py 重建时也会写）
+```
+
+《阿卡姆魔典》的卡牌问答与卡牌勘误手工整理在 `data/grimoire_card_rulings.json`（英文原文 + 本站中文翻译，`codes` 为涉及的卡号）；某条魔典说法取代了 ArkhamDB 的 FAQ 条目时，在该条的 `supersedes` 里写上 FAQ 条目号，网页会把被取代的 FAQ 收进默认收起的「FAQ：」块。规则正文的魔典改写记录在 `data/rules_parts/*.json` 每条的 `grimoire`（魔典出处）、`legacy_rr_md`（旧版）和 `legacy_faq_md`（FAQ）字段里。
+
+```bash
+python -X utf8 tools/build_web_bundle.py
 ```
 
 浏览器走查会用本机的 Chrome 或 Edge；都没有时用 `ARKHAM_TEST_CHROMIUM` 指定一个 Chromium，或先执行 `playwright install chromium`。连不上图床的环境设 `ARKHAM_TEST_OFFLINE=1`，只跳过「卡图确实加载出来」这几项检查。

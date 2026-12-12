@@ -13,3 +13,5 @@
 **打出许可**（permission）允许玩家在游戏常规时机规定之外打出卡牌或使用能力。
 
 **打出指示**（play instruction）描述了一张事件卡可以或应当在哪个时机点或哪段时间段内打出。
+
+*出处：《阿卡姆魔典》v1.1 “Play Restrictions, Permissions, and Instructions”（第 10 页）*

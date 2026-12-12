@@ -12,7 +12,9 @@
 
 - 玩家们按[玩家顺序](in-player-order.md#In_Player_Order)依次选择进行调度或放弃调度机会。
 
-## 第二季 / FAQ 补充说明
+*出处：《阿卡姆魔典》v1.1 “Mulligan”（第 9 页）*
+
+## 补充说明
 
 若在抽取起始手牌或调度补抽过程中抽到弱点，先放在一边并补抽（不结算），待全部流程完成后一并洗回牌库（参见 [附录 III：冒险设置](appendices/appendix-iii-setting-up-the-game.md#Appendix_III_Setting_Up_The_Game)）。
 

@@ -14,8 +14,10 @@
 
 - 无论该敌人是否与发起攻击的调查员交战，都会发动这次反击攻击。
 
-## 第二季 / FAQ 补充说明
+*出处：《阿卡姆魔典》v1.1 “Retaliate”（第 11 页）*
 
-参见《keyword-tips.json》“反击”词条；第一季与第二季（Chapter 2 Rulebook）完全一致。
+## 补充说明
+
+参见《keyword-tips.json》“反击”词条
 
 **关联关键词**：[**反击**](../keywords/retaliate.md) · [**攻击**](../keywords/fight.md)

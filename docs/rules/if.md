@@ -12,7 +12,7 @@
 
 另见：[在……时（At）](at.md#At)。
 
-## 第二季 / FAQ 补充说明
+## 补充说明
 
 FAQ v1.x–v2.5 既有裁定条目（Card Ability Interpretation 2.2），在第一季与第二季（Chapter 2）时序判定中通用。
 

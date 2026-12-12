@@ -16,7 +16,9 @@
 
 参见：[能力：关键词](ability.md#Abilities_Keywords)。
 
-## 第二季 / FAQ 补充说明
+*出处：《阿卡姆魔典》v1.1 “Keywords”（第 8 页）*
+
+## 补充说明
 
 后续第一季循环陆续新增了：警戒（Alert）、掩藏（Veiled）、隐匿（Concealed X）、隐私/隐藏（Hidden）、封印（Seal）、探索（Explore）、补给（Supplies）、复仇（Vengeance）、闹鬼（Haunted）、蜂拥（Swarming）、巡逻（Patrol）、伙伴（Partner）、载具（Vehicle）、逃逸（Elusive）、无情/不屈（Relentless）、多重（Myriad）、放逐（Exile）、绑定（Bonded）、研究完成（Researched）、定制（Customizable）、进阶（Advanced）、替换（Replacement）等。第二季（Chapter 2 Rulebook & Grimoire v1.1）进一步将厄运（Doomed，敌人关键词）、奖励（Reward）、捕食者（Predator）等纳入规则体系。
 

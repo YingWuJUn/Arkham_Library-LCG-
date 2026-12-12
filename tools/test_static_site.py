@@ -173,6 +173,71 @@ def main() -> int:
                 assert "01104" in page.locator("#card-modal-body").inner_text()
                 page.click("#modal-close-btn")
 
+                # Cards with FAQ get a FAQ section (entries come from card-faq.js on first use);
+                # its card references open the named card. Cards without FAQ get none.
+                page.goto(f"{base}/web/index.html#tab=cards&card=06004", wait_until="domcontentloaded")
+                page.wait_for_selector("#card-modal:not([hidden]) .modal-faq-item", timeout=30000)
+                faq_text = page.locator("#card-modal .modal-faq-box").inner_text()
+                assert "FAQ 与裁定" in faq_text and "非官方译文" in faq_text, faq_text[:200]
+                assert page.evaluate("() => !!window.ARKHAM_CARD_FAQ")
+                link = page.locator("#card-modal .modal-faq-box .faq-card-link").first
+                target = link.get_attribute("data-open-card")
+                link.click()
+                page.wait_for_function(
+                    "code => document.querySelector('#card-modal .card-code')?.textContent.includes(code)",
+                    arg=target, timeout=10000)
+                page.goto(f"{base}/web/index.html#tab=cards&card=06004", wait_until="domcontentloaded")
+                page.wait_for_selector("#card-modal:not([hidden]) .modal-faq-item", timeout=30000)
+                official_badge = page.evaluate("""() => {
+                    const b = document.querySelector('#card-modal .modal-faq-src');
+                    const s = getComputedStyle(b);
+                    return {text: b.textContent, cls: b.className, border: s.borderTopStyle, color: s.color};
+                }""")
+                assert official_badge["text"] == "官方 FAQ", official_badge
+                # Entries ArkhamDB collected without an official source carry a separate
+                # community label that does not look like the official one.
+                page.goto(f"{base}/web/index.html#tab=cards&card=01001", wait_until="domcontentloaded")
+                page.wait_for_selector("#card-modal:not([hidden]) .modal-faq-item", timeout=30000)
+                community_badge = page.evaluate("""() => {
+                    const b = document.querySelector('#card-modal .modal-faq-src');
+                    const s = getComputedStyle(b);
+                    return {text: b.textContent, cls: b.className, border: s.borderTopStyle, color: s.color};
+                }""")
+                assert community_badge["text"].startswith("社区整理"), community_badge
+                assert "官方" not in community_badge["text"] and "is-arkhamdb" in community_badge["cls"], community_badge
+                assert community_badge["border"] == "dashed" and official_badge["border"] != "dashed", (official_badge, community_badge)
+                assert community_badge["color"] != official_badge["color"], (official_badge, community_badge)
+                page.goto(f"{base}/web/index.html#tab=cards&card=01027", wait_until="domcontentloaded")
+                page.wait_for_selector("#card-modal:not([hidden]) .modal-info-col", timeout=30000)
+                assert page.locator("#card-modal .modal-faq-box").count() == 0
+                page.click("#modal-close-btn")
+
+                # A card the Arkham Grimoire rules on shows the Grimoire ruling first.
+                page.goto(f"{base}/web/index.html#tab=cards&card=12001", wait_until="domcontentloaded")
+                page.wait_for_selector("#card-modal:not([hidden]) .modal-faq-item", timeout=30000)
+                assert page.locator("#card-modal .modal-faq-item .modal-faq-src").first.inner_text() == "阿卡姆魔典"
+                assert "长柄大锤" in page.locator("#card-modal .modal-faq-box").inner_text()
+                page.click("#modal-close-btn")
+
+                # Rules follow the latest Grimoire. Where it changed a rule, the old Rules Reference
+                # wording ("旧版：") and FAQ notes ("FAQ：") sit in a block that starts collapsed.
+                page.goto(f"{base}/web/index.html#tab=rules&rule=blank", wait_until="domcontentloaded")
+                page.wait_for_selector("#rules-content details.rule-legacy", state="attached", timeout=30000)
+                legacy = page.locator("#rules-content details.rule-legacy").first
+                assert legacy.get_attribute("open") is None
+                assert not legacy.locator(".rule-legacy-item").first.is_visible()
+                assert "阿卡姆魔典" in page.locator("#rules-content .rule-grimoire-src").first.inner_text()
+                legacy.locator("summary").click()
+                legacy_text = legacy.inner_text()
+                assert "旧版：" in legacy_text and "FAQ：" in legacy_text, legacy_text[:200]
+                # Rules with no conflict have no such block; rules the Grimoire added are listed.
+                page.goto(f"{base}/web/index.html#tab=rules&rule=active-player", wait_until="domcontentloaded")
+                page.wait_for_function("() => document.querySelector('#rules-content h2')?.textContent.includes('激活') || document.querySelector('#rules-content .rule-en-title')?.textContent.includes('Active Player')", timeout=10000)
+                assert page.locator("#rules-content details.rule-legacy").count() == 0
+                page.goto(f"{base}/web/index.html#tab=rules&rule=the-codex", wait_until="domcontentloaded")
+                page.wait_for_function("() => document.querySelector('#rules-content h2')?.textContent.includes('法典')", timeout=10000)
+                assert page.locator('#rules-toc .toc-item[data-rule-id="The_Codex"]').count() == 1
+
                 # On a phone the card dialog and its close button stay inside the screen.
                 phone = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
                 mp = phone.new_page()
@@ -180,6 +245,15 @@ def main() -> int:
                 mp.goto(f"{base}/web/index.html", wait_until="domcontentloaded")
                 mp.wait_for_selector('.hs-mpane-bar [data-db-new-deck]', timeout=30000)
                 assert mp.locator('.hs-mpane-bar [data-db-new-deck]').is_visible()
+                # The collapsed legacy block opens with a tap on a phone too.
+                mp.goto(f"{base}/web/index.html#tab=rules&rule=blank", wait_until="domcontentloaded")
+                mp.wait_for_selector("#rules-content details.rule-legacy", state="attached", timeout=30000)
+                mlegacy = mp.locator("#rules-content details.rule-legacy").first
+                assert mlegacy.get_attribute("open") is None
+                mlegacy.locator("summary").tap()
+                assert mlegacy.locator(".rule-legacy-item").first.is_visible()
+                assert mp.evaluate("() => document.documentElement.scrollWidth") <= 390
+                mp.goto(f"{base}/web/index.html", wait_until="domcontentloaded")
                 mp.goto(f"{base}/web/index.html#tab=cards&card=01016", wait_until="domcontentloaded")
                 mp.wait_for_selector("#card-modal:not([hidden])", timeout=30000)
                 box = mp.evaluate(

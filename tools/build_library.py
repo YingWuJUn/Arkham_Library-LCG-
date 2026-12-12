@@ -31,6 +31,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+import card_faq  # noqa: E402
 import source_fingerprint  # noqa: E402
 from markdown_markup import (  # noqa: E402
     ICON_EN_TO_ZH,
@@ -223,14 +224,40 @@ def format_deck_options_md(card: dict[str, Any]) -> list[str]:
     return lines
 
 
+def grimoire_doc_lines(r: dict[str, Any], render: Any = None) -> list[str]:
+    """Source line for Grimoire-based entries plus the collapsed legacy wording ("旧版：" / "FAQ：")."""
+    lines: list[str] = []
+    refs = r.get("grimoire") or []
+    if refs:
+        parts = []
+        for g in refs:
+            bit = f"“{g.get('title_en', '')}”"
+            if g.get("page"):
+                bit += f"（第 {g['page']} 页）"
+            parts.append(bit)
+        lines += [f"*出处：《阿卡姆魔典》v1.1 {'、'.join(parts)}*", ""]
+    legacy = [(k, r.get(k)) for k in ("legacy_rr_md", "legacy_faq_md") if r.get(k)]
+    if legacy:
+        lines += ["<details>", "<summary>规则勘误（旧版 / FAQ）</summary>", ""]
+        for key, text in legacy:
+            label = "旧版：" if key == "legacy_rr_md" else "FAQ："
+            lines += [f"**{label}**", "", render(text) if render else text, ""]
+        lines += ["</details>", ""]
+    return lines
+
+
 def build_rules_structure(
     part1: dict[str, Any], part2: dict[str, Any]
 ) -> tuple[list[dict[str, Any]], dict[str, Path], dict[str, str], dict[str, list[dict[str, Any]]]]:
-    """Merge rules parts, verify 285 entries, assign doc paths & anchor targets."""
+    """Merge rules parts, verify the 285 Rules Reference entries plus the Arkham Grimoire additions,
+    assign doc paths & anchor targets."""
     entries = list(part1.get("entries", [])) + list(part2.get("entries", []))
-    entries.sort(key=lambda e: int(e["order"]))
-    if len(entries) != 285:
-        raise RuntimeError(f"Expected 285 rules entries, got {len(entries)}")
+    # Grimoire additions carry int order 1001+ (unique, used as SQLite key) and a float sort_key that
+    # places them among the A–Z glossary / after Appendix IV.
+    entries.sort(key=lambda e: float(e.get("sort_key", e["order"])))
+    rr_count = sum(1 for e in entries if e.get("origin") != "grimoire")
+    if rr_count != 285:
+        raise RuntimeError(f"Expected 285 Rules Reference entries, got {rr_count}")
 
     slugs = [e.get("slug") for e in entries]
     if len(slugs) != len(set(slugs)) or any(not s for s in slugs):
@@ -252,6 +279,9 @@ def build_rules_structure(
     for entry in entries:
         entry["body_md_zh"] = normalize_rule_text(entry.get("body_md_zh") or "")
         entry["season2_notes"] = normalize_rule_text(entry.get("season2_notes") or "")
+        for legacy_key in ("legacy_rr_md", "legacy_faq_md"):
+            if entry.get(legacy_key):
+                entry[legacy_key] = normalize_rule_text(entry[legacy_key])
 
         sec = entry.get("section", "glossary")
         lvl = int(entry.get("level", 2))
@@ -622,7 +652,10 @@ def write_sqlite_db(
                 season2_notes TEXT,
                 related_keywords_json TEXT,
                 sources_json TEXT,
-                doc_path TEXT
+                doc_path TEXT,
+                legacy_rr_md TEXT,
+                legacy_faq_md TEXT,
+                grimoire_json TEXT
             );
 
             CREATE TABLE taboo_sets (
@@ -952,6 +985,9 @@ def write_sqlite_db(
                     json.dumps(r.get("related_keywords") or [], ensure_ascii=False),
                     json.dumps(r.get("sources") or [], ensure_ascii=False),
                     r.get("doc_path"),
+                    r.get("legacy_rr_md") or None,
+                    r.get("legacy_faq_md") or None,
+                    json.dumps(r.get("grimoire") or [], ensure_ascii=False),
                 )
             )
             rule_fts_rows.append(
@@ -962,10 +998,12 @@ def write_sqlite_db(
                     r.get("title_en") or "",
                     r.get("summary_zh") or "",
                     strip_placeholders_plain(r.get("body_md_zh") or ""),
-                    r.get("season2_notes") or "",
+                    " ".join(
+                        x for x in (r.get("season2_notes"), r.get("legacy_rr_md"), r.get("legacy_faq_md")) if x
+                    ),
                 )
             )
-        cur.executemany("INSERT INTO rules VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rule_rows)
+        cur.executemany("INSERT INTO rules VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rule_rows)
         cur.executemany("INSERT INTO rules_fts VALUES (?,?,?,?,?,?,?)", rule_fts_rows)
 
         cur.executemany(
@@ -997,6 +1035,8 @@ def write_sqlite_db(
                 for e in taboo_data["entries"]
             ],
         )
+        # Per-card FAQ (data/card_faq.json, kept by tools/card_faq.py; not from the client).
+        card_faq.write_sqlite(conn)
         conn.commit()
     finally:
         conn.close()
@@ -1579,8 +1619,14 @@ def generate_docs(
             )
             p_lines.append("")
 
+        p_lines.extend(
+            grimoire_doc_lines(
+                r, lambda t: render_rule_and_keyword_links(t, page_path, DOCS_DIR, rule_targets, rule_anchors)
+            )
+        )
+
         if r.get("season2_notes"):
-            p_lines.append("## 第二季 / FAQ 补充说明")
+            p_lines.append("## 补充说明")
             p_lines.append("")
             p_lines.append(
                 render_rule_and_keyword_links(
@@ -1645,9 +1691,15 @@ def generate_docs(
                         )
                     )
                     p_lines.append("")
+                p_lines.extend(
+                    grimoire_doc_lines(
+                        sub,
+                        lambda t: render_rule_and_keyword_links(t, page_path, DOCS_DIR, rule_targets, rule_anchors),
+                    )
+                )
                 if sub.get("season2_notes"):
                     p_lines.append(
-                        "**第二季 / FAQ 补充**："
+                        "**补充说明**："
                         + render_rule_and_keyword_links(
                             sub["season2_notes"],
                             page_path,

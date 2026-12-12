@@ -16,9 +16,7 @@
 
 上述每一步骤的具体细节自“[框架事件详情](framework-event-details.md#Framework_Event_Details)”起逐一说明。
 
-## 第二季 / FAQ 补充说明
-
-第一季与第二季（Chapter 2 Rulebook）四阶段流程框架与全部玩家窗口位置保持一致。
+*出处：《阿卡姆魔典》v1.1 “Timing and Gameplay”、“STOP!!”（第 14 页）*
 
 **关联关键词**：[**快速**](../../keywords/fast.md)
 

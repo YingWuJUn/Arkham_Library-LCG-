@@ -21,7 +21,9 @@
 | 框架事件 | [ST.7 应用技能检定结果。](#ST_7_Apply_skill_test_results) |
 | 框架事件 | [ST.8 技能检定结束。](#ST_8_Skill_test_ends) |
 
-## 第二季 / FAQ 补充说明
+*出处：《阿卡姆魔典》v1.1 “Skill Test Timing”、“Skill Test Timing”（第 16 页）*
+
+## 补充说明
 
 注意 ST.3 揭示混乱标记之后直到 ST.8 结束，中间不再有 `[免费]` 玩家窗口（行动窗口）；在此后段只能依靠符合特定触发条件的 `[反应]` 能力、快速打出时机卡或强制能力进行介入。
 
@@ -59,7 +61,7 @@
 
 *窗口提示：本步骤完成后，立即打开揭示混乱标记之前的 **`[免费]` 玩家窗口（行动窗口）**（这是本次检定中最后一个行动窗口），随后进入 ST.3。*
 
-**第二季 / FAQ 补充**：注意《险境》（Peril）遭遇卡引起的技能检定中，其他玩家不得向该检定投入卡牌或触发能力。
+**补充说明**：注意《险境》（Peril）遭遇卡引起的技能检定中，其他玩家不得向该检定投入卡牌或触发能力。
 
 **关联关键词**：[**险境**](../../keywords/peril.md)
 
@@ -91,7 +93,7 @@
 
 如果未揭示上述符号，或该图标没有对应的能力，则此步骤无效果并直接完成（纯数字标记、`[祝福]`、`[诅咒]`与`[寒霜]`的数值修正将于下一步 ST.5 计入；其中触发重抽类的效果在 ST.3 揭示时处理）。
 
-**第二季 / FAQ 补充**：若结算多个混乱标记，参照 [结算多个揭示的混乱标记](../chaos-tokens.md#Resolving_Multiple_Revealed_Chaos_Tokens) 应用全部已结算符号的效果。
+**补充说明**：若结算多个混乱标记，参照 [结算多个揭示的混乱标记](../chaos-tokens.md#Resolving_Multiple_Revealed_Chaos_Tokens) 应用全部已结算符号的效果。
 
 <a id="ST_5_Determine_investigator_s_modified_skill_value"></a>
 <a id="st-5-determine-investigator-s-modified-skill-value"></a>
@@ -125,7 +127,7 @@
 
 另见上文：[自动失败/自动成功](../automatic-failure-success.md#Automatic_Failure_Success)，以及 [技能检定结果与进阶时机](../skill-tests.md#Skill_Test_Results_and_Advanced_Timing)（依 FAQ 1.7，“在你成功调查后/在你失败且低于难度 X 点后”等 `[反应]`/强制能力在此步骤触发）。
 
-**第二季 / FAQ 补充**：同步确认 [可变难度技能检定](../skill-tests.md#Variable_Difficulty_Skill_Tests)（FAQ 1.38）：一旦 ST.6 判定完成功与失败，后续（如 ST.7）即使难度来源状态改变也不再重算本次成败。
+**补充说明**：同步确认 [可变难度技能检定](../skill-tests.md#Variable_Difficulty_Skill_Tests)（FAQ 1.38）：一旦 ST.6 判定完成功与失败，后续（如 ST.7）即使难度来源状态改变也不再重算本次成败。
 
 **关联关键词**：[**强制**](../../keywords/forced.md)
 

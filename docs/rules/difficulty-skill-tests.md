@@ -17,4 +17,6 @@
 
 完整技能检定流程见[技能检定时机](appendices/skill-test-timing.md#Skill_Test_Timing)。
 
+*出处：《阿卡姆魔典》v1.1 “Difficulty (Skill Tests)”（第 5 页）*
+
 **关联关键词**：[**攻击**](../keywords/fight.md) · [**调查**](../keywords/investigate.md) · [**躲避**](../keywords/evade.md)

@@ -17,6 +17,10 @@ LIB_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = LIB_ROOT / "data"
 WEB_DIR = LIB_ROOT / "web"
 OUT_PATH = WEB_DIR / "data-bundle.js"
+FAQ_OUT_PATH = WEB_DIR / "card-faq.js"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import card_faq  # noqa: E402
 
 # Fields retained per card in the web bundle (keeps text_md_tpl, real_text,
 # stats, deckbuilding, customization, and classification while stripping redundant
@@ -238,6 +242,11 @@ def compact_rule(rule: dict[str, Any]) -> dict[str, Any]:
         out["related_keywords"] = rule["related_keywords"]
     if rule.get("sources"):
         out["sources"] = rule["sources"]
+    if rule.get("sort_key") is not None:
+        out["sort_key"] = rule["sort_key"]
+    for key in ("legacy_rr_md", "legacy_faq_md", "grimoire", "grimoire_status", "origin"):
+        if rule.get(key):
+            out[key] = rule[key]
     return out
 
 
@@ -409,6 +418,7 @@ def build_bundle() -> Path:
 
     taboo = normalize_taboo(load_json(DATA_DIR / "taboo.json"))
     cards = load_all_cards()
+    faq_index, faq_full = card_faq.web_payload(cards)
 
     manifest = {}
     manifest_path = DATA_DIR / "manifest.json"
@@ -425,6 +435,7 @@ def build_bundle() -> Path:
             "rule_count": len(rules),
             "taboo_version_count": len(taboo.get("versions", [])),
             "taboo_entry_count": len(taboo.get("entries", [])),
+            "card_faq_count": sum(len(v) for v in faq_full.get("byCode", {}).values()),
             "images": manifest.get("images", {}),
         },
         "cycles": cycles,
@@ -435,6 +446,9 @@ def build_bundle() -> Path:
         "rules": rules,
         "taboo": taboo,
         "cards": cards,
+        # Card code -> code its FAQ entries are filed under (reprints share the original's).
+        # The entries themselves live in web/card-faq.js, loaded on first use.
+        "card_faq_index": faq_index,
     }
 
     WEB_DIR.mkdir(parents=True, exist_ok=True)
@@ -448,6 +462,14 @@ def build_bundle() -> Path:
     js_content = f"window.ARKHAM_DATA = {serialized};\n"
     OUT_PATH.write_text(js_content, encoding="utf-8", newline="\n")
 
+    faq_serialized = (
+        json.dumps(faq_full, ensure_ascii=False, separators=(",", ":"))
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+        .replace("</script>", "<\\/script>")
+    )
+    FAQ_OUT_PATH.write_text(f"window.ARKHAM_CARD_FAQ = {faq_serialized};\n", encoding="utf-8", newline="\n")
+
     size_bytes = OUT_PATH.stat().st_size
     size_mb = size_bytes / (1024 * 1024)
     print(
@@ -455,7 +477,9 @@ def build_bundle() -> Path:
         f"{len(cards)} cards ({payload['meta']['player_count']} player + "
         f"{payload['meta']['encounter_count']} encounter), "
         f"{len(keywords)} keywords, {len(rules)} rules, "
-        f"{len(taboo['entries'])} taboo entries across {len(taboo['versions'])} versions."
+        f"{len(taboo['entries'])} taboo entries across {len(taboo['versions'])} versions; "
+        f"card FAQ for {len(faq_index)} cards -> {FAQ_OUT_PATH.name} "
+        f"({FAQ_OUT_PATH.stat().st_size / (1024 * 1024):.2f} MB)."
     )
     return OUT_PATH
 

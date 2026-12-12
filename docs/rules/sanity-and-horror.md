@@ -18,3 +18,5 @@
 - 没有神智值的支援卡**不视为**神智值为 0，不能获得神智值，也不能被分配恐惧。
 
 另见：[直接伤害、直接恐惧](direct-damage-direct-horror.md#Direct_Damage_Direct_Horror)。
+
+*出处：《阿卡姆魔典》v1.1 “Sanity and Horror”（第 11 页）*
