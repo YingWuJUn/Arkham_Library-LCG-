@@ -2160,13 +2160,17 @@
           ${tilesHtml || '<div class="muted-meta" style="padding:20px 10px;text-align:center;">当前区域为空，请在左侧书页点击卡牌加入。</div>'}
         </div>
 
-        <div class="hs-tray-footer">
-          <button type="button" class="btn btn-gold hs-done-btn" id="db-done-btn">完成</button>
-          <button type="button" class="btn btn-xs" id="db-derive-btn" title="基于当前牌组衍生一条升级版本">衍生升级</button>
-          <button type="button" class="btn btn-xs" id="db-tray-code-btn" title="复制一串短代码，别人粘贴到「导入」即可还原这副牌">复制代码</button>
-          ${canShareLink() ? '<button type="button" class="btn btn-xs" id="db-share-link-btn" title="复制一个链接，对方打开就能导入这副牌">分享链接</button>' : ""}
-          <button type="button" class="btn btn-xs" id="db-copy-json-btn">复制 JSON</button>
-          <button type="button" class="btn btn-xs" id="db-download-json-btn">下载</button>
+        <div class="hs-tray-footer hs-tray-footer-edit">
+          <div class="hs-tray-footer-main">
+            <button type="button" class="btn btn-gold hs-done-btn" id="db-done-btn">完成</button>
+            <button type="button" class="btn btn-xs" id="db-derive-btn" title="基于当前牌组衍生一条升级版本">衍生升级</button>
+          </div>
+          <div class="hs-tray-footer-share" role="group" aria-label="分享与导出">
+            <button type="button" class="btn btn-xs" id="db-tray-code-btn" title="复制一串短代码，别人粘贴到「导入」即可还原这副牌">复制代码</button>
+            ${canShareLink() ? '<button type="button" class="btn btn-xs" id="db-share-link-btn" title="复制一个链接，对方打开就能导入这副牌">分享链接</button>' : ""}
+            <button type="button" class="btn btn-xs" id="db-copy-json-btn">复制 JSON</button>
+            <button type="button" class="btn btn-xs" id="db-download-json-btn" title="下载牌组 JSON 文件">下载 JSON</button>
+          </div>
         </div>
       </aside>
     `;

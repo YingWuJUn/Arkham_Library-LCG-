@@ -4366,6 +4366,31 @@ img.is-art-broken {
   white-space: nowrap;
   flex-shrink: 0;
 }
+/* Edit tray: 完成 + 衍生升级 on the first row, the share/export buttons share the second row evenly. */
+.hs-tray-footer-edit {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.hs-tray-footer-main {
+  display: flex;
+  gap: 6px;
+}
+.hs-tray-footer-main .hs-done-btn {
+  flex: 1 1 auto;
+}
+.hs-tray-footer-share {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 6px;
+}
+.hs-tray-footer-share .btn {
+  justify-content: center;
+  min-width: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
 .hs-done-btn {
   flex: 1;
   font-weight: 700;
