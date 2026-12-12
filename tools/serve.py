@@ -10,6 +10,8 @@ import http.server
 import json
 import os
 import shutil
+import socket
+import socketserver
 import subprocess
 import sys
 import threading
@@ -318,7 +320,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--port",
         type=int,
         default=8765,
-        help="Listen port (default: 8765)",
+        help="Listen port (default: 8765; when taken, the next free port is used)",
     )
     parser.add_argument(
         "--no-open",
@@ -331,13 +333,52 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 class ArkhamHTTPServer(http.server.ThreadingHTTPServer):
     request_queue_size = 128
     daemon_threads = True
-    allow_reuse_address = True
+    # On Windows SO_REUSEADDR lets two programs listen on the same port without an error,
+    # and the one that bound first gets every request: this server would look started
+    # while the browser talks to the other program. Elsewhere the option only lets a
+    # restarted server take its port back at once, which is what we want.
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self) -> None:
+        exclusive = getattr(socket, "SO_EXCLUSIVEADDRUSE", None)
+        if os.name == "nt" and exclusive is not None:
+            self.socket.setsockopt(socket.SOL_SOCKET, exclusive, 1)
+        # Not HTTPServer.server_bind: it looks the host name up with socket.getfqdn(),
+        # which can take half a minute on machines whose reverse DNS is slow (seen on
+        # macOS), and the name is not used for anything here.
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = str(host)
+        self.server_port = port
+
+
+PORT_FALLBACK_TRIES = 20
+
+
+def _bind_server(host: str, port: int, handler: Any) -> ArkhamHTTPServer:
+    """Listen on the asked port, or on the next free one when another program has it."""
+    last_error: OSError | None = None
+    candidates = [port] if port == 0 else range(port, min(port + PORT_FALLBACK_TRIES, 65535) + 1)
+    for candidate in candidates:
+        try:
+            server = ArkhamHTTPServer((host, candidate), handler)
+        except OSError as exc:
+            last_error = exc
+            print(f"Port {candidate} is in use by another program, trying the next one.", file=sys.stderr)
+            continue
+        if candidate != port:
+            print(f"NOTE: port {port} was taken, using {candidate} instead.", file=sys.stderr)
+        return server
+    raise SystemExit(
+        f"ERROR: no free port between {port} and {port + PORT_FALLBACK_TRIES} ({last_error}). "
+        "Pick one with --port."
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     handler = functools.partial(ArkhamRequestHandler, directory=str(ROOT_DIR))
-    server = ArkhamHTTPServer((args.host, args.port), handler)
+    server = _bind_server(args.host, args.port, handler)
     actual_host, actual_port = server.server_address[:2]
     url = f"http://{actual_host}:{actual_port}/web/index.html"
 
