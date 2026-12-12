@@ -60,7 +60,9 @@ EXPECTED_TABOO_COUNT = 559
 EXPECTED_TABOO_VERSIONS = [
     "1.5", "1.6", "1.8", "1.9", "2.0", "2.1", "2.2", "2.3", "2.4", "2.5"
 ]
-EXPECTED_RULES_COUNT = 285
+EXPECTED_RULES_COUNT = 285  # ArkhamDB Rules Reference entries
+EXPECTED_GRIMOIRE_RULES = 34  # entries added from the Arkham Grimoire v1.1 (origin == "grimoire")
+EXPECTED_TOTAL_RULES = EXPECTED_RULES_COUNT + EXPECTED_GRIMOIRE_RULES
 
 ALLOWED_CARD_HTML_TAGS = {"details", "summary", "a"}
 DISALLOWED_HTML_RE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)(?:\s[^>]*)?>")
@@ -899,8 +901,13 @@ def verify_gate_5_rules_completeness() -> GateResult:
         errors.append("rules_reference.json has unexpected structure (not list or dict.entries)")
         return GateResult("Gate 5: Rules Reference Completeness", False, "Invalid rules_reference.json", errors=errors)
 
-    if len(entries) != EXPECTED_RULES_COUNT:
-        errors.append(f"Expected {EXPECTED_RULES_COUNT} entries in rules_reference.json, got {len(entries)}")
+    if len(entries) != EXPECTED_TOTAL_RULES:
+        errors.append(f"Expected {EXPECTED_TOTAL_RULES} entries in rules_reference.json, got {len(entries)}")
+    grimoire_entries = [e for e in entries if e.get("origin") == "grimoire"]
+    if len(grimoire_entries) != EXPECTED_GRIMOIRE_RULES:
+        errors.append(f"Expected {EXPECTED_GRIMOIRE_RULES} Grimoire-added rules, got {len(grimoire_entries)}")
+    all_entries = entries
+    entries = [e for e in entries if e.get("origin") != "grimoire"]
 
     ref_pairs = [(e.get("order"), e.get("id")) for e in entries]
     ref_pair_set = {(int(o), str(i)) for o, i in ref_pairs if o is not None and i is not None}
@@ -918,8 +925,8 @@ def verify_gate_5_rules_completeness() -> GateResult:
     if missing_ids:
         errors.append(f"Missing rule IDs ({len(missing_ids)}): {sorted(missing_ids)[:15]}")
 
-    slugs = [e.get("slug") for e in entries if e.get("slug")]
-    if len(slugs) != len(entries) or len(slugs) != len(set(slugs)):
+    slugs = [e.get("slug") for e in all_entries if e.get("slug")]
+    if len(slugs) != len(all_entries) or len(slugs) != len(set(slugs)):
         errors.append(
             f"Rule slugs must be non-empty and unique: total={len(entries)}, "
             f"non_empty={len(slugs)}, unique={len(set(slugs))}"
@@ -927,7 +934,7 @@ def verify_gate_5_rules_completeness() -> GateResult:
 
     low_zh_entries: list[str] = []
     empty_fields: list[str] = []
-    for entry in entries:
+    for entry in all_entries:
         rid = str(entry.get("id", "<missing>"))
         title_zh = str(entry.get("title_zh") or "").strip()
         body_zh = str(entry.get("body_md_zh") or entry.get("body_zh") or "").strip()
@@ -1010,7 +1017,7 @@ def _verify_sqlite_db(
             ("player_cards", "SELECT COUNT(*) FROM cards WHERE is_encounter = 0", 1983),
             ("encounter_cards", "SELECT COUNT(*) FROM cards WHERE is_encounter = 1", 4064),
             ("core_investigators", "SELECT COUNT(*) FROM cards WHERE is_core_investigator = 1", 79),
-            ("rules", "SELECT COUNT(*) FROM rules", EXPECTED_RULES_COUNT),
+            ("rules", "SELECT COUNT(*) FROM rules", EXPECTED_TOTAL_RULES),
             ("taboo_sets", "SELECT COUNT(*) FROM taboo_sets", len(EXPECTED_TABOO_VERSIONS)),
             ("taboo_entries", "SELECT COUNT(*) FROM taboo_entries", EXPECTED_TABOO_COUNT),
             ("cycles", "SELECT COUNT(*) FROM cycles", 19),
@@ -1095,7 +1102,7 @@ def verify_gate_6_sqlite_and_cli() -> GateResult:
 
     # Human-readable CLI smoke tests
     text_checks = [
-        (("stats",), ("6047", "285")),
+        (("stats",), ("6047", str(EXPECTED_TOTAL_RULES))),
         (("card", "01016"), ("01016", "uses.md", "fight.md")),
         (("card", "01001"), ("01001", "罗兰")),
         (("card", "12181"), ("12181", "reward.md")),
@@ -1123,7 +1130,7 @@ def verify_gate_6_sqlite_and_cli() -> GateResult:
     stats_j = _run_cli_json(cli_path, errors, "stats")
     if isinstance(stats_j, dict):
         sc = stats_j.get("sqlite_counts", {})
-        if sc.get("total_cards") != EXPECTED_BASE_COUNT or sc.get("rules") != EXPECTED_RULES_COUNT:
+        if sc.get("total_cards") != EXPECTED_BASE_COUNT or sc.get("rules") != EXPECTED_TOTAL_RULES:
             errors.append(f"CLI stats JSON unexpected sqlite_counts: {sc}")
 
     c16_j = _run_cli_json(cli_path, errors, "card", "01016")
@@ -1229,6 +1236,7 @@ const fs = require('fs');
 const vm = require('vm');
 const bundlePath = process.argv[1];
 const expectedKwCount = parseInt(process.argv[2] || '0', 10);
+const expectedRules = parseInt(process.argv[3] || '0', 10);
 const code = fs.readFileSync(bundlePath, 'utf8');
 const context = { window: {} };
 vm.runInNewContext(code, context, { filename: 'data-bundle.js' });
@@ -1279,7 +1287,7 @@ for (const k of keywords) {
 }
 if (missingKwFields > 0) errors.push(`keywords with missing critical fields=${missingKwFields}`);
 
-if (rules.length !== 285) errors.push(`rules.length=${rules.length}, expected 285`);
+if (rules.length !== expectedRules) errors.push(`rules.length=${rules.length}, expected ${expectedRules}`);
 let missingRuleFields = 0;
 for (const r of rules) {
   if (r.order == null || !r.id || !r.slug || !r.title_zh || !r.body_md_zh) {
@@ -1318,7 +1326,7 @@ console.log(JSON.stringify(report));
 process.exit(errors.length === 0 ? 0 : 1);
 """
     bundle_proc = subprocess.run(
-        ["node", "-e", node_script, str(bundle_path), str(expected_kw_count)],
+        ["node", "-e", node_script, str(bundle_path), str(expected_kw_count), str(EXPECTED_TOTAL_RULES)],
         cwd=str(LIB_ROOT),
         capture_output=True,
         text=True,

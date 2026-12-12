@@ -9,3 +9,5 @@
 > 参见“所有权与控制权”条目。
 
 参见[所有权与控制权](ownership-and-control.md#Ownership_and_Control)。
+
+*出处：《阿卡姆魔典》v1.1 “Control”（第 4 页）*

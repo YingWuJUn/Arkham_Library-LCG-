@@ -30,6 +30,7 @@ WEB_FILES = (
     "index.html",
     "styles.css",
     "data-bundle.js",
+    "card-faq.js",
     "art_config.js",
     "filters.js",
     "deck_rules.js",

@@ -12,6 +12,6 @@
 
 （FAQ 2.7 新增，Card Ability Interpretation）如果一项效果指示某位调查员控制（take control of）一张当前正放在一边的卡牌，该效果会将那张卡牌放置入场，置于该调查员的游戏区域内。
 
-## 第二季 / FAQ 补充说明
+## 补充说明
 
 FAQ v1.x–v2.5 既有裁定（Card Ability Interpretation 2.7）。

@@ -19,3 +19,5 @@
 - 一张卡牌的“剩余生命值（remaining health）”等于其基础生命值减去其上的伤害标记数，再加上或减去任何生效的生命值修正。
 
 另见：[直接伤害与直接恐惧](direct-damage-direct-horror.md#Direct_Damage_Direct_Horror)。
+
+*出处：《阿卡姆魔典》v1.1 “Health and Damage”（第 7 页）*

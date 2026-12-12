@@ -1,6 +1,6 @@
 {
   "version": "2026.12",
-  "built_at": "2026-12-12T02:11:46Z",
+  "built_at": "2026-12-12T10:56:32Z",
   "source_root": "E:\\AI\\ArkhamOnline\\ArkhamUI-New-win64",
   "source_files": {
     "game/assets/build-data/cards-zh-cn.json": {
@@ -28,7 +28,7 @@
     "campaigns": 13,
     "side_stories": 20,
     "keywords": 61,
-    "rules": 285,
+    "rules": 319,
     "taboo_versions": 10,
     "taboo_entries": 559
   },

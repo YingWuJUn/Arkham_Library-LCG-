@@ -12,4 +12,6 @@
 
 - 当一名调查员撤退时，该调查员因撤退而[退场](elimination.md#Elimination)。撤退的调查员**不视为**已被击败。
 
+*出处：《阿卡姆魔典》v1.1 “Resign”（第 10 页）*
+
 **关联关键词**：[**撤退**](../keywords/resign.md) · [**激活**](../keywords/activate.md)

@@ -16,7 +16,9 @@
 
 另见：[场景牌库与密谋牌库](act-deck-and-agenda-deck.md#Act_Deck_and_Agenda_Deck)、[标记用尽](tokens.md#Tokens)。
 
-## 第二季 / FAQ 补充说明
+*出处：《阿卡姆魔典》v1.1 “Doom”（第 5 页）*
+
+## 补充说明
 
 第二季（Core 2026 & 《Children of Blood》）引入了敌人关键词 **厄运降临 / 厄运（Doomed）**：当带有该关键词的敌人被击败时（单纯弃置不触发），立即在当前密谋上放置 1 个毁灭标记，且此效果能够直接导致当前密谋推进。
 

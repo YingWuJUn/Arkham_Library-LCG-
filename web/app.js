@@ -390,6 +390,16 @@
       );
     });
 
+    // 1.5 {{CARD:code|label}} (card FAQ cross-references) -> opens that card
+    text = text.replace(/\{\{CARD:([0-9a-z]+)\|([^}]+)\}\}/g, (_, code, label) => {
+      const known = store.cardByCode.has(code);
+      return pushToken(
+        known
+          ? `<button type="button" class="faq-card-link" data-open-card="${escapeAttr(code)}" title="查看 #${escapeAttr(code)}">${escapeHtml(label)}</button>`
+          : escapeHtml(label)
+      );
+    });
+
     // 2. {{RULE:id|label}}
     text = text.replace(/\{\{RULE:([^|}]+)(?:\|([^}]+))?\}\}/g, (_, id, label) => {
       const rid = id.trim();
@@ -552,6 +562,8 @@
     let out = escapedLine;
     // Inline code
     out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+    // Strikethrough (errata quotes in card FAQ)
+    out = out.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
     // Bold
     out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     // Italic (avoid matching inside tokens)
@@ -674,7 +686,7 @@
       }
     });
 
-    store.rules.sort((a, b) => (a.order || 0) - (b.order || 0));
+    store.rules.sort((a, b) => (a.sort_key ?? a.order ?? 0) - (b.sort_key ?? b.order ?? 0));
     store.rules.forEach((r) => {
       // If duplicate IDs exist in ArkhamDB (e.g. Experience/Trauma), prefer non-stub longest entry
       const prev = store.ruleById.get(r.id);
@@ -2030,7 +2042,7 @@
           kw.season2_notes && kw.pitfalls_zh
             ? "FAQ 说明与常见误区"
             : kw.season2_notes
-              ? "第二季 / FAQ 说明"
+              ? "补充说明"
               : "结算提示与常见误区";
         const notesCount = (kw.season2_notes ? 1 : 0) + (kw.pitfalls_zh ? 1 : 0);
 
@@ -2041,7 +2053,7 @@
                  <span class="kw-fold-meta">${notesCount} 项补充</span>
                </summary>
                <div class="kw-fold-body">
-                 ${kw.season2_notes ? `<div class="kw-callout is-s2"><strong>第二季 / FAQ 说明：</strong>${renderRichMarkdown(kw.season2_notes)}</div>` : ""}
+                 ${kw.season2_notes ? `<div class="kw-callout is-s2"><strong>补充说明：</strong>${renderRichMarkdown(kw.season2_notes)}</div>` : ""}
                  ${kw.pitfalls_zh ? `<div class="kw-callout is-pitfall"><strong>结算提示与常见误区：</strong>${renderRichMarkdown(kw.pitfalls_zh)}</div>` : ""}
                </div>
              </details>`
@@ -2133,7 +2145,7 @@
     toc.innerHTML =
       renderGroup("导论 · Introduction", intro) +
       renderGroup("术语表 · Glossary (A–Z)", glossary) +
-      renderGroup("附录 · Appendices I–IV", appendix);
+      renderGroup("附录 · Appendices I–V", appendix);
 
     // Pick initial default rule
     if (!state.activeRuleId && store.rules.length) {
@@ -2187,6 +2199,42 @@
       .join("");
   }
 
+  // Arkham Grimoire source line under a rule body.
+  function renderRuleGrimoireSource(r) {
+    const refs = Array.isArray(r.grimoire) ? r.grimoire : [];
+    if (!refs.length) return "";
+    const bits = refs.map((g) => {
+      let s = `“${escapeHtml(g.title_en || "")}”`;
+      if (g.page) s += ` 第 ${escapeHtml(String(g.page))} 页`;
+      if (g.added && g.added !== "1.0") s += `（v${escapeHtml(g.added)} 新增）`;
+      return s;
+    });
+    const note =
+      r.grimoire_status === "new"
+        ? "本条为魔典新增内容。"
+        : r.legacy_rr_md
+          ? "正文按魔典改写。"
+          : "";
+    return `<div class="rule-grimoire-src">出处：《阿卡姆魔典》v1.1 ${bits.join("、")}${note ? ` · ${note}` : ""}</div>`;
+  }
+
+  // Older wording that the Grimoire replaced: collapsed by default (<details> without "open").
+  function renderRuleLegacy(r) {
+    const blocks = [];
+    if (r.legacy_rr_md) {
+      blocks.push(`<div class="rule-legacy-item"><strong class="rule-legacy-label">旧版：</strong><div class="rule-body-md">${renderRichMarkdown(r.legacy_rr_md)}</div></div>`);
+    }
+    if (r.legacy_faq_md) {
+      blocks.push(`<div class="rule-legacy-item"><strong class="rule-legacy-label">FAQ：</strong><div class="rule-body-md">${renderRichMarkdown(r.legacy_faq_md)}</div></div>`);
+    }
+    if (!blocks.length) return "";
+    return `<details class="rule-legacy">
+      <summary>规则勘误（旧版 / FAQ）</summary>
+      <p class="muted-meta">规则冲突时以《阿卡姆魔典》最新版为准。以下为第一季《规则参考》原文（旧版）和 FAQ v2.5 的说法，供对照旧卡和旧资料。</p>
+      ${blocks.join("")}
+    </details>`;
+  }
+
   function renderRulesView() {
     const backBtn = document.getElementById("rule-history-back");
     backBtn.disabled = state.ruleHistory.length === 0;
@@ -2213,7 +2261,7 @@
 
     if (q) {
       const hits = store.rules.filter((r) => {
-        const hay = [r.title_zh, r.title_en, r.summary_zh, r.body_md_zh, r.season2_notes, r.id]
+        const hay = [r.title_zh, r.title_en, r.summary_zh, r.body_md_zh, r.season2_notes, r.legacy_rr_md, r.legacy_faq_md, r.id]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -2299,7 +2347,9 @@
                  <section class="rule-subentry-card" id="rule-sub-${escapeAttr(ch.slug || ch.id)}">
                    <h3>${escapeHtml(ch.title_zh || ch.title_en)} <span class="muted-meta">· ${escapeHtml(ch.title_en || "")}</span></h3>
                    <div class="rule-body-md">${renderRichMarkdown(ch.body_md_zh, { timingChart: isTimingEntry })}</div>
-                   ${ch.season2_notes ? `<div class="kw-callout is-s2" style="margin-top:8px;"><strong>第二季 / FAQ 说明：</strong>${renderRichMarkdown(ch.season2_notes)}</div>` : ""}
+                   ${renderRuleGrimoireSource(ch)}
+                   ${ch.season2_notes ? `<div class="kw-callout is-s2" style="margin-top:8px;"><strong>补充说明：</strong>${renderRichMarkdown(ch.season2_notes)}</div>` : ""}
+                   ${renderRuleLegacy(ch)}
                  </section>
                `
              )
@@ -2325,11 +2375,15 @@
 
       <div class="rule-body-md">${renderRichMarkdown(active.body_md_tpl || active.body_md_zh, { timingChart: isTimingEntry })}</div>
 
+      ${renderRuleGrimoireSource(active)}
+
       ${
         active.season2_notes
-          ? `<div class="kw-callout is-s2" style="margin-top:14px;"><strong>第二季 / FAQ v2.5 补充：</strong>${renderRichMarkdown(active.season2_notes)}</div>`
+          ? `<div class="kw-callout is-s2" style="margin-top:14px;"><strong>补充说明：</strong>${renderRichMarkdown(active.season2_notes)}</div>`
           : ""
       }
+
+      ${renderRuleLegacy(active)}
 
       ${renderKwLinks(active)}
       ${childrenHtml}
@@ -2542,6 +2596,125 @@
     modal.setAttribute("aria-hidden", "false");
     renderCardModal();
     syncUrlHash();
+  }
+
+  // ------------------------------------------------------------------------
+  // Card FAQ: entries live in card-faq.js, loaded the first time a card that
+  // has FAQ is opened; data-bundle.js only carries the code index.
+  // ------------------------------------------------------------------------
+  const cardFaqState = { status: window.ARKHAM_CARD_FAQ ? "ready" : "idle" };
+
+  function getCardFaqCode(card) {
+    const idx = store.data && store.data.card_faq_index;
+    return (card && idx && idx[card.code]) || "";
+  }
+
+  function ensureCardFaqLoaded() {
+    if (window.ARKHAM_CARD_FAQ) {
+      cardFaqState.status = "ready";
+      return;
+    }
+    if (cardFaqState.status !== "idle") return;
+    cardFaqState.status = "loading";
+    const rerender = () => {
+      if (state.modalCode && !document.getElementById("card-modal")?.hidden) renderCardModal();
+    };
+    const script = document.createElement("script");
+    script.src = "./card-faq.js";
+    script.async = true;
+    script.onload = () => {
+      cardFaqState.status = window.ARKHAM_CARD_FAQ ? "ready" : "error";
+      rerender();
+    };
+    script.onerror = () => {
+      cardFaqState.status = "error";
+      rerender();
+    };
+    document.head.appendChild(script);
+  }
+
+  const FAQ_KIND_LABEL = {
+    grimoire: { label: "阿卡姆魔典", cls: "is-grimoire" },
+    official: { label: "官方 FAQ", cls: "is-official" },
+    ruling: { label: "官方裁定", cls: "is-ruling" },
+    arkhamdb: { label: "社区整理 · ArkhamDB", cls: "is-arkhamdb" }
+  };
+
+  function describeFaqSources(entry) {
+    const kind = FAQ_KIND_LABEL[entry.k] || FAQ_KIND_LABEL.arkhamdb;
+    const refs = [];
+    (entry.s || []).forEach((src) => {
+      if (src.kind === "faq" && src.ref) refs.push(`FAQ v${src.ref}`);
+      else if (src.kind === "expansion_faq" && src.ref) refs.push(`${src.ref} FAQ`);
+      else if (src.kind === "ruling" && src.ref) refs.push(`裁定 ${src.ref}`);
+      else if (src.kind === "grimoire") {
+        refs.push(`v${src.ref}${src.section === "Card Errata" ? " 卡牌勘误" : " 常见问题"}`);
+        if (src.added && src.added !== src.ref && src.added !== "1.0") refs.push(`v${src.added} 新增`);
+        else if (src.added === src.ref) refs.push(`v${src.added} 新增`);
+      }
+    });
+    const tip =
+      entry.k === "grimoire"
+        ? "出自 FFG 官方《阿卡姆魔典》（Arkham Grimoire），规则冲突时以魔典最新版为准"
+        : entry.k === "official"
+        ? "出自 FFG 官方 FAQ 文档"
+        : entry.k === "ruling"
+          ? "FFG 规则设计师对玩家提问的答复，由 ArkhamDB 收录"
+          : "社区整理：ArkhamDB 维护者收录的 FAQ 与裁定，原帖未注明官方出处，不等同于官方 FAQ 文档";
+    return { kind, refs: [...new Set(refs)], tip };
+  }
+
+  function renderCardFaqSection(card, lang) {
+    const faqCode = getCardFaqCode(card);
+    if (!faqCode) return "";
+    ensureCardFaqLoaded();
+    const head = (countText) =>
+      `<summary class="modal-faq-summary"><h4>FAQ 与裁定</h4><span class="modal-faq-count">${countText}</span></summary>`;
+    if (cardFaqState.status !== "ready") {
+      const msg = cardFaqState.status === "error" ? "FAQ 数据加载失败，请检查网络后重新打开本卡。" : "正在加载 FAQ……";
+      return `<details class="modal-faq-box" open>${head("")}<p class="muted-meta">${msg}</p></details>`;
+    }
+    const data = window.ARKHAM_CARD_FAQ;
+    const entries = (data.byCode && data.byCode[faqCode]) || [];
+    if (!entries.length) return "";
+    const renderItem = (entry) => {
+        const { kind, refs, tip } = describeFaqSources(entry);
+        const enHtml = renderRichMarkdown(entry.en, { isEnglish: true });
+        let bodyHtml;
+        if (lang === "en") bodyHtml = enHtml;
+        else if (!entry.zh) bodyHtml = `<p class="modal-faq-untranslated">暂无中文翻译，以下为英文原文。</p>${enHtml}`;
+        else if (lang === "zh") bodyHtml = renderRichMarkdown(entry.zh);
+        else bodyHtml = `<div>${renderRichMarkdown(entry.zh)}</div><hr><div>${enHtml}</div>`;
+        return `<article class="modal-faq-item">
+            <div class="modal-faq-meta">
+              <span class="modal-faq-src ${kind.cls}" title="${escapeAttr(tip)}">${escapeHtml(kind.label)}</span>
+              ${refs.map((r) => `<span class="modal-faq-ref">${escapeHtml(r)}</span>`).join("")}
+              ${entry.u ? `<span class="modal-faq-date">更新于 ${escapeHtml(entry.u)}</span>` : ""}
+            </div>
+            <div class="modal-faq-body">${bodyHtml}</div>
+          </article>`;
+    };
+    const current = entries.filter((e) => !e.x);
+    const replaced = entries.filter((e) => e.x);
+    const items =
+      current.map(renderItem).join("") +
+      (replaced.length
+        ? `<details class="rule-legacy modal-faq-legacy"><summary>规则勘误（FAQ）</summary>
+             <p class="muted-meta">以下 FAQ 说法已被《阿卡姆魔典》取代，仅供对照。</p>
+             <div class="rule-legacy-item"><strong class="rule-legacy-label">FAQ：</strong>${replaced.map(renderItem).join("")}</div>
+           </details>`
+        : "");
+    const hasGrimoire = entries.some((e) => e.k === "grimoire");
+    const hasAdb = entries.some((e) => e.k !== "grimoire");
+    const reprintNote =
+      faqCode !== card.code ? `<p class="muted-meta">本卡是 #${escapeHtml(faqCode)} 的重印版，沿用原卡的 FAQ。</p>` : "";
+    const synced = data.meta && data.meta.synced_at ? `，同步于 ${escapeHtml(data.meta.synced_at)}` : "";
+    return `<details class="modal-faq-box" open>
+        ${head(`${entries.reduce((n, e) => n + Math.max(1, (String(e.en || "").match(/^- /gm) || []).length), 0)} 条`)}
+        ${reprintNote}
+        ${items}
+        <p class="modal-faq-note">来源：${[hasGrimoire ? `《阿卡姆魔典》v${escapeHtml((data.meta && data.meta.grimoire_version) || "1.1")}（规则冲突时以魔典为准）` : "", hasAdb ? `ArkhamDB 卡牌 FAQ${synced}` : ""].filter(Boolean).join("；")}。中文为本站翻译，非官方译文；如有出入，以英文原文为准。</p>
+      </details>`;
   }
 
   function closeCardModal() {
@@ -2865,6 +3038,7 @@
           ${renderDualBlock("定制选项 · Customization Options", custZh, custEn)}
           ${backLinkHtml}
           ${kwChipsHtml}
+          ${renderCardFaqSection(card, lang)}
         </div>
       </div>`;
   }
@@ -2905,7 +3079,7 @@
       </div>
       ${
         kw.season2_notes
-          ? `<div class="kw-callout is-s2"><strong>第二季 / FAQ 说明：</strong>${renderRichMarkdown(kw.season2_notes)}</div>`
+          ? `<div class="kw-callout is-s2"><strong>补充说明：</strong>${renderRichMarkdown(kw.season2_notes)}</div>`
           : ""
       }
       ${

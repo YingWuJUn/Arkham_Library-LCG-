@@ -20,4 +20,6 @@
 
 另见：[附录 I：启动序列](appendices/appendix-i-initiation-sequence.md#Appendix_I_Initiation_Sequence)，[打出限制、许可与指示](play-restrictions-permissions-and-instructions.md#Play_Restrictions_Permissions_and_Instructions)。
 
+*出处：《阿卡姆魔典》v1.1 “Play”（第 10 页）*
+
 **关联关键词**：[**快速**](../keywords/fast.md)

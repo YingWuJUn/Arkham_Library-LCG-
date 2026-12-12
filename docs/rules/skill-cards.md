@@ -15,3 +15,5 @@
 如果一张技能卡被投入某次技能检定，则该技能卡上的能力可在该次技能检定结算期间按卡面说明使用。
 
 参见：[技能检定时机](appendices/skill-test-timing.md#Skill_Test_Timing)。
+
+*出处：《阿卡姆魔典》v1.1 “Skill Cards”（第 11 页）*

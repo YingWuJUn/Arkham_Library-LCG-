@@ -9,3 +9,5 @@
 > 调查阶段中正在进行自己回合的玩家。
 
 当前玩家（Active player）是指在调查阶段中正在进行其个人回合的玩家（对应的调查员称为当前调查员 Active investigator）。
+
+*出处：《阿卡姆魔典》v1.1 “Active Player”（第 3 页）*

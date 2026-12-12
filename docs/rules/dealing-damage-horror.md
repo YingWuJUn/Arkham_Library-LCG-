@@ -26,3 +26,5 @@
 - 应用伤害/恐惧后，如果支援卡身上的伤害等于或高于其生命值，或恐惧等于或高于其神智值，该支援卡已被击败，并置入其拥有者的弃牌堆。
 
 另见：[受到或被造成伤害时对“你”的解读](you-your.md#Interpreting_You_When_Taking_or_Being_Dealt_Damage)。
+
+*出处：《阿卡姆魔典》v1.1 “Dealing Damage/Horror”（第 5 页）*

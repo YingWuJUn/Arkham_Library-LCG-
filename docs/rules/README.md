@@ -1,6 +1,6 @@
 # 规则参考手册 (Rules Reference)
 
-完整收录 ArkhamDB Rules Reference 全部 **285** 条官方条目（导论 + A–Z 词汇表 + 附录 I–IV），并附 FAQ v2.5 与第二季补充说明。
+完整收录 ArkhamDB Rules Reference 全部 **319** 条官方条目（导论 + A–Z 词汇表 + 附录 I–IV），并附 FAQ v2.5 与第二季补充说明。
 
 - [← 返回图书馆首页](../../README.md)
 - [📖 词汇表 A–Z 完整目录 (Glossary Index)](glossary-index.md)
@@ -28,3 +28,9 @@
 - [附录 IV：卡牌构造解析（Card Anatomy）](appendices/appendix-iv-card-anatomy.md#Appendix_IV_Card_Anatomy) — *Appendix IV: Card Anatomy*
   - [冒险卡牌构造要素（Scenario Card Anatomy Key）](appendices/scenario-card-anatomy-key.md#Scenario_Card_Anatomy_Key) — *Scenario Card Anatomy Key*
   - [玩家卡牌构造要素（Player Card Anatomy Key）](appendices/player-card-anatomy-key.md#Player_Card_Anatomy_Key) — *Player Card Anatomy Key*
+- [附录 V：魔典补充章节](appendices/appendix-v-grimoire-additions.md#Appendix_V_Grimoire_Additions) — *Appendix V: Arkham Grimoire Additions*
+  - [附加规则与基础](appendices/grimoire-additional-rules-and-fundamentals.md#Grimoire_Additional_Rules_and_Fundamentals) — *Additional Rules and Fundamentals*
+  - [战役](appendices/grimoire-campaign-play.md#Grimoire_Campaign_Play) — *Campaign Play*
+  - [牌库自定义](appendices/grimoire-deck-customization.md#Grimoire_Deck_Customization) — *Deck Customization*
+  - [可选规则](appendices/grimoire-optional-rules.md#Grimoire_Optional_Rules) — *Optional Rules*
+  - [遭遇组替换](appendices/grimoire-encounter-set-variation-using-the-new-core-set-to-play-legacy-scenarios.md#Grimoire_Encounter_Set_Variation_Using_the_New_Core_Set_to_Play_Legacy_Scenarios) — *Encounter Set Variation: Using the New Core Set to Play Legacy Scenarios*

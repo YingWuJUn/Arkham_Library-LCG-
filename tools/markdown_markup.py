@@ -1171,6 +1171,8 @@ def render_rule_and_keyword_links(
         return f"[{label}]({rel}#{anchor})" if anchor else f"[{label}]({rel})"
 
     rendered = RULE_PLACEHOLDER_RE.sub(_rule_repl, template)
+    # Card references ({{CARD:code|name}}, used in Arkham Grimoire text) read as the card name here.
+    rendered = re.sub(r"\{\{CARD:[0-9a-z]+\|([^}]*)\}\}", r"“\1”", rendered)
     rendered = render_keyword_links(
         rendered, source_md_path, docs_dir, format_icons=format_icons
     )
